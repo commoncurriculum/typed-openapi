@@ -6,22 +6,22 @@ import { Schema as S } from "@effect/schema";
 // <Endpoints>
 export type get_Get_users = typeof get_Get_users;
 export const get_Get_users = {
-  method: S.Literal("GET"),
-  path: S.Literal("/users"),
-  requestFormat: S.Literal("json"),
-  responseFormat: S.Literal("json"),
+  method: /* @__PURE__ */ S.Literal("GET"),
+  path: /* @__PURE__ */ S.Literal("/users"),
+  requestFormat: /* @__PURE__ */ S.Literal("json"),
+  responseFormat: /* @__PURE__ */ S.Literal("json"),
   parameters: S.Never,
-  responses: { 200: S.Array(S.String) },
+  responses: { 200: /* @__PURE__ */ S.Array(S.String) },
 };
 
 export type post_Very_very_very_very_very_very_very_very_very_very_long =
   typeof post_Very_very_very_very_very_very_very_very_very_very_long;
 export const post_Very_very_very_very_very_very_very_very_very_very_long = {
-  method: S.Literal("POST"),
-  path: S.Literal("/users"),
-  requestFormat: S.Literal("json"),
-  responseFormat: S.Literal("json"),
-  parameters: { body: S.optional(S.Struct({ username: S.optional(S.String) })) },
+  method: /* @__PURE__ */ S.Literal("POST"),
+  path: /* @__PURE__ */ S.Literal("/users"),
+  requestFormat: /* @__PURE__ */ S.Literal("json"),
+  responseFormat: /* @__PURE__ */ S.Literal("json"),
+  parameters: { body: /* @__PURE__ */ S.optional(S.Struct({ username: S.optional(S.String) })) },
   responses: { 201: S.Unknown },
 };
 

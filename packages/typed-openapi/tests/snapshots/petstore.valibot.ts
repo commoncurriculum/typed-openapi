@@ -2,7 +2,7 @@ import * as v from "valibot";
 
 // <Schemas>
 export type Order = v.InferOutput<typeof Order>;
-export const Order = v.partial(
+export const Order = /* @__PURE__ */ v.partial(
   v.strictObject({
     id: v.pipe(v.number(), v.integer()),
     petId: v.pipe(v.number(), v.integer()),
@@ -14,20 +14,22 @@ export const Order = v.partial(
 );
 
 export type Address = v.InferOutput<typeof Address>;
-export const Address = v.partial(
+export const Address = /* @__PURE__ */ v.partial(
   v.strictObject({ street: v.string(), city: v.string(), state: v.string(), zip: v.string() }),
 );
 
 export type Customer = v.InferOutput<typeof Customer>;
-export const Customer = v.partial(
+export const Customer = /* @__PURE__ */ v.partial(
   v.strictObject({ id: v.pipe(v.number(), v.integer()), username: v.string(), address: v.array(Address) }),
 );
 
 export type Category = v.InferOutput<typeof Category>;
-export const Category = v.partial(v.strictObject({ id: v.pipe(v.number(), v.integer()), name: v.string() }));
+export const Category = /* @__PURE__ */ v.partial(
+  v.strictObject({ id: v.pipe(v.number(), v.integer()), name: v.string() }),
+);
 
 export type User = v.InferOutput<typeof User>;
-export const User = v.partial(
+export const User = /* @__PURE__ */ v.partial(
   v.strictObject({
     id: v.pipe(v.number(), v.integer()),
     username: v.string(),
@@ -41,10 +43,10 @@ export const User = v.partial(
 );
 
 export type Tag = v.InferOutput<typeof Tag>;
-export const Tag = v.partial(v.strictObject({ id: v.pipe(v.number(), v.integer()), name: v.string() }));
+export const Tag = /* @__PURE__ */ v.partial(v.strictObject({ id: v.pipe(v.number(), v.integer()), name: v.string() }));
 
 export type Pet = v.InferOutput<typeof Pet>;
-export const Pet = v.strictObject({
+export const Pet = /* @__PURE__ */ v.strictObject({
   id: v.optional(v.pipe(v.number(), v.integer())),
   name: v.string(),
   category: v.optional(Category),
@@ -54,7 +56,7 @@ export const Pet = v.strictObject({
 });
 
 export type ApiResponse = v.InferOutput<typeof ApiResponse>;
-export const ApiResponse = v.partial(
+export const ApiResponse = /* @__PURE__ */ v.partial(
   v.strictObject({ code: v.pipe(v.number(), v.integer()), type: v.string(), message: v.string() }),
 );
 
@@ -63,60 +65,68 @@ export const ApiResponse = v.partial(
 // <Endpoints>
 export type put_UpdatePet = typeof put_UpdatePet;
 export const put_UpdatePet = {
-  method: v.literal("PUT"),
-  path: v.literal("/pet"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
+  method: /* @__PURE__ */ v.literal("PUT"),
+  path: /* @__PURE__ */ v.literal("/pet"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
   parameters: { body: Pet },
-  responses: { 200: Pet, 400: v.unknown(), 404: v.unknown(), 405: v.unknown() },
+  responses: {
+    200: Pet,
+    400: /* @__PURE__ */ v.unknown(),
+    404: /* @__PURE__ */ v.unknown(),
+    405: /* @__PURE__ */ v.unknown(),
+  },
 };
 
 export type post_AddPet = typeof post_AddPet;
 export const post_AddPet = {
-  method: v.literal("POST"),
-  path: v.literal("/pet"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
+  method: /* @__PURE__ */ v.literal("POST"),
+  path: /* @__PURE__ */ v.literal("/pet"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
   parameters: { body: Pet },
-  responses: { 200: Pet, 405: v.unknown() },
+  responses: { 200: Pet, 405: /* @__PURE__ */ v.unknown() },
 };
 
 export type get_FindPetsByStatus = typeof get_FindPetsByStatus;
 export const get_FindPetsByStatus = {
-  method: v.literal("GET"),
-  path: v.literal("/pet/findByStatus"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
+  method: /* @__PURE__ */ v.literal("GET"),
+  path: /* @__PURE__ */ v.literal("/pet/findByStatus"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
   parameters: {
-    query: v.optional(
+    query: /* @__PURE__ */ v.optional(
       v.partial(v.strictObject({ status: v.optional(v.picklist(["available", "pending", "sold"]), "available") })),
     ),
   },
   responses: {
-    200: v.array(Pet),
-    304: v.unknown(),
-    400: v.strictObject({ code: v.pipe(v.number(), v.integer()), message: v.string() }),
+    200: /* @__PURE__ */ v.array(Pet),
+    304: /* @__PURE__ */ v.unknown(),
+    400: /* @__PURE__ */ v.strictObject({ code: v.pipe(v.number(), v.integer()), message: v.string() }),
   },
 };
 
 export type get_FindPetsByTags = typeof get_FindPetsByTags;
 export const get_FindPetsByTags = {
-  method: v.literal("GET"),
-  path: v.literal("/pet/findByTags"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
-  parameters: { query: v.optional(v.partial(v.strictObject({ tags: v.array(v.string()) }))) },
-  responses: { 200: v.union([v.array(Pet), v.array(User), v.array(Tag)]), 400: v.unknown() },
+  method: /* @__PURE__ */ v.literal("GET"),
+  path: /* @__PURE__ */ v.literal("/pet/findByTags"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
+  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ tags: v.array(v.string()) }))) },
+  responses: {
+    200: /* @__PURE__ */ v.union([v.array(Pet), v.array(User), v.array(Tag)]),
+    400: /* @__PURE__ */ v.unknown(),
+  },
 };
 
 export type get_GetPetById = typeof get_GetPetById;
 export const get_GetPetById = {
-  method: v.literal("GET"),
-  path: v.literal("/pet/{petId}"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
+  method: /* @__PURE__ */ v.literal("GET"),
+  path: /* @__PURE__ */ v.literal("/pet/{petId}"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
   parameters: {
-    path: v.strictObject({
+    path: /* @__PURE__ */ v.strictObject({
       petId: v.pipe(
         v.union([v.string(), v.number()]),
         v.transform((x) => Number(x)),
@@ -126,20 +136,20 @@ export const get_GetPetById = {
   },
   responses: {
     200: Pet,
-    400: v.strictObject({ code: v.pipe(v.number(), v.integer()), message: v.string() }),
-    404: v.strictObject({ code: v.pipe(v.number(), v.integer()), message: v.string() }),
+    400: /* @__PURE__ */ v.strictObject({ code: v.pipe(v.number(), v.integer()), message: v.string() }),
+    404: /* @__PURE__ */ v.strictObject({ code: v.pipe(v.number(), v.integer()), message: v.string() }),
   },
 };
 
 export type post_UpdatePetWithForm = typeof post_UpdatePetWithForm;
 export const post_UpdatePetWithForm = {
-  method: v.literal("POST"),
-  path: v.literal("/pet/{petId}"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
+  method: /* @__PURE__ */ v.literal("POST"),
+  path: /* @__PURE__ */ v.literal("/pet/{petId}"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
   parameters: {
-    query: v.optional(v.partial(v.strictObject({ name: v.string(), status: v.string() }))),
-    path: v.strictObject({
+    query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ name: v.string(), status: v.string() }))),
+    path: /* @__PURE__ */ v.strictObject({
       petId: v.pipe(
         v.union([v.string(), v.number()]),
         v.transform((x) => Number(x)),
@@ -147,37 +157,37 @@ export const post_UpdatePetWithForm = {
       ),
     }),
   },
-  responses: { 405: v.unknown() },
+  responses: { 405: /* @__PURE__ */ v.unknown() },
 };
 
 export type delete_DeletePet = typeof delete_DeletePet;
 export const delete_DeletePet = {
-  method: v.literal("DELETE"),
-  path: v.literal("/pet/{petId}"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
+  method: /* @__PURE__ */ v.literal("DELETE"),
+  path: /* @__PURE__ */ v.literal("/pet/{petId}"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
   parameters: {
-    path: v.strictObject({
+    path: /* @__PURE__ */ v.strictObject({
       petId: v.pipe(
         v.union([v.string(), v.number()]),
         v.transform((x) => Number(x)),
         v.pipe(v.number(), v.integer()),
       ),
     }),
-    header: v.optional(v.partial(v.strictObject({ api_key: v.string() }))),
+    header: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ api_key: v.string() }))),
   },
-  responses: { 400: v.unknown() },
+  responses: { 400: /* @__PURE__ */ v.unknown() },
 };
 
 export type post_UploadFile = typeof post_UploadFile;
 export const post_UploadFile = {
-  method: v.literal("POST"),
-  path: v.literal("/pet/{petId}/uploadImage"),
-  requestFormat: v.literal("binary"),
-  responseFormat: v.literal("json"),
+  method: /* @__PURE__ */ v.literal("POST"),
+  path: /* @__PURE__ */ v.literal("/pet/{petId}/uploadImage"),
+  requestFormat: /* @__PURE__ */ v.literal("binary"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
   parameters: {
-    query: v.optional(v.partial(v.strictObject({ additionalMetadata: v.string() }))),
-    path: v.strictObject({
+    query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ additionalMetadata: v.string() }))),
+    path: /* @__PURE__ */ v.strictObject({
       petId: v.pipe(
         v.union([v.string(), v.number()]),
         v.transform((x) => Number(x)),
@@ -191,32 +201,32 @@ export const post_UploadFile = {
 
 export type get_GetInventory = typeof get_GetInventory;
 export const get_GetInventory = {
-  method: v.literal("GET"),
-  path: v.literal("/store/inventory"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
-  parameters: v.never(),
-  responses: { 200: v.record(v.string(), v.pipe(v.number(), v.integer())) },
+  method: /* @__PURE__ */ v.literal("GET"),
+  path: /* @__PURE__ */ v.literal("/store/inventory"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
+  parameters: /* @__PURE__ */ v.never(),
+  responses: { 200: /* @__PURE__ */ v.record(v.string(), v.pipe(v.number(), v.integer())) },
 };
 
 export type post_PlaceOrder = typeof post_PlaceOrder;
 export const post_PlaceOrder = {
-  method: v.literal("POST"),
-  path: v.literal("/store/order"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
+  method: /* @__PURE__ */ v.literal("POST"),
+  path: /* @__PURE__ */ v.literal("/store/order"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
   parameters: { body: Order },
-  responses: { 200: Order, 405: v.unknown() },
+  responses: { 200: Order, 405: /* @__PURE__ */ v.unknown() },
 };
 
 export type get_GetOrderById = typeof get_GetOrderById;
 export const get_GetOrderById = {
-  method: v.literal("GET"),
-  path: v.literal("/store/order/{orderId}"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
+  method: /* @__PURE__ */ v.literal("GET"),
+  path: /* @__PURE__ */ v.literal("/store/order/{orderId}"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
   parameters: {
-    path: v.strictObject({
+    path: /* @__PURE__ */ v.strictObject({
       orderId: v.pipe(
         v.union([v.string(), v.number()]),
         v.transform((x) => Number(x)),
@@ -224,17 +234,17 @@ export const get_GetOrderById = {
       ),
     }),
   },
-  responses: { 200: Order, 400: v.unknown(), 404: v.unknown() },
+  responses: { 200: Order, 400: /* @__PURE__ */ v.unknown(), 404: /* @__PURE__ */ v.unknown() },
 };
 
 export type delete_DeleteOrder = typeof delete_DeleteOrder;
 export const delete_DeleteOrder = {
-  method: v.literal("DELETE"),
-  path: v.literal("/store/order/{orderId}"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
+  method: /* @__PURE__ */ v.literal("DELETE"),
+  path: /* @__PURE__ */ v.literal("/store/order/{orderId}"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
   parameters: {
-    path: v.strictObject({
+    path: /* @__PURE__ */ v.strictObject({
       orderId: v.pipe(
         v.union([v.string(), v.number()]),
         v.transform((x) => Number(x)),
@@ -242,115 +252,120 @@ export const delete_DeleteOrder = {
       ),
     }),
   },
-  responses: { 400: v.unknown(), 404: v.unknown() },
+  responses: { 400: /* @__PURE__ */ v.unknown(), 404: /* @__PURE__ */ v.unknown() },
 };
 
 export type post_CreateUser = typeof post_CreateUser;
 export const post_CreateUser = {
-  method: v.literal("POST"),
-  path: v.literal("/user"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
+  method: /* @__PURE__ */ v.literal("POST"),
+  path: /* @__PURE__ */ v.literal("/user"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
   parameters: { body: User },
   responses: { default: User },
 };
 
 export type post_CreateUsersWithListInput = typeof post_CreateUsersWithListInput;
 export const post_CreateUsersWithListInput = {
-  method: v.literal("POST"),
-  path: v.literal("/user/createWithList"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
-  parameters: { body: v.array(User) },
-  responses: { 200: User, default: v.unknown() },
+  method: /* @__PURE__ */ v.literal("POST"),
+  path: /* @__PURE__ */ v.literal("/user/createWithList"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
+  parameters: { body: /* @__PURE__ */ v.array(User) },
+  responses: { 200: User, default: /* @__PURE__ */ v.unknown() },
 };
 
 export type get_LoginUser = typeof get_LoginUser;
 export const get_LoginUser = {
-  method: v.literal("GET"),
-  path: v.literal("/user/login"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
-  parameters: { query: v.optional(v.partial(v.strictObject({ username: v.string(), password: v.string() }))) },
-  responses: { 200: v.string(), 400: v.unknown() },
+  method: /* @__PURE__ */ v.literal("GET"),
+  path: /* @__PURE__ */ v.literal("/user/login"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
+  parameters: {
+    query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ username: v.string(), password: v.string() }))),
+  },
+  responses: { 200: /* @__PURE__ */ v.string(), 400: /* @__PURE__ */ v.unknown() },
   responseHeaders: {
-    200: v.strictObject({ "X-Rate-Limit": v.pipe(v.number(), v.integer()), "X-Expires-After": v.string() }),
-    400: v.strictObject({ "X-Error": v.string() }),
+    200: /* @__PURE__ */ v.strictObject({
+      "X-Rate-Limit": v.pipe(v.number(), v.integer()),
+      "X-Expires-After": v.string(),
+    }),
+    400: /* @__PURE__ */ v.strictObject({ "X-Error": v.string() }),
   },
 };
 
 export type get_LogoutUser = typeof get_LogoutUser;
 export const get_LogoutUser = {
-  method: v.literal("GET"),
-  path: v.literal("/user/logout"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
-  parameters: v.never(),
-  responses: { default: v.unknown() },
+  method: /* @__PURE__ */ v.literal("GET"),
+  path: /* @__PURE__ */ v.literal("/user/logout"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
+  parameters: /* @__PURE__ */ v.never(),
+  responses: { default: /* @__PURE__ */ v.unknown() },
 };
 
 export type get_GetUserByName = typeof get_GetUserByName;
 export const get_GetUserByName = {
-  method: v.literal("GET"),
-  path: v.literal("/user/{username}"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
-  parameters: { path: v.strictObject({ username: v.string() }) },
+  method: /* @__PURE__ */ v.literal("GET"),
+  path: /* @__PURE__ */ v.literal("/user/{username}"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
+  parameters: { path: /* @__PURE__ */ v.strictObject({ username: v.string() }) },
   responses: {
     200: User,
-    201: v.strictObject({ id: v.pipe(v.number(), v.integer()), username: v.string() }),
-    400: v.strictObject({ code: v.pipe(v.number(), v.integer()), message: v.string() }),
-    404: v.unknown(),
+    201: /* @__PURE__ */ v.strictObject({ id: v.pipe(v.number(), v.integer()), username: v.string() }),
+    400: /* @__PURE__ */ v.strictObject({ code: v.pipe(v.number(), v.integer()), message: v.string() }),
+    404: /* @__PURE__ */ v.unknown(),
   },
 };
 
 export type put_UpdateUser = typeof put_UpdateUser;
 export const put_UpdateUser = {
-  method: v.literal("PUT"),
-  path: v.literal("/user/{username}"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
-  parameters: { path: v.strictObject({ username: v.string() }), body: User },
-  responses: { default: v.unknown() },
+  method: /* @__PURE__ */ v.literal("PUT"),
+  path: /* @__PURE__ */ v.literal("/user/{username}"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
+  parameters: { path: /* @__PURE__ */ v.strictObject({ username: v.string() }), body: User },
+  responses: { default: /* @__PURE__ */ v.unknown() },
 };
 
 export type delete_DeleteUser = typeof delete_DeleteUser;
 export const delete_DeleteUser = {
-  method: v.literal("DELETE"),
-  path: v.literal("/user/{username}"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
-  parameters: { path: v.strictObject({ username: v.string() }) },
-  responses: { 400: v.unknown(), 404: v.unknown() },
+  method: /* @__PURE__ */ v.literal("DELETE"),
+  path: /* @__PURE__ */ v.literal("/user/{username}"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
+  parameters: { path: /* @__PURE__ */ v.strictObject({ username: v.string() }) },
+  responses: { 400: /* @__PURE__ */ v.unknown(), 404: /* @__PURE__ */ v.unknown() },
 };
 
 export type get_GetPetTextPlain = typeof get_GetPetTextPlain;
 export const get_GetPetTextPlain = {
-  method: v.literal("GET"),
-  path: v.literal("/pet/text"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
-  parameters: v.never(),
+  method: /* @__PURE__ */ v.literal("GET"),
+  path: /* @__PURE__ */ v.literal("/pet/text"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
+  parameters: /* @__PURE__ */ v.never(),
   responses: { 200: User },
 };
 
 export type get_GetPetEmpty = typeof get_GetPetEmpty;
 export const get_GetPetEmpty = {
-  method: v.literal("GET"),
-  path: v.literal("/pet/empty"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
-  parameters: v.never(),
-  responses: { 204: v.unknown() },
+  method: /* @__PURE__ */ v.literal("GET"),
+  path: /* @__PURE__ */ v.literal("/pet/empty"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
+  parameters: /* @__PURE__ */ v.never(),
+  responses: { 204: /* @__PURE__ */ v.unknown() },
 };
 
 export type get_GetPetCustom = typeof get_GetPetCustom;
 export const get_GetPetCustom = {
-  method: v.literal("GET"),
-  path: v.literal("/pet/custom"),
-  requestFormat: v.literal("json"),
-  responseFormat: v.literal("json"),
-  parameters: v.never(),
+  method: /* @__PURE__ */ v.literal("GET"),
+  path: /* @__PURE__ */ v.literal("/pet/custom"),
+  requestFormat: /* @__PURE__ */ v.literal("json"),
+  responseFormat: /* @__PURE__ */ v.literal("json"),
+  parameters: /* @__PURE__ */ v.never(),
   responses: { 200: Pet },
 };
 

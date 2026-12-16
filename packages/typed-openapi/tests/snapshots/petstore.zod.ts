@@ -2,7 +2,7 @@ import { z } from "zod";
 
 // <Schemas>
 export type Order = z.infer<typeof Order>;
-export const Order = z
+export const Order = /* @__PURE__ */ z
   .strictObject({
     id: z.number().int(),
     petId: z.number().int(),
@@ -14,20 +14,20 @@ export const Order = z
   .partial();
 
 export type Address = z.infer<typeof Address>;
-export const Address = z
+export const Address = /* @__PURE__ */ z
   .strictObject({ street: z.string(), city: z.string(), state: z.string(), zip: z.string() })
   .partial();
 
 export type Customer = z.infer<typeof Customer>;
-export const Customer = z
+export const Customer = /* @__PURE__ */ z
   .strictObject({ id: z.number().int(), username: z.string(), address: z.array(Address) })
   .partial();
 
 export type Category = z.infer<typeof Category>;
-export const Category = z.strictObject({ id: z.number().int(), name: z.string() }).partial();
+export const Category = /* @__PURE__ */ z.strictObject({ id: z.number().int(), name: z.string() }).partial();
 
 export type User = z.infer<typeof User>;
-export const User = z
+export const User = /* @__PURE__ */ z
   .strictObject({
     id: z.number().int(),
     username: z.string(),
@@ -41,10 +41,10 @@ export const User = z
   .partial();
 
 export type Tag = z.infer<typeof Tag>;
-export const Tag = z.strictObject({ id: z.number().int(), name: z.string() }).partial();
+export const Tag = /* @__PURE__ */ z.strictObject({ id: z.number().int(), name: z.string() }).partial();
 
 export type Pet = z.infer<typeof Pet>;
-export const Pet = z.strictObject({
+export const Pet = /* @__PURE__ */ z.strictObject({
   id: z.number().int().optional(),
   name: z.string(),
   category: Category.optional(),
@@ -54,114 +54,124 @@ export const Pet = z.strictObject({
 });
 
 export type ApiResponse = z.infer<typeof ApiResponse>;
-export const ApiResponse = z.strictObject({ code: z.number().int(), type: z.string(), message: z.string() }).partial();
+export const ApiResponse = /* @__PURE__ */ z
+  .strictObject({ code: z.number().int(), type: z.string(), message: z.string() })
+  .partial();
 
 // </Schemas>
 
 // <Endpoints>
 export type put_UpdatePet = typeof put_UpdatePet;
 export const put_UpdatePet = {
-  method: z.literal("PUT"),
-  path: z.literal("/pet"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
+  method: /* @__PURE__ */ z.literal("PUT"),
+  path: /* @__PURE__ */ z.literal("/pet"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: { body: Pet },
-  responses: { 200: Pet, 400: z.unknown(), 404: z.unknown(), 405: z.unknown() },
+  responses: {
+    200: Pet,
+    400: /* @__PURE__ */ z.unknown(),
+    404: /* @__PURE__ */ z.unknown(),
+    405: /* @__PURE__ */ z.unknown(),
+  },
 };
 
 export type post_AddPet = typeof post_AddPet;
 export const post_AddPet = {
-  method: z.literal("POST"),
-  path: z.literal("/pet"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
+  method: /* @__PURE__ */ z.literal("POST"),
+  path: /* @__PURE__ */ z.literal("/pet"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: { body: Pet },
-  responses: { 200: Pet, 405: z.unknown() },
+  responses: { 200: Pet, 405: /* @__PURE__ */ z.unknown() },
 };
 
 export type get_FindPetsByStatus = typeof get_FindPetsByStatus;
 export const get_FindPetsByStatus = {
-  method: z.literal("GET"),
-  path: z.literal("/pet/findByStatus"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
+  method: /* @__PURE__ */ z.literal("GET"),
+  path: /* @__PURE__ */ z.literal("/pet/findByStatus"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: {
-    query: z
+    query: /* @__PURE__ */ z
       .strictObject({ status: z.enum(["available", "pending", "sold"]).default("available") })
       .partial()
       .optional(),
   },
   responses: {
-    200: z.array(Pet),
-    304: z.unknown(),
-    400: z.strictObject({ code: z.number().int(), message: z.string() }),
+    200: /* @__PURE__ */ z.array(Pet),
+    304: /* @__PURE__ */ z.unknown(),
+    400: /* @__PURE__ */ z.strictObject({ code: z.number().int(), message: z.string() }),
   },
 };
 
 export type get_FindPetsByTags = typeof get_FindPetsByTags;
 export const get_FindPetsByTags = {
-  method: z.literal("GET"),
-  path: z.literal("/pet/findByTags"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
+  method: /* @__PURE__ */ z.literal("GET"),
+  path: /* @__PURE__ */ z.literal("/pet/findByTags"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: {
-    query: z
+    query: /* @__PURE__ */ z
       .strictObject({ tags: z.array(z.string()) })
       .partial()
       .optional(),
   },
-  responses: { 200: z.union([z.array(Pet), z.array(User), z.array(Tag)]), 400: z.unknown() },
+  responses: {
+    200: /* @__PURE__ */ z.union([z.array(Pet), z.array(User), z.array(Tag)]),
+    400: /* @__PURE__ */ z.unknown(),
+  },
 };
 
 export type get_GetPetById = typeof get_GetPetById;
 export const get_GetPetById = {
-  method: z.literal("GET"),
-  path: z.literal("/pet/{petId}"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: { path: z.strictObject({ petId: z.coerce.number().int() }) },
+  method: /* @__PURE__ */ z.literal("GET"),
+  path: /* @__PURE__ */ z.literal("/pet/{petId}"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: { path: /* @__PURE__ */ z.strictObject({ petId: z.coerce.number().int() }) },
   responses: {
     200: Pet,
-    400: z.strictObject({ code: z.number().int(), message: z.string() }),
-    404: z.strictObject({ code: z.number().int(), message: z.string() }),
+    400: /* @__PURE__ */ z.strictObject({ code: z.number().int(), message: z.string() }),
+    404: /* @__PURE__ */ z.strictObject({ code: z.number().int(), message: z.string() }),
   },
 };
 
 export type post_UpdatePetWithForm = typeof post_UpdatePetWithForm;
 export const post_UpdatePetWithForm = {
-  method: z.literal("POST"),
-  path: z.literal("/pet/{petId}"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
+  method: /* @__PURE__ */ z.literal("POST"),
+  path: /* @__PURE__ */ z.literal("/pet/{petId}"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: {
-    query: z.strictObject({ name: z.string(), status: z.string() }).partial().optional(),
-    path: z.strictObject({ petId: z.coerce.number().int() }),
+    query: /* @__PURE__ */ z.strictObject({ name: z.string(), status: z.string() }).partial().optional(),
+    path: /* @__PURE__ */ z.strictObject({ petId: z.coerce.number().int() }),
   },
-  responses: { 405: z.unknown() },
+  responses: { 405: /* @__PURE__ */ z.unknown() },
 };
 
 export type delete_DeletePet = typeof delete_DeletePet;
 export const delete_DeletePet = {
-  method: z.literal("DELETE"),
-  path: z.literal("/pet/{petId}"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
+  method: /* @__PURE__ */ z.literal("DELETE"),
+  path: /* @__PURE__ */ z.literal("/pet/{petId}"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: {
-    path: z.strictObject({ petId: z.coerce.number().int() }),
-    header: z.strictObject({ api_key: z.string() }).partial().optional(),
+    path: /* @__PURE__ */ z.strictObject({ petId: z.coerce.number().int() }),
+    header: /* @__PURE__ */ z.strictObject({ api_key: z.string() }).partial().optional(),
   },
-  responses: { 400: z.unknown() },
+  responses: { 400: /* @__PURE__ */ z.unknown() },
 };
 
 export type post_UploadFile = typeof post_UploadFile;
 export const post_UploadFile = {
-  method: z.literal("POST"),
-  path: z.literal("/pet/{petId}/uploadImage"),
-  requestFormat: z.literal("binary"),
-  responseFormat: z.literal("json"),
+  method: /* @__PURE__ */ z.literal("POST"),
+  path: /* @__PURE__ */ z.literal("/pet/{petId}/uploadImage"),
+  requestFormat: /* @__PURE__ */ z.literal("binary"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: {
-    query: z.strictObject({ additionalMetadata: z.string() }).partial().optional(),
-    path: z.strictObject({ petId: z.coerce.number().int() }),
+    query: /* @__PURE__ */ z.strictObject({ additionalMetadata: z.string() }).partial().optional(),
+    path: /* @__PURE__ */ z.strictObject({ petId: z.coerce.number().int() }),
     body: z.custom<Blob>((v) => typeof Blob !== "undefined" && v instanceof Blob),
   },
   responses: { 200: ApiResponse },
@@ -169,150 +179,152 @@ export const post_UploadFile = {
 
 export type get_GetInventory = typeof get_GetInventory;
 export const get_GetInventory = {
-  method: z.literal("GET"),
-  path: z.literal("/store/inventory"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: z.never(),
-  responses: { 200: z.record(z.string(), z.number().int()) },
+  method: /* @__PURE__ */ z.literal("GET"),
+  path: /* @__PURE__ */ z.literal("/store/inventory"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: /* @__PURE__ */ z.never(),
+  responses: { 200: /* @__PURE__ */ z.record(z.string(), z.number().int()) },
 };
 
 export type post_PlaceOrder = typeof post_PlaceOrder;
 export const post_PlaceOrder = {
-  method: z.literal("POST"),
-  path: z.literal("/store/order"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
+  method: /* @__PURE__ */ z.literal("POST"),
+  path: /* @__PURE__ */ z.literal("/store/order"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: { body: Order },
-  responses: { 200: Order, 405: z.unknown() },
+  responses: { 200: Order, 405: /* @__PURE__ */ z.unknown() },
 };
 
 export type get_GetOrderById = typeof get_GetOrderById;
 export const get_GetOrderById = {
-  method: z.literal("GET"),
-  path: z.literal("/store/order/{orderId}"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: { path: z.strictObject({ orderId: z.coerce.number().int() }) },
-  responses: { 200: Order, 400: z.unknown(), 404: z.unknown() },
+  method: /* @__PURE__ */ z.literal("GET"),
+  path: /* @__PURE__ */ z.literal("/store/order/{orderId}"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: { path: /* @__PURE__ */ z.strictObject({ orderId: z.coerce.number().int() }) },
+  responses: { 200: Order, 400: /* @__PURE__ */ z.unknown(), 404: /* @__PURE__ */ z.unknown() },
 };
 
 export type delete_DeleteOrder = typeof delete_DeleteOrder;
 export const delete_DeleteOrder = {
-  method: z.literal("DELETE"),
-  path: z.literal("/store/order/{orderId}"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: { path: z.strictObject({ orderId: z.coerce.number().int() }) },
-  responses: { 400: z.unknown(), 404: z.unknown() },
+  method: /* @__PURE__ */ z.literal("DELETE"),
+  path: /* @__PURE__ */ z.literal("/store/order/{orderId}"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: { path: /* @__PURE__ */ z.strictObject({ orderId: z.coerce.number().int() }) },
+  responses: { 400: /* @__PURE__ */ z.unknown(), 404: /* @__PURE__ */ z.unknown() },
 };
 
 export type post_CreateUser = typeof post_CreateUser;
 export const post_CreateUser = {
-  method: z.literal("POST"),
-  path: z.literal("/user"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
+  method: /* @__PURE__ */ z.literal("POST"),
+  path: /* @__PURE__ */ z.literal("/user"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: { body: User },
   responses: { default: User },
 };
 
 export type post_CreateUsersWithListInput = typeof post_CreateUsersWithListInput;
 export const post_CreateUsersWithListInput = {
-  method: z.literal("POST"),
-  path: z.literal("/user/createWithList"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: { body: z.array(User) },
-  responses: { 200: User, default: z.unknown() },
+  method: /* @__PURE__ */ z.literal("POST"),
+  path: /* @__PURE__ */ z.literal("/user/createWithList"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: { body: /* @__PURE__ */ z.array(User) },
+  responses: { 200: User, default: /* @__PURE__ */ z.unknown() },
 };
 
 export type get_LoginUser = typeof get_LoginUser;
 export const get_LoginUser = {
-  method: z.literal("GET"),
-  path: z.literal("/user/login"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: { query: z.strictObject({ username: z.string(), password: z.string() }).partial().optional() },
-  responses: { 200: z.string(), 400: z.unknown() },
+  method: /* @__PURE__ */ z.literal("GET"),
+  path: /* @__PURE__ */ z.literal("/user/login"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: {
+    query: /* @__PURE__ */ z.strictObject({ username: z.string(), password: z.string() }).partial().optional(),
+  },
+  responses: { 200: /* @__PURE__ */ z.string(), 400: /* @__PURE__ */ z.unknown() },
   responseHeaders: {
-    200: z.strictObject({ "X-Rate-Limit": z.number().int(), "X-Expires-After": z.iso.datetime() }),
-    400: z.strictObject({ "X-Error": z.string() }),
+    200: /* @__PURE__ */ z.strictObject({ "X-Rate-Limit": z.number().int(), "X-Expires-After": z.iso.datetime() }),
+    400: /* @__PURE__ */ z.strictObject({ "X-Error": z.string() }),
   },
 };
 
 export type get_LogoutUser = typeof get_LogoutUser;
 export const get_LogoutUser = {
-  method: z.literal("GET"),
-  path: z.literal("/user/logout"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: z.never(),
-  responses: { default: z.unknown() },
+  method: /* @__PURE__ */ z.literal("GET"),
+  path: /* @__PURE__ */ z.literal("/user/logout"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: /* @__PURE__ */ z.never(),
+  responses: { default: /* @__PURE__ */ z.unknown() },
 };
 
 export type get_GetUserByName = typeof get_GetUserByName;
 export const get_GetUserByName = {
-  method: z.literal("GET"),
-  path: z.literal("/user/{username}"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: { path: z.strictObject({ username: z.string() }) },
+  method: /* @__PURE__ */ z.literal("GET"),
+  path: /* @__PURE__ */ z.literal("/user/{username}"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: { path: /* @__PURE__ */ z.strictObject({ username: z.string() }) },
   responses: {
     200: User,
-    201: z.strictObject({ id: z.number().int(), username: z.string() }),
-    400: z.strictObject({ code: z.number().int(), message: z.string() }),
-    404: z.unknown(),
+    201: /* @__PURE__ */ z.strictObject({ id: z.number().int(), username: z.string() }),
+    400: /* @__PURE__ */ z.strictObject({ code: z.number().int(), message: z.string() }),
+    404: /* @__PURE__ */ z.unknown(),
   },
 };
 
 export type put_UpdateUser = typeof put_UpdateUser;
 export const put_UpdateUser = {
-  method: z.literal("PUT"),
-  path: z.literal("/user/{username}"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: { path: z.strictObject({ username: z.string() }), body: User },
-  responses: { default: z.unknown() },
+  method: /* @__PURE__ */ z.literal("PUT"),
+  path: /* @__PURE__ */ z.literal("/user/{username}"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: { path: /* @__PURE__ */ z.strictObject({ username: z.string() }), body: User },
+  responses: { default: /* @__PURE__ */ z.unknown() },
 };
 
 export type delete_DeleteUser = typeof delete_DeleteUser;
 export const delete_DeleteUser = {
-  method: z.literal("DELETE"),
-  path: z.literal("/user/{username}"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: { path: z.strictObject({ username: z.string() }) },
-  responses: { 400: z.unknown(), 404: z.unknown() },
+  method: /* @__PURE__ */ z.literal("DELETE"),
+  path: /* @__PURE__ */ z.literal("/user/{username}"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: { path: /* @__PURE__ */ z.strictObject({ username: z.string() }) },
+  responses: { 400: /* @__PURE__ */ z.unknown(), 404: /* @__PURE__ */ z.unknown() },
 };
 
 export type get_GetPetTextPlain = typeof get_GetPetTextPlain;
 export const get_GetPetTextPlain = {
-  method: z.literal("GET"),
-  path: z.literal("/pet/text"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: z.never(),
+  method: /* @__PURE__ */ z.literal("GET"),
+  path: /* @__PURE__ */ z.literal("/pet/text"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: /* @__PURE__ */ z.never(),
   responses: { 200: User },
 };
 
 export type get_GetPetEmpty = typeof get_GetPetEmpty;
 export const get_GetPetEmpty = {
-  method: z.literal("GET"),
-  path: z.literal("/pet/empty"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: z.never(),
-  responses: { 204: z.unknown() },
+  method: /* @__PURE__ */ z.literal("GET"),
+  path: /* @__PURE__ */ z.literal("/pet/empty"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: /* @__PURE__ */ z.never(),
+  responses: { 204: /* @__PURE__ */ z.unknown() },
 };
 
 export type get_GetPetCustom = typeof get_GetPetCustom;
 export const get_GetPetCustom = {
-  method: z.literal("GET"),
-  path: z.literal("/pet/custom"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: z.never(),
+  method: /* @__PURE__ */ z.literal("GET"),
+  path: /* @__PURE__ */ z.literal("/pet/custom"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: /* @__PURE__ */ z.never(),
   responses: { 200: Pet },
 };
 

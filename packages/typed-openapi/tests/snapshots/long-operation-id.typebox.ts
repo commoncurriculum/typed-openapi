@@ -8,25 +8,27 @@ import { Value } from "@sinclair/typebox/value";
 // <Endpoints>
 export type get_Get_users = typeof get_Get_users;
 export const get_Get_users = {
-  method: Type.Literal("GET"),
-  path: Type.Literal("/users"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
-  parameters: Type.Never(),
-  responses: { 200: Type.Array(Type.String()) },
+  method: /* @__PURE__ */ Type.Literal("GET"),
+  path: /* @__PURE__ */ Type.Literal("/users"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
+  parameters: /* @__PURE__ */ Type.Never(),
+  responses: { 200: /* @__PURE__ */ Type.Array(Type.String()) },
 };
 
 export type post_Very_very_very_very_very_very_very_very_very_very_long =
   typeof post_Very_very_very_very_very_very_very_very_very_very_long;
 export const post_Very_very_very_very_very_very_very_very_very_very_long = {
-  method: Type.Literal("POST"),
-  path: Type.Literal("/users"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
+  method: /* @__PURE__ */ Type.Literal("POST"),
+  path: /* @__PURE__ */ Type.Literal("/users"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
   parameters: {
-    body: Type.Optional(Type.Partial(Type.Object({ username: Type.String() }, { additionalProperties: false }))),
+    body: /* @__PURE__ */ Type.Optional(
+      Type.Partial(Type.Object({ username: Type.String() }, { additionalProperties: false })),
+    ),
   },
-  responses: { 201: Type.Unknown() },
+  responses: { 201: /* @__PURE__ */ Type.Unknown() },
 };
 
 // </Endpoints>

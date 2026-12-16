@@ -3,7 +3,7 @@ import { Value } from "@sinclair/typebox/value";
 
 // <Schemas>
 export type Order = Static<typeof Order>;
-export const Order = Type.Partial(
+export const Order = /* @__PURE__ */ Type.Partial(
   Type.Object(
     {
       id: Type.Integer(),
@@ -18,7 +18,7 @@ export const Order = Type.Partial(
 );
 
 export type Address = Static<typeof Address>;
-export const Address = Type.Partial(
+export const Address = /* @__PURE__ */ Type.Partial(
   Type.Object(
     { street: Type.String(), city: Type.String(), state: Type.String(), zip: Type.String() },
     { additionalProperties: false },
@@ -26,7 +26,7 @@ export const Address = Type.Partial(
 );
 
 export type Customer = Static<typeof Customer>;
-export const Customer = Type.Partial(
+export const Customer = /* @__PURE__ */ Type.Partial(
   Type.Object(
     { id: Type.Integer(), username: Type.String(), address: Type.Array(Address) },
     { additionalProperties: false },
@@ -34,12 +34,12 @@ export const Customer = Type.Partial(
 );
 
 export type Category = Static<typeof Category>;
-export const Category = Type.Partial(
+export const Category = /* @__PURE__ */ Type.Partial(
   Type.Object({ id: Type.Integer(), name: Type.String() }, { additionalProperties: false }),
 );
 
 export type User = Static<typeof User>;
-export const User = Type.Partial(
+export const User = /* @__PURE__ */ Type.Partial(
   Type.Object(
     {
       id: Type.Integer(),
@@ -56,12 +56,12 @@ export const User = Type.Partial(
 );
 
 export type Tag = Static<typeof Tag>;
-export const Tag = Type.Partial(
+export const Tag = /* @__PURE__ */ Type.Partial(
   Type.Object({ id: Type.Integer(), name: Type.String() }, { additionalProperties: false }),
 );
 
 export type Pet = Static<typeof Pet>;
-export const Pet = Type.Object(
+export const Pet = /* @__PURE__ */ Type.Object(
   {
     id: Type.Optional(Type.Integer()),
     name: Type.String(),
@@ -74,7 +74,7 @@ export const Pet = Type.Object(
 );
 
 export type ApiResponse = Static<typeof ApiResponse>;
-export const ApiResponse = Type.Partial(
+export const ApiResponse = /* @__PURE__ */ Type.Partial(
   Type.Object({ code: Type.Integer(), type: Type.String(), message: Type.String() }, { additionalProperties: false }),
 );
 // </Schemas>
@@ -82,32 +82,37 @@ export const ApiResponse = Type.Partial(
 // <Endpoints>
 export type put_UpdatePet = typeof put_UpdatePet;
 export const put_UpdatePet = {
-  method: Type.Literal("PUT"),
-  path: Type.Literal("/pet"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
+  method: /* @__PURE__ */ Type.Literal("PUT"),
+  path: /* @__PURE__ */ Type.Literal("/pet"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
   parameters: { body: Pet },
-  responses: { 200: Pet, 400: Type.Unknown(), 404: Type.Unknown(), 405: Type.Unknown() },
+  responses: {
+    200: Pet,
+    400: /* @__PURE__ */ Type.Unknown(),
+    404: /* @__PURE__ */ Type.Unknown(),
+    405: /* @__PURE__ */ Type.Unknown(),
+  },
 };
 
 export type post_AddPet = typeof post_AddPet;
 export const post_AddPet = {
-  method: Type.Literal("POST"),
-  path: Type.Literal("/pet"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
+  method: /* @__PURE__ */ Type.Literal("POST"),
+  path: /* @__PURE__ */ Type.Literal("/pet"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
   parameters: { body: Pet },
-  responses: { 200: Pet, 405: Type.Unknown() },
+  responses: { 200: Pet, 405: /* @__PURE__ */ Type.Unknown() },
 };
 
 export type get_FindPetsByStatus = typeof get_FindPetsByStatus;
 export const get_FindPetsByStatus = {
-  method: Type.Literal("GET"),
-  path: Type.Literal("/pet/findByStatus"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
+  method: /* @__PURE__ */ Type.Literal("GET"),
+  path: /* @__PURE__ */ Type.Literal("/pet/findByStatus"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
   parameters: {
-    query: Type.Optional(
+    query: /* @__PURE__ */ Type.Optional(
       Type.Partial(
         Type.Object(
           { status: Type.Union([Type.Literal("available"), Type.Literal("pending"), Type.Literal("sold")]) },
@@ -117,79 +122,84 @@ export const get_FindPetsByStatus = {
     ),
   },
   responses: {
-    200: Type.Array(Pet),
-    304: Type.Unknown(),
-    400: Type.Object({ code: Type.Integer(), message: Type.String() }, { additionalProperties: false }),
+    200: /* @__PURE__ */ Type.Array(Pet),
+    304: /* @__PURE__ */ Type.Unknown(),
+    400: /* @__PURE__ */ Type.Object({ code: Type.Integer(), message: Type.String() }, { additionalProperties: false }),
   },
 };
 
 export type get_FindPetsByTags = typeof get_FindPetsByTags;
 export const get_FindPetsByTags = {
-  method: Type.Literal("GET"),
-  path: Type.Literal("/pet/findByTags"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
+  method: /* @__PURE__ */ Type.Literal("GET"),
+  path: /* @__PURE__ */ Type.Literal("/pet/findByTags"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
   parameters: {
-    query: Type.Optional(
+    query: /* @__PURE__ */ Type.Optional(
       Type.Partial(Type.Object({ tags: Type.Array(Type.String()) }, { additionalProperties: false })),
     ),
   },
-  responses: { 200: Type.Union([Type.Array(Pet), Type.Array(User), Type.Array(Tag)]), 400: Type.Unknown() },
+  responses: {
+    200: /* @__PURE__ */ Type.Union([Type.Array(Pet), Type.Array(User), Type.Array(Tag)]),
+    400: /* @__PURE__ */ Type.Unknown(),
+  },
 };
 
 export type get_GetPetById = typeof get_GetPetById;
 export const get_GetPetById = {
-  method: Type.Literal("GET"),
-  path: Type.Literal("/pet/{petId}"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
-  parameters: { path: Type.Object({ petId: Type.Integer() }, { additionalProperties: false }) },
+  method: /* @__PURE__ */ Type.Literal("GET"),
+  path: /* @__PURE__ */ Type.Literal("/pet/{petId}"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
+  parameters: { path: /* @__PURE__ */ Type.Object({ petId: Type.Integer() }, { additionalProperties: false }) },
   responses: {
     200: Pet,
-    400: Type.Object({ code: Type.Integer(), message: Type.String() }, { additionalProperties: false }),
-    404: Type.Object({ code: Type.Integer(), message: Type.String() }, { additionalProperties: false }),
+    400: /* @__PURE__ */ Type.Object({ code: Type.Integer(), message: Type.String() }, { additionalProperties: false }),
+    404: /* @__PURE__ */ Type.Object({ code: Type.Integer(), message: Type.String() }, { additionalProperties: false }),
   },
 };
 
 export type post_UpdatePetWithForm = typeof post_UpdatePetWithForm;
 export const post_UpdatePetWithForm = {
-  method: Type.Literal("POST"),
-  path: Type.Literal("/pet/{petId}"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
+  method: /* @__PURE__ */ Type.Literal("POST"),
+  path: /* @__PURE__ */ Type.Literal("/pet/{petId}"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
   parameters: {
-    query: Type.Optional(
+    query: /* @__PURE__ */ Type.Optional(
       Type.Partial(Type.Object({ name: Type.String(), status: Type.String() }, { additionalProperties: false })),
     ),
-    path: Type.Object({ petId: Type.Integer() }, { additionalProperties: false }),
+    path: /* @__PURE__ */ Type.Object({ petId: Type.Integer() }, { additionalProperties: false }),
   },
-  responses: { 405: Type.Unknown() },
+  responses: { 405: /* @__PURE__ */ Type.Unknown() },
 };
 
 export type delete_DeletePet = typeof delete_DeletePet;
 export const delete_DeletePet = {
-  method: Type.Literal("DELETE"),
-  path: Type.Literal("/pet/{petId}"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
+  method: /* @__PURE__ */ Type.Literal("DELETE"),
+  path: /* @__PURE__ */ Type.Literal("/pet/{petId}"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
   parameters: {
-    path: Type.Object({ petId: Type.Integer() }, { additionalProperties: false }),
-    header: Type.Optional(Type.Partial(Type.Object({ api_key: Type.String() }, { additionalProperties: false }))),
+    path: /* @__PURE__ */ Type.Object({ petId: Type.Integer() }, { additionalProperties: false }),
+    header: /* @__PURE__ */ Type.Optional(
+      Type.Partial(Type.Object({ api_key: Type.String() }, { additionalProperties: false })),
+    ),
   },
-  responses: { 400: Type.Unknown() },
+  responses: { 400: /* @__PURE__ */ Type.Unknown() },
 };
 
 export type post_UploadFile = typeof post_UploadFile;
 export const post_UploadFile = {
-  method: Type.Literal("POST"),
-  path: Type.Literal("/pet/{petId}/uploadImage"),
-  requestFormat: Type.Literal("binary"),
-  responseFormat: Type.Literal("json"),
+  method: /* @__PURE__ */ Type.Literal("POST"),
+  path: /* @__PURE__ */ Type.Literal("/pet/{petId}/uploadImage"),
+  requestFormat: /* @__PURE__ */ Type.Literal("binary"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
   parameters: {
-    query: Type.Optional(
+    query: /* @__PURE__ */ Type.Optional(
       Type.Partial(Type.Object({ additionalMetadata: Type.String() }, { additionalProperties: false })),
     ),
-    path: Type.Object({ petId: Type.Integer() }, { additionalProperties: false }),
+    path: /* @__PURE__ */ Type.Object({ petId: Type.Integer() }, { additionalProperties: false }),
     body: Type.Unsafe<Blob>({ type: "string", format: "binary" }),
   },
   responses: { 200: ApiResponse },
@@ -197,157 +207,160 @@ export const post_UploadFile = {
 
 export type get_GetInventory = typeof get_GetInventory;
 export const get_GetInventory = {
-  method: Type.Literal("GET"),
-  path: Type.Literal("/store/inventory"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
-  parameters: Type.Never(),
-  responses: { 200: Type.Record(Type.String(), Type.Integer()) },
+  method: /* @__PURE__ */ Type.Literal("GET"),
+  path: /* @__PURE__ */ Type.Literal("/store/inventory"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
+  parameters: /* @__PURE__ */ Type.Never(),
+  responses: { 200: /* @__PURE__ */ Type.Record(Type.String(), Type.Integer()) },
 };
 
 export type post_PlaceOrder = typeof post_PlaceOrder;
 export const post_PlaceOrder = {
-  method: Type.Literal("POST"),
-  path: Type.Literal("/store/order"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
+  method: /* @__PURE__ */ Type.Literal("POST"),
+  path: /* @__PURE__ */ Type.Literal("/store/order"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
   parameters: { body: Order },
-  responses: { 200: Order, 405: Type.Unknown() },
+  responses: { 200: Order, 405: /* @__PURE__ */ Type.Unknown() },
 };
 
 export type get_GetOrderById = typeof get_GetOrderById;
 export const get_GetOrderById = {
-  method: Type.Literal("GET"),
-  path: Type.Literal("/store/order/{orderId}"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
-  parameters: { path: Type.Object({ orderId: Type.Integer() }, { additionalProperties: false }) },
-  responses: { 200: Order, 400: Type.Unknown(), 404: Type.Unknown() },
+  method: /* @__PURE__ */ Type.Literal("GET"),
+  path: /* @__PURE__ */ Type.Literal("/store/order/{orderId}"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
+  parameters: { path: /* @__PURE__ */ Type.Object({ orderId: Type.Integer() }, { additionalProperties: false }) },
+  responses: { 200: Order, 400: /* @__PURE__ */ Type.Unknown(), 404: /* @__PURE__ */ Type.Unknown() },
 };
 
 export type delete_DeleteOrder = typeof delete_DeleteOrder;
 export const delete_DeleteOrder = {
-  method: Type.Literal("DELETE"),
-  path: Type.Literal("/store/order/{orderId}"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
-  parameters: { path: Type.Object({ orderId: Type.Integer() }, { additionalProperties: false }) },
-  responses: { 400: Type.Unknown(), 404: Type.Unknown() },
+  method: /* @__PURE__ */ Type.Literal("DELETE"),
+  path: /* @__PURE__ */ Type.Literal("/store/order/{orderId}"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
+  parameters: { path: /* @__PURE__ */ Type.Object({ orderId: Type.Integer() }, { additionalProperties: false }) },
+  responses: { 400: /* @__PURE__ */ Type.Unknown(), 404: /* @__PURE__ */ Type.Unknown() },
 };
 
 export type post_CreateUser = typeof post_CreateUser;
 export const post_CreateUser = {
-  method: Type.Literal("POST"),
-  path: Type.Literal("/user"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
+  method: /* @__PURE__ */ Type.Literal("POST"),
+  path: /* @__PURE__ */ Type.Literal("/user"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
   parameters: { body: User },
   responses: { default: User },
 };
 
 export type post_CreateUsersWithListInput = typeof post_CreateUsersWithListInput;
 export const post_CreateUsersWithListInput = {
-  method: Type.Literal("POST"),
-  path: Type.Literal("/user/createWithList"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
-  parameters: { body: Type.Array(User) },
-  responses: { 200: User, default: Type.Unknown() },
+  method: /* @__PURE__ */ Type.Literal("POST"),
+  path: /* @__PURE__ */ Type.Literal("/user/createWithList"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
+  parameters: { body: /* @__PURE__ */ Type.Array(User) },
+  responses: { 200: User, default: /* @__PURE__ */ Type.Unknown() },
 };
 
 export type get_LoginUser = typeof get_LoginUser;
 export const get_LoginUser = {
-  method: Type.Literal("GET"),
-  path: Type.Literal("/user/login"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
+  method: /* @__PURE__ */ Type.Literal("GET"),
+  path: /* @__PURE__ */ Type.Literal("/user/login"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
   parameters: {
-    query: Type.Optional(
+    query: /* @__PURE__ */ Type.Optional(
       Type.Partial(Type.Object({ username: Type.String(), password: Type.String() }, { additionalProperties: false })),
     ),
   },
-  responses: { 200: Type.String(), 400: Type.Unknown() },
+  responses: { 200: /* @__PURE__ */ Type.String(), 400: /* @__PURE__ */ Type.Unknown() },
   responseHeaders: {
-    200: Type.Object(
+    200: /* @__PURE__ */ Type.Object(
       { "X-Rate-Limit": Type.Integer(), "X-Expires-After": Type.String({ format: "date-time" }) },
       { additionalProperties: false },
     ),
-    400: Type.Object({ "X-Error": Type.String() }, { additionalProperties: false }),
+    400: /* @__PURE__ */ Type.Object({ "X-Error": Type.String() }, { additionalProperties: false }),
   },
 };
 
 export type get_LogoutUser = typeof get_LogoutUser;
 export const get_LogoutUser = {
-  method: Type.Literal("GET"),
-  path: Type.Literal("/user/logout"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
-  parameters: Type.Never(),
-  responses: { default: Type.Unknown() },
+  method: /* @__PURE__ */ Type.Literal("GET"),
+  path: /* @__PURE__ */ Type.Literal("/user/logout"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
+  parameters: /* @__PURE__ */ Type.Never(),
+  responses: { default: /* @__PURE__ */ Type.Unknown() },
 };
 
 export type get_GetUserByName = typeof get_GetUserByName;
 export const get_GetUserByName = {
-  method: Type.Literal("GET"),
-  path: Type.Literal("/user/{username}"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
-  parameters: { path: Type.Object({ username: Type.String() }, { additionalProperties: false }) },
+  method: /* @__PURE__ */ Type.Literal("GET"),
+  path: /* @__PURE__ */ Type.Literal("/user/{username}"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
+  parameters: { path: /* @__PURE__ */ Type.Object({ username: Type.String() }, { additionalProperties: false }) },
   responses: {
     200: User,
-    201: Type.Object({ id: Type.Integer(), username: Type.String() }, { additionalProperties: false }),
-    400: Type.Object({ code: Type.Integer(), message: Type.String() }, { additionalProperties: false }),
-    404: Type.Unknown(),
+    201: /* @__PURE__ */ Type.Object({ id: Type.Integer(), username: Type.String() }, { additionalProperties: false }),
+    400: /* @__PURE__ */ Type.Object({ code: Type.Integer(), message: Type.String() }, { additionalProperties: false }),
+    404: /* @__PURE__ */ Type.Unknown(),
   },
 };
 
 export type put_UpdateUser = typeof put_UpdateUser;
 export const put_UpdateUser = {
-  method: Type.Literal("PUT"),
-  path: Type.Literal("/user/{username}"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
-  parameters: { path: Type.Object({ username: Type.String() }, { additionalProperties: false }), body: User },
-  responses: { default: Type.Unknown() },
+  method: /* @__PURE__ */ Type.Literal("PUT"),
+  path: /* @__PURE__ */ Type.Literal("/user/{username}"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
+  parameters: {
+    path: /* @__PURE__ */ Type.Object({ username: Type.String() }, { additionalProperties: false }),
+    body: User,
+  },
+  responses: { default: /* @__PURE__ */ Type.Unknown() },
 };
 
 export type delete_DeleteUser = typeof delete_DeleteUser;
 export const delete_DeleteUser = {
-  method: Type.Literal("DELETE"),
-  path: Type.Literal("/user/{username}"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
-  parameters: { path: Type.Object({ username: Type.String() }, { additionalProperties: false }) },
-  responses: { 400: Type.Unknown(), 404: Type.Unknown() },
+  method: /* @__PURE__ */ Type.Literal("DELETE"),
+  path: /* @__PURE__ */ Type.Literal("/user/{username}"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
+  parameters: { path: /* @__PURE__ */ Type.Object({ username: Type.String() }, { additionalProperties: false }) },
+  responses: { 400: /* @__PURE__ */ Type.Unknown(), 404: /* @__PURE__ */ Type.Unknown() },
 };
 
 export type get_GetPetTextPlain = typeof get_GetPetTextPlain;
 export const get_GetPetTextPlain = {
-  method: Type.Literal("GET"),
-  path: Type.Literal("/pet/text"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
-  parameters: Type.Never(),
+  method: /* @__PURE__ */ Type.Literal("GET"),
+  path: /* @__PURE__ */ Type.Literal("/pet/text"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
+  parameters: /* @__PURE__ */ Type.Never(),
   responses: { 200: User },
 };
 
 export type get_GetPetEmpty = typeof get_GetPetEmpty;
 export const get_GetPetEmpty = {
-  method: Type.Literal("GET"),
-  path: Type.Literal("/pet/empty"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
-  parameters: Type.Never(),
-  responses: { 204: Type.Unknown() },
+  method: /* @__PURE__ */ Type.Literal("GET"),
+  path: /* @__PURE__ */ Type.Literal("/pet/empty"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
+  parameters: /* @__PURE__ */ Type.Never(),
+  responses: { 204: /* @__PURE__ */ Type.Unknown() },
 };
 
 export type get_GetPetCustom = typeof get_GetPetCustom;
 export const get_GetPetCustom = {
-  method: Type.Literal("GET"),
-  path: Type.Literal("/pet/custom"),
-  requestFormat: Type.Literal("json"),
-  responseFormat: Type.Literal("json"),
-  parameters: Type.Never(),
+  method: /* @__PURE__ */ Type.Literal("GET"),
+  path: /* @__PURE__ */ Type.Literal("/pet/custom"),
+  requestFormat: /* @__PURE__ */ Type.Literal("json"),
+  responseFormat: /* @__PURE__ */ Type.Literal("json"),
+  parameters: /* @__PURE__ */ Type.Never(),
   responses: { 200: Pet },
 };
 

@@ -6,23 +6,23 @@ import { z } from "zod";
 // <Endpoints>
 export type get_Get_users = typeof get_Get_users;
 export const get_Get_users = {
-  method: z.literal("GET"),
-  path: z.literal("/users"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: z.never(),
-  responses: { 200: z.array(z.string()) },
+  method: /* @__PURE__ */ z.literal("GET"),
+  path: /* @__PURE__ */ z.literal("/users"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: /* @__PURE__ */ z.never(),
+  responses: { 200: /* @__PURE__ */ z.array(z.string()) },
 };
 
 export type post_Very_very_very_very_very_very_very_very_very_very_long =
   typeof post_Very_very_very_very_very_very_very_very_very_very_long;
 export const post_Very_very_very_very_very_very_very_very_very_very_long = {
-  method: z.literal("POST"),
-  path: z.literal("/users"),
-  requestFormat: z.literal("json"),
-  responseFormat: z.literal("json"),
-  parameters: { body: z.object({ username: z.string() }).partial().strict().optional() },
-  responses: { 201: z.unknown() },
+  method: /* @__PURE__ */ z.literal("POST"),
+  path: /* @__PURE__ */ z.literal("/users"),
+  requestFormat: /* @__PURE__ */ z.literal("json"),
+  responseFormat: /* @__PURE__ */ z.literal("json"),
+  parameters: { body: /* @__PURE__ */ z.object({ username: z.string() }).partial().strict().optional() },
+  responses: { 201: /* @__PURE__ */ z.unknown() },
 };
 
 // </Endpoints>

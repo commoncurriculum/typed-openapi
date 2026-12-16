@@ -6,22 +6,22 @@ import { Effect, Schema } from "effect";
 // <Endpoints>
 export type get_Get_users = typeof get_Get_users;
 export const get_Get_users = {
-  method: Schema.Literal("GET"),
-  path: Schema.Literal("/users"),
-  requestFormat: Schema.Literal("json"),
-  responseFormat: Schema.Literal("json"),
+  method: /* @__PURE__ */ Schema.Literal("GET"),
+  path: /* @__PURE__ */ Schema.Literal("/users"),
+  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
+  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
   parameters: Schema.Never,
-  responses: { 200: Schema.Array(Schema.String) },
+  responses: { 200: /* @__PURE__ */ Schema.Array(Schema.String) },
 };
 
 export type post_Very_very_very_very_very_very_very_very_very_very_long =
   typeof post_Very_very_very_very_very_very_very_very_very_very_long;
 export const post_Very_very_very_very_very_very_very_very_very_very_long = {
-  method: Schema.Literal("POST"),
-  path: Schema.Literal("/users"),
-  requestFormat: Schema.Literal("json"),
-  responseFormat: Schema.Literal("json"),
-  parameters: { body: Schema.optional(Schema.Struct({ username: Schema.optional(Schema.String) })) },
+  method: /* @__PURE__ */ Schema.Literal("POST"),
+  path: /* @__PURE__ */ Schema.Literal("/users"),
+  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
+  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
+  parameters: { body: /* @__PURE__ */ Schema.optional(Schema.Struct({ username: Schema.optional(Schema.String) })) },
   responses: { 201: Schema.Unknown },
 };
 

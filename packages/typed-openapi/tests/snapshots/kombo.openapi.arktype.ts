@@ -2171,1212 +2171,1212 @@ export type BulkImportResponse = typeof BulkImportResponse.infer;
 // <Endpoints>
 export type get_GetCheckApiKey = typeof get_GetCheckApiKey;
 export const get_GetCheckApiKey = {
-  method: type("'GET'"),
-  path: type("'/check-api-key'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: type("never"),
-  responses: { 200: GetCheckApiKeyPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/check-api-key'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: /* @__PURE__ */ type("never"),
+  responses: { 200: GetCheckApiKeyPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostForceSync = typeof post_PostForceSync;
 export const post_PostForceSync = {
-  method: type("'POST'"),
-  path: type("'/force-sync'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostForceSyncRequestBody },
-  responses: { 200: PostForceSyncPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/force-sync'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostForceSyncRequestBody },
+  responses: { 200: PostForceSyncPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostPassthroughToolApi = typeof post_PostPassthroughToolApi;
 export const post_PostPassthroughToolApi = {
-  method: type("'POST'"),
-  path: type("'/passthrough/{tool}/{api}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ tool: PostPassthroughToolApiParameterTool, api: PostPassthroughToolApiParameterApi }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostPassthroughToolApiRequestBody },
-  responses: { 200: PostPassthroughToolApiPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/passthrough/{tool}/{api}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ tool: PostPassthroughToolApiParameterTool, api: PostPassthroughToolApiParameterApi }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostPassthroughToolApiRequestBody },
+  responses: { 200: PostPassthroughToolApiPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type delete_DeleteIntegrationsIntegrationId = typeof delete_DeleteIntegrationsIntegrationId;
 export const delete_DeleteIntegrationsIntegrationId = {
-  method: type("'DELETE'"),
-  path: type("'/integrations/{integration_id}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ integration_id: DeleteIntegrationsIntegrationIdParameterIntegrationId }).onUndeclaredKey("reject"), body: DeleteIntegrationsIntegrationIdRequestBody },
-  responses: { 200: DeleteIntegrationsIntegrationIdPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'DELETE'"),
+  path: /* @__PURE__ */ type("'/integrations/{integration_id}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ integration_id: DeleteIntegrationsIntegrationIdParameterIntegrationId }).onUndeclaredKey("reject"), body: DeleteIntegrationsIntegrationIdRequestBody },
+  responses: { 200: DeleteIntegrationsIntegrationIdPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetIntegrationsIntegrationId = typeof get_GetIntegrationsIntegrationId;
 export const get_GetIntegrationsIntegrationId = {
-  method: type("'GET'"),
-  path: type("'/integrations/{integration_id}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ integration_id: GetIntegrationsIntegrationIdParameterIntegrationId }).onUndeclaredKey("reject") },
-  responses: { 200: GetIntegrationsIntegrationIdPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/integrations/{integration_id}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ integration_id: GetIntegrationsIntegrationIdParameterIntegrationId }).onUndeclaredKey("reject") },
+  responses: { 200: GetIntegrationsIntegrationIdPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type put_PutIntegrationsIntegrationIdEnabled = typeof put_PutIntegrationsIntegrationIdEnabled;
 export const put_PutIntegrationsIntegrationIdEnabled = {
-  method: type("'PUT'"),
-  path: type("'/integrations/{integration_id}/enabled'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ integration_id: PutIntegrationsIntegrationIdEnabledParameterIntegrationId }).onUndeclaredKey("reject"), body: PutIntegrationsIntegrationIdEnabledRequestBody },
-  responses: { 200: PutIntegrationsIntegrationIdEnabledPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'PUT'"),
+  path: /* @__PURE__ */ type("'/integrations/{integration_id}/enabled'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ integration_id: PutIntegrationsIntegrationIdEnabledParameterIntegrationId }).onUndeclaredKey("reject"), body: PutIntegrationsIntegrationIdEnabledRequestBody },
+  responses: { 200: PutIntegrationsIntegrationIdEnabledPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostIntegrationsIntegrationIdRelink = typeof post_PostIntegrationsIntegrationIdRelink;
 export const post_PostIntegrationsIntegrationIdRelink = {
-  method: type("'POST'"),
-  path: type("'/integrations/{integration_id}/relink'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ integration_id: PostIntegrationsIntegrationIdRelinkParameterIntegrationId }).onUndeclaredKey("reject"), body: PostIntegrationsIntegrationIdRelinkRequestBody },
-  responses: { 200: PostIntegrationsIntegrationIdRelinkPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/integrations/{integration_id}/relink'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ integration_id: PostIntegrationsIntegrationIdRelinkParameterIntegrationId }).onUndeclaredKey("reject"), body: PostIntegrationsIntegrationIdRelinkRequestBody },
+  responses: { 200: PostIntegrationsIntegrationIdRelinkPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostIntegrationsIntegrationIdSetupLink = typeof post_PostIntegrationsIntegrationIdSetupLink;
 export const post_PostIntegrationsIntegrationIdSetupLink = {
-  method: type("'POST'"),
-  path: type("'/integrations/{integration_id}/setup-link'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ integration_id: PostIntegrationsIntegrationIdSetupLinkParameterIntegrationId }).onUndeclaredKey("reject"), body: PostIntegrationsIntegrationIdSetupLinkRequestBody },
-  responses: { 200: PostIntegrationsIntegrationIdSetupLinkPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/integrations/{integration_id}/setup-link'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ integration_id: PostIntegrationsIntegrationIdSetupLinkParameterIntegrationId }).onUndeclaredKey("reject"), body: PostIntegrationsIntegrationIdSetupLinkRequestBody },
+  responses: { 200: PostIntegrationsIntegrationIdSetupLinkPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetIntegrationsIntegrationIdIntegrationFields = typeof get_GetIntegrationsIntegrationIdIntegrationFields;
 export const get_GetIntegrationsIntegrationIdIntegrationFields = {
-  method: type("'GET'"),
-  path: type("'/integrations/{integration_id}/integration-fields'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetIntegrationsIntegrationIdIntegrationFieldsParameterCursor, page_size: GetIntegrationsIntegrationIdIntegrationFieldsParameterPageSize }).partial().onUndeclaredKey("reject").optional(), path: type({ integration_id: GetIntegrationsIntegrationIdIntegrationFieldsParameterIntegrationId }).onUndeclaredKey("reject") },
-  responses: { 200: GetIntegrationsIntegrationIdIntegrationFieldsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/integrations/{integration_id}/integration-fields'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetIntegrationsIntegrationIdIntegrationFieldsParameterCursor, page_size: GetIntegrationsIntegrationIdIntegrationFieldsParameterPageSize }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ integration_id: GetIntegrationsIntegrationIdIntegrationFieldsParameterIntegrationId }).onUndeclaredKey("reject") },
+  responses: { 200: GetIntegrationsIntegrationIdIntegrationFieldsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type patch_PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldId = typeof patch_PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldId;
 export const patch_PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldId = {
-  method: type("'PATCH'"),
-  path: type("'/integrations/{integration_id}/integration-fields/{integration_field_id}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ integration_id: PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationId, integration_field_id: PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationFieldId }).onUndeclaredKey("reject"), body: PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdRequestBody },
-  responses: { 200: PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'PATCH'"),
+  path: /* @__PURE__ */ type("'/integrations/{integration_id}/integration-fields/{integration_field_id}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ integration_id: PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationId, integration_field_id: PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationFieldId }).onUndeclaredKey("reject"), body: PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdRequestBody },
+  responses: { 200: PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetIntegrationsIntegrationIdCustomFields = typeof get_GetIntegrationsIntegrationIdCustomFields;
 export const get_GetIntegrationsIntegrationIdCustomFields = {
-  method: type("'GET'"),
-  path: type("'/integrations/{integration_id}/custom-fields'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetIntegrationsIntegrationIdCustomFieldsParameterCursor, page_size: GetIntegrationsIntegrationIdCustomFieldsParameterPageSize }).partial().onUndeclaredKey("reject").optional(), path: type({ integration_id: GetIntegrationsIntegrationIdCustomFieldsParameterIntegrationId }).onUndeclaredKey("reject") },
-  responses: { 200: GetIntegrationsIntegrationIdCustomFieldsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/integrations/{integration_id}/custom-fields'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetIntegrationsIntegrationIdCustomFieldsParameterCursor, page_size: GetIntegrationsIntegrationIdCustomFieldsParameterPageSize }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ integration_id: GetIntegrationsIntegrationIdCustomFieldsParameterIntegrationId }).onUndeclaredKey("reject") },
+  responses: { 200: GetIntegrationsIntegrationIdCustomFieldsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type put_PutIntegrationsIntegrationIdCustomFieldsCustomFieldId = typeof put_PutIntegrationsIntegrationIdCustomFieldsCustomFieldId;
 export const put_PutIntegrationsIntegrationIdCustomFieldsCustomFieldId = {
-  method: type("'PUT'"),
-  path: type("'/integrations/{integration_id}/custom-fields/{custom_field_id}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ integration_id: PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterIntegrationId, custom_field_id: PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterCustomFieldId }).onUndeclaredKey("reject"), body: PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdRequestBody },
-  responses: { 200: PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'PUT'"),
+  path: /* @__PURE__ */ type("'/integrations/{integration_id}/custom-fields/{custom_field_id}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ integration_id: PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterIntegrationId, custom_field_id: PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterCustomFieldId }).onUndeclaredKey("reject"), body: PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdRequestBody },
+  responses: { 200: PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetToolsCategory = typeof get_GetToolsCategory;
 export const get_GetToolsCategory = {
-  method: type("'GET'"),
-  path: type("'/tools/{category}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ category: GetToolsCategoryParameterCategory }).onUndeclaredKey("reject") },
-  responses: { 200: GetToolsCategoryPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/tools/{category}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ category: GetToolsCategoryParameterCategory }).onUndeclaredKey("reject") },
+  responses: { 200: GetToolsCategoryPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostHrisProvisioningGroupsGroupIdDiff = typeof post_PostHrisProvisioningGroupsGroupIdDiff;
 export const post_PostHrisProvisioningGroupsGroupIdDiff = {
-  method: type("'POST'"),
-  path: type("'/hris/provisioning-groups/{group_id}/diff'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ group_id: PostHrisProvisioningGroupsGroupIdDiffParameterGroupId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisProvisioningGroupsGroupIdDiffRequestBody },
-  responses: { 200: PostHrisProvisioningGroupsGroupIdDiffPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/hris/provisioning-groups/{group_id}/diff'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ group_id: PostHrisProvisioningGroupsGroupIdDiffParameterGroupId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisProvisioningGroupsGroupIdDiffRequestBody },
+  responses: { 200: PostHrisProvisioningGroupsGroupIdDiffPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostHrisProvisioningGroupsGroupIdSetupLinks = typeof post_PostHrisProvisioningGroupsGroupIdSetupLinks;
 export const post_PostHrisProvisioningGroupsGroupIdSetupLinks = {
-  method: type("'POST'"),
-  path: type("'/hris/provisioning-groups/{group_id}/setup-links'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ group_id: PostHrisProvisioningGroupsGroupIdSetupLinksParameterGroupId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisProvisioningGroupsGroupIdSetupLinksRequestBody },
-  responses: { 200: PostHrisProvisioningGroupsGroupIdSetupLinksPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/hris/provisioning-groups/{group_id}/setup-links'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ group_id: PostHrisProvisioningGroupsGroupIdSetupLinksParameterGroupId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisProvisioningGroupsGroupIdSetupLinksRequestBody },
+  responses: { 200: PostHrisProvisioningGroupsGroupIdSetupLinksPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisEmployees = typeof get_GetHrisEmployees;
 export const get_GetHrisEmployees = {
-  method: type("'GET'"),
-  path: type("'/hris/employees'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetHrisEmployeesParameterCursor, page_size: GetHrisEmployeesParameterPageSize, updated_after: GetHrisEmployeesParameterUpdatedAfter, include_deleted: GetHrisEmployeesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisEmployeesParameterIgnoreUnsupportedFilters, ids: GetHrisEmployeesParameterIds, remote_ids: GetHrisEmployeesParameterRemoteIds, employment_status: GetHrisEmployeesParameterEmploymentStatus, employment_statuses: GetHrisEmployeesParameterEmploymentStatuses, group_ids: GetHrisEmployeesParameterGroupIds, legal_entity_ids: GetHrisEmployeesParameterLegalEntityIds, work_location_ids: GetHrisEmployeesParameterWorkLocationIds, work_emails: GetHrisEmployeesParameterWorkEmails, personal_emails: GetHrisEmployeesParameterPersonalEmails, custom_fields: GetHrisEmployeesParameterCustomFields }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisEmployeesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/employees'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetHrisEmployeesParameterCursor, page_size: GetHrisEmployeesParameterPageSize, updated_after: GetHrisEmployeesParameterUpdatedAfter, include_deleted: GetHrisEmployeesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisEmployeesParameterIgnoreUnsupportedFilters, ids: GetHrisEmployeesParameterIds, remote_ids: GetHrisEmployeesParameterRemoteIds, employment_status: GetHrisEmployeesParameterEmploymentStatus, employment_statuses: GetHrisEmployeesParameterEmploymentStatuses, group_ids: GetHrisEmployeesParameterGroupIds, legal_entity_ids: GetHrisEmployeesParameterLegalEntityIds, work_location_ids: GetHrisEmployeesParameterWorkLocationIds, work_emails: GetHrisEmployeesParameterWorkEmails, personal_emails: GetHrisEmployeesParameterPersonalEmails, custom_fields: GetHrisEmployeesParameterCustomFields }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisEmployeesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostHrisEmployees = typeof post_PostHrisEmployees;
 export const post_PostHrisEmployees = {
-  method: type("'POST'"),
-  path: type("'/hris/employees'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisEmployeesRequestBody },
-  responses: { 200: PostHrisEmployeesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/hris/employees'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisEmployeesRequestBody },
+  responses: { 200: PostHrisEmployeesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisEmployeesForm = typeof get_GetHrisEmployeesForm;
 export const get_GetHrisEmployeesForm = {
-  method: type("'GET'"),
-  path: type("'/hris/employees/form'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisEmployeesFormPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/employees/form'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisEmployeesFormPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostHrisEmployeesForm = typeof post_PostHrisEmployeesForm;
 export const post_PostHrisEmployeesForm = {
-  method: type("'POST'"),
-  path: type("'/hris/employees/form'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisEmployeesFormRequestBody },
-  responses: { 200: PostHrisEmployeesFormPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/hris/employees/form'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisEmployeesFormRequestBody },
+  responses: { 200: PostHrisEmployeesFormPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type patch_PatchHrisEmployeesEmployeeId = typeof patch_PatchHrisEmployeesEmployeeId;
 export const patch_PatchHrisEmployeesEmployeeId = {
-  method: type("'PATCH'"),
-  path: type("'/hris/employees/{employee_id}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ employee_id: PatchHrisEmployeesEmployeeIdParameterEmployeeId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PatchHrisEmployeesEmployeeIdRequestBody },
-  responses: { 200: PatchHrisEmployeesEmployeeIdPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'PATCH'"),
+  path: /* @__PURE__ */ type("'/hris/employees/{employee_id}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ employee_id: PatchHrisEmployeesEmployeeIdParameterEmployeeId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PatchHrisEmployeesEmployeeIdRequestBody },
+  responses: { 200: PatchHrisEmployeesEmployeeIdPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostHrisEmployeesEmployeeIdDocuments = typeof post_PostHrisEmployeesEmployeeIdDocuments;
 export const post_PostHrisEmployeesEmployeeIdDocuments = {
-  method: type("'POST'"),
-  path: type("'/hris/employees/{employee_id}/documents'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ employee_id: PostHrisEmployeesEmployeeIdDocumentsParameterEmployeeId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisEmployeesEmployeeIdDocumentsRequestBody },
-  responses: { 200: PostHrisEmployeesEmployeeIdDocumentsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/hris/employees/{employee_id}/documents'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ employee_id: PostHrisEmployeesEmployeeIdDocumentsParameterEmployeeId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisEmployeesEmployeeIdDocumentsRequestBody },
+  responses: { 200: PostHrisEmployeesEmployeeIdDocumentsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisEmployeeDocumentCategories = typeof get_GetHrisEmployeeDocumentCategories;
 export const get_GetHrisEmployeeDocumentCategories = {
-  method: type("'GET'"),
-  path: type("'/hris/employee-document-categories'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetHrisEmployeeDocumentCategoriesParameterCursor, page_size: GetHrisEmployeeDocumentCategoriesParameterPageSize, updated_after: GetHrisEmployeeDocumentCategoriesParameterUpdatedAfter, include_deleted: GetHrisEmployeeDocumentCategoriesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisEmployeeDocumentCategoriesParameterIgnoreUnsupportedFilters, ids: GetHrisEmployeeDocumentCategoriesParameterIds, remote_ids: GetHrisEmployeeDocumentCategoriesParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisEmployeeDocumentCategoriesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/employee-document-categories'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetHrisEmployeeDocumentCategoriesParameterCursor, page_size: GetHrisEmployeeDocumentCategoriesParameterPageSize, updated_after: GetHrisEmployeeDocumentCategoriesParameterUpdatedAfter, include_deleted: GetHrisEmployeeDocumentCategoriesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisEmployeeDocumentCategoriesParameterIgnoreUnsupportedFilters, ids: GetHrisEmployeeDocumentCategoriesParameterIds, remote_ids: GetHrisEmployeeDocumentCategoriesParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisEmployeeDocumentCategoriesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisTeams = typeof get_GetHrisTeams;
 export const get_GetHrisTeams = {
-  method: type("'GET'"),
-  path: type("'/hris/teams'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetHrisTeamsParameterCursor, page_size: GetHrisTeamsParameterPageSize, updated_after: GetHrisTeamsParameterUpdatedAfter, include_deleted: GetHrisTeamsParameterIncludeDeleted, ignore_unsupported_filters: GetHrisTeamsParameterIgnoreUnsupportedFilters, ids: GetHrisTeamsParameterIds, remote_ids: GetHrisTeamsParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisTeamsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/teams'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetHrisTeamsParameterCursor, page_size: GetHrisTeamsParameterPageSize, updated_after: GetHrisTeamsParameterUpdatedAfter, include_deleted: GetHrisTeamsParameterIncludeDeleted, ignore_unsupported_filters: GetHrisTeamsParameterIgnoreUnsupportedFilters, ids: GetHrisTeamsParameterIds, remote_ids: GetHrisTeamsParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisTeamsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisGroups = typeof get_GetHrisGroups;
 export const get_GetHrisGroups = {
-  method: type("'GET'"),
-  path: type("'/hris/groups'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetHrisGroupsParameterCursor, page_size: GetHrisGroupsParameterPageSize, updated_after: GetHrisGroupsParameterUpdatedAfter, include_deleted: GetHrisGroupsParameterIncludeDeleted, ignore_unsupported_filters: GetHrisGroupsParameterIgnoreUnsupportedFilters, ids: GetHrisGroupsParameterIds, remote_ids: GetHrisGroupsParameterRemoteIds, types: GetHrisGroupsParameterTypes, name_contains: GetHrisGroupsParameterNameContains }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisGroupsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/groups'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetHrisGroupsParameterCursor, page_size: GetHrisGroupsParameterPageSize, updated_after: GetHrisGroupsParameterUpdatedAfter, include_deleted: GetHrisGroupsParameterIncludeDeleted, ignore_unsupported_filters: GetHrisGroupsParameterIgnoreUnsupportedFilters, ids: GetHrisGroupsParameterIds, remote_ids: GetHrisGroupsParameterRemoteIds, types: GetHrisGroupsParameterTypes, name_contains: GetHrisGroupsParameterNameContains }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisGroupsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisEmployments = typeof get_GetHrisEmployments;
 export const get_GetHrisEmployments = {
-  method: type("'GET'"),
-  path: type("'/hris/employments'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetHrisEmploymentsParameterCursor, page_size: GetHrisEmploymentsParameterPageSize, updated_after: GetHrisEmploymentsParameterUpdatedAfter, include_deleted: GetHrisEmploymentsParameterIncludeDeleted, ignore_unsupported_filters: GetHrisEmploymentsParameterIgnoreUnsupportedFilters, ids: GetHrisEmploymentsParameterIds, remote_ids: GetHrisEmploymentsParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisEmploymentsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/employments'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetHrisEmploymentsParameterCursor, page_size: GetHrisEmploymentsParameterPageSize, updated_after: GetHrisEmploymentsParameterUpdatedAfter, include_deleted: GetHrisEmploymentsParameterIncludeDeleted, ignore_unsupported_filters: GetHrisEmploymentsParameterIgnoreUnsupportedFilters, ids: GetHrisEmploymentsParameterIds, remote_ids: GetHrisEmploymentsParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisEmploymentsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisLocations = typeof get_GetHrisLocations;
 export const get_GetHrisLocations = {
-  method: type("'GET'"),
-  path: type("'/hris/locations'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetHrisLocationsParameterCursor, page_size: GetHrisLocationsParameterPageSize, updated_after: GetHrisLocationsParameterUpdatedAfter, include_deleted: GetHrisLocationsParameterIncludeDeleted, ignore_unsupported_filters: GetHrisLocationsParameterIgnoreUnsupportedFilters, ids: GetHrisLocationsParameterIds, remote_ids: GetHrisLocationsParameterRemoteIds, name_contains: GetHrisLocationsParameterNameContains }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisLocationsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/locations'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetHrisLocationsParameterCursor, page_size: GetHrisLocationsParameterPageSize, updated_after: GetHrisLocationsParameterUpdatedAfter, include_deleted: GetHrisLocationsParameterIncludeDeleted, ignore_unsupported_filters: GetHrisLocationsParameterIgnoreUnsupportedFilters, ids: GetHrisLocationsParameterIds, remote_ids: GetHrisLocationsParameterRemoteIds, name_contains: GetHrisLocationsParameterNameContains }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisLocationsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisAbsenceTypes = typeof get_GetHrisAbsenceTypes;
 export const get_GetHrisAbsenceTypes = {
-  method: type("'GET'"),
-  path: type("'/hris/absence-types'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetHrisAbsenceTypesParameterCursor, page_size: GetHrisAbsenceTypesParameterPageSize, updated_after: GetHrisAbsenceTypesParameterUpdatedAfter, include_deleted: GetHrisAbsenceTypesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisAbsenceTypesParameterIgnoreUnsupportedFilters, ids: GetHrisAbsenceTypesParameterIds, remote_ids: GetHrisAbsenceTypesParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisAbsenceTypesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/absence-types'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetHrisAbsenceTypesParameterCursor, page_size: GetHrisAbsenceTypesParameterPageSize, updated_after: GetHrisAbsenceTypesParameterUpdatedAfter, include_deleted: GetHrisAbsenceTypesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisAbsenceTypesParameterIgnoreUnsupportedFilters, ids: GetHrisAbsenceTypesParameterIds, remote_ids: GetHrisAbsenceTypesParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisAbsenceTypesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisTimeOffBalances = typeof get_GetHrisTimeOffBalances;
 export const get_GetHrisTimeOffBalances = {
-  method: type("'GET'"),
-  path: type("'/hris/time-off-balances'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetHrisTimeOffBalancesParameterCursor, page_size: GetHrisTimeOffBalancesParameterPageSize, updated_after: GetHrisTimeOffBalancesParameterUpdatedAfter, include_deleted: GetHrisTimeOffBalancesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisTimeOffBalancesParameterIgnoreUnsupportedFilters, ids: GetHrisTimeOffBalancesParameterIds, remote_ids: GetHrisTimeOffBalancesParameterRemoteIds, employee_id: GetHrisTimeOffBalancesParameterEmployeeId }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisTimeOffBalancesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/time-off-balances'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetHrisTimeOffBalancesParameterCursor, page_size: GetHrisTimeOffBalancesParameterPageSize, updated_after: GetHrisTimeOffBalancesParameterUpdatedAfter, include_deleted: GetHrisTimeOffBalancesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisTimeOffBalancesParameterIgnoreUnsupportedFilters, ids: GetHrisTimeOffBalancesParameterIds, remote_ids: GetHrisTimeOffBalancesParameterRemoteIds, employee_id: GetHrisTimeOffBalancesParameterEmployeeId }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisTimeOffBalancesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisAbsences = typeof get_GetHrisAbsences;
 export const get_GetHrisAbsences = {
-  method: type("'GET'"),
-  path: type("'/hris/absences'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetHrisAbsencesParameterCursor, page_size: GetHrisAbsencesParameterPageSize, updated_after: GetHrisAbsencesParameterUpdatedAfter, include_deleted: GetHrisAbsencesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisAbsencesParameterIgnoreUnsupportedFilters, ids: GetHrisAbsencesParameterIds, remote_ids: GetHrisAbsencesParameterRemoteIds, date_from: GetHrisAbsencesParameterDateFrom, date_until: GetHrisAbsencesParameterDateUntil, type_ids: GetHrisAbsencesParameterTypeIds, employee_id: GetHrisAbsencesParameterEmployeeId, time_from: GetHrisAbsencesParameterTimeFrom, time_until: GetHrisAbsencesParameterTimeUntil }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisAbsencesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/absences'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetHrisAbsencesParameterCursor, page_size: GetHrisAbsencesParameterPageSize, updated_after: GetHrisAbsencesParameterUpdatedAfter, include_deleted: GetHrisAbsencesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisAbsencesParameterIgnoreUnsupportedFilters, ids: GetHrisAbsencesParameterIds, remote_ids: GetHrisAbsencesParameterRemoteIds, date_from: GetHrisAbsencesParameterDateFrom, date_until: GetHrisAbsencesParameterDateUntil, type_ids: GetHrisAbsencesParameterTypeIds, employee_id: GetHrisAbsencesParameterEmployeeId, time_from: GetHrisAbsencesParameterTimeFrom, time_until: GetHrisAbsencesParameterTimeUntil }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisAbsencesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostHrisAbsences = typeof post_PostHrisAbsences;
 export const post_PostHrisAbsences = {
-  method: type("'POST'"),
-  path: type("'/hris/absences'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisAbsencesRequestBody },
-  responses: { 200: PostHrisAbsencesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/hris/absences'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisAbsencesRequestBody },
+  responses: { 200: PostHrisAbsencesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type delete_DeleteHrisAbsencesAbsenceId = typeof delete_DeleteHrisAbsencesAbsenceId;
 export const delete_DeleteHrisAbsencesAbsenceId = {
-  method: type("'DELETE'"),
-  path: type("'/hris/absences/{absence_id}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ absence_id: DeleteHrisAbsencesAbsenceIdParameterAbsenceId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: DeleteHrisAbsencesAbsenceIdRequestBody },
-  responses: { 200: DeleteHrisAbsencesAbsenceIdPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'DELETE'"),
+  path: /* @__PURE__ */ type("'/hris/absences/{absence_id}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ absence_id: DeleteHrisAbsencesAbsenceIdParameterAbsenceId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: DeleteHrisAbsencesAbsenceIdRequestBody },
+  responses: { 200: DeleteHrisAbsencesAbsenceIdPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisLegalEntities = typeof get_GetHrisLegalEntities;
 export const get_GetHrisLegalEntities = {
-  method: type("'GET'"),
-  path: type("'/hris/legal-entities'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetHrisLegalEntitiesParameterCursor, page_size: GetHrisLegalEntitiesParameterPageSize, updated_after: GetHrisLegalEntitiesParameterUpdatedAfter, include_deleted: GetHrisLegalEntitiesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisLegalEntitiesParameterIgnoreUnsupportedFilters, ids: GetHrisLegalEntitiesParameterIds, remote_ids: GetHrisLegalEntitiesParameterRemoteIds, name_contains: GetHrisLegalEntitiesParameterNameContains }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisLegalEntitiesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/legal-entities'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetHrisLegalEntitiesParameterCursor, page_size: GetHrisLegalEntitiesParameterPageSize, updated_after: GetHrisLegalEntitiesParameterUpdatedAfter, include_deleted: GetHrisLegalEntitiesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisLegalEntitiesParameterIgnoreUnsupportedFilters, ids: GetHrisLegalEntitiesParameterIds, remote_ids: GetHrisLegalEntitiesParameterRemoteIds, name_contains: GetHrisLegalEntitiesParameterNameContains }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisLegalEntitiesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisTimesheets = typeof get_GetHrisTimesheets;
 export const get_GetHrisTimesheets = {
-  method: type("'GET'"),
-  path: type("'/hris/timesheets'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetHrisTimesheetsParameterCursor, page_size: GetHrisTimesheetsParameterPageSize, updated_after: GetHrisTimesheetsParameterUpdatedAfter, include_deleted: GetHrisTimesheetsParameterIncludeDeleted, ignore_unsupported_filters: GetHrisTimesheetsParameterIgnoreUnsupportedFilters, ids: GetHrisTimesheetsParameterIds, remote_ids: GetHrisTimesheetsParameterRemoteIds, employee_id: GetHrisTimesheetsParameterEmployeeId, started_before: GetHrisTimesheetsParameterStartedBefore, started_after: GetHrisTimesheetsParameterStartedAfter, ended_before: GetHrisTimesheetsParameterEndedBefore, ended_after: GetHrisTimesheetsParameterEndedAfter }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisTimesheetsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/timesheets'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetHrisTimesheetsParameterCursor, page_size: GetHrisTimesheetsParameterPageSize, updated_after: GetHrisTimesheetsParameterUpdatedAfter, include_deleted: GetHrisTimesheetsParameterIncludeDeleted, ignore_unsupported_filters: GetHrisTimesheetsParameterIgnoreUnsupportedFilters, ids: GetHrisTimesheetsParameterIds, remote_ids: GetHrisTimesheetsParameterRemoteIds, employee_id: GetHrisTimesheetsParameterEmployeeId, started_before: GetHrisTimesheetsParameterStartedBefore, started_after: GetHrisTimesheetsParameterStartedAfter, ended_before: GetHrisTimesheetsParameterEndedBefore, ended_after: GetHrisTimesheetsParameterEndedAfter }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisTimesheetsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisPerformanceReviewCycles = typeof get_GetHrisPerformanceReviewCycles;
 export const get_GetHrisPerformanceReviewCycles = {
-  method: type("'GET'"),
-  path: type("'/hris/performance-review-cycles'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetHrisPerformanceReviewCyclesParameterCursor, page_size: GetHrisPerformanceReviewCyclesParameterPageSize, updated_after: GetHrisPerformanceReviewCyclesParameterUpdatedAfter, include_deleted: GetHrisPerformanceReviewCyclesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisPerformanceReviewCyclesParameterIgnoreUnsupportedFilters, ids: GetHrisPerformanceReviewCyclesParameterIds, remote_ids: GetHrisPerformanceReviewCyclesParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisPerformanceReviewCyclesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/performance-review-cycles'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetHrisPerformanceReviewCyclesParameterCursor, page_size: GetHrisPerformanceReviewCyclesParameterPageSize, updated_after: GetHrisPerformanceReviewCyclesParameterUpdatedAfter, include_deleted: GetHrisPerformanceReviewCyclesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisPerformanceReviewCyclesParameterIgnoreUnsupportedFilters, ids: GetHrisPerformanceReviewCyclesParameterIds, remote_ids: GetHrisPerformanceReviewCyclesParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisPerformanceReviewCyclesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisPerformanceReviews = typeof get_GetHrisPerformanceReviews;
 export const get_GetHrisPerformanceReviews = {
-  method: type("'GET'"),
-  path: type("'/hris/performance-reviews'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetHrisPerformanceReviewsParameterCursor, page_size: GetHrisPerformanceReviewsParameterPageSize, updated_after: GetHrisPerformanceReviewsParameterUpdatedAfter, include_deleted: GetHrisPerformanceReviewsParameterIncludeDeleted, ignore_unsupported_filters: GetHrisPerformanceReviewsParameterIgnoreUnsupportedFilters, ids: GetHrisPerformanceReviewsParameterIds, remote_ids: GetHrisPerformanceReviewsParameterRemoteIds, types: GetHrisPerformanceReviewsParameterTypes, review_cycle_ids: GetHrisPerformanceReviewsParameterReviewCycleIds, reviewee_ids: GetHrisPerformanceReviewsParameterRevieweeIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisPerformanceReviewsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/performance-reviews'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetHrisPerformanceReviewsParameterCursor, page_size: GetHrisPerformanceReviewsParameterPageSize, updated_after: GetHrisPerformanceReviewsParameterUpdatedAfter, include_deleted: GetHrisPerformanceReviewsParameterIncludeDeleted, ignore_unsupported_filters: GetHrisPerformanceReviewsParameterIgnoreUnsupportedFilters, ids: GetHrisPerformanceReviewsParameterIds, remote_ids: GetHrisPerformanceReviewsParameterRemoteIds, types: GetHrisPerformanceReviewsParameterTypes, review_cycle_ids: GetHrisPerformanceReviewsParameterReviewCycleIds, reviewee_ids: GetHrisPerformanceReviewsParameterRevieweeIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisPerformanceReviewsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisSkills = typeof get_GetHrisSkills;
 export const get_GetHrisSkills = {
-  method: type("'GET'"),
-  path: type("'/hris/skills'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ ids: GetHrisSkillsParameterIds, remote_ids: GetHrisSkillsParameterRemoteIds, name_contains: GetHrisSkillsParameterNameContains }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisSkillsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/skills'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ ids: GetHrisSkillsParameterIds, remote_ids: GetHrisSkillsParameterRemoteIds, name_contains: GetHrisSkillsParameterNameContains }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisSkillsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostHrisSkills = typeof post_PostHrisSkills;
 export const post_PostHrisSkills = {
-  method: type("'POST'"),
-  path: type("'/hris/skills'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisSkillsRequestBody },
-  responses: { 200: PostHrisSkillsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/hris/skills'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisSkillsRequestBody },
+  responses: { 200: PostHrisSkillsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type patch_PatchHrisSkillsSkillId = typeof patch_PatchHrisSkillsSkillId;
 export const patch_PatchHrisSkillsSkillId = {
-  method: type("'PATCH'"),
-  path: type("'/hris/skills/{skill_id}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ skill_id: PatchHrisSkillsSkillIdParameterSkillId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PatchHrisSkillsSkillIdRequestBody },
-  responses: { 200: PatchHrisSkillsSkillIdPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'PATCH'"),
+  path: /* @__PURE__ */ type("'/hris/skills/{skill_id}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ skill_id: PatchHrisSkillsSkillIdParameterSkillId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PatchHrisSkillsSkillIdRequestBody },
+  responses: { 200: PatchHrisSkillsSkillIdPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type delete_DeleteHrisSkillsSkillId = typeof delete_DeleteHrisSkillsSkillId;
 export const delete_DeleteHrisSkillsSkillId = {
-  method: type("'DELETE'"),
-  path: type("'/hris/skills/{skill_id}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ skill_id: DeleteHrisSkillsSkillIdParameterSkillId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: DeleteHrisSkillsSkillIdRequestBody },
-  responses: { 200: DeleteHrisSkillsSkillIdPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'DELETE'"),
+  path: /* @__PURE__ */ type("'/hris/skills/{skill_id}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ skill_id: DeleteHrisSkillsSkillIdParameterSkillId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: DeleteHrisSkillsSkillIdRequestBody },
+  responses: { 200: DeleteHrisSkillsSkillIdPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisEmployeeSkillAssignments = typeof get_GetHrisEmployeeSkillAssignments;
 export const get_GetHrisEmployeeSkillAssignments = {
-  method: type("'GET'"),
-  path: type("'/hris/employee-skill-assignments'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ ids: GetHrisEmployeeSkillAssignmentsParameterIds, remote_ids: GetHrisEmployeeSkillAssignmentsParameterRemoteIds, employee_ids: GetHrisEmployeeSkillAssignmentsParameterEmployeeIds, skill_ids: GetHrisEmployeeSkillAssignmentsParameterSkillIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisEmployeeSkillAssignmentsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/employee-skill-assignments'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ ids: GetHrisEmployeeSkillAssignmentsParameterIds, remote_ids: GetHrisEmployeeSkillAssignmentsParameterRemoteIds, employee_ids: GetHrisEmployeeSkillAssignmentsParameterEmployeeIds, skill_ids: GetHrisEmployeeSkillAssignmentsParameterSkillIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisEmployeeSkillAssignmentsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostHrisEmployeeSkillAssignments = typeof post_PostHrisEmployeeSkillAssignments;
 export const post_PostHrisEmployeeSkillAssignments = {
-  method: type("'POST'"),
-  path: type("'/hris/employee-skill-assignments'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisEmployeeSkillAssignmentsRequestBody },
-  responses: { 200: PostHrisEmployeeSkillAssignmentsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/hris/employee-skill-assignments'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostHrisEmployeeSkillAssignmentsRequestBody },
+  responses: { 200: PostHrisEmployeeSkillAssignmentsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type patch_PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentId = typeof patch_PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentId;
 export const patch_PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentId = {
-  method: type("'PATCH'"),
-  path: type("'/hris/employee-skill-assignments/{employee_skill_assignment_id}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ employee_skill_assignment_id: PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody },
-  responses: { 200: PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'PATCH'"),
+  path: /* @__PURE__ */ type("'/hris/employee-skill-assignments/{employee_skill_assignment_id}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ employee_skill_assignment_id: PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody },
+  responses: { 200: PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type delete_DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentId = typeof delete_DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentId;
 export const delete_DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentId = {
-  method: type("'DELETE'"),
-  path: type("'/hris/employee-skill-assignments/{employee_skill_assignment_id}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ employee_skill_assignment_id: DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody },
-  responses: { 200: DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'DELETE'"),
+  path: /* @__PURE__ */ type("'/hris/employee-skill-assignments/{employee_skill_assignment_id}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ employee_skill_assignment_id: DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody },
+  responses: { 200: DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetHrisStaffingEntities = typeof get_GetHrisStaffingEntities;
 export const get_GetHrisStaffingEntities = {
-  method: type("'GET'"),
-  path: type("'/hris/staffing-entities'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetHrisStaffingEntitiesParameterCursor, page_size: GetHrisStaffingEntitiesParameterPageSize, updated_after: GetHrisStaffingEntitiesParameterUpdatedAfter, include_deleted: GetHrisStaffingEntitiesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisStaffingEntitiesParameterIgnoreUnsupportedFilters, ids: GetHrisStaffingEntitiesParameterIds, remote_ids: GetHrisStaffingEntitiesParameterRemoteIds, model_types: GetHrisStaffingEntitiesParameterModelTypes, statuses: GetHrisStaffingEntitiesParameterStatuses }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetHrisStaffingEntitiesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/hris/staffing-entities'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetHrisStaffingEntitiesParameterCursor, page_size: GetHrisStaffingEntitiesParameterPageSize, updated_after: GetHrisStaffingEntitiesParameterUpdatedAfter, include_deleted: GetHrisStaffingEntitiesParameterIncludeDeleted, ignore_unsupported_filters: GetHrisStaffingEntitiesParameterIgnoreUnsupportedFilters, ids: GetHrisStaffingEntitiesParameterIds, remote_ids: GetHrisStaffingEntitiesParameterRemoteIds, model_types: GetHrisStaffingEntitiesParameterModelTypes, statuses: GetHrisStaffingEntitiesParameterStatuses }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetHrisStaffingEntitiesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "HRIS.EMPLOYEE_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsApplications = typeof get_GetAtsApplications;
 export const get_GetAtsApplications = {
-  method: type("'GET'"),
-  path: type("'/ats/applications'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAtsApplicationsParameterCursor, page_size: GetAtsApplicationsParameterPageSize, updated_after: GetAtsApplicationsParameterUpdatedAfter, include_deleted: GetAtsApplicationsParameterIncludeDeleted, ignore_unsupported_filters: GetAtsApplicationsParameterIgnoreUnsupportedFilters, ids: GetAtsApplicationsParameterIds, remote_ids: GetAtsApplicationsParameterRemoteIds, outcome: GetAtsApplicationsParameterOutcome, outcomes: GetAtsApplicationsParameterOutcomes, job_ids: GetAtsApplicationsParameterJobIds, job_remote_ids: GetAtsApplicationsParameterJobRemoteIds, current_stage_ids: GetAtsApplicationsParameterCurrentStageIds, remote_created_after: GetAtsApplicationsParameterRemoteCreatedAfter }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsApplicationsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/applications'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAtsApplicationsParameterCursor, page_size: GetAtsApplicationsParameterPageSize, updated_after: GetAtsApplicationsParameterUpdatedAfter, include_deleted: GetAtsApplicationsParameterIncludeDeleted, ignore_unsupported_filters: GetAtsApplicationsParameterIgnoreUnsupportedFilters, ids: GetAtsApplicationsParameterIds, remote_ids: GetAtsApplicationsParameterRemoteIds, outcome: GetAtsApplicationsParameterOutcome, outcomes: GetAtsApplicationsParameterOutcomes, job_ids: GetAtsApplicationsParameterJobIds, job_remote_ids: GetAtsApplicationsParameterJobRemoteIds, current_stage_ids: GetAtsApplicationsParameterCurrentStageIds, remote_created_after: GetAtsApplicationsParameterRemoteCreatedAfter }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsApplicationsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type put_PutAtsApplicationsApplicationIdStage = typeof put_PutAtsApplicationsApplicationIdStage;
 export const put_PutAtsApplicationsApplicationIdStage = {
-  method: type("'PUT'"),
-  path: type("'/ats/applications/{application_id}/stage'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ application_id: PutAtsApplicationsApplicationIdStageParameterApplicationId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PutAtsApplicationsApplicationIdStageRequestBody },
-  responses: { 200: PutAtsApplicationsApplicationIdStagePositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'PUT'"),
+  path: /* @__PURE__ */ type("'/ats/applications/{application_id}/stage'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ application_id: PutAtsApplicationsApplicationIdStageParameterApplicationId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PutAtsApplicationsApplicationIdStageRequestBody },
+  responses: { 200: PutAtsApplicationsApplicationIdStagePositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAtsApplicationsApplicationIdResultLinks = typeof post_PostAtsApplicationsApplicationIdResultLinks;
 export const post_PostAtsApplicationsApplicationIdResultLinks = {
-  method: type("'POST'"),
-  path: type("'/ats/applications/{application_id}/result-links'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ application_id: PostAtsApplicationsApplicationIdResultLinksParameterApplicationId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsApplicationsApplicationIdResultLinksRequestBody },
-  responses: { 200: PostAtsApplicationsApplicationIdResultLinksPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ats/applications/{application_id}/result-links'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ application_id: PostAtsApplicationsApplicationIdResultLinksParameterApplicationId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsApplicationsApplicationIdResultLinksRequestBody },
+  responses: { 200: PostAtsApplicationsApplicationIdResultLinksPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAtsApplicationsApplicationIdNotes = typeof post_PostAtsApplicationsApplicationIdNotes;
 export const post_PostAtsApplicationsApplicationIdNotes = {
-  method: type("'POST'"),
-  path: type("'/ats/applications/{application_id}/notes'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ application_id: PostAtsApplicationsApplicationIdNotesParameterApplicationId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsApplicationsApplicationIdNotesRequestBody },
-  responses: { 200: PostAtsApplicationsApplicationIdNotesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ats/applications/{application_id}/notes'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ application_id: PostAtsApplicationsApplicationIdNotesParameterApplicationId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsApplicationsApplicationIdNotesRequestBody },
+  responses: { 200: PostAtsApplicationsApplicationIdNotesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsApplicationsApplicationIdAttachments = typeof get_GetAtsApplicationsApplicationIdAttachments;
 export const get_GetAtsApplicationsApplicationIdAttachments = {
-  method: type("'GET'"),
-  path: type("'/ats/applications/{application_id}/attachments'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ application_id: GetAtsApplicationsApplicationIdAttachmentsParameterApplicationId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsApplicationsApplicationIdAttachmentsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/applications/{application_id}/attachments'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ application_id: GetAtsApplicationsApplicationIdAttachmentsParameterApplicationId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsApplicationsApplicationIdAttachmentsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAtsApplicationsApplicationIdAttachments = typeof post_PostAtsApplicationsApplicationIdAttachments;
 export const post_PostAtsApplicationsApplicationIdAttachments = {
-  method: type("'POST'"),
-  path: type("'/ats/applications/{application_id}/attachments'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ application_id: PostAtsApplicationsApplicationIdAttachmentsParameterApplicationId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsApplicationsApplicationIdAttachmentsRequestBody },
-  responses: { 200: PostAtsApplicationsApplicationIdAttachmentsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ats/applications/{application_id}/attachments'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ application_id: PostAtsApplicationsApplicationIdAttachmentsParameterApplicationId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsApplicationsApplicationIdAttachmentsRequestBody },
+  responses: { 200: PostAtsApplicationsApplicationIdAttachmentsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAtsApplicationsApplicationIdReject = typeof post_PostAtsApplicationsApplicationIdReject;
 export const post_PostAtsApplicationsApplicationIdReject = {
-  method: type("'POST'"),
-  path: type("'/ats/applications/{application_id}/reject'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ application_id: PostAtsApplicationsApplicationIdRejectParameterApplicationId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsApplicationsApplicationIdRejectRequestBody },
-  responses: { 200: PostAtsApplicationsApplicationIdRejectPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ats/applications/{application_id}/reject'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ application_id: PostAtsApplicationsApplicationIdRejectParameterApplicationId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsApplicationsApplicationIdRejectRequestBody },
+  responses: { 200: PostAtsApplicationsApplicationIdRejectPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAtsApplicationsApplicationIdInterviews = typeof post_PostAtsApplicationsApplicationIdInterviews;
 export const post_PostAtsApplicationsApplicationIdInterviews = {
-  method: type("'POST'"),
-  path: type("'/ats/applications/{application_id}/interviews'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ application_id: PostAtsApplicationsApplicationIdInterviewsParameterApplicationId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsApplicationsApplicationIdInterviewsRequestBody },
-  responses: { 200: PostAtsApplicationsApplicationIdInterviewsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ats/applications/{application_id}/interviews'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ application_id: PostAtsApplicationsApplicationIdInterviewsParameterApplicationId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsApplicationsApplicationIdInterviewsRequestBody },
+  responses: { 200: PostAtsApplicationsApplicationIdInterviewsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type patch_PatchAtsApplicationsApplicationIdInterviews = typeof patch_PatchAtsApplicationsApplicationIdInterviews;
 export const patch_PatchAtsApplicationsApplicationIdInterviews = {
-  method: type("'PATCH'"),
-  path: type("'/ats/applications/{application_id}/interviews'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ application_id: PatchAtsApplicationsApplicationIdInterviewsParameterApplicationId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PatchAtsApplicationsApplicationIdInterviewsRequestBody },
-  responses: { 200: PatchAtsApplicationsApplicationIdInterviewsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'PATCH'"),
+  path: /* @__PURE__ */ type("'/ats/applications/{application_id}/interviews'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ application_id: PatchAtsApplicationsApplicationIdInterviewsParameterApplicationId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PatchAtsApplicationsApplicationIdInterviewsRequestBody },
+  responses: { 200: PatchAtsApplicationsApplicationIdInterviewsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsCandidates = typeof get_GetAtsCandidates;
 export const get_GetAtsCandidates = {
-  method: type("'GET'"),
-  path: type("'/ats/candidates'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAtsCandidatesParameterCursor, page_size: GetAtsCandidatesParameterPageSize, updated_after: GetAtsCandidatesParameterUpdatedAfter, include_deleted: GetAtsCandidatesParameterIncludeDeleted, ignore_unsupported_filters: GetAtsCandidatesParameterIgnoreUnsupportedFilters, ids: GetAtsCandidatesParameterIds, remote_ids: GetAtsCandidatesParameterRemoteIds, email: GetAtsCandidatesParameterEmail, job_ids: GetAtsCandidatesParameterJobIds, first_name: GetAtsCandidatesParameterFirstName, last_name: GetAtsCandidatesParameterLastName }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsCandidatesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/candidates'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAtsCandidatesParameterCursor, page_size: GetAtsCandidatesParameterPageSize, updated_after: GetAtsCandidatesParameterUpdatedAfter, include_deleted: GetAtsCandidatesParameterIncludeDeleted, ignore_unsupported_filters: GetAtsCandidatesParameterIgnoreUnsupportedFilters, ids: GetAtsCandidatesParameterIds, remote_ids: GetAtsCandidatesParameterRemoteIds, email: GetAtsCandidatesParameterEmail, job_ids: GetAtsCandidatesParameterJobIds, first_name: GetAtsCandidatesParameterFirstName, last_name: GetAtsCandidatesParameterLastName }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsCandidatesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAtsCandidates = typeof post_PostAtsCandidates;
 export const post_PostAtsCandidates = {
-  method: type("'POST'"),
-  path: type("'/ats/candidates'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsCandidatesRequestBody },
-  responses: { 200: PostAtsCandidatesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ats/candidates'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsCandidatesRequestBody },
+  responses: { 200: PostAtsCandidatesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsCandidatesCandidateIdAttachments = typeof get_GetAtsCandidatesCandidateIdAttachments;
 export const get_GetAtsCandidatesCandidateIdAttachments = {
-  method: type("'GET'"),
-  path: type("'/ats/candidates/{candidate_id}/attachments'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ candidate_id: GetAtsCandidatesCandidateIdAttachmentsParameterCandidateId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsCandidatesCandidateIdAttachmentsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/candidates/{candidate_id}/attachments'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ candidate_id: GetAtsCandidatesCandidateIdAttachmentsParameterCandidateId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsCandidatesCandidateIdAttachmentsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAtsCandidatesCandidateIdAttachments = typeof post_PostAtsCandidatesCandidateIdAttachments;
 export const post_PostAtsCandidatesCandidateIdAttachments = {
-  method: type("'POST'"),
-  path: type("'/ats/candidates/{candidate_id}/attachments'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ candidate_id: PostAtsCandidatesCandidateIdAttachmentsParameterCandidateId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsCandidatesCandidateIdAttachmentsRequestBody },
-  responses: { 200: PostAtsCandidatesCandidateIdAttachmentsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ats/candidates/{candidate_id}/attachments'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ candidate_id: PostAtsCandidatesCandidateIdAttachmentsParameterCandidateId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsCandidatesCandidateIdAttachmentsRequestBody },
+  responses: { 200: PostAtsCandidatesCandidateIdAttachmentsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAtsCandidatesCandidateIdResultLinks = typeof post_PostAtsCandidatesCandidateIdResultLinks;
 export const post_PostAtsCandidatesCandidateIdResultLinks = {
-  method: type("'POST'"),
-  path: type("'/ats/candidates/{candidate_id}/result-links'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ candidate_id: PostAtsCandidatesCandidateIdResultLinksParameterCandidateId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsCandidatesCandidateIdResultLinksRequestBody },
-  responses: { 200: PostAtsCandidatesCandidateIdResultLinksPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ats/candidates/{candidate_id}/result-links'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ candidate_id: PostAtsCandidatesCandidateIdResultLinksParameterCandidateId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsCandidatesCandidateIdResultLinksRequestBody },
+  responses: { 200: PostAtsCandidatesCandidateIdResultLinksPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAtsCandidatesCandidateIdTags = typeof post_PostAtsCandidatesCandidateIdTags;
 export const post_PostAtsCandidatesCandidateIdTags = {
-  method: type("'POST'"),
-  path: type("'/ats/candidates/{candidate_id}/tags'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ candidate_id: PostAtsCandidatesCandidateIdTagsParameterCandidateId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsCandidatesCandidateIdTagsRequestBody },
-  responses: { 200: PostAtsCandidatesCandidateIdTagsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ats/candidates/{candidate_id}/tags'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ candidate_id: PostAtsCandidatesCandidateIdTagsParameterCandidateId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsCandidatesCandidateIdTagsRequestBody },
+  responses: { 200: PostAtsCandidatesCandidateIdTagsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type delete_DeleteAtsCandidatesCandidateIdTags = typeof delete_DeleteAtsCandidatesCandidateIdTags;
 export const delete_DeleteAtsCandidatesCandidateIdTags = {
-  method: type("'DELETE'"),
-  path: type("'/ats/candidates/{candidate_id}/tags'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ candidate_id: DeleteAtsCandidatesCandidateIdTagsParameterCandidateId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: DeleteAtsCandidatesCandidateIdTagsRequestBody },
-  responses: { 200: DeleteAtsCandidatesCandidateIdTagsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'DELETE'"),
+  path: /* @__PURE__ */ type("'/ats/candidates/{candidate_id}/tags'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ candidate_id: DeleteAtsCandidatesCandidateIdTagsParameterCandidateId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: DeleteAtsCandidatesCandidateIdTagsRequestBody },
+  responses: { 200: DeleteAtsCandidatesCandidateIdTagsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsTags = typeof get_GetAtsTags;
 export const get_GetAtsTags = {
-  method: type("'GET'"),
-  path: type("'/ats/tags'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAtsTagsParameterCursor, page_size: GetAtsTagsParameterPageSize, updated_after: GetAtsTagsParameterUpdatedAfter, include_deleted: GetAtsTagsParameterIncludeDeleted, ignore_unsupported_filters: GetAtsTagsParameterIgnoreUnsupportedFilters, ids: GetAtsTagsParameterIds, remote_ids: GetAtsTagsParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsTagsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/tags'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAtsTagsParameterCursor, page_size: GetAtsTagsParameterPageSize, updated_after: GetAtsTagsParameterUpdatedAfter, include_deleted: GetAtsTagsParameterIncludeDeleted, ignore_unsupported_filters: GetAtsTagsParameterIgnoreUnsupportedFilters, ids: GetAtsTagsParameterIds, remote_ids: GetAtsTagsParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsTagsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsApplicationStages = typeof get_GetAtsApplicationStages;
 export const get_GetAtsApplicationStages = {
-  method: type("'GET'"),
-  path: type("'/ats/application-stages'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAtsApplicationStagesParameterCursor, page_size: GetAtsApplicationStagesParameterPageSize, updated_after: GetAtsApplicationStagesParameterUpdatedAfter, include_deleted: GetAtsApplicationStagesParameterIncludeDeleted, ignore_unsupported_filters: GetAtsApplicationStagesParameterIgnoreUnsupportedFilters, ids: GetAtsApplicationStagesParameterIds, remote_ids: GetAtsApplicationStagesParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsApplicationStagesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/application-stages'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAtsApplicationStagesParameterCursor, page_size: GetAtsApplicationStagesParameterPageSize, updated_after: GetAtsApplicationStagesParameterUpdatedAfter, include_deleted: GetAtsApplicationStagesParameterIncludeDeleted, ignore_unsupported_filters: GetAtsApplicationStagesParameterIgnoreUnsupportedFilters, ids: GetAtsApplicationStagesParameterIds, remote_ids: GetAtsApplicationStagesParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsApplicationStagesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsJobs = typeof get_GetAtsJobs;
 export const get_GetAtsJobs = {
-  method: type("'GET'"),
-  path: type("'/ats/jobs'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAtsJobsParameterCursor, page_size: GetAtsJobsParameterPageSize, updated_after: GetAtsJobsParameterUpdatedAfter, include_deleted: GetAtsJobsParameterIncludeDeleted, ignore_unsupported_filters: GetAtsJobsParameterIgnoreUnsupportedFilters, ids: GetAtsJobsParameterIds, remote_ids: GetAtsJobsParameterRemoteIds, job_codes: GetAtsJobsParameterJobCodes, post_url: GetAtsJobsParameterPostUrl, status: GetAtsJobsParameterStatus, statuses: GetAtsJobsParameterStatuses, employment_types: GetAtsJobsParameterEmploymentTypes, visibilities: GetAtsJobsParameterVisibilities, remote_created_after: GetAtsJobsParameterRemoteCreatedAfter, name_contains: GetAtsJobsParameterNameContains }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsJobsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/jobs'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAtsJobsParameterCursor, page_size: GetAtsJobsParameterPageSize, updated_after: GetAtsJobsParameterUpdatedAfter, include_deleted: GetAtsJobsParameterIncludeDeleted, ignore_unsupported_filters: GetAtsJobsParameterIgnoreUnsupportedFilters, ids: GetAtsJobsParameterIds, remote_ids: GetAtsJobsParameterRemoteIds, job_codes: GetAtsJobsParameterJobCodes, post_url: GetAtsJobsParameterPostUrl, status: GetAtsJobsParameterStatus, statuses: GetAtsJobsParameterStatuses, employment_types: GetAtsJobsParameterEmploymentTypes, visibilities: GetAtsJobsParameterVisibilities, remote_created_after: GetAtsJobsParameterRemoteCreatedAfter, name_contains: GetAtsJobsParameterNameContains }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsJobsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAtsJobsJobIdApplications = typeof post_PostAtsJobsJobIdApplications;
 export const post_PostAtsJobsJobIdApplications = {
-  method: type("'POST'"),
-  path: type("'/ats/jobs/{job_id}/applications'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ job_id: PostAtsJobsJobIdApplicationsParameterJobId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsJobsJobIdApplicationsRequestBody },
-  responses: { 200: PostAtsJobsJobIdApplicationsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ats/jobs/{job_id}/applications'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ job_id: PostAtsJobsJobIdApplicationsParameterJobId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsJobsJobIdApplicationsRequestBody },
+  responses: { 200: PostAtsJobsJobIdApplicationsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsUsers = typeof get_GetAtsUsers;
 export const get_GetAtsUsers = {
-  method: type("'GET'"),
-  path: type("'/ats/users'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAtsUsersParameterCursor, page_size: GetAtsUsersParameterPageSize, updated_after: GetAtsUsersParameterUpdatedAfter, include_deleted: GetAtsUsersParameterIncludeDeleted, ignore_unsupported_filters: GetAtsUsersParameterIgnoreUnsupportedFilters, ids: GetAtsUsersParameterIds, remote_ids: GetAtsUsersParameterRemoteIds, emails: GetAtsUsersParameterEmails }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsUsersPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/users'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAtsUsersParameterCursor, page_size: GetAtsUsersParameterPageSize, updated_after: GetAtsUsersParameterUpdatedAfter, include_deleted: GetAtsUsersParameterIncludeDeleted, ignore_unsupported_filters: GetAtsUsersParameterIgnoreUnsupportedFilters, ids: GetAtsUsersParameterIds, remote_ids: GetAtsUsersParameterRemoteIds, emails: GetAtsUsersParameterEmails }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsUsersPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsRoles = typeof get_GetAtsRoles;
 export const get_GetAtsRoles = {
-  method: type("'GET'"),
-  path: type("'/ats/roles'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAtsRolesParameterCursor, page_size: GetAtsRolesParameterPageSize, updated_after: GetAtsRolesParameterUpdatedAfter, include_deleted: GetAtsRolesParameterIncludeDeleted, ignore_unsupported_filters: GetAtsRolesParameterIgnoreUnsupportedFilters, ids: GetAtsRolesParameterIds, remote_ids: GetAtsRolesParameterRemoteIds, scopes: GetAtsRolesParameterScopes }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsRolesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/roles'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAtsRolesParameterCursor, page_size: GetAtsRolesParameterPageSize, updated_after: GetAtsRolesParameterUpdatedAfter, include_deleted: GetAtsRolesParameterIncludeDeleted, ignore_unsupported_filters: GetAtsRolesParameterIgnoreUnsupportedFilters, ids: GetAtsRolesParameterIds, remote_ids: GetAtsRolesParameterRemoteIds, scopes: GetAtsRolesParameterScopes }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsRolesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsOffers = typeof get_GetAtsOffers;
 export const get_GetAtsOffers = {
-  method: type("'GET'"),
-  path: type("'/ats/offers'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAtsOffersParameterCursor, page_size: GetAtsOffersParameterPageSize, updated_after: GetAtsOffersParameterUpdatedAfter, include_deleted: GetAtsOffersParameterIncludeDeleted, ignore_unsupported_filters: GetAtsOffersParameterIgnoreUnsupportedFilters, ids: GetAtsOffersParameterIds, remote_ids: GetAtsOffersParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsOffersPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/offers'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAtsOffersParameterCursor, page_size: GetAtsOffersParameterPageSize, updated_after: GetAtsOffersParameterUpdatedAfter, include_deleted: GetAtsOffersParameterIncludeDeleted, ignore_unsupported_filters: GetAtsOffersParameterIgnoreUnsupportedFilters, ids: GetAtsOffersParameterIds, remote_ids: GetAtsOffersParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsOffersPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsRejectionReasons = typeof get_GetAtsRejectionReasons;
 export const get_GetAtsRejectionReasons = {
-  method: type("'GET'"),
-  path: type("'/ats/rejection-reasons'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAtsRejectionReasonsParameterCursor, page_size: GetAtsRejectionReasonsParameterPageSize, updated_after: GetAtsRejectionReasonsParameterUpdatedAfter, include_deleted: GetAtsRejectionReasonsParameterIncludeDeleted, ignore_unsupported_filters: GetAtsRejectionReasonsParameterIgnoreUnsupportedFilters, ids: GetAtsRejectionReasonsParameterIds, remote_ids: GetAtsRejectionReasonsParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsRejectionReasonsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/rejection-reasons'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAtsRejectionReasonsParameterCursor, page_size: GetAtsRejectionReasonsParameterPageSize, updated_after: GetAtsRejectionReasonsParameterUpdatedAfter, include_deleted: GetAtsRejectionReasonsParameterIncludeDeleted, ignore_unsupported_filters: GetAtsRejectionReasonsParameterIgnoreUnsupportedFilters, ids: GetAtsRejectionReasonsParameterIds, remote_ids: GetAtsRejectionReasonsParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsRejectionReasonsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsInterviews = typeof get_GetAtsInterviews;
 export const get_GetAtsInterviews = {
-  method: type("'GET'"),
-  path: type("'/ats/interviews'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAtsInterviewsParameterCursor, page_size: GetAtsInterviewsParameterPageSize, updated_after: GetAtsInterviewsParameterUpdatedAfter, include_deleted: GetAtsInterviewsParameterIncludeDeleted, ignore_unsupported_filters: GetAtsInterviewsParameterIgnoreUnsupportedFilters, ids: GetAtsInterviewsParameterIds, remote_ids: GetAtsInterviewsParameterRemoteIds, job_ids: GetAtsInterviewsParameterJobIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsInterviewsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/interviews'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAtsInterviewsParameterCursor, page_size: GetAtsInterviewsParameterPageSize, updated_after: GetAtsInterviewsParameterUpdatedAfter, include_deleted: GetAtsInterviewsParameterIncludeDeleted, ignore_unsupported_filters: GetAtsInterviewsParameterIgnoreUnsupportedFilters, ids: GetAtsInterviewsParameterIds, remote_ids: GetAtsInterviewsParameterRemoteIds, job_ids: GetAtsInterviewsParameterJobIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsInterviewsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsActionsAtsCreateCandidate = typeof get_GetAtsActionsAtsCreateCandidate;
 export const get_GetAtsActionsAtsCreateCandidate = {
-  method: type("'GET'"),
-  path: type("'/ats/actions/ats_create_candidate'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsActionsAtsCreateCandidatePositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/actions/ats_create_candidate'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsActionsAtsCreateCandidatePositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsActionsAtsCreateApplication = typeof get_GetAtsActionsAtsCreateApplication;
 export const get_GetAtsActionsAtsCreateApplication = {
-  method: type("'GET'"),
-  path: type("'/ats/actions/ats_create_application'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsActionsAtsCreateApplicationPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/actions/ats_create_application'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsActionsAtsCreateApplicationPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsActionsAtsAddApplicationAttachment = typeof get_GetAtsActionsAtsAddApplicationAttachment;
 export const get_GetAtsActionsAtsAddApplicationAttachment = {
-  method: type("'GET'"),
-  path: type("'/ats/actions/ats_add_application_attachment'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsActionsAtsAddApplicationAttachmentPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/actions/ats_add_application_attachment'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsActionsAtsAddApplicationAttachmentPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAtsActionsAtsAddCandidateAttachment = typeof get_GetAtsActionsAtsAddCandidateAttachment;
 export const get_GetAtsActionsAtsAddCandidateAttachment = {
-  method: type("'GET'"),
-  path: type("'/ats/actions/ats_add_candidate_attachment'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAtsActionsAtsAddCandidateAttachmentPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ats/actions/ats_add_candidate_attachment'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAtsActionsAtsAddCandidateAttachmentPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAtsImportTrackedApplication = typeof post_PostAtsImportTrackedApplication;
 export const post_PostAtsImportTrackedApplication = {
-  method: type("'POST'"),
-  path: type("'/ats/import-tracked-application'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsImportTrackedApplicationRequestBody },
-  responses: { 200: PostAtsImportTrackedApplicationPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ats/import-tracked-application'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsImportTrackedApplicationRequestBody },
+  responses: { 200: PostAtsImportTrackedApplicationPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAtsCustomAvionteSyncedJobs = typeof post_PostAtsCustomAvionteSyncedJobs;
 export const post_PostAtsCustomAvionteSyncedJobs = {
-  method: type("'POST'"),
-  path: type("'/ats/custom/avionte/synced-jobs'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsCustomAvionteSyncedJobsRequestBody },
-  responses: { 200: PostAtsCustomAvionteSyncedJobsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ats/custom/avionte/synced-jobs'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostAtsCustomAvionteSyncedJobsRequestBody },
+  responses: { 200: PostAtsCustomAvionteSyncedJobsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type delete_DeleteAtsCustomAvionteSyncedJobsJobRemoteId = typeof delete_DeleteAtsCustomAvionteSyncedJobsJobRemoteId;
 export const delete_DeleteAtsCustomAvionteSyncedJobsJobRemoteId = {
-  method: type("'DELETE'"),
-  path: type("'/ats/custom/avionte/synced-jobs/{job_remote_id}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ job_remote_id: DeleteAtsCustomAvionteSyncedJobsJobRemoteIdParameterJobRemoteId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: DeleteAtsCustomAvionteSyncedJobsJobRemoteIdRequestBody },
-  responses: { 200: DeleteAtsCustomAvionteSyncedJobsJobRemoteIdPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'DELETE'"),
+  path: /* @__PURE__ */ type("'/ats/custom/avionte/synced-jobs/{job_remote_id}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ job_remote_id: DeleteAtsCustomAvionteSyncedJobsJobRemoteIdParameterJobRemoteId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: DeleteAtsCustomAvionteSyncedJobsJobRemoteIdRequestBody },
+  responses: { 200: DeleteAtsCustomAvionteSyncedJobsJobRemoteIdPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAssessmentPackages = typeof get_GetAssessmentPackages;
 export const get_GetAssessmentPackages = {
-  method: type("'GET'"),
-  path: type("'/assessment/packages'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAssessmentPackagesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/assessment/packages'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAssessmentPackagesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type put_PutAssessmentPackages = typeof put_PutAssessmentPackages;
 export const put_PutAssessmentPackages = {
-  method: type("'PUT'"),
-  path: type("'/assessment/packages'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PutAssessmentPackagesRequestBody },
-  responses: { 200: PutAssessmentPackagesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'PUT'"),
+  path: /* @__PURE__ */ type("'/assessment/packages'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PutAssessmentPackagesRequestBody },
+  responses: { 200: PutAssessmentPackagesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAssessmentOrders = typeof get_GetAssessmentOrders;
 export const get_GetAssessmentOrders = {
-  method: type("'GET'"),
-  path: type("'/assessment/orders'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAssessmentOrdersParameterCursor, page_size: GetAssessmentOrdersParameterPageSize, ids: GetAssessmentOrdersParameterIds, statuses: GetAssessmentOrdersParameterStatuses, created_after: GetAssessmentOrdersParameterCreatedAfter }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAssessmentOrdersPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/assessment/orders'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAssessmentOrdersParameterCursor, page_size: GetAssessmentOrdersParameterPageSize, ids: GetAssessmentOrdersParameterIds, statuses: GetAssessmentOrdersParameterStatuses, created_after: GetAssessmentOrdersParameterCreatedAfter }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAssessmentOrdersPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAssessmentOrdersOpen = typeof get_GetAssessmentOrdersOpen;
 export const get_GetAssessmentOrdersOpen = {
-  method: type("'GET'"),
-  path: type("'/assessment/orders/open'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAssessmentOrdersOpenParameterCursor, page_size: GetAssessmentOrdersOpenParameterPageSize }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetAssessmentOrdersOpenPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/assessment/orders/open'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAssessmentOrdersOpenParameterCursor, page_size: GetAssessmentOrdersOpenParameterPageSize }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetAssessmentOrdersOpenPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type put_PutAssessmentOrdersAssessmentOrderIdResult = typeof put_PutAssessmentOrdersAssessmentOrderIdResult;
 export const put_PutAssessmentOrdersAssessmentOrderIdResult = {
-  method: type("'PUT'"),
-  path: type("'/assessment/orders/{assessment_order_id}/result'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ assessment_order_id: PutAssessmentOrdersAssessmentOrderIdResultParameterAssessmentOrderId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PutAssessmentOrdersAssessmentOrderIdResultRequestBody },
-  responses: { 200: PutAssessmentOrdersAssessmentOrderIdResultPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'PUT'"),
+  path: /* @__PURE__ */ type("'/assessment/orders/{assessment_order_id}/result'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ assessment_order_id: PutAssessmentOrdersAssessmentOrderIdResultParameterAssessmentOrderId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PutAssessmentOrdersAssessmentOrderIdResultRequestBody },
+  responses: { 200: PutAssessmentOrdersAssessmentOrderIdResultPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "INTEGRATION.PERMISSION_MISSING", "INTEGRATION.AUTHENTICATION_INVALID", "INTEGRATION.QA_FAILED", "INTEGRATION.SETUP_SYNC_PENDING", "INTEGRATION.SETUP_INCOMPLETE", "INTEGRATION.INACTIVE", "INTEGRATION.MODEL_NOT_AVAILABLE", "INTEGRATION.MODEL_DISABLED", "INTEGRATION.ACTION_NOT_AVAILABLE", "INTEGRATION.ACTION_DISABLED", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "ATS.JOB_CLOSED", "ATS.APPLICATION_ALREADY_EXISTS").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetLmsUsers = typeof get_GetLmsUsers;
 export const get_GetLmsUsers = {
-  method: type("'GET'"),
-  path: type("'/lms/users'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetLmsUsersParameterCursor, page_size: GetLmsUsersParameterPageSize, updated_after: GetLmsUsersParameterUpdatedAfter, include_deleted: GetLmsUsersParameterIncludeDeleted, ignore_unsupported_filters: GetLmsUsersParameterIgnoreUnsupportedFilters, ids: GetLmsUsersParameterIds, remote_ids: GetLmsUsersParameterRemoteIds, work_emails: GetLmsUsersParameterWorkEmails }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetLmsUsersPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/lms/users'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetLmsUsersParameterCursor, page_size: GetLmsUsersParameterPageSize, updated_after: GetLmsUsersParameterUpdatedAfter, include_deleted: GetLmsUsersParameterIncludeDeleted, ignore_unsupported_filters: GetLmsUsersParameterIgnoreUnsupportedFilters, ids: GetLmsUsersParameterIds, remote_ids: GetLmsUsersParameterRemoteIds, work_emails: GetLmsUsersParameterWorkEmails }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetLmsUsersPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetLmsCourseProgressions = typeof get_GetLmsCourseProgressions;
 export const get_GetLmsCourseProgressions = {
-  method: type("'GET'"),
-  path: type("'/lms/course-progressions'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetLmsCourseProgressionsParameterCursor, page_size: GetLmsCourseProgressionsParameterPageSize, updated_after: GetLmsCourseProgressionsParameterUpdatedAfter, include_deleted: GetLmsCourseProgressionsParameterIncludeDeleted, ignore_unsupported_filters: GetLmsCourseProgressionsParameterIgnoreUnsupportedFilters, ids: GetLmsCourseProgressionsParameterIds, remote_ids: GetLmsCourseProgressionsParameterRemoteIds, user_ids: GetLmsCourseProgressionsParameterUserIds, course_ids: GetLmsCourseProgressionsParameterCourseIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetLmsCourseProgressionsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/lms/course-progressions'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetLmsCourseProgressionsParameterCursor, page_size: GetLmsCourseProgressionsParameterPageSize, updated_after: GetLmsCourseProgressionsParameterUpdatedAfter, include_deleted: GetLmsCourseProgressionsParameterIncludeDeleted, ignore_unsupported_filters: GetLmsCourseProgressionsParameterIgnoreUnsupportedFilters, ids: GetLmsCourseProgressionsParameterIds, remote_ids: GetLmsCourseProgressionsParameterRemoteIds, user_ids: GetLmsCourseProgressionsParameterUserIds, course_ids: GetLmsCourseProgressionsParameterCourseIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetLmsCourseProgressionsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostLmsCourseProgressions = typeof post_PostLmsCourseProgressions;
 export const post_PostLmsCourseProgressions = {
-  method: type("'POST'"),
-  path: type("'/lms/course-progressions'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostLmsCourseProgressionsRequestBody },
-  responses: { 200: PostLmsCourseProgressionsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/lms/course-progressions'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostLmsCourseProgressionsRequestBody },
+  responses: { 200: PostLmsCourseProgressionsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostLmsCourseProgressionsCourseProgressionIdComplete = typeof post_PostLmsCourseProgressionsCourseProgressionIdComplete;
 export const post_PostLmsCourseProgressionsCourseProgressionIdComplete = {
-  method: type("'POST'"),
-  path: type("'/lms/course-progressions/{course_progression_id}/complete'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ course_progression_id: PostLmsCourseProgressionsCourseProgressionIdCompleteParameterCourseProgressionId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostLmsCourseProgressionsCourseProgressionIdCompleteRequestBody },
-  responses: { 200: PostLmsCourseProgressionsCourseProgressionIdCompletePositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/lms/course-progressions/{course_progression_id}/complete'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ course_progression_id: PostLmsCourseProgressionsCourseProgressionIdCompleteParameterCourseProgressionId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostLmsCourseProgressionsCourseProgressionIdCompleteRequestBody },
+  responses: { 200: PostLmsCourseProgressionsCourseProgressionIdCompletePositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetLmsCourses = typeof get_GetLmsCourses;
 export const get_GetLmsCourses = {
-  method: type("'GET'"),
-  path: type("'/lms/courses'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetLmsCoursesParameterCursor, page_size: GetLmsCoursesParameterPageSize, updated_after: GetLmsCoursesParameterUpdatedAfter, include_deleted: GetLmsCoursesParameterIncludeDeleted, ignore_unsupported_filters: GetLmsCoursesParameterIgnoreUnsupportedFilters, ids: GetLmsCoursesParameterIds, remote_ids: GetLmsCoursesParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetLmsCoursesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/lms/courses'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetLmsCoursesParameterCursor, page_size: GetLmsCoursesParameterPageSize, updated_after: GetLmsCoursesParameterUpdatedAfter, include_deleted: GetLmsCoursesParameterIncludeDeleted, ignore_unsupported_filters: GetLmsCoursesParameterIgnoreUnsupportedFilters, ids: GetLmsCoursesParameterIds, remote_ids: GetLmsCoursesParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetLmsCoursesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostLmsCoursesBulk = typeof post_PostLmsCoursesBulk;
 export const post_PostLmsCoursesBulk = {
-  method: type("'POST'"),
-  path: type("'/lms/courses/bulk'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostLmsCoursesBulkRequestBody },
-  responses: { 200: PostLmsCoursesBulkPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/lms/courses/bulk'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostLmsCoursesBulkRequestBody },
+  responses: { 200: PostLmsCoursesBulkPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetLmsCoursesBulkTaskId = typeof get_GetLmsCoursesBulkTaskId;
 export const get_GetLmsCoursesBulkTaskId = {
-  method: type("'GET'"),
-  path: type("'/lms/courses/bulk/{task_id}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ task_id: GetLmsCoursesBulkTaskIdParameterTaskId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetLmsCoursesBulkTaskIdPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/lms/courses/bulk/{task_id}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ task_id: GetLmsCoursesBulkTaskIdParameterTaskId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetLmsCoursesBulkTaskIdPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostLmsCoursesCourseIdDeactivate = typeof post_PostLmsCoursesCourseIdDeactivate;
 export const post_PostLmsCoursesCourseIdDeactivate = {
-  method: type("'POST'"),
-  path: type("'/lms/courses/{course_id}/deactivate'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ course_id: PostLmsCoursesCourseIdDeactivateParameterCourseId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostLmsCoursesCourseIdDeactivateRequestBody },
-  responses: { 200: PostLmsCoursesCourseIdDeactivatePositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/lms/courses/{course_id}/deactivate'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ course_id: PostLmsCoursesCourseIdDeactivateParameterCourseId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostLmsCoursesCourseIdDeactivateRequestBody },
+  responses: { 200: PostLmsCoursesCourseIdDeactivatePositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetLmsSkills = typeof get_GetLmsSkills;
 export const get_GetLmsSkills = {
-  method: type("'GET'"),
-  path: type("'/lms/skills'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetLmsSkillsParameterCursor, page_size: GetLmsSkillsParameterPageSize, updated_after: GetLmsSkillsParameterUpdatedAfter, include_deleted: GetLmsSkillsParameterIncludeDeleted, ignore_unsupported_filters: GetLmsSkillsParameterIgnoreUnsupportedFilters, ids: GetLmsSkillsParameterIds, remote_ids: GetLmsSkillsParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetLmsSkillsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/lms/skills'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetLmsSkillsParameterCursor, page_size: GetLmsSkillsParameterPageSize, updated_after: GetLmsSkillsParameterUpdatedAfter, include_deleted: GetLmsSkillsParameterIncludeDeleted, ignore_unsupported_filters: GetLmsSkillsParameterIgnoreUnsupportedFilters, ids: GetLmsSkillsParameterIds, remote_ids: GetLmsSkillsParameterRemoteIds }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetLmsSkillsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAiApplyCareerSites = typeof post_PostAiApplyCareerSites;
 export const post_PostAiApplyCareerSites = {
-  method: type("'POST'"),
-  path: type("'/ai-apply/career-sites'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ai-apply/career-sites'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { body: PostAiApplyCareerSitesRequestBody },
-  responses: { 200: PostAiApplyCareerSitesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  responses: { 200: PostAiApplyCareerSitesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAiApplyCareerSites = typeof get_GetAiApplyCareerSites;
 export const get_GetAiApplyCareerSites = {
-  method: type("'GET'"),
-  path: type("'/ai-apply/career-sites'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAiApplyCareerSitesParameterCursor, page_size: GetAiApplyCareerSitesParameterPageSize, ids: GetAiApplyCareerSitesParameterIds }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: GetAiApplyCareerSitesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ai-apply/career-sites'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAiApplyCareerSitesParameterCursor, page_size: GetAiApplyCareerSitesParameterPageSize, ids: GetAiApplyCareerSitesParameterIds }).partial().onUndeclaredKey("reject").optional() },
+  responses: { 200: GetAiApplyCareerSitesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAiApplyPostings = typeof get_GetAiApplyPostings;
 export const get_GetAiApplyPostings = {
-  method: type("'GET'"),
-  path: type("'/ai-apply/postings'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAiApplyPostingsParameterCursor, page_size: GetAiApplyPostingsParameterPageSize, ids: GetAiApplyPostingsParameterIds, career_site_ids: GetAiApplyPostingsParameterCareerSiteIds, job_codes: GetAiApplyPostingsParameterJobCodes }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: GetAiApplyPostingsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ai-apply/postings'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAiApplyPostingsParameterCursor, page_size: GetAiApplyPostingsParameterPageSize, ids: GetAiApplyPostingsParameterIds, career_site_ids: GetAiApplyPostingsParameterCareerSiteIds, job_codes: GetAiApplyPostingsParameterJobCodes }).partial().onUndeclaredKey("reject").optional() },
+  responses: { 200: GetAiApplyPostingsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAiApplyPostings = typeof post_PostAiApplyPostings;
 export const post_PostAiApplyPostings = {
-  method: type("'POST'"),
-  path: type("'/ai-apply/postings'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ai-apply/postings'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { body: PostAiApplyPostingsRequestBody },
-  responses: { 200: PostAiApplyPostingsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  responses: { 200: PostAiApplyPostingsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAiApplyPostingsPostingIdInquire = typeof post_PostAiApplyPostingsPostingIdInquire;
 export const post_PostAiApplyPostingsPostingIdInquire = {
-  method: type("'POST'"),
-  path: type("'/ai-apply/postings/{posting_id}/inquire'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ posting_id: PostAiApplyPostingsPostingIdInquireParameterPostingId }).onUndeclaredKey("reject"), body: PostAiApplyPostingsPostingIdInquireRequestBody },
-  responses: { 200: PostAiApplyPostingsPostingIdInquirePositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ai-apply/postings/{posting_id}/inquire'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ posting_id: PostAiApplyPostingsPostingIdInquireParameterPostingId }).onUndeclaredKey("reject"), body: PostAiApplyPostingsPostingIdInquireRequestBody },
+  responses: { 200: PostAiApplyPostingsPostingIdInquirePositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAiApplyApply = typeof post_PostAiApplyApply;
 export const post_PostAiApplyApply = {
-  method: type("'POST'"),
-  path: type("'/ai-apply/apply'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ai-apply/apply'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { body: PostAiApplyApplyRequestBody },
-  responses: { 200: PostAiApplyApplyPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  responses: { 200: PostAiApplyApplyPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAiApplyApplications = typeof get_GetAiApplyApplications;
 export const get_GetAiApplyApplications = {
-  method: type("'GET'"),
-  path: type("'/ai-apply/applications'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAiApplyApplicationsParameterCursor, page_size: GetAiApplyApplicationsParameterPageSize, ids: GetAiApplyApplicationsParameterIds, job_posting_ids: GetAiApplyApplicationsParameterJobPostingIds }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: GetAiApplyApplicationsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ai-apply/applications'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAiApplyApplicationsParameterCursor, page_size: GetAiApplyApplicationsParameterPageSize, ids: GetAiApplyApplicationsParameterIds, job_posting_ids: GetAiApplyApplicationsParameterJobPostingIds }).partial().onUndeclaredKey("reject").optional() },
+  responses: { 200: GetAiApplyApplicationsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAiApplyUnifiedApiJobs = typeof get_GetAiApplyUnifiedApiJobs;
 export const get_GetAiApplyUnifiedApiJobs = {
-  method: type("'GET'"),
-  path: type("'/ai-apply/unified-api/jobs'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAiApplyUnifiedApiJobsParameterCursor, page_size: GetAiApplyUnifiedApiJobsParameterPageSize, ids: GetAiApplyUnifiedApiJobsParameterIds, remote_ids: GetAiApplyUnifiedApiJobsParameterRemoteIds, job_codes: GetAiApplyUnifiedApiJobsParameterJobCodes, career_site_ids: GetAiApplyUnifiedApiJobsParameterCareerSiteIds }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: GetAiApplyUnifiedApiJobsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ai-apply/unified-api/jobs'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAiApplyUnifiedApiJobsParameterCursor, page_size: GetAiApplyUnifiedApiJobsParameterPageSize, ids: GetAiApplyUnifiedApiJobsParameterIds, remote_ids: GetAiApplyUnifiedApiJobsParameterRemoteIds, job_codes: GetAiApplyUnifiedApiJobsParameterJobCodes, career_site_ids: GetAiApplyUnifiedApiJobsParameterCareerSiteIds }).partial().onUndeclaredKey("reject").optional() },
+  responses: { 200: GetAiApplyUnifiedApiJobsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAiApplyUnifiedApiJobsJobIdApplications = typeof post_PostAiApplyUnifiedApiJobsJobIdApplications;
 export const post_PostAiApplyUnifiedApiJobsJobIdApplications = {
-  method: type("'POST'"),
-  path: type("'/ai-apply/unified-api/jobs/{job_id}/applications'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ job_id: PostAiApplyUnifiedApiJobsJobIdApplicationsParameterJobId }).onUndeclaredKey("reject"), body: PostAiApplyUnifiedApiJobsJobIdApplicationsRequestBody },
-  responses: { 200: PostAiApplyUnifiedApiJobsJobIdApplicationsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ai-apply/unified-api/jobs/{job_id}/applications'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ job_id: PostAiApplyUnifiedApiJobsJobIdApplicationsParameterJobId }).onUndeclaredKey("reject"), body: PostAiApplyUnifiedApiJobsJobIdApplicationsRequestBody },
+  responses: { 200: PostAiApplyUnifiedApiJobsJobIdApplicationsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetAiApplyJobFeeds = typeof get_GetAiApplyJobFeeds;
 export const get_GetAiApplyJobFeeds = {
-  method: type("'GET'"),
-  path: type("'/ai-apply/job-feeds'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ cursor: GetAiApplyJobFeedsParameterCursor, page_size: GetAiApplyJobFeedsParameterPageSize, ids: GetAiApplyJobFeedsParameterIds }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: GetAiApplyJobFeedsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/ai-apply/job-feeds'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ cursor: GetAiApplyJobFeedsParameterCursor, page_size: GetAiApplyJobFeedsParameterPageSize, ids: GetAiApplyJobFeedsParameterIds }).partial().onUndeclaredKey("reject").optional() },
+  responses: { 200: GetAiApplyJobFeedsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAiApplyJobFeeds = typeof post_PostAiApplyJobFeeds;
 export const post_PostAiApplyJobFeeds = {
-  method: type("'POST'"),
-  path: type("'/ai-apply/job-feeds'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ai-apply/job-feeds'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { body: PostAiApplyJobFeedsRequestBody },
-  responses: { 200: PostAiApplyJobFeedsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  responses: { 200: PostAiApplyJobFeedsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostConnectCreateLink = typeof post_PostConnectCreateLink;
 export const post_PostConnectCreateLink = {
-  method: type("'POST'"),
-  path: type("'/connect/create-link'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/connect/create-link'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { body: PostConnectCreateLinkRequestBody },
-  responses: { 200: PostConnectCreateLinkPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  responses: { 200: PostConnectCreateLinkPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetConnectIntegrationByTokenToken = typeof get_GetConnectIntegrationByTokenToken;
 export const get_GetConnectIntegrationByTokenToken = {
-  method: type("'GET'"),
-  path: type("'/connect/integration-by-token/{token}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ token: GetConnectIntegrationByTokenTokenParameterToken }).onUndeclaredKey("reject") },
-  responses: { 200: GetConnectIntegrationByTokenTokenPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/connect/integration-by-token/{token}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ token: GetConnectIntegrationByTokenTokenParameterToken }).onUndeclaredKey("reject") },
+  responses: { 200: GetConnectIntegrationByTokenTokenPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostConnectActivateIntegration = typeof post_PostConnectActivateIntegration;
 export const post_PostConnectActivateIntegration = {
-  method: type("'POST'"),
-  path: type("'/connect/activate-integration'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/connect/activate-integration'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { body: PostConnectActivateIntegrationRequestBody },
-  responses: { 200: PostConnectActivateIntegrationPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  responses: { 200: PostConnectActivateIntegrationPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetCustomDatevSystemInformation = typeof get_GetCustomDatevSystemInformation;
 export const get_GetCustomDatevSystemInformation = {
-  method: type("'GET'"),
-  path: type("'/custom/datev/system-information'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetCustomDatevSystemInformationPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/custom/datev/system-information'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetCustomDatevSystemInformationPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostCustomDatevPassthrough = typeof post_PostCustomDatevPassthrough;
 export const post_PostCustomDatevPassthrough = {
-  method: type("'POST'"),
-  path: type("'/custom/datev/passthrough'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostCustomDatevPassthroughRequestBody },
-  responses: { 200: PostCustomDatevPassthroughPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/custom/datev/passthrough'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostCustomDatevPassthroughRequestBody },
+  responses: { 200: PostCustomDatevPassthroughPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetCustomDatevCheckEauPermission = typeof get_GetCustomDatevCheckEauPermission;
 export const get_GetCustomDatevCheckEauPermission = {
-  method: type("'GET'"),
-  path: type("'/custom/datev/check-eau-permission'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetCustomDatevCheckEauPermissionPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/custom/datev/check-eau-permission'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetCustomDatevCheckEauPermissionPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetCustomDatevEauRequestsEauId = typeof get_GetCustomDatevEauRequestsEauId;
 export const get_GetCustomDatevEauRequestsEauId = {
-  method: type("'GET'"),
-  path: type("'/custom/datev/eau-requests/{eau_id}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ eau_id: GetCustomDatevEauRequestsEauIdParameterEauId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetCustomDatevEauRequestsEauIdPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/custom/datev/eau-requests/{eau_id}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ eau_id: GetCustomDatevEauRequestsEauIdParameterEauId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetCustomDatevEauRequestsEauIdPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetCustomDatevCheckDocumentPermission = typeof get_GetCustomDatevCheckDocumentPermission;
 export const get_GetCustomDatevCheckDocumentPermission = {
-  method: type("'GET'"),
-  path: type("'/custom/datev/check-document-permission'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetCustomDatevCheckDocumentPermissionPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/custom/datev/check-document-permission'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetCustomDatevCheckDocumentPermissionPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetCustomDatevAvailableDocuments = typeof get_GetCustomDatevAvailableDocuments;
 export const get_GetCustomDatevAvailableDocuments = {
-  method: type("'GET'"),
-  path: type("'/custom/datev/available-documents'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { query: type({ period: GetCustomDatevAvailableDocumentsParameterPeriod }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetCustomDatevAvailableDocumentsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/custom/datev/available-documents'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { query: /* @__PURE__ */ type({ period: GetCustomDatevAvailableDocumentsParameterPeriod }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetCustomDatevAvailableDocumentsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostCustomDatevDownloadDocument = typeof post_PostCustomDatevDownloadDocument;
 export const post_PostCustomDatevDownloadDocument = {
-  method: type("'POST'"),
-  path: type("'/custom/datev/download-document'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostCustomDatevDownloadDocumentRequestBody },
-  responses: { 200: PostCustomDatevDownloadDocumentPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/custom/datev/download-document'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostCustomDatevDownloadDocumentRequestBody },
+  responses: { 200: PostCustomDatevDownloadDocumentPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostCustomDatevEmployeesEmployeeIdDownloadDocument = typeof post_PostCustomDatevEmployeesEmployeeIdDownloadDocument;
 export const post_PostCustomDatevEmployeesEmployeeIdDownloadDocument = {
-  method: type("'POST'"),
-  path: type("'/custom/datev/employees/{employee_id}/download-document'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ employee_id: PostCustomDatevEmployeesEmployeeIdDownloadDocumentParameterEmployeeId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostCustomDatevEmployeesEmployeeIdDownloadDocumentRequestBody },
-  responses: { 200: PostCustomDatevEmployeesEmployeeIdDownloadDocumentPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/custom/datev/employees/{employee_id}/download-document'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ employee_id: PostCustomDatevEmployeesEmployeeIdDownloadDocumentParameterEmployeeId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostCustomDatevEmployeesEmployeeIdDownloadDocumentRequestBody },
+  responses: { 200: PostCustomDatevEmployeesEmployeeIdDownloadDocumentPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostCustomDatevEmployeesEmployeeIdEauRequests = typeof post_PostCustomDatevEmployeesEmployeeIdEauRequests;
 export const post_PostCustomDatevEmployeesEmployeeIdEauRequests = {
-  method: type("'POST'"),
-  path: type("'/custom/datev/employees/{employee_id}/eau-requests'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ employee_id: PostCustomDatevEmployeesEmployeeIdEauRequestsParameterEmployeeId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostCustomDatevEmployeesEmployeeIdEauRequestsRequestBody },
-  responses: { 200: PostCustomDatevEmployeesEmployeeIdEauRequestsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/custom/datev/employees/{employee_id}/eau-requests'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ employee_id: PostCustomDatevEmployeesEmployeeIdEauRequestsParameterEmployeeId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostCustomDatevEmployeesEmployeeIdEauRequestsRequestBody },
+  responses: { 200: PostCustomDatevEmployeesEmployeeIdEauRequestsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type put_PutCustomDatevEmployeesEmployeeIdPreparePayroll = typeof put_PutCustomDatevEmployeesEmployeeIdPreparePayroll;
 export const put_PutCustomDatevEmployeesEmployeeIdPreparePayroll = {
-  method: type("'PUT'"),
-  path: type("'/custom/datev/employees/{employee_id}/prepare-payroll'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ employee_id: PutCustomDatevEmployeesEmployeeIdPreparePayrollParameterEmployeeId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PutCustomDatevEmployeesEmployeeIdPreparePayrollRequestBody },
-  responses: { 200: PutCustomDatevEmployeesEmployeeIdPreparePayrollPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'PUT'"),
+  path: /* @__PURE__ */ type("'/custom/datev/employees/{employee_id}/prepare-payroll'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ employee_id: PutCustomDatevEmployeesEmployeeIdPreparePayrollParameterEmployeeId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PutCustomDatevEmployeesEmployeeIdPreparePayrollRequestBody },
+  responses: { 200: PutCustomDatevEmployeesEmployeeIdPreparePayrollPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type put_PutCustomDatevEmployeesEmployeeIdCompensations = typeof put_PutCustomDatevEmployeesEmployeeIdCompensations;
 export const put_PutCustomDatevEmployeesEmployeeIdCompensations = {
-  method: type("'PUT'"),
-  path: type("'/custom/datev/employees/{employee_id}/compensations'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ employee_id: PutCustomDatevEmployeesEmployeeIdCompensationsParameterEmployeeId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PutCustomDatevEmployeesEmployeeIdCompensationsRequestBody },
-  responses: { 200: PutCustomDatevEmployeesEmployeeIdCompensationsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'PUT'"),
+  path: /* @__PURE__ */ type("'/custom/datev/employees/{employee_id}/compensations'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ employee_id: PutCustomDatevEmployeesEmployeeIdCompensationsParameterEmployeeId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PutCustomDatevEmployeesEmployeeIdCompensationsRequestBody },
+  responses: { 200: PutCustomDatevEmployeesEmployeeIdCompensationsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetCustomDatevCheckWritePermission = typeof get_GetCustomDatevCheckWritePermission;
 export const get_GetCustomDatevCheckWritePermission = {
-  method: type("'GET'"),
-  path: type("'/custom/datev/check-write-permission'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetCustomDatevCheckWritePermissionPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/custom/datev/check-write-permission'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetCustomDatevCheckWritePermissionPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type get_GetCustomDatevDataPushes = typeof get_GetCustomDatevDataPushes;
 export const get_GetCustomDatevDataPushes = {
-  method: type("'GET'"),
-  path: type("'/custom/datev/data-pushes'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: GetCustomDatevDataPushesPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/custom/datev/data-pushes'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject") },
+  responses: { 200: GetCustomDatevDataPushesPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostCustomDatevPushDataGeneral = typeof post_PostCustomDatevPushDataGeneral;
 export const post_PostCustomDatevPushDataGeneral = {
-  method: type("'POST'"),
-  path: type("'/custom/datev/push-data/general'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostCustomDatevPushDataGeneralRequestBody },
-  responses: { 200: PostCustomDatevPushDataGeneralPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/custom/datev/push-data/general'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostCustomDatevPushDataGeneralRequestBody },
+  responses: { 200: PostCustomDatevPushDataGeneralPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostCustomDatevPushDataPayroll = typeof post_PostCustomDatevPushDataPayroll;
 export const post_PostCustomDatevPushDataPayroll = {
-  method: type("'POST'"),
-  path: type("'/custom/datev/push-data/payroll'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostCustomDatevPushDataPayrollRequestBody },
-  responses: { 200: PostCustomDatevPushDataPayrollPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/custom/datev/push-data/payroll'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostCustomDatevPushDataPayrollRequestBody },
+  responses: { 200: PostCustomDatevPushDataPayrollPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostCustomSilaeEmployeesEmployeeIdPayrollSupplements = typeof post_PostCustomSilaeEmployeesEmployeeIdPayrollSupplements;
 export const post_PostCustomSilaeEmployeesEmployeeIdPayrollSupplements = {
-  method: type("'POST'"),
-  path: type("'/custom/silae/employees/{employee_id}/payroll-supplements'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ employee_id: PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsParameterEmployeeId }).onUndeclaredKey("reject"), header: type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsRequestBody },
-  responses: { 200: PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsPositiveResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/custom/silae/employees/{employee_id}/payroll-supplements'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ employee_id: PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsParameterEmployeeId }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Integration-Id": type("string") }).onUndeclaredKey("reject"), body: PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsRequestBody },
+  responses: { 200: PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsPositiveResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 export type post_PostAiApplyJobFeedsBulkImport = typeof post_PostAiApplyJobFeedsBulkImport;
 export const post_PostAiApplyJobFeedsBulkImport = {
-  method: type("'POST'"),
-  path: type("'/ai-apply/job-feeds/{job_feed_id}/bulk-import'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ job_feed_id: type("string") }).onUndeclaredKey("reject"), body: type("string") },
-  responses: { 200: BulkImportResponse, default: type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/ai-apply/job-feeds/{job_feed_id}/bulk-import'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ job_feed_id: type("string") }).onUndeclaredKey("reject"), body: /* @__PURE__ */ type("string") },
+  responses: { 200: BulkImportResponse, default: /* @__PURE__ */ type({ status: type("'error'"), error: type({ code: type.enumerated("PLATFORM.RATE_LIMIT_EXCEEDED", "PLATFORM.CONCURRENCY_LIMIT_EXCEEDED", "PLATFORM.INTEGRATION_NOT_FOUND", "PLATFORM.INPUT_INVALID", "PLATFORM.UNKNOWN_ERROR", "PLATFORM.IP_NOT_WHITELISTED", "PLATFORM.AUTHENTICATION_INVALID", "PLATFORM.TASK_TIMED_OUT", "REMOTE.SERVICE_UNAVAILABLE", "REMOTE.RATE_LIMIT_EXCEEDED", "REMOTE.INPUT_INVALID", "REMOTE.UNKNOWN_HTTP_ERROR", "AI_APPLY.JOB_FEED_IMPORT_ALREADY_RUNNING", "AI_APPLY.JOB_FEED_IMPORT_TIMED_OUT").or(type("null")), title: type("string").or(type("null")), message: type("string"), log_url: type("string.url").or(type("null")) }).onUndeclaredKey("reject") }).onUndeclaredKey("reject") },
 };
 
 // </Endpoints>
