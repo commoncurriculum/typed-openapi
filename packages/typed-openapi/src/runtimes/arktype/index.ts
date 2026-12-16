@@ -1,5 +1,6 @@
 import type { LiteralValue, SchemaNode } from "../../schema-ir/types.ts";
 import {
+  applyArrayConstraints,
   applyNumberConstraints,
   applyStringConstraints,
   arktypeDefaultDef,
@@ -126,6 +127,25 @@ const containsExclusiveUnion = (node: SchemaNode): boolean => {
 
 const unquote = (expr: string): string => expr.slice(1, -1);
 
+/** ArkType only accepts a left bound when a right bound follows it. */
+const boundedArrayDef = (array: string, min: number | undefined, max: number | undefined): string => {
+  if (min !== undefined && max !== undefined) return `${min} <= ${array} <= ${max}`;
+  if (min !== undefined) return `${array} >= ${min}`;
+  if (max !== undefined) return `${array} <= ${max}`;
+  return array;
+};
+
+const primitiveKinds = new Set<SchemaNode["kind"]>(["string", "number", "boolean", "null", "literal", "enum"]);
+
+/**
+ * JSON Schema compares the items it was given by value, with object keys in any order, so the check
+ * runs on the input before defaults and transforms change the items.
+ */
+const unique = (items: SchemaNode) =>
+  primitiveKinds.has(items.kind)
+    ? "(data) => new globalThis.Set(data).size === data.length"
+    : `(data) => new globalThis.Set(data.map((item) => globalThis.JSON.stringify(item, (_key, value) => value && typeof value === "object" && !globalThis.Array.isArray(value) ? globalThis.Object.fromEntries(globalThis.Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1))) : value))).size === data.length`;
+
 /** Ensure expr is an ArkType Type (has .or / .array), wrapping raw `{...}` / `[...]` module literals. */
 const asTypeExpr = (expr: string): string => {
   const trimmed = expr.trimStart();
@@ -185,11 +205,17 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
         .map((v) => (typeof v === "string" ? quote(v) : v === null ? "null" : String(v)))
         .join(", ")})`;
     case "array": {
+      const c = applyArrayConstraints(node.constraints, ctx.validation);
       const items = emitNode(node.items, ctx);
       if (ctx.moduleSchemaNames && !ctx.moduleRuntimeRefs && isModuleStringDef(items)) {
-        return quote(`${unquote(items)}[]`);
+        const item = unquote(items);
+        const def = quote(boundedArrayDef(`${/^[\w$.]+$/.test(item) ? item : `(${item})`}[]`, c.minItems, c.maxItems));
+        return c.uniqueItems ? `[["unknown[]", ":", ${unique(node.items)}], "|>", ${def}]` : def;
       }
-      return `${asTypeExpr(items)}.array()`;
+      let expr = `${asTypeExpr(items)}.array()`;
+      if (c.minItems !== undefined) expr += `.atLeastLength(${c.minItems})`;
+      if (c.maxItems !== undefined) expr += `.atMostLength(${c.maxItems})`;
+      return c.uniqueItems ? `type("unknown[]").narrow(${unique(node.items)}).pipe(${expr})` : expr;
     }
     case "tuple": {
       const items = node.items.map((i) => emitNode(i, ctx));
@@ -264,6 +290,8 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
       return inner;
     }
     case "not": {
+      // ArkType's "object" includes arrays, so this is every JSON value except null.
+      if (node.schema.kind === "null") return `type("string | number | boolean | object")`;
       const inner = asTypeExpr(emitNode(node.schema, ctx));
       return `type("unknown").narrow((data, ctx) => (${inner}.allows(data) ? ctx.mustBe("not") : true))`;
     }
@@ -395,6 +423,7 @@ const emitNamedSchemas = (
 
 export const arktypeAdapter: RuntimeAdapter = {
   name: "arktype",
+  pureValidators: true,
   imports: () => `import { type } from "arktype";`,
   inferType: (expr) => `${expr}["infer"]`,
   schemaType: (typeReference) => `import("arktype").Type<${typeReference}>`,

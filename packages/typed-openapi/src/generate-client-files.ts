@@ -1,11 +1,12 @@
-import SwaggerParser from "@apidevtools/swagger-parser";
+import { $RefParser } from "@apidevtools/json-schema-ref-parser";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
-import { basename, join, dirname, isAbsolute } from "pathe";
+import { basename, join, dirname, isAbsolute, relative } from "pathe";
 import { type } from "arktype";
-import { mkdir, writeFile } from "fs/promises";
+import { mkdir, readFile, rm, writeFile } from "fs/promises";
 import {
   allowedRuntimes,
   generateFile,
+  generateRuntimeModules,
   generateRuntimeTypeDeclarations,
   DEFAULT_SUCCESS_STATUS_CODES,
   DEFAULT_ERROR_STATUS_CODES,
@@ -67,6 +68,7 @@ export const optionsSchema = type({
     }),
   ),
   "schemasOnly?": "boolean",
+  "modules?": "boolean",
   "includeClient?": "boolean | 'true' | 'false'",
   "jsdoc?": "boolean | 'true' | 'false'",
   "includeDescriptions?": "boolean | 'true' | 'false'",
@@ -168,7 +170,13 @@ export async function generateClientFiles(input: string | undefined, options: Ge
   if (!resolvedInput) {
     throw new Error("No OpenAPI input: pass a path argument or set `input` in typed-openapi.config.(ts|json)");
   }
-  const openApiDoc = (await SwaggerParser.bundle(resolvedInput)) as OpenAPIObject;
+  // swagger-parser's bundle refuses any `openapi` version it doesn't list (3.2 included); its ref parser doesn't.
+  const openApiDoc = (await new $RefParser().bundle(resolvedInput)) as OpenAPIObject;
+  if (typeof openApiDoc.openapi !== "string" || !openApiDoc.openapi.startsWith("3.")) {
+    throw new Error(
+      `${resolvedInput} is not an OpenAPI 3 document: its "openapi" field is ${JSON.stringify(openApiDoc.openapi)}`,
+    );
+  }
 
   const includeDeprecated = parseIncludeDeprecatedOption(merged.includeDeprecated) ?? ["schemas", "properties"];
   const additionalPropertiesDefault =
@@ -254,12 +262,47 @@ export async function generateClientFiles(input: string | undefined, options: Ge
     })(),
   };
 
-  const suffix = `.${runtime === "none" ? "client" : runtime}.ts`;
+  const suffix = merged.modules ? `.${runtime}` : `.${runtime === "none" ? "client" : runtime}.ts`;
   const httpInputFilename = getHttpInputFilename(resolvedInput);
   const defaultOutput =
     httpInputFilename && merged.inputDir ? join(merged.inputDir, httpInputFilename + suffix) : resolvedInput + suffix;
   const output = merged.output ?? defaultOutput;
   const outputPath = isAbsolute(output) ? output : join(cwd, output);
+  if (merged.modules) {
+    if (
+      (options.tanstack ?? merged.tanstack) ||
+      (options.defaultFetcher ?? merged.defaultFetcher) ||
+      (options.msw ?? merged.msw)
+    ) {
+      throw new Error(
+        "--modules writes no client, so it can't be combined with --tanstack, --default-fetcher or --msw",
+      );
+    }
+    const modules = generateRuntimeModules(generatorOptions);
+    const manifestPath = join(outputPath, ".typed-openapi-modules.json");
+    const recorded: unknown = JSON.parse(await readFile(manifestPath, "utf8").catch(() => "[]"));
+    const previous = (Array.isArray(recorded) ? recorded : []).filter(
+      (path): path is string =>
+        typeof path === "string" &&
+        path.endsWith(".ts") &&
+        !relative(outputPath, join(outputPath, path)).startsWith(".."),
+    );
+    await ensureDir(outputPath);
+    await writeFile(manifestPath, JSON.stringify([...new Set([...previous, ...modules.map(({ path }) => path)])]));
+    for (const { path, content } of modules) {
+      const modulePath = join(outputPath, path);
+      await ensureDir(dirname(modulePath));
+      await writeFile(modulePath, await prettify(content, { enabled: shouldFormat, filePath: modulePath }));
+    }
+    const written = new Set(modules.map(({ path }) => path));
+    for (const path of previous.filter((path) => !written.has(path))) {
+      await rm(join(outputPath, path), { force: true });
+    }
+    await writeFile(manifestPath, `${JSON.stringify([...written], null, 2)}\n`);
+    console.log(`Generated modules in ${outputPath}, done in ${new Date().getTime() - now.getTime()}ms !`);
+    return;
+  }
+
   const runtimeTypes = runtime !== "none" && (merged.runtimeTypes ?? true);
   const runtimeTypesPath = outputPath.endsWith(".ts")
     ? `${outputPath.slice(0, -3)}.types.d.ts`

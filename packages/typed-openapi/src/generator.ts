@@ -4,6 +4,7 @@ import { type } from "arktype";
 import { wrapWithQuotesIfNeeded } from "./string-utils.ts";
 import type { NameTransformOptions, SchemaTransform } from "./types.ts";
 import { emitRuntimeFile } from "./runtimes/emit-runtime-file.ts";
+import { emitRuntimeModules, type RuntimeModule } from "./runtimes/emit-runtime-modules.ts";
 import { getRuntimeAdapter, type ShippedRuntime } from "./runtimes/registry.ts";
 import { resolveValidationPolicy, type ValidationPreset, type ValidationPolicy } from "./runtimes/validation.ts";
 import type { OutputRuntime as RuntimeName } from "./runtimes/types.ts";
@@ -15,9 +16,9 @@ import {
   buildIrToTsOptions,
 } from "./schema-ir/ir-to-ts.ts";
 import type { SchemaNode } from "./schema-ir/types.ts";
+import { relaxDisjointOneOfs } from "./schema-ir/disjoint.ts";
 import {
   applySpecFilters,
-  shouldEmitSchema,
   expandReachableSchemaNames,
   collectRefNamesFromEndpoints,
   type SpecFilterOptions,
@@ -96,7 +97,7 @@ type GeneratorContext = Required<
 > & {
   validation: ValidationPolicy;
   keptSchemaNames?: Set<string>;
-  namedSchemasForEmit?: Array<{ name: string; node: SchemaNode }>;
+  namedSchemasForEmit: Array<{ name: string; node: SchemaNode }>;
   validateSide: "none" | "input" | "output" | "both";
   client: "promise" | "effect";
   coerce: boolean;
@@ -212,11 +213,20 @@ const createGeneratorContext = (options: GeneratorOptions): GeneratorContext => 
   const runtime = options.runtime ?? "none";
   const filtered = applySpecFilters(options.endpointList, options.refs, options);
   const naming = prepareSchemaNaming(options.refs, filtered.endpointList, filtered.keptSchemaNames, options);
+  const schemaNodes = new Map(naming.namedSchemas.map(({ name, node }) => [name, node]));
+  const relax = (node: SchemaNode) => relaxDisjointOneOfs(node, schemaNodes);
+  const relaxAll = <T extends Record<string, SchemaNode | undefined>>(nodes: T): T =>
+    Object.fromEntries(Object.entries(nodes).map(([key, node]) => [key, node && relax(node)])) as T;
   return {
     ...options,
-    endpointList: naming.endpointList,
+    endpointList: naming.endpointList.map((endpoint) => ({
+      ...endpoint,
+      ...(endpoint.parameters ? { parameters: relaxAll(endpoint.parameters) } : {}),
+      ...(endpoint.responses ? { responses: relaxAll(endpoint.responses) } : {}),
+      ...(endpoint.responseHeaders ? { responseHeaders: relaxAll(endpoint.responseHeaders) } : {}),
+    })),
     keptSchemaNames: filtered.keptSchemaNames,
-    namedSchemasForEmit: naming.namedSchemas.map(({ name, node }) => ({ name, node })),
+    namedSchemasForEmit: naming.namedSchemas.map(({ name, node }) => ({ name, node: relax(node) })),
     runtime,
     validation: resolveValidationPolicy(options.validation ?? (runtime === "none" ? "loose" : "strict")),
     successStatusCodes: options.successStatusCodes ?? DEFAULT_SUCCESS_STATUS_CODES,
@@ -240,6 +250,22 @@ export const generateRuntimeTypeDeclarations = (options: GeneratorOptions): stri
   const typeContext = { ...ctx, runtime: "none" as const } as GeneratorContext;
   return `${generateSchemaList(typeContext)}${generateEndpointSchemaList(typeContext)}${generateEndpointByMethod(typeContext)}`;
 };
+/** The runtime schemas and endpoints as one module each; the client, which needs every endpoint, is left out. */
+export const generateRuntimeModules = (options: GeneratorOptions): RuntimeModule[] => {
+  const ctx = createGeneratorContext(options);
+  if (ctx.runtime !== "arktype") throw new Error("--modules only supports --runtime arktype");
+  return emitRuntimeModules({
+    adapter: getRuntimeAdapter(ctx.runtime),
+    namedSchemas: ctx.namedSchemasForEmit,
+    endpointList: options.schemasOnly ? [] : ctx.endpointList,
+    validation: ctx.validation,
+    coerce: ctx.coerce,
+    transformDates: ctx.transformDates,
+    transformBigInt: ctx.transformBigInt,
+    includeDescriptions: ctx.includeDescriptions,
+  });
+};
+
 export const generateFile = (options: GeneratorOptions) => {
   const ctx = createGeneratorContext(options);
 
@@ -255,7 +281,6 @@ export const generateFile = (options: GeneratorOptions) => {
     const adapter = getRuntimeAdapter(ctx.runtime as ShippedRuntime);
     const runtimeSchemasAndEndpoints = emitRuntimeFile({
       adapter,
-      refs: ctx.refs,
       endpointList: ctx.endpointList,
       validation: ctx.validation,
       schemasOnly: options.schemasOnly ?? false,
@@ -264,8 +289,7 @@ export const generateFile = (options: GeneratorOptions) => {
       transformBigInt: ctx.transformBigInt,
       includeDescriptions: ctx.includeDescriptions,
       ...(options.runtimeTypeDeclarations ? { typeNamespace: "__TypedOpenapi" } : {}),
-      ...(ctx.keptSchemaNames ? { keptSchemaNames: ctx.keptSchemaNames } : {}),
-      ...(ctx.namedSchemasForEmit ? { namedSchemas: ctx.namedSchemasForEmit } : {}),
+      namedSchemas: ctx.namedSchemasForEmit,
     });
 
     return `${options.runtimeTypeDeclarations ? "// @ts-nocheck\n" : ""}${
@@ -296,13 +320,7 @@ const generateSchemaList = (ctx: GeneratorContext) => {
     // <Schemas>
   `;
   const includeDeprecatedSchemas = ctx.includeDeprecated.includes("schemas");
-  const candidates =
-    ctx.namedSchemasForEmit ??
-    refs
-      .getOrderedSchemas()
-      .filter(([, infos]) => infos?.name && infos.kind === "schemas")
-      .filter(([, infos]) => shouldEmitSchema(ctx.keptSchemaNames, infos.normalized))
-      .map(([node, infos]) => ({ name: infos.normalized, node }));
+  const candidates = ctx.namedSchemasForEmit;
 
   // Deprecated schemas excluded via `includeDeprecated` are only dropped when nothing still
   // references them — otherwise excluding them would leave a dangling `Schemas.Name` reference.
@@ -671,7 +689,7 @@ const generateNoneRuntimeReviveHelpers = (ctx: GeneratorContext): string => {
   for (const [node, infos] of ctx.refs.getOrderedSchemas()) {
     if (infos.normalized) schemaByName[infos.normalized] = node;
   }
-  for (const entry of ctx.namedSchemasForEmit ?? []) {
+  for (const entry of ctx.namedSchemasForEmit) {
     schemaByName[entry.name] = entry.node;
   }
 

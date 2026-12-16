@@ -81,6 +81,8 @@ export type RuntimeAdapter = {
   annotateSchema: (schemaExpr: string, typeReference: string) => string;
   /** Emit a schema expression for a node (inline, no export) */
   emitNode: (node: SchemaNode, ctx: EmitCtx) => string;
+  /** One `/* @__PURE__ *\/` on a validator's outer call lets bundlers drop it unused; nested calls aren't marked. */
+  pureValidators?: true;
   /** How to wrap a named recursive schema definition */
   wrapLazy?: (name: string, bodyExpr: string) => string;
   /** Emit `export const Name = ...` (+ optional type) for a top-level schema */

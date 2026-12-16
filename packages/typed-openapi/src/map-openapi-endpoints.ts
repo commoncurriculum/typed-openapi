@@ -63,6 +63,15 @@ export type ParameterSerialization = {
   allowReserved: boolean;
 };
 
+/** OpenAPI 3.2 operations the mapping doesn't read; generating without them would silently drop them. */
+const assertNoUnreadOperations = (doc: OpenAPIObject) => {
+  for (const [path, pathItem] of Object.entries(doc.paths ?? {}) as Array<[string, Record<string, unknown>]>) {
+    for (const key of ["query", "additionalOperations"]) {
+      if (pathItem[key]) throw new Error(`${path}: OpenAPI 3.2 "${key}" isn't supported`);
+    }
+  }
+};
+
 export const mapOpenApiEndpoints = (
   doc: OpenAPIObject,
   options?: {
@@ -82,6 +91,7 @@ export const mapOpenApiEndpoints = (
   const endpointList = [] as Array<Endpoint>;
   const endpointAliases = new Set<string>();
 
+  assertNoUnreadOperations(doc);
   Object.entries(doc.paths ?? {}).forEach(([path, pathItemObj]) => {
     const pathItem = pick(pathItemObj, ["get", "put", "post", "delete", "options", "head", "patch", "trace"]);
     Object.entries(pathItem).forEach(([method, operation]) => {
@@ -124,6 +134,9 @@ export const mapOpenApiEndpoints = (
       const parametersByLocationAndName = new Map<string, ParameterObject>();
       for (const paramOrRef of [...(pathItemObj.parameters ?? []), ...(operation.parameters ?? [])]) {
         const param = refs.unwrap(paramOrRef);
+        if ((param.in as string) === "querystring") {
+          throw new Error(`${path}: OpenAPI 3.2 "querystring" parameters aren't supported`);
+        }
         parametersByLocationAndName.set(`${param.in}:${param.name}`, param);
       }
 
