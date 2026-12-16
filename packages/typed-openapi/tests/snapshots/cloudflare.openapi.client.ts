@@ -56125,7 +56125,7 @@ export type get_ListZoneSnippets = {
         
         
           }
-      responses: {200: (Schemas.snippets_Response & Partial<{ errors: [], result: Array<Schemas.snippets_Snippet_schemas>, result_info: Schemas.snippets_ResultInfo, success: true }>),
+      responses: {200: (Schemas.snippets_Response & Partial<{ errors: ([] & Array<Record<string, unknown>>), result: Array<Schemas.snippets_Snippet_schemas>, result_info: Schemas.snippets_ResultInfo, success: true }>),
 "4XX": (Schemas.snippets_Response & Partial<{ result: (never | null), success: false }>),
 "5XX": (Schemas.snippets_Response & Partial<{ result: (never | null), success: false }>),
 },
@@ -56143,7 +56143,7 @@ export type delete_DeleteZoneSnippetRules = {
         
         
           }
-      responses: {200: (Schemas.snippets_Response & Partial<{ errors: [], result: Schemas.snippets_SnippetRules_schemas, success: true }>),
+      responses: {200: (Schemas.snippets_Response & Partial<{ errors: ([] & Array<Record<string, unknown>>), result: Schemas.snippets_SnippetRules_schemas, success: true }>),
 "4XX": (Schemas.snippets_Response & Partial<{ result: (never | null), success: false }>),
 "5XX": (Schemas.snippets_Response & Partial<{ result: (never | null), success: false }>),
 },
@@ -56161,7 +56161,7 @@ export type get_ListZoneSnippetRules = {
         
         
           }
-      responses: {200: (Schemas.snippets_Response & Partial<{ errors: [], result: Schemas.snippets_SnippetRules_schemas, success: true }>),
+      responses: {200: (Schemas.snippets_Response & Partial<{ errors: ([] & Array<Record<string, unknown>>), result: Schemas.snippets_SnippetRules_schemas, success: true }>),
 "4XX": (Schemas.snippets_Response & Partial<{ result: (never | null), success: false }>),
 "5XX": (Schemas.snippets_Response & Partial<{ result: (never | null), success: false }>),
 },
@@ -56179,7 +56179,7 @@ export type put_UpdateZoneSnippetRules = {
         
         body:  { rules: Schemas.snippets_SnippetRules_schemas },
           }
-      responses: {200: (Schemas.snippets_Response & Partial<{ errors: [], result: Schemas.snippets_SnippetRules_schemas, success: true }>),
+      responses: {200: (Schemas.snippets_Response & Partial<{ errors: ([] & Array<Record<string, unknown>>), result: Schemas.snippets_SnippetRules_schemas, success: true }>),
 "4XX": (Schemas.snippets_Response & Partial<{ result: (never | null), success: false }>),
 "5XX": (Schemas.snippets_Response & Partial<{ result: (never | null), success: false }>),
 },
@@ -56197,7 +56197,7 @@ export type delete_DeleteZoneSnippet = {
         
         
           }
-      responses: {200: (Schemas.snippets_Response & Partial<{ errors: [], result: (never | null), success: true }>),
+      responses: {200: (Schemas.snippets_Response & Partial<{ errors: ([] & Array<Record<string, unknown>>), result: (never | null), success: true }>),
 "4XX": (Schemas.snippets_Response & Partial<{ result: (never | null), success: false }>),
 "5XX": (Schemas.snippets_Response & Partial<{ result: (never | null), success: false }>),
 },
@@ -56215,7 +56215,7 @@ export type get_GetZoneSnippet = {
         
         
           }
-      responses: {200: (Schemas.snippets_Response & Partial<{ errors: [], result: Schemas.snippets_Snippet_schemas, success: true }>),
+      responses: {200: (Schemas.snippets_Response & Partial<{ errors: ([] & Array<Record<string, unknown>>), result: Schemas.snippets_Snippet_schemas, success: true }>),
 "4XX": (Schemas.snippets_Response & Partial<{ result: (never | null), success: false }>),
 "5XX": (Schemas.snippets_Response & Partial<{ result: (never | null), success: false }>),
 },
@@ -56233,7 +56233,7 @@ export type put_UpdateZoneSnippet = {
         
         body:  ({ metadata: { main_module: Schemas.snippets_SnippetMainModule } } & Record<string, { main_module: Schemas.snippets_SnippetMainModule } | Schemas.snippets_SnippetFiles>),
           }
-      responses: {200: (Schemas.snippets_Response & Partial<{ errors: [], result: Schemas.snippets_Snippet_schemas, success: true }>),
+      responses: {200: (Schemas.snippets_Response & Partial<{ errors: ([] & Array<Record<string, unknown>>), result: Schemas.snippets_Snippet_schemas, success: true }>),
 "4XX": (Schemas.snippets_Response & Partial<{ result: (never | null), success: false }>),
 "5XX": (Schemas.snippets_Response & Partial<{ result: (never | null), success: false }>),
 },

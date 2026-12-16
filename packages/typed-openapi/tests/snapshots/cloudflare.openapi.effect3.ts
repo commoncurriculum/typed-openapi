@@ -48692,7 +48692,7 @@ export const get_ListZoneSnippets = {
   requestFormat: /* @__PURE__ */ S.Literal("json"),
   responseFormat: /* @__PURE__ */ S.Literal("json"),
   parameters: { query: /* @__PURE__ */ S.optional(S.Struct({ page: S.optional(snippets_Page), per_page: S.optional(snippets_PerPage) })), path: /* @__PURE__ */ S.Struct({ zone_id: snippets_ZoneId }) },
-  responses: { 200: /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([])), result: S.optional(S.Array(snippets_Snippet_schemas)), result_info: S.optional(snippets_ResultInfo), success: S.optional(S.Literal(true)) })), "4XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })), "5XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([]).pipe(S.filter((value) => S.is(S.Array(S.Record({ key: S.String, value: S.Unknown })))(value)))), result: S.optional(S.Array(snippets_Snippet_schemas)), result_info: S.optional(snippets_ResultInfo), success: S.optional(S.Literal(true)) })), "4XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })), "5XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })) },
 };
 
 export type delete_DeleteZoneSnippetRules = typeof delete_DeleteZoneSnippetRules;
@@ -48702,7 +48702,7 @@ export const delete_DeleteZoneSnippetRules = {
   requestFormat: /* @__PURE__ */ S.Literal("json"),
   responseFormat: /* @__PURE__ */ S.Literal("json"),
   parameters: { path: /* @__PURE__ */ S.Struct({ zone_id: snippets_ZoneId }) },
-  responses: { 200: /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([])), result: S.optional(snippets_SnippetRules_schemas), success: S.optional(S.Literal(true)) })), "4XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })), "5XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([]).pipe(S.filter((value) => S.is(S.Array(S.Record({ key: S.String, value: S.Unknown })))(value)))), result: S.optional(snippets_SnippetRules_schemas), success: S.optional(S.Literal(true)) })), "4XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })), "5XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })) },
 };
 
 export type get_ListZoneSnippetRules = typeof get_ListZoneSnippetRules;
@@ -48712,7 +48712,7 @@ export const get_ListZoneSnippetRules = {
   requestFormat: /* @__PURE__ */ S.Literal("json"),
   responseFormat: /* @__PURE__ */ S.Literal("json"),
   parameters: { path: /* @__PURE__ */ S.Struct({ zone_id: snippets_ZoneId }) },
-  responses: { 200: /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([])), result: S.optional(snippets_SnippetRules_schemas), success: S.optional(S.Literal(true)) })), "4XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })), "5XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([]).pipe(S.filter((value) => S.is(S.Array(S.Record({ key: S.String, value: S.Unknown })))(value)))), result: S.optional(snippets_SnippetRules_schemas), success: S.optional(S.Literal(true)) })), "4XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })), "5XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })) },
 };
 
 export type put_UpdateZoneSnippetRules = typeof put_UpdateZoneSnippetRules;
@@ -48722,7 +48722,7 @@ export const put_UpdateZoneSnippetRules = {
   requestFormat: /* @__PURE__ */ S.Literal("json"),
   responseFormat: /* @__PURE__ */ S.Literal("json"),
   parameters: { path: /* @__PURE__ */ S.Struct({ zone_id: snippets_ZoneId }), body: /* @__PURE__ */ S.Struct({ rules: snippets_SnippetRules_schemas }) },
-  responses: { 200: /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([])), result: S.optional(snippets_SnippetRules_schemas), success: S.optional(S.Literal(true)) })), "4XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })), "5XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([]).pipe(S.filter((value) => S.is(S.Array(S.Record({ key: S.String, value: S.Unknown })))(value)))), result: S.optional(snippets_SnippetRules_schemas), success: S.optional(S.Literal(true)) })), "4XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })), "5XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })) },
 };
 
 export type delete_DeleteZoneSnippet = typeof delete_DeleteZoneSnippet;
@@ -48732,7 +48732,7 @@ export const delete_DeleteZoneSnippet = {
   requestFormat: /* @__PURE__ */ S.Literal("json"),
   responseFormat: /* @__PURE__ */ S.Literal("json"),
   parameters: { path: /* @__PURE__ */ S.Struct({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }) },
-  responses: { 200: /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([])), result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(true)) })), "4XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })), "5XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([]).pipe(S.filter((value) => S.is(S.Array(S.Record({ key: S.String, value: S.Unknown })))(value)))), result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(true)) })), "4XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })), "5XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })) },
 };
 
 export type get_GetZoneSnippet = typeof get_GetZoneSnippet;
@@ -48742,7 +48742,7 @@ export const get_GetZoneSnippet = {
   requestFormat: /* @__PURE__ */ S.Literal("json"),
   responseFormat: /* @__PURE__ */ S.Literal("json"),
   parameters: { path: /* @__PURE__ */ S.Struct({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }) },
-  responses: { 200: /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([])), result: S.optional(snippets_Snippet_schemas), success: S.optional(S.Literal(true)) })), "4XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })), "5XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([]).pipe(S.filter((value) => S.is(S.Array(S.Record({ key: S.String, value: S.Unknown })))(value)))), result: S.optional(snippets_Snippet_schemas), success: S.optional(S.Literal(true)) })), "4XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })), "5XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })) },
 };
 
 export type put_UpdateZoneSnippet = typeof put_UpdateZoneSnippet;
@@ -48752,7 +48752,7 @@ export const put_UpdateZoneSnippet = {
   requestFormat: /* @__PURE__ */ S.Literal("form-data"),
   responseFormat: /* @__PURE__ */ S.Literal("json"),
   parameters: { path: /* @__PURE__ */ S.Struct({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }), body: /* @__PURE__ */ S.extend(S.Struct({ metadata: S.Struct({ main_module: snippets_SnippetMainModule }) }), S.Record({ key: S.String, value: S.Unknown })).pipe(S.filter((data) => Object.entries(data).every(([key, value]) => Object.prototype.hasOwnProperty.call({ "metadata": 1 }, key) || S.is(snippets_SnippetFiles)(value)))) },
-  responses: { 200: /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([])), result: S.optional(snippets_Snippet_schemas), success: S.optional(S.Literal(true)) })), "4XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })), "5XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([]).pipe(S.filter((value) => S.is(S.Array(S.Record({ key: S.String, value: S.Unknown })))(value)))), result: S.optional(snippets_Snippet_schemas), success: S.optional(S.Literal(true)) })), "4XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })), "5XX": /* @__PURE__ */ S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Never)), success: S.optional(S.Literal(false)) })) },
 };
 
 export type get_GetZoneSnippetContent = typeof get_GetZoneSnippetContent;

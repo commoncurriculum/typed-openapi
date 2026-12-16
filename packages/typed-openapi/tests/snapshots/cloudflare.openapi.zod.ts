@@ -48237,7 +48237,7 @@ export const get_ListZoneSnippets = {
   requestFormat: /* @__PURE__ */ z.literal("json"),
   responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: { query: /* @__PURE__ */ z.strictObject({ page: snippets_Page, per_page: snippets_PerPage }).partial().optional(), path: /* @__PURE__ */ z.strictObject({ zone_id: snippets_ZoneId }) },
-  responses: { 200: /* @__PURE__ */ snippets_Response.and(z.strictObject({ errors: z.tuple([]), result: z.array(snippets_Snippet_schemas), result_info: snippets_ResultInfo, success: z.literal(true) }).partial()), "4XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()), "5XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: /* @__PURE__ */ snippets_Response.and(z.strictObject({ errors: z.tuple([]).and(z.array(z.record(z.string(), z.unknown()))), result: z.array(snippets_Snippet_schemas), result_info: snippets_ResultInfo, success: z.literal(true) }).partial()), "4XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()), "5XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()) },
 };
 
 export type delete_DeleteZoneSnippetRules = typeof delete_DeleteZoneSnippetRules;
@@ -48247,7 +48247,7 @@ export const delete_DeleteZoneSnippetRules = {
   requestFormat: /* @__PURE__ */ z.literal("json"),
   responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: { path: /* @__PURE__ */ z.strictObject({ zone_id: snippets_ZoneId }) },
-  responses: { 200: /* @__PURE__ */ snippets_Response.and(z.strictObject({ errors: z.tuple([]), result: snippets_SnippetRules_schemas, success: z.literal(true) }).partial()), "4XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()), "5XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: /* @__PURE__ */ snippets_Response.and(z.strictObject({ errors: z.tuple([]).and(z.array(z.record(z.string(), z.unknown()))), result: snippets_SnippetRules_schemas, success: z.literal(true) }).partial()), "4XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()), "5XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()) },
 };
 
 export type get_ListZoneSnippetRules = typeof get_ListZoneSnippetRules;
@@ -48257,7 +48257,7 @@ export const get_ListZoneSnippetRules = {
   requestFormat: /* @__PURE__ */ z.literal("json"),
   responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: { path: /* @__PURE__ */ z.strictObject({ zone_id: snippets_ZoneId }) },
-  responses: { 200: /* @__PURE__ */ snippets_Response.and(z.strictObject({ errors: z.tuple([]), result: snippets_SnippetRules_schemas, success: z.literal(true) }).partial()), "4XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()), "5XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: /* @__PURE__ */ snippets_Response.and(z.strictObject({ errors: z.tuple([]).and(z.array(z.record(z.string(), z.unknown()))), result: snippets_SnippetRules_schemas, success: z.literal(true) }).partial()), "4XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()), "5XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()) },
 };
 
 export type put_UpdateZoneSnippetRules = typeof put_UpdateZoneSnippetRules;
@@ -48267,7 +48267,7 @@ export const put_UpdateZoneSnippetRules = {
   requestFormat: /* @__PURE__ */ z.literal("json"),
   responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: { path: /* @__PURE__ */ z.strictObject({ zone_id: snippets_ZoneId }), body: /* @__PURE__ */ z.strictObject({ rules: snippets_SnippetRules_schemas }) },
-  responses: { 200: /* @__PURE__ */ snippets_Response.and(z.strictObject({ errors: z.tuple([]), result: snippets_SnippetRules_schemas, success: z.literal(true) }).partial()), "4XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()), "5XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: /* @__PURE__ */ snippets_Response.and(z.strictObject({ errors: z.tuple([]).and(z.array(z.record(z.string(), z.unknown()))), result: snippets_SnippetRules_schemas, success: z.literal(true) }).partial()), "4XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()), "5XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()) },
 };
 
 export type delete_DeleteZoneSnippet = typeof delete_DeleteZoneSnippet;
@@ -48277,7 +48277,7 @@ export const delete_DeleteZoneSnippet = {
   requestFormat: /* @__PURE__ */ z.literal("json"),
   responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: { path: /* @__PURE__ */ z.strictObject({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }) },
-  responses: { 200: /* @__PURE__ */ snippets_Response.and(z.strictObject({ errors: z.tuple([]), result: z.never().nullable(), success: z.literal(true) }).partial()), "4XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()), "5XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: /* @__PURE__ */ snippets_Response.and(z.strictObject({ errors: z.tuple([]).and(z.array(z.record(z.string(), z.unknown()))), result: z.never().nullable(), success: z.literal(true) }).partial()), "4XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()), "5XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()) },
 };
 
 export type get_GetZoneSnippet = typeof get_GetZoneSnippet;
@@ -48287,7 +48287,7 @@ export const get_GetZoneSnippet = {
   requestFormat: /* @__PURE__ */ z.literal("json"),
   responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: { path: /* @__PURE__ */ z.strictObject({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }) },
-  responses: { 200: /* @__PURE__ */ snippets_Response.and(z.strictObject({ errors: z.tuple([]), result: snippets_Snippet_schemas, success: z.literal(true) }).partial()), "4XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()), "5XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: /* @__PURE__ */ snippets_Response.and(z.strictObject({ errors: z.tuple([]).and(z.array(z.record(z.string(), z.unknown()))), result: snippets_Snippet_schemas, success: z.literal(true) }).partial()), "4XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()), "5XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()) },
 };
 
 export type put_UpdateZoneSnippet = typeof put_UpdateZoneSnippet;
@@ -48297,7 +48297,7 @@ export const put_UpdateZoneSnippet = {
   requestFormat: /* @__PURE__ */ z.literal("form-data"),
   responseFormat: /* @__PURE__ */ z.literal("json"),
   parameters: { path: /* @__PURE__ */ z.strictObject({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }), body: /* @__PURE__ */ z.object({ metadata: z.strictObject({ main_module: snippets_SnippetMainModule }) }).catchall(snippets_SnippetFiles) },
-  responses: { 200: /* @__PURE__ */ snippets_Response.and(z.strictObject({ errors: z.tuple([]), result: snippets_Snippet_schemas, success: z.literal(true) }).partial()), "4XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()), "5XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: /* @__PURE__ */ snippets_Response.and(z.strictObject({ errors: z.tuple([]).and(z.array(z.record(z.string(), z.unknown()))), result: snippets_Snippet_schemas, success: z.literal(true) }).partial()), "4XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()), "5XX": /* @__PURE__ */ snippets_Response.and(z.strictObject({ result: z.never().nullable(), success: z.literal(false) }).partial()) },
 };
 
 export type get_GetZoneSnippetContent = typeof get_GetZoneSnippetContent;
