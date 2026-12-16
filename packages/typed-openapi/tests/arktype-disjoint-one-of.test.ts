@@ -135,4 +135,37 @@ describe("arktype oneOf without an exactly-one check when members cannot overlap
     expect(accepts("Level", "high")).toBe(true);
     expect(accepts("Level", "mid")).toBe(false);
   });
+
+  test("members that recurse into the oneOf before their tag", async () => {
+    const { source, accepts } = await generate("recursive-tagged", {
+      Tree: { oneOf: [{ $ref: "#/components/schemas/A" }, { $ref: "#/components/schemas/B" }] },
+      A: {
+        type: "object",
+        required: ["child", "kind"],
+        properties: { child: { $ref: "#/components/schemas/Tree" }, kind: { const: "a" } },
+      },
+      B: {
+        type: "object",
+        required: ["child", "kind"],
+        properties: { child: { $ref: "#/components/schemas/Tree" }, kind: { const: "b" } },
+      },
+    });
+
+    expect(source).not.toMatch(exactlyOneCheck);
+    expect(accepts("Tree", { kind: "c", child: {} })).toBe(false);
+    expect(accepts("Tree", {})).toBe(false);
+  });
+
+  test("recursive members that can overlap keep the check", async () => {
+    const { source } = await generate("recursive-overlap", {
+      Node: {
+        oneOf: [
+          { type: "object", required: ["next"], properties: { next: { $ref: "#/components/schemas/Node" } } },
+          { type: "object", required: ["next"], properties: { next: { $ref: "#/components/schemas/Node" } } },
+        ],
+      },
+    });
+
+    expect(source).toMatch(exactlyOneCheck);
+  });
 });

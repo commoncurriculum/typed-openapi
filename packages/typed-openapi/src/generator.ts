@@ -16,6 +16,7 @@ import {
   buildIrToTsOptions,
 } from "./schema-ir/ir-to-ts.ts";
 import type { SchemaNode } from "./schema-ir/types.ts";
+import { relaxDisjointOneOfs } from "./schema-ir/disjoint.ts";
 import {
   applySpecFilters,
   expandReachableSchemaNames,
@@ -212,11 +213,20 @@ const createGeneratorContext = (options: GeneratorOptions): GeneratorContext => 
   const runtime = options.runtime ?? "none";
   const filtered = applySpecFilters(options.endpointList, options.refs, options);
   const naming = prepareSchemaNaming(options.refs, filtered.endpointList, filtered.keptSchemaNames, options);
+  const schemaNodes = new Map(naming.namedSchemas.map(({ name, node }) => [name, node]));
+  const relax = (node: SchemaNode) => relaxDisjointOneOfs(node, schemaNodes);
+  const relaxAll = <T extends Record<string, SchemaNode | undefined>>(nodes: T): T =>
+    Object.fromEntries(Object.entries(nodes).map(([key, node]) => [key, node && relax(node)])) as T;
   return {
     ...options,
-    endpointList: naming.endpointList,
+    endpointList: naming.endpointList.map((endpoint) => ({
+      ...endpoint,
+      ...(endpoint.parameters ? { parameters: relaxAll(endpoint.parameters) } : {}),
+      ...(endpoint.responses ? { responses: relaxAll(endpoint.responses) } : {}),
+      ...(endpoint.responseHeaders ? { responseHeaders: relaxAll(endpoint.responseHeaders) } : {}),
+    })),
     keptSchemaNames: filtered.keptSchemaNames,
-    namedSchemasForEmit: naming.namedSchemas.map(({ name, node }) => ({ name, node })),
+    namedSchemasForEmit: naming.namedSchemas.map(({ name, node }) => ({ name, node: relax(node) })),
     runtime,
     validation: resolveValidationPolicy(options.validation ?? (runtime === "none" ? "loose" : "strict")),
     successStatusCodes: options.successStatusCodes ?? DEFAULT_SUCCESS_STATUS_CODES,
