@@ -52,7 +52,7 @@
     "typecheck:ci": "tsc -b ./tsconfig.ci.json"
   },
   "dependencies": {
-    "@apidevtools/swagger-parser": "12.1.0",
+    "@apidevtools/json-schema-ref-parser": "14.0.1",
     "arktype": "2.2.3",
     "cac": "7.0.0",
     "openapi3-ts": "4.6.0",
@@ -63,6 +63,7 @@
     "tsx": "4.23.1"
   },
   "devDependencies": {
+    "@apidevtools/swagger-parser": "12.1.0",
     "@ark/attest": "0.56.3",
     "@changesets/cli": "2.31.1",
     "@effect/schema": "0.75.5",
