@@ -60,6 +60,7 @@ describe("enum on array and object schemas", () => {
       expect([runtime, accepts({ unit: "day" })]).toEqual([runtime, true]);
       expect([runtime, accepts({ unit: "year" })]).toEqual([runtime, false]);
       expect([runtime, accepts([{ unit: "day" }])]).toEqual([runtime, false]);
+      expect([runtime, accepts({ unit: "day", extra: 1 })]).toEqual([runtime, false]);
     }
   });
 

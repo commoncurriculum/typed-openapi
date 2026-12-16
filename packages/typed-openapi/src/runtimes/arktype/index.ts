@@ -137,14 +137,14 @@ const boundedArrayDef = (array: string, min: number | undefined, max: number | u
 
 const primitiveKinds = new Set<SchemaNode["kind"]>(["string", "number", "boolean", "null", "literal", "enum"]);
 
-/**
- * JSON Schema compares items by value, with object keys in any order. The check sees items after the
- * date and bigint transforms, so a Date compares by its instant and a bigint by its digits.
- */
-const unique = (items: SchemaNode, ctx: EmitCtx) =>
-  primitiveKinds.has(items.kind) && !ctx.transformDates && !ctx.transformBigInt
+/** JSON Schema compares items by value, with object keys in any order. */
+const unique = (items: SchemaNode) =>
+  primitiveKinds.has(items.kind)
     ? "(data) => new globalThis.Set(data).size === data.length"
-    : `(data) => new globalThis.Set(data.map((item) => globalThis.JSON.stringify(item, (_key, value) => typeof value === "bigint" ? \`\${value}n\` : value && typeof value === "object" && !globalThis.Array.isArray(value) ? globalThis.Object.fromEntries(globalThis.Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1))) : value))).size === data.length`;
+    : `(data) => new globalThis.Set(data.map((item) => globalThis.JSON.stringify(item, (_key, value) => value && typeof value === "object" && !globalThis.Array.isArray(value) ? globalThis.Object.fromEntries(globalThis.Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1))) : value))).size === data.length`;
+
+/** Transforms change items, so uniqueness is then checked on the wire values before the array parses them. */
+const transforms = (ctx: EmitCtx) => Boolean(ctx.transformDates || ctx.transformBigInt);
 
 /** Ensure expr is an ArkType Type (has .or / .array), wrapping raw `{...}` / `[...]` module literals. */
 const asTypeExpr = (expr: string): string => {
@@ -210,13 +210,18 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
       if (ctx.moduleSchemaNames && !ctx.moduleRuntimeRefs && isModuleStringDef(items)) {
         const item = unquote(items);
         const def = quote(boundedArrayDef(`${/^[\w$.]+$/.test(item) ? item : `(${item})`}[]`, c.minItems, c.maxItems));
-        return c.uniqueItems ? `[${def}, ":", ${unique(node.items, ctx)}]` : def;
+        if (!c.uniqueItems) return def;
+        return transforms(ctx)
+          ? `[["unknown[]", ":", ${unique(node.items)}], "|>", ${def}]`
+          : `[${def}, ":", ${unique(node.items)}]`;
       }
       let expr = `${asTypeExpr(items)}.array()`;
       if (c.minItems !== undefined) expr += `.atLeastLength(${c.minItems})`;
       if (c.maxItems !== undefined) expr += `.atMostLength(${c.maxItems})`;
-      if (c.uniqueItems) expr += `.narrow(${unique(node.items, ctx)})`;
-      return expr;
+      if (!c.uniqueItems) return expr;
+      return transforms(ctx)
+        ? `type("unknown[]").narrow(${unique(node.items)}).pipe(${expr})`
+        : `${expr}.narrow(${unique(node.items)})`;
     }
     case "tuple": {
       const items = node.items.map((i) => emitNode(i, ctx));

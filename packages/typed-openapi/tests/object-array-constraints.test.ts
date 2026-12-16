@@ -231,6 +231,9 @@ describe("arktype array length and uniqueness", () => {
       !(validate(value) instanceof type.errors);
     expect(accepts(Dates!, ["2024-01-01T00:00:00Z", "2024-01-02T00:00:00Z"])).toBe(true);
     expect(accepts(Dates!, ["2024-01-01T00:00:00Z", "2024-01-01T00:00:00Z"])).toBe(false);
+    expect(accepts(Dates!, ["2024-01-01T00:00:00Z", "2024-01-01T00:00:00.000Z"])).toBe(true);
+    expect(accepts(Dates!, ["2024-01-01T00:00:00Z", 1])).toBe(false);
+    expect((Dates!(["2024-01-01T00:00:00Z"]) as Date[])[0]).toBeInstanceOf(Date);
     expect(accepts(Ids!, [{ id: 1 }, { id: 2 }])).toBe(true);
     expect(accepts(Ids!, [{ id: 1 }, { id: 1 }])).toBe(false);
   });

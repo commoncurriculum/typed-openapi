@@ -169,6 +169,21 @@ describe("arktype oneOf without an exactly-one check when members cannot overlap
     expect(source).toMatch(exactlyOneCheck);
   });
 
+  test("an object enum beside an overlapping object", async () => {
+    const { accepts } = await generate("object-enum-overlap", {
+      Choice: {
+        oneOf: [
+          { type: "object", enum: [{ a: 1 }] },
+          { type: "object", required: ["a"], properties: { a: { type: "integer" } } },
+        ],
+      },
+    });
+
+    expect(accepts("Choice", { a: 2 })).toBe(true);
+    expect(accepts("Choice", { a: 1 })).toBe(false);
+    expect(accepts("Choice", { a: "x" })).toBe(false);
+  });
+
   test.each(["none", "zod", "arktype"] as const)(
     "%s generates members that recurse only through unions, keeping the check",
     (runtime) => {
