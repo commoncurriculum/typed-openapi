@@ -1,6 +1,14 @@
 import { describe, expect, test } from "vitest";
 import { z } from "zod";
+import { type } from "arktype";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import type { OpenAPIObject } from "openapi3-ts/oas31";
+import { generateFile } from "../src/generator.ts";
+import { mapOpenApiEndpoints } from "../src/map-openapi-endpoints.ts";
 import { openApiToIr } from "../src/schema-ir/openapi-to-ir.ts";
+import { arktypeAdapter } from "../src/runtimes/arktype/index.ts";
 import { createEmitCtx } from "../src/runtimes/types.ts";
 import { resolveValidationPolicy } from "../src/runtimes/validation.ts";
 import { zodAdapter } from "../src/runtimes/zod/index.ts";
@@ -31,5 +39,78 @@ describe("uniqueItems / minProperties / maxProperties", () => {
     expect(schema.safeParse({ tags: ["a", "b"] }).success).toBe(true);
     expect(schema.safeParse({ tags: ["a", "a"] }).success).toBe(false);
     expect(schema.safeParse({}).success).toBe(false); // minProperties 1
+  });
+});
+
+describe("arktype array length and uniqueness", () => {
+  const schema = {
+    type: "object",
+    required: ["tags"],
+    properties: {
+      tags: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 2, uniqueItems: true },
+      pair: { type: "array", items: { type: "number" }, minItems: 2, maxItems: 2 },
+    },
+  };
+
+  const cases = [
+    { value: { tags: ["a"] }, ok: true },
+    { value: { tags: ["a", "b"] }, ok: true },
+    { value: { tags: [] }, ok: false },
+    { value: { tags: ["a", "b", "c"] }, ok: false },
+    { value: { tags: ["a", "a"] }, ok: false },
+    { value: { tags: ["a"], pair: [1, 2] }, ok: true },
+    { value: { tags: ["a"], pair: [1] }, ok: false },
+  ];
+
+  test("plain schemas", () => {
+    const node = openApiToIr(schema, { getRefName: (r) => r });
+    const src = arktypeAdapter.emitNode(node, createEmitCtx(resolveValidationPolicy("strict")));
+    const validate = new Function("type", `return ${src}`)(type) as (value: unknown) => unknown;
+    for (const { value, ok } of cases) {
+      expect([value, !(validate(value) instanceof type.errors)]).toEqual([value, ok]);
+    }
+  });
+
+  test("schemas inside a recursive type.module", async () => {
+    const doc = {
+      openapi: "3.1.0",
+      info: { title: "array-bounds", version: "1" },
+      paths: {},
+      components: {
+        schemas: {
+          Node: {
+            ...schema,
+            properties: {
+              ...schema.properties,
+              children: { type: "array", items: { $ref: "#/components/schemas/Node" }, maxItems: 1 },
+              parents: { type: "array", items: { $ref: "#/components/schemas/Node" }, minItems: 1 },
+              twins: { type: "array", items: { $ref: "#/components/schemas/Node" }, minItems: 2, maxItems: 2 },
+              cousins: { type: "array", items: { $ref: "#/components/schemas/Node" }, uniqueItems: true },
+            },
+          },
+        },
+      },
+    } as OpenAPIObject;
+    const source = generateFile({ ...mapOpenApiEndpoints(doc), runtime: "arktype", schemasOnly: true });
+    const directory = join(__dirname, "tmp/array-bounds");
+    mkdirSync(directory, { recursive: true });
+    const file = join(directory, "schemas.ts");
+    writeFileSync(file, source);
+    const { Node } = (await import(pathToFileURL(file).href + `?t=${Date.now()}`)) as {
+      Node: (value: unknown) => unknown;
+    };
+    for (const { value, ok } of cases) {
+      expect([value, !(Node(value) instanceof type.errors)]).toEqual([value, ok]);
+    }
+    const child = { tags: ["a"] };
+    expect(Node({ tags: ["a"], children: [child] }) instanceof type.errors).toBe(false);
+    expect(Node({ tags: ["a"], children: [child, child] }) instanceof type.errors).toBe(true);
+    expect(Node({ tags: ["a"], parents: [child] }) instanceof type.errors).toBe(false);
+    expect(Node({ tags: ["a"], parents: [] }) instanceof type.errors).toBe(true);
+    expect(Node({ tags: ["a"], twins: [child, child] }) instanceof type.errors).toBe(false);
+    expect(Node({ tags: ["a"], twins: [child] }) instanceof type.errors).toBe(true);
+    expect(Node({ tags: ["a"], twins: [child, child, child] }) instanceof type.errors).toBe(true);
+    expect(Node({ tags: ["a"], cousins: [child, { tags: ["b"] }] }) instanceof type.errors).toBe(false);
+    expect(Node({ tags: ["a"], cousins: [child, child] }) instanceof type.errors).toBe(true);
   });
 });

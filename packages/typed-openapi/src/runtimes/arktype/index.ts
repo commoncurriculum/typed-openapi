@@ -1,6 +1,7 @@
 import { membersAreDisjoint, requiredKeys } from "../disjoint.ts";
 import type { LiteralValue, SchemaNode } from "../../schema-ir/types.ts";
 import {
+  applyArrayConstraints,
   applyNumberConstraints,
   applyStringConstraints,
   arktypeDefaultDef,
@@ -186,11 +187,28 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
         .map((v) => (typeof v === "string" ? quote(v) : v === null ? "null" : String(v)))
         .join(", ")})`;
     case "array": {
+      const c = applyArrayConstraints(node.constraints, ctx.validation);
+      const unique = "(data) => new Set(data).size === data.length";
       const items = emitNode(node.items, ctx);
       if (ctx.moduleSchemaNames && !ctx.moduleRuntimeRefs && isModuleStringDef(items)) {
-        return quote(`${unquote(items)}[]`);
+        const array = `${unquote(items)}[]`;
+        // ArkType only accepts a left bound when a right bound follows it.
+        const def = quote(
+          c.minItems !== undefined && c.maxItems !== undefined
+            ? `${c.minItems} <= ${array} <= ${c.maxItems}`
+            : c.minItems !== undefined
+              ? `${array} >= ${c.minItems}`
+              : c.maxItems !== undefined
+                ? `${array} <= ${c.maxItems}`
+                : array,
+        );
+        return c.uniqueItems ? `[${def}, ":", ${unique}]` : def;
       }
-      return `${asTypeExpr(items)}.array()`;
+      let expr = `${asTypeExpr(items)}.array()`;
+      if (c.minItems !== undefined) expr += `.atLeastLength(${c.minItems})`;
+      if (c.maxItems !== undefined) expr += `.atMostLength(${c.maxItems})`;
+      if (c.uniqueItems) expr += `.narrow(${unique})`;
+      return expr;
     }
     case "tuple": {
       const items = node.items.map((i) => emitNode(i, ctx));
