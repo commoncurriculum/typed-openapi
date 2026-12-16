@@ -6,6 +6,7 @@ import { mkdir, writeFile } from "fs/promises";
 import {
   allowedRuntimes,
   generateFile,
+  generateRuntimeModules,
   generateRuntimeTypeDeclarations,
   DEFAULT_SUCCESS_STATUS_CODES,
   DEFAULT_ERROR_STATUS_CODES,
@@ -67,6 +68,7 @@ export const optionsSchema = type({
     }),
   ),
   "schemasOnly?": "boolean",
+  "modules?": "boolean",
   "includeClient?": "boolean | 'true' | 'false'",
   "jsdoc?": "boolean | 'true' | 'false'",
   "includeDescriptions?": "boolean | 'true' | 'false'",
@@ -261,6 +263,25 @@ export async function generateClientFiles(input: string | undefined, options: Ge
     httpInputFilename && merged.inputDir ? join(merged.inputDir, httpInputFilename + suffix) : resolvedInput + suffix;
   const output = merged.output ?? defaultOutput;
   const outputPath = isAbsolute(output) ? output : join(cwd, output);
+  if (merged.modules) {
+    if (
+      (options.tanstack ?? merged.tanstack) ||
+      (options.defaultFetcher ?? merged.defaultFetcher) ||
+      (options.msw ?? merged.msw)
+    ) {
+      throw new Error(
+        "--modules writes no client, so it can't be combined with --tanstack, --default-fetcher or --msw",
+      );
+    }
+    for (const { path, content } of generateRuntimeModules(generatorOptions)) {
+      const modulePath = join(outputPath, path);
+      await ensureDir(dirname(modulePath));
+      await writeFile(modulePath, await prettify(content, { enabled: shouldFormat, filePath: modulePath }));
+    }
+    console.log(`Generated modules in ${outputPath}, done in ${new Date().getTime() - now.getTime()}ms !`);
+    return;
+  }
+
   const runtimeTypes = runtime !== "none" && (merged.runtimeTypes ?? true);
   const runtimeTypesPath = outputPath.endsWith(".ts")
     ? `${outputPath.slice(0, -3)}.types.d.ts`

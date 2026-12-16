@@ -4,6 +4,7 @@ import { type } from "arktype";
 import { wrapWithQuotesIfNeeded } from "./string-utils.ts";
 import type { NameTransformOptions, SchemaTransform } from "./types.ts";
 import { emitRuntimeFile } from "./runtimes/emit-runtime-file.ts";
+import { emitRuntimeModules, type RuntimeModule } from "./runtimes/emit-runtime-modules.ts";
 import { getRuntimeAdapter, type ShippedRuntime } from "./runtimes/registry.ts";
 import { resolveValidationPolicy, type ValidationPreset, type ValidationPolicy } from "./runtimes/validation.ts";
 import type { OutputRuntime as RuntimeName } from "./runtimes/types.ts";
@@ -240,6 +241,22 @@ export const generateRuntimeTypeDeclarations = (options: GeneratorOptions): stri
   const typeContext = { ...ctx, runtime: "none" as const } as GeneratorContext;
   return `${generateSchemaList(typeContext)}${generateEndpointSchemaList(typeContext)}${generateEndpointByMethod(typeContext)}`;
 };
+/** The runtime schemas and endpoints as one module each; the client, which needs every endpoint, is left out. */
+export const generateRuntimeModules = (options: GeneratorOptions): RuntimeModule[] => {
+  const ctx = createGeneratorContext(options);
+  if (ctx.runtime === "none") throw new Error("Writing one module per schema needs a runtime");
+  return emitRuntimeModules({
+    adapter: getRuntimeAdapter(ctx.runtime as ShippedRuntime),
+    namedSchemas: ctx.namedSchemasForEmit ?? [],
+    endpointList: options.schemasOnly ? [] : ctx.endpointList,
+    validation: ctx.validation,
+    coerce: ctx.coerce,
+    transformDates: ctx.transformDates,
+    transformBigInt: ctx.transformBigInt,
+    includeDescriptions: ctx.includeDescriptions,
+  });
+};
+
 export const generateFile = (options: GeneratorOptions) => {
   const ctx = createGeneratorContext(options);
 
