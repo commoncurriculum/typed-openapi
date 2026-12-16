@@ -280,8 +280,12 @@ export async function generateClientFiles(input: string | undefined, options: Ge
     }
     const modules = generateRuntimeModules(generatorOptions);
     const manifestPath = join(outputPath, ".typed-openapi-modules.json");
-    const previous = (JSON.parse(await readFile(manifestPath, "utf8").catch(() => "[]")) as string[]).filter(
-      (path) => !relative(outputPath, join(outputPath, path)).startsWith(".."),
+    const recorded: unknown = JSON.parse(await readFile(manifestPath, "utf8").catch(() => "[]"));
+    const previous = (Array.isArray(recorded) ? recorded : []).filter(
+      (path): path is string =>
+        typeof path === "string" &&
+        path.endsWith(".ts") &&
+        !relative(outputPath, join(outputPath, path)).startsWith(".."),
     );
     await ensureDir(outputPath);
     await writeFile(manifestPath, JSON.stringify([...new Set([...previous, ...modules.map(({ path }) => path)])]));

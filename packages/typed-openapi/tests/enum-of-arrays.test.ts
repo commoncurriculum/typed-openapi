@@ -64,6 +64,14 @@ describe("enum on array and object schemas", () => {
     }
   });
 
+  test("required drops listed objects without the key, even with no properties", () => {
+    const schema = { type: "object", required: ["a"], enum: [{ a: 1 }, { b: 2 }] };
+    for (const [runtime, accepts] of Object.entries(validators(schema))) {
+      expect([runtime, accepts({ a: 1 })]).toEqual([runtime, true]);
+      expect([runtime, accepts({ b: 2 })]).toEqual([runtime, false]);
+    }
+  });
+
   test("the schema's other keywords still apply to listed values", () => {
     const items = { type: "array", items: { type: "string" }, enum: [["a"], [1]] };
     const bounded = { type: "array", items: { type: "string" }, maxItems: 1, enum: [["a"], ["a", "b"]] };

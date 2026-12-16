@@ -130,12 +130,10 @@ const literalFromEnumValue = (value: unknown): SchemaNode => {
   return { kind: "unknown", meta: emptyMeta() };
 };
 
-/** Primitive enums stay `kind: "enum"`; object/array members become a union of literals. */
 /** Keywords that still narrow an enum's listed arrays or objects; without them the listed values say it all. */
 const arrayKeywords = ["items", "prefixItems", "contains", "minItems", "maxItems", "uniqueItems"];
 const objectKeywords = [
   "properties",
-  "required",
   "additionalProperties",
   "patternProperties",
   "propertyNames",
@@ -143,6 +141,7 @@ const objectKeywords = [
   "maxProperties",
 ];
 
+/** Primitive enums stay `kind: "enum"`; object/array members become a union of literals. */
 const enumToIr = (values: unknown[], meta: SchemaMeta): SchemaNode => {
   if (values.length === 0) return { kind: "never", meta };
   if (values.length === 1) return literalFromEnumValue(values[0]);
@@ -331,7 +330,11 @@ const openApiToIrInnerBody = (input: unknown, ctx: SchemaIrConvertContext, path:
   if ((schemaType === "array" || schemaType === "object") && schema.enum) {
     const { enum: listed, nullable: _nullable, ...constraints } = schema;
     const allowed = listed.filter(
-      (value) => typeof value === "object" && value !== null && Array.isArray(value) === (schemaType === "array"),
+      (value) =>
+        typeof value === "object" &&
+        value !== null &&
+        Array.isArray(value) === (schemaType === "array") &&
+        (schema.required ?? []).every((key) => key in value),
     );
     const listedNode = enumToIr(allowed, meta);
     const constrained = (schemaType === "array" ? arrayKeywords : objectKeywords).some((key) => key in constraints);

@@ -196,6 +196,32 @@ describe("arktype array length and uniqueness", () => {
     expect(Set(["a", "a"]) instanceof type.errors).toBe(true);
   });
 
+  test("uniqueItems compares the input, before defaults fill items", async () => {
+    const doc = {
+      openapi: "3.1.0",
+      info: { title: "defaults", version: "1" },
+      paths: {},
+      components: {
+        schemas: {
+          Item: { type: "object", properties: { a: { type: "integer", default: 1 } } },
+          List: { type: "array", uniqueItems: true, items: { $ref: "#/components/schemas/Item" } },
+        },
+      },
+    } as OpenAPIObject;
+    const source = generateFile({ ...mapOpenApiEndpoints(doc), runtime: "arktype", schemasOnly: true });
+    const directory = join(__dirname, "tmp/array-bounds");
+    mkdirSync(directory, { recursive: true });
+    const file = join(directory, "defaults.ts");
+    writeFileSync(file, source);
+    const { List } = (await import(pathToFileURL(file).href + `?t=${Date.now()}`)) as Record<
+      string,
+      (value: unknown) => unknown
+    >;
+    expect(List!([{}, { a: 1 }]) instanceof type.errors).toBe(false);
+    expect(List!([{ a: 1 }, { a: 1 }]) instanceof type.errors).toBe(true);
+    expect(List!([{ a: "x" }]) instanceof type.errors).toBe(true);
+  });
+
   test("uniqueItems after the date and bigint transforms", async () => {
     const doc = {
       openapi: "3.1.0",
