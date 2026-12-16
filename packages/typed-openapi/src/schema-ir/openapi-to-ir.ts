@@ -316,6 +316,13 @@ const openApiToIrInnerBody = (input: unknown, ctx: SchemaIrConvertContext, path:
     return withNullable(enumToIr(schema.enum, meta), schema);
   }
 
+  if ((schemaType === "array" || schemaType === "object") && schema.enum) {
+    const allowed = schema.enum.filter(
+      (value) => typeof value === "object" && value !== null && Array.isArray(value) === (schemaType === "array"),
+    );
+    return withNullable(enumToIr(allowed, meta), schema);
+  }
+
   if (schemaType === "array") {
     const items =
       schema.items !== undefined
