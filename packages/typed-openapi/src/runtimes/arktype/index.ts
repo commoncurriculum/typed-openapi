@@ -424,6 +424,7 @@ const emitNamedSchemas = (
 
 export const arktypeAdapter: RuntimeAdapter = {
   name: "arktype",
+  pureValidators: true,
   imports: () => `import { type } from "arktype";`,
   inferType: (expr) => `${expr}["infer"]`,
   schemaType: (typeReference) => `import("arktype").Type<${typeReference}>`,

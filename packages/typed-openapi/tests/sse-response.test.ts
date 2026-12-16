@@ -73,7 +73,7 @@ describe("SSE / text/event-stream responses", () => {
     const file = generateFile({ ...mapped, runtime: "zod" });
 
     expect(file).toContain("ReadableStream");
-    expect(file).toContain('responseFormat: /* @__PURE__ */ z.literal("sse")');
+    expect(file).toContain('responseFormat: z.literal("sse")');
     expect(file).toContain('responseFormat !== "sse"');
   });
 

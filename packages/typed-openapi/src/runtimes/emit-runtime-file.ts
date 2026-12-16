@@ -111,14 +111,16 @@ const containsOneOf = (node: SchemaNode): boolean => {
   }
 };
 
-/** Lets bundlers drop unused ArkType validators; other runtimes' nested calls stay unmarked, so theirs still ship. */
-const pure = (expr: string): string => (/^[\w$.]+\(/.test(expr) ? `/* @__PURE__ */ ${expr}` : expr);
+const pure = (adapter: RuntimeAdapter, expr: string): string =>
+  adapter.pureValidators && /^[\w$.]+\(/.test(expr) ? `/* @__PURE__ */ ${expr}` : expr;
 
-const pureInitializers = (code: string): string =>
-  code.replace(
-    /^(export const [\w$]+(?::[^=\n]+)? = )(.+)$/gm,
-    (_line, head: string, expr: string) => head + pure(expr),
-  );
+const pureInitializers = (adapter: RuntimeAdapter, code: string): string =>
+  adapter.pureValidators
+    ? code.replace(
+        /^(export const [\w$]+(?::[^=\n]+)? = )(.+)$/gm,
+        (_line, head: string, expr: string) => head + pure(adapter, expr),
+      )
+    : code;
 
 /** Make an all-optional param group itself optional (`query?: …`) for InferSchemaInput. */
 const wrapOptionalParamGroup = (adapter: RuntimeAdapter, expr: string): string => {
@@ -160,7 +162,7 @@ const emitParameters = (
     if (node.kind === "object" && node.partial) {
       expr = wrapOptionalParamGroup(adapter, expr);
     }
-    parts.push(`${key}: ${pure(expr)}`);
+    parts.push(`${key}: ${pure(adapter, expr)}`);
   }
 
   return `{ ${parts.join(", ")} }`;
@@ -174,7 +176,7 @@ const emitResponses = (
   if (!responses) return `{ }`;
   const parts = Object.entries(responses).map(([status, node]) => {
     const expr = adapter.emitNode(node, ctx);
-    return `${wrapWithQuotesIfNeeded(status)}: ${pure(expr)}`;
+    return `${wrapWithQuotesIfNeeded(status)}: ${pure(adapter, expr)}`;
   });
   return `{ ${parts.join(", ")} }`;
 };
@@ -187,7 +189,7 @@ const emitResponseHeaders = (
   if (!headers) return "";
   const parts = Object.entries(headers).map(([status, node]) => {
     const expr = adapter.emitNode(node, ctx);
-    return `${wrapWithQuotesIfNeeded(status.toLowerCase())}: ${pure(expr)}`;
+    return `${wrapWithQuotesIfNeeded(status.toLowerCase())}: ${pure(adapter, expr)}`;
   });
   return `responseHeaders: { ${parts.join(", ")} },`;
 };
@@ -241,6 +243,7 @@ export const emitSchemaDeclarations = (
 ): string => {
   if (adapter.emitNamedSchemas) {
     return pureInitializers(
+      adapter,
       `${adapter.emitNamedSchemas(
         namedSchemas,
         ctx,
@@ -257,7 +260,7 @@ export const emitSchemaDeclarations = (
       typeNamespace ? `${typeNamespace}.Schemas.${name}` : undefined,
     )}\n\n`;
   }
-  return pureInitializers(declarations);
+  return pureInitializers(adapter, declarations);
 };
 
 export const emitEndpointDeclaration = (
@@ -275,11 +278,11 @@ export const emitEndpointDeclaration = (
   let declaration = typeNamespace
     ? `export type ${alias} = ${typeNamespace}.Endpoints.${alias};\nexport const ${alias} = {\n`
     : `export type ${alias} = typeof ${alias};\nexport const ${alias} = {\n`;
-  declaration += `  method: ${pure(adapter.literalString(endpoint.method.toUpperCase()))},\n`;
-  declaration += `  path: ${pure(adapter.literalString(endpoint.path))},\n`;
-  declaration += `  requestFormat: ${pure(adapter.literalString(endpoint.requestFormat))},\n`;
-  declaration += `  responseFormat: ${pure(adapter.literalString(endpoint.responseFormat))},\n`;
-  declaration += `  parameters: ${endpoint.meta.hasParameters ? parameters : pure(adapter.never())},\n`;
+  declaration += `  method: ${pure(adapter, adapter.literalString(endpoint.method.toUpperCase()))},\n`;
+  declaration += `  path: ${pure(adapter, adapter.literalString(endpoint.path))},\n`;
+  declaration += `  requestFormat: ${pure(adapter, adapter.literalString(endpoint.requestFormat))},\n`;
+  declaration += `  responseFormat: ${pure(adapter, adapter.literalString(endpoint.responseFormat))},\n`;
+  declaration += `  parameters: ${endpoint.meta.hasParameters ? parameters : pure(adapter, adapter.never())},\n`;
   declaration += `  responses: ${responses},\n`;
   if (responseHeaders) declaration += `  ${responseHeaders}\n`;
   declaration += `};\n\n`;
