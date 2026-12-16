@@ -1,3 +1,4 @@
+import { membersAreDisjoint, requiredKeys } from "../disjoint.ts";
 import type { LiteralValue, SchemaNode } from "../../schema-ir/types.ts";
 import {
   applyNumberConstraints,
@@ -220,6 +221,9 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
           }
         }
       }
+      if (node.exclusive && membersAreDisjoint(node.members, ctx)) {
+        return emitNode({ ...node, exclusive: false }, ctx);
+      }
       const members = node.members.map((m) => emitNode(m, ctx));
       if (ctx.moduleSchemaNames && !ctx.moduleRuntimeRefs) {
         // Inside type.module, `type()` / `.or()` leave scope and break `"SchemaN"` refs.
@@ -248,6 +252,13 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
       // Closed members reject sibling allOf keys (and `.narrow()` morphs cannot `.and()`).
       // Reopen each object member, then close the merged key set.
       const inner = node.members
+        .map((member, index) => {
+          if (member.kind !== "union" || !member.exclusive) return member;
+          const siblingRequired = new Set(
+            node.members.flatMap((sibling, siblingIndex) => (siblingIndex === index ? [] : requiredKeys(sibling, ctx))),
+          );
+          return membersAreDisjoint(member.members, ctx, siblingRequired) ? { ...member, exclusive: false } : member;
+        })
         .map((member) => {
           const raw = emitNode(member, ctx);
           const expr = isModuleStringDef(raw) ? `type(${raw})` : asTypeExpr(raw);
