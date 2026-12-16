@@ -4,7 +4,7 @@ import type { SchemaNode } from "../schema-ir/types.ts";
 import { wrapWithQuotesIfNeeded } from "../string-utils.ts";
 import { shouldEmitSchema } from "../filter-spec.ts";
 import { findRecursiveSchemaNames, renderInternedDefaults } from "./shared.ts";
-import { createEmitCtx, type RuntimeAdapter } from "./types.ts";
+import { createEmitCtx, type EmitCtx, type RuntimeAdapter } from "./types.ts";
 import type { ValidationPolicy } from "./validation.ts";
 
 export type EmitRuntimeFileArgs = {
@@ -229,85 +229,88 @@ export const emitRuntimeFile = ({
     schemaOrder,
   });
 
-  const tupleWithRest =
-    adapter.name === "typebox" &&
-    [
-      ...namedSchemas.map(({ node }) => node),
-      ...(schemasOnly
-        ? []
-        : endpointList.flatMap((endpoint) => [
-            ...Object.values(endpoint.parameters ?? {}),
-            ...Object.values(endpoint.responses ?? {}),
-            ...Object.values(endpoint.responseHeaders ?? {}),
-          ])),
-    ].some(containsTupleWithRest);
-  const objectWithPatterns =
-    adapter.name === "typebox" &&
-    [
-      ...namedSchemas.map(({ node }) => node),
-      ...(schemasOnly
-        ? []
-        : endpointList.flatMap((endpoint) => [
-            ...Object.values(endpoint.parameters ?? {}),
-            ...Object.values(endpoint.responses ?? {}),
-            ...Object.values(endpoint.responseHeaders ?? {}),
-          ])),
-    ].some(containsPatternProperties);
-  const oneOf =
-    adapter.name === "typebox" &&
-    [
-      ...namedSchemas.map(({ node }) => node),
-      ...(schemasOnly
-        ? []
-        : endpointList.flatMap((endpoint) => [
-            ...Object.values(endpoint.parameters ?? {}),
-            ...Object.values(endpoint.responses ?? {}),
-            ...Object.values(endpoint.responseHeaders ?? {}),
-          ])),
-    ].some(containsOneOf);
-
-  let schemasBlock = `// <Schemas>\n`;
-  if (adapter.emitNamedSchemas) {
-    schemasBlock += `${adapter.emitNamedSchemas(
-      namedSchemas,
-      ctx,
-      typeNamespace ? (name) => `${typeNamespace}.Schemas.${name}` : undefined,
-    )}\n`;
-  } else {
-    for (const { name, node } of namedSchemas) {
-      schemasBlock += `${adapter.emitNamedSchema(
-        name,
-        node,
-        ctx,
-        typeNamespace ? `${typeNamespace}.Schemas.${name}` : undefined,
-      )}\n\n`;
-    }
-  }
-  schemasBlock = pureInitializers(schemasBlock) + `// </Schemas>\n`;
-
-  let endpointsBlock = "";
+  let declarations = `// <Schemas>\n${emitSchemaDeclarations(adapter, namedSchemas, ctx, typeNamespace)}// </Schemas>\n`;
   if (!schemasOnly) {
-    endpointsBlock += `\n// <Endpoints>\n`;
+    declarations += `\n// <Endpoints>\n`;
     for (const endpoint of endpointList) {
-      const endpointType = typeNamespace ? `${typeNamespace}.Endpoints.${endpoint.meta.alias}` : undefined;
-      const parameters = emitParameters(adapter, endpoint.parameters, ctx, coerce);
-      const responses = emitResponses(adapter, endpoint.responses, ctx);
-      const responseHeaders = emitResponseHeaders(adapter, endpoint.responseHeaders, ctx);
-
-      endpointsBlock += typeNamespace
-        ? `export type ${endpoint.meta.alias} = ${endpointType};\nexport const ${endpoint.meta.alias} = {\n`
-        : `export type ${endpoint.meta.alias} = typeof ${endpoint.meta.alias};\nexport const ${endpoint.meta.alias} = {\n`;
-      endpointsBlock += `  method: ${pure(adapter.literalString(endpoint.method.toUpperCase()))},\n`;
-      endpointsBlock += `  path: ${pure(adapter.literalString(endpoint.path))},\n`;
-      endpointsBlock += `  requestFormat: ${pure(adapter.literalString(endpoint.requestFormat))},\n`;
-      endpointsBlock += `  responseFormat: ${pure(adapter.literalString(endpoint.responseFormat))},\n`;
-      endpointsBlock += `  parameters: ${endpoint.meta.hasParameters ? parameters : pure(adapter.never())},\n`;
-      endpointsBlock += `  responses: ${responses},\n`;
-      if (responseHeaders) endpointsBlock += `  ${responseHeaders}\n`;
-      endpointsBlock += `};\n\n`;
+      declarations += emitEndpointDeclaration(adapter, endpoint, ctx, coerce, typeNamespace);
     }
-    endpointsBlock += `// </Endpoints>\n`;
+    declarations += `// </Endpoints>\n`;
   }
+
+  const nodes = [...namedSchemas.map(({ node }) => node), ...(schemasOnly ? [] : endpointList.flatMap(endpointNodes))];
+  return renderRuntimeModule(adapter, nodes, ctx, declarations);
+};
+
+export const endpointNodes = (endpoint: Endpoint): SchemaNode[] => [
+  ...Object.values(endpoint.parameters ?? {}),
+  ...Object.values(endpoint.responses ?? {}),
+  ...Object.values(endpoint.responseHeaders ?? {}),
+];
+
+export const emitSchemaDeclarations = (
+  adapter: RuntimeAdapter,
+  namedSchemas: Array<{ name: string; node: SchemaNode }>,
+  ctx: EmitCtx,
+  typeNamespace?: string,
+): string => {
+  if (adapter.emitNamedSchemas) {
+    return pureInitializers(
+      `${adapter.emitNamedSchemas(
+        namedSchemas,
+        ctx,
+        typeNamespace ? (name) => `${typeNamespace}.Schemas.${name}` : undefined,
+      )}\n`,
+    );
+  }
+  let declarations = "";
+  for (const { name, node } of namedSchemas) {
+    declarations += `${adapter.emitNamedSchema(
+      name,
+      node,
+      ctx,
+      typeNamespace ? `${typeNamespace}.Schemas.${name}` : undefined,
+    )}\n\n`;
+  }
+  return pureInitializers(declarations);
+};
+
+export const emitEndpointDeclaration = (
+  adapter: RuntimeAdapter,
+  endpoint: Endpoint,
+  ctx: EmitCtx,
+  coerce: boolean,
+  typeNamespace?: string,
+): string => {
+  const { alias } = endpoint.meta;
+  const parameters = emitParameters(adapter, endpoint.parameters, ctx, coerce);
+  const responses = emitResponses(adapter, endpoint.responses, ctx);
+  const responseHeaders = emitResponseHeaders(adapter, endpoint.responseHeaders, ctx);
+
+  let declaration = typeNamespace
+    ? `export type ${alias} = ${typeNamespace}.Endpoints.${alias};\nexport const ${alias} = {\n`
+    : `export type ${alias} = typeof ${alias};\nexport const ${alias} = {\n`;
+  declaration += `  method: ${pure(adapter.literalString(endpoint.method.toUpperCase()))},\n`;
+  declaration += `  path: ${pure(adapter.literalString(endpoint.path))},\n`;
+  declaration += `  requestFormat: ${pure(adapter.literalString(endpoint.requestFormat))},\n`;
+  declaration += `  responseFormat: ${pure(adapter.literalString(endpoint.responseFormat))},\n`;
+  declaration += `  parameters: ${endpoint.meta.hasParameters ? parameters : pure(adapter.never())},\n`;
+  declaration += `  responses: ${responses},\n`;
+  if (responseHeaders) declaration += `  ${responseHeaders}\n`;
+  declaration += `};\n\n`;
+  return declaration;
+};
+
+/** Prepends the runtime's imports and the helpers `declarations` need; call after emitting, since emitting interns defaults into `ctx`. */
+export const renderRuntimeModule = (
+  adapter: RuntimeAdapter,
+  nodes: SchemaNode[],
+  ctx: EmitCtx,
+  declarations: string,
+): string => {
+  const tupleWithRest = adapter.name === "typebox" && nodes.some(containsTupleWithRest);
+  const objectWithPatterns = adapter.name === "typebox" && nodes.some(containsPatternProperties);
+  const oneOf = adapter.name === "typebox" && nodes.some(containsOneOf);
 
   const helpers = renderInternedDefaults(ctx);
   let body = "";
@@ -390,7 +393,7 @@ const __typedOpenapiOneOf = <T extends import("@sinclair/typebox").TSchema[]>(me
 
 `;
   }
-  body += schemasBlock + endpointsBlock;
+  body += declarations;
 
   // Effect: only import SchemaTransformation/Struct when referenced.
   // Always keep Effect + Schema — EffectApiClient (appended later) needs Effect.
