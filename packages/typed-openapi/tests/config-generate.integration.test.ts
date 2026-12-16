@@ -104,6 +104,11 @@ describe("generateClientFiles + config file integration", () => {
     expect(existsSync(join(tmp, "api.json.arktype/endpoints/get_GetHello.ts"))).toBe(false);
     expect(existsSync(join(tmp, "api.json.arktype/schemas/handwritten.ts"))).toBe(true);
 
+    writeFileSync(join(tmp, "outside.ts"), "export const kept = 1;\n");
+    writeFileSync(join(tmp, "api.json.arktype/.typed-openapi-modules.json"), JSON.stringify(["../outside.ts"]));
+    await generateClientFiles(specPath, { runtime: "arktype", modules: true, format: false });
+    expect(existsSync(join(tmp, "outside.ts"))).toBe(true);
+
     await expect(
       generateClientFiles(specPath, { runtime: "arktype", modules: true, tanstack: true, format: false }),
     ).rejects.toThrow("--modules writes no client");
@@ -305,6 +310,27 @@ describe("generateClientFiles + config file integration", () => {
 
     const out = readFileSync(join(tmp, "from-config.client.ts"), "utf8");
     expect(out).toContain('"/from-config"');
+  });
+
+  test("a config file turns on --modules", async () => {
+    rmSync(tmp, { recursive: true, force: true });
+    mkdirSync(tmp, { recursive: true });
+    const spec = join(tmp, "modules.json");
+    writeFileSync(
+      spec,
+      JSON.stringify({
+        openapi: "3.1.0",
+        info: { title: "cfg", version: "1" },
+        paths: {},
+        components: { schemas: { Pet: { type: "object", properties: { name: { type: "string" } } } } },
+      }),
+    );
+    const configPath = join(tmp, "typed-openapi.config.json");
+    writeFileSync(configPath, JSON.stringify({ runtime: "arktype", modules: true, format: false }));
+
+    await generateClientFiles(spec, { config: configPath });
+
+    expect(existsSync(join(tmp, "modules.json.arktype/schemas/Pet.ts"))).toBe(true);
   });
 
   test("CLI input wins over config input", async () => {

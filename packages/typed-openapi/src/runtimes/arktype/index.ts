@@ -137,11 +137,14 @@ const boundedArrayDef = (array: string, min: number | undefined, max: number | u
 
 const primitiveKinds = new Set<SchemaNode["kind"]>(["string", "number", "boolean", "null", "literal", "enum"]);
 
-/** JSON Schema compares items by value, with object keys in any order; primitives already compare so in a Set. */
-const unique = (items: SchemaNode) =>
-  primitiveKinds.has(items.kind)
+/**
+ * JSON Schema compares items by value, with object keys in any order. The check sees items after the
+ * date and bigint transforms, so a Date compares by its instant and a bigint by its digits.
+ */
+const unique = (items: SchemaNode, ctx: EmitCtx) =>
+  primitiveKinds.has(items.kind) && !ctx.transformDates && !ctx.transformBigInt
     ? "(data) => new globalThis.Set(data).size === data.length"
-    : `(data) => new globalThis.Set(data.map((item) => globalThis.JSON.stringify(item, (_key, value) => value && typeof value === "object" && !globalThis.Array.isArray(value) ? globalThis.Object.fromEntries(globalThis.Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1))) : value))).size === data.length`;
+    : `(data) => new globalThis.Set(data.map((item) => globalThis.JSON.stringify(item, (_key, value) => typeof value === "bigint" ? \`\${value}n\` : value && typeof value === "object" && !globalThis.Array.isArray(value) ? globalThis.Object.fromEntries(globalThis.Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1))) : value))).size === data.length`;
 
 /** Ensure expr is an ArkType Type (has .or / .array), wrapping raw `{...}` / `[...]` module literals. */
 const asTypeExpr = (expr: string): string => {
@@ -207,12 +210,12 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
       if (ctx.moduleSchemaNames && !ctx.moduleRuntimeRefs && isModuleStringDef(items)) {
         const item = unquote(items);
         const def = quote(boundedArrayDef(`${/^[\w$.]+$/.test(item) ? item : `(${item})`}[]`, c.minItems, c.maxItems));
-        return c.uniqueItems ? `[${def}, ":", ${unique(node.items)}]` : def;
+        return c.uniqueItems ? `[${def}, ":", ${unique(node.items, ctx)}]` : def;
       }
       let expr = `${asTypeExpr(items)}.array()`;
       if (c.minItems !== undefined) expr += `.atLeastLength(${c.minItems})`;
       if (c.maxItems !== undefined) expr += `.atMostLength(${c.maxItems})`;
-      if (c.uniqueItems) expr += `.narrow(${unique(node.items)})`;
+      if (c.uniqueItems) expr += `.narrow(${unique(node.items, ctx)})`;
       return expr;
     }
     case "tuple": {

@@ -1,6 +1,6 @@
 import { $RefParser } from "@apidevtools/json-schema-ref-parser";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
-import { basename, join, dirname, isAbsolute } from "pathe";
+import { basename, join, dirname, isAbsolute, relative } from "pathe";
 import { type } from "arktype";
 import { mkdir, readFile, rm, writeFile } from "fs/promises";
 import {
@@ -280,7 +280,11 @@ export async function generateClientFiles(input: string | undefined, options: Ge
     }
     const modules = generateRuntimeModules(generatorOptions);
     const manifestPath = join(outputPath, ".typed-openapi-modules.json");
-    const previous = JSON.parse(await readFile(manifestPath, "utf8").catch(() => "[]")) as string[];
+    const previous = (JSON.parse(await readFile(manifestPath, "utf8").catch(() => "[]")) as string[]).filter(
+      (path) => !relative(outputPath, join(outputPath, path)).startsWith(".."),
+    );
+    await ensureDir(outputPath);
+    await writeFile(manifestPath, JSON.stringify([...new Set([...previous, ...modules.map(({ path }) => path)])]));
     for (const { path, content } of modules) {
       const modulePath = join(outputPath, path);
       await ensureDir(dirname(modulePath));

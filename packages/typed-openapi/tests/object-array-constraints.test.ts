@@ -195,4 +195,43 @@ describe("arktype array length and uniqueness", () => {
     expect(Set(["a", "b"]) instanceof type.errors).toBe(false);
     expect(Set(["a", "a"]) instanceof type.errors).toBe(true);
   });
+
+  test("uniqueItems after the date and bigint transforms", async () => {
+    const doc = {
+      openapi: "3.1.0",
+      info: { title: "transforms", version: "1" },
+      paths: {},
+      components: {
+        schemas: {
+          Dates: { type: "array", items: { type: "string", format: "date-time" }, uniqueItems: true },
+          Ids: {
+            type: "array",
+            items: { type: "object", properties: { id: { type: "integer", format: "int64" } } },
+            uniqueItems: true,
+          },
+        },
+      },
+    } as OpenAPIObject;
+    const source = generateFile({
+      ...mapOpenApiEndpoints(doc),
+      runtime: "arktype",
+      schemasOnly: true,
+      transformDates: true,
+      transformBigInt: true,
+    });
+    const directory = join(__dirname, "tmp/array-bounds");
+    mkdirSync(directory, { recursive: true });
+    const file = join(directory, "transforms.ts");
+    writeFileSync(file, source);
+    const { Dates, Ids } = (await import(pathToFileURL(file).href + `?t=${Date.now()}`)) as Record<
+      string,
+      (value: unknown) => unknown
+    >;
+    const accepts = (validate: (value: unknown) => unknown, value: unknown) =>
+      !(validate(value) instanceof type.errors);
+    expect(accepts(Dates!, ["2024-01-01T00:00:00Z", "2024-01-02T00:00:00Z"])).toBe(true);
+    expect(accepts(Dates!, ["2024-01-01T00:00:00Z", "2024-01-01T00:00:00Z"])).toBe(false);
+    expect(accepts(Ids!, [{ id: 1 }, { id: 2 }])).toBe(true);
+    expect(accepts(Ids!, [{ id: 1 }, { id: 1 }])).toBe(false);
+  });
 });
