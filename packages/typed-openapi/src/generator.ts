@@ -18,7 +18,6 @@ import {
 import type { SchemaNode } from "./schema-ir/types.ts";
 import {
   applySpecFilters,
-  shouldEmitSchema,
   expandReachableSchemaNames,
   collectRefNamesFromEndpoints,
   type SpecFilterOptions,
@@ -97,7 +96,7 @@ type GeneratorContext = Required<
 > & {
   validation: ValidationPolicy;
   keptSchemaNames?: Set<string>;
-  namedSchemasForEmit?: Array<{ name: string; node: SchemaNode }>;
+  namedSchemasForEmit: Array<{ name: string; node: SchemaNode }>;
   validateSide: "none" | "input" | "output" | "both";
   client: "promise" | "effect";
   coerce: boolean;
@@ -247,7 +246,7 @@ export const generateRuntimeModules = (options: GeneratorOptions): RuntimeModule
   if (ctx.runtime === "none") throw new Error("Writing one module per schema needs a runtime");
   return emitRuntimeModules({
     adapter: getRuntimeAdapter(ctx.runtime as ShippedRuntime),
-    namedSchemas: ctx.namedSchemasForEmit ?? [],
+    namedSchemas: ctx.namedSchemasForEmit,
     endpointList: options.schemasOnly ? [] : ctx.endpointList,
     validation: ctx.validation,
     coerce: ctx.coerce,
@@ -282,7 +281,7 @@ export const generateFile = (options: GeneratorOptions) => {
       includeDescriptions: ctx.includeDescriptions,
       ...(options.runtimeTypeDeclarations ? { typeNamespace: "__TypedOpenapi" } : {}),
       ...(ctx.keptSchemaNames ? { keptSchemaNames: ctx.keptSchemaNames } : {}),
-      ...(ctx.namedSchemasForEmit ? { namedSchemas: ctx.namedSchemasForEmit } : {}),
+      namedSchemas: ctx.namedSchemasForEmit,
     });
 
     return `${options.runtimeTypeDeclarations ? "// @ts-nocheck\n" : ""}${
@@ -313,13 +312,7 @@ const generateSchemaList = (ctx: GeneratorContext) => {
     // <Schemas>
   `;
   const includeDeprecatedSchemas = ctx.includeDeprecated.includes("schemas");
-  const candidates =
-    ctx.namedSchemasForEmit ??
-    refs
-      .getOrderedSchemas()
-      .filter(([, infos]) => infos?.name && infos.kind === "schemas")
-      .filter(([, infos]) => shouldEmitSchema(ctx.keptSchemaNames, infos.normalized))
-      .map(([node, infos]) => ({ name: infos.normalized, node }));
+  const candidates = ctx.namedSchemasForEmit;
 
   // Deprecated schemas excluded via `includeDeprecated` are only dropped when nothing still
   // references them — otherwise excluding them would leave a dangling `Schemas.Name` reference.
@@ -688,7 +681,7 @@ const generateNoneRuntimeReviveHelpers = (ctx: GeneratorContext): string => {
   for (const [node, infos] of ctx.refs.getOrderedSchemas()) {
     if (infos.normalized) schemaByName[infos.normalized] = node;
   }
-  for (const entry of ctx.namedSchemasForEmit ?? []) {
+  for (const entry of ctx.namedSchemasForEmit) {
     schemaByName[entry.name] = entry.node;
   }
 

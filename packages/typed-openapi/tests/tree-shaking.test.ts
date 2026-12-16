@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { build, type Rollup } from "vite";
+import { bundleApp } from "./helpers/bundle.ts";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
 import { generateFile } from "../src/generator.ts";
 import { mapOpenApiEndpoints } from "../src/map-openapi-endpoints.ts";
@@ -52,21 +52,7 @@ describe("generated validators tree-shake", () => {
     writeFileSync(join(directory, "api.ts"), generateFile({ ...mapOpenApiEndpoints(doc), runtime }));
     writeFileSync(join(directory, "app.ts"), `export { Used, get_GetUsed } from "./api.ts";\n`);
 
-    const output = (await build({
-      configFile: false,
-      logLevel: "silent",
-      root: directory,
-      build: {
-        write: false,
-        minify: false,
-        lib: { entry: join(directory, "app.ts"), formats: ["es"], fileName: "app" },
-        rollupOptions: { external: (id) => !id.startsWith(".") && !id.startsWith("/") },
-      },
-    })) as Rollup.RollupOutput[];
-    const code = output
-      .flatMap(({ output: chunks }) => chunks)
-      .map((chunk) => (chunk.type === "chunk" ? chunk.code : ""))
-      .join("\n");
+    const code = await bundleApp(directory);
 
     expect(code).toContain("used-schema-marker");
     expect(code).toContain("used-response-marker");

@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { build, type Rollup } from "vite";
+import { bundleApp } from "./helpers/bundle.ts";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
 import * as v from "valibot";
 import { Schema } from "effect";
@@ -135,21 +135,7 @@ describe("one module per schema and endpoint", () => {
   test("a bundle of one endpoint holds only the schemas it references", async () => {
     const directory = writeModules("arktype");
     writeFileSync(join(directory, "app.ts"), `export { get_GetUsed } from "./endpoints/get_GetUsed.js";\n`);
-    const output = (await build({
-      configFile: false,
-      logLevel: "silent",
-      root: directory,
-      build: {
-        write: false,
-        minify: false,
-        lib: { entry: join(directory, "app.ts"), formats: ["es"], fileName: "app" },
-        rollupOptions: { external: (id) => !id.startsWith(".") && !id.startsWith("/") },
-      },
-    })) as Rollup.RollupOutput[];
-    const code = output
-      .flatMap(({ output: chunks }) => chunks)
-      .map((chunk) => (chunk.type === "chunk" ? chunk.code : ""))
-      .join("\n");
+    const code = await bundleApp(directory);
 
     expect(code).toContain("used-schema-marker");
     expect(code).toContain("branches");
