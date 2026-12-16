@@ -34,6 +34,51 @@ describe("generateClientFiles + config file integration", () => {
     expect(existsSync(join(tmp, "types-only.types.d.ts"))).toBe(false);
   });
 
+  test("refuses documents that aren't OpenAPI 3 and 3.2 features it doesn't read", async () => {
+    rmSync(tmp, { recursive: true, force: true });
+    mkdirSync(tmp, { recursive: true });
+    const specPath = join(tmp, "unsupported.json");
+    const write = (document: object) => writeFileSync(specPath, JSON.stringify(document));
+    const generate = () => generateClientFiles(specPath, { output: join(tmp, "out.ts"), runtime: "none" });
+    const info = { title: "unsupported", version: "1" };
+    const ok = { responses: { "200": { description: "ok" } } };
+
+    write({ swagger: "2.0", info, paths: {} });
+    await expect(generate()).rejects.toThrow('is not an OpenAPI 3 document: its "openapi" field is undefined');
+    write({ openapi: "3.2.0", info, paths: { "/search": { query: ok } } });
+    await expect(generate()).rejects.toThrow('/search: OpenAPI 3.2 "query" operations aren\'t supported');
+    write({ openapi: "3.2.0", info, paths: { "/x": { additionalOperations: { LINK: ok } } } });
+    await expect(generate()).rejects.toThrow('/x: OpenAPI 3.2 "additionalOperations" aren\'t supported');
+    write({
+      openapi: "3.2.0",
+      info,
+      paths: { "/x": { get: { ...ok, parameters: [{ in: "querystring", name: "q", content: {} }] } } },
+    });
+    await expect(generate()).rejects.toThrow('/x: OpenAPI 3.2 "querystring" parameters aren\'t supported');
+  });
+
+  test("--modules writes an arktype module tree into a directory named after the input", async () => {
+    rmSync(tmp, { recursive: true, force: true });
+    mkdirSync(tmp, { recursive: true });
+    const specPath = join(tmp, "api.json");
+    writeFileSync(
+      specPath,
+      JSON.stringify({
+        openapi: "3.1.0",
+        info: { title: "modules", version: "1" },
+        paths: { "/hello": { get: { operationId: "getHello", responses: { "200": { description: "ok" } } } } },
+        components: { schemas: { Pet: { type: "object", properties: { name: { type: "string" } } } } },
+      }),
+    );
+
+    await generateClientFiles(specPath, { runtime: "arktype", modules: true, format: false });
+    expect(existsSync(join(tmp, "api.json.arktype/schemas/Pet.ts"))).toBe(true);
+    expect(existsSync(join(tmp, "api.json.arktype/endpoints/get_GetHello.ts"))).toBe(true);
+    await expect(
+      generateClientFiles(specPath, { runtime: "arktype", modules: true, tanstack: true, format: false }),
+    ).rejects.toThrow("--modules writes no client");
+  });
+
   test("accepts OpenAPI 3.2 documents and still resolves their refs", async () => {
     rmSync(tmp, { recursive: true, force: true });
     mkdirSync(tmp, { recursive: true });

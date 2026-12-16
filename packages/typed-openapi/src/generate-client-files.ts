@@ -172,6 +172,11 @@ export async function generateClientFiles(input: string | undefined, options: Ge
   }
   // swagger-parser's bundle refuses any `openapi` version it doesn't list (3.2 included); its ref parser doesn't.
   const openApiDoc = (await new $RefParser().bundle(resolvedInput)) as OpenAPIObject;
+  if (typeof openApiDoc.openapi !== "string" || !openApiDoc.openapi.startsWith("3.")) {
+    throw new Error(
+      `${resolvedInput} is not an OpenAPI 3 document: its "openapi" field is ${JSON.stringify(openApiDoc.openapi)}`,
+    );
+  }
 
   const includeDeprecated = parseIncludeDeprecatedOption(merged.includeDeprecated) ?? ["schemas", "properties"];
   const additionalPropertiesDefault =
@@ -257,7 +262,7 @@ export async function generateClientFiles(input: string | undefined, options: Ge
     })(),
   };
 
-  const suffix = `.${runtime === "none" ? "client" : runtime}.ts`;
+  const suffix = merged.modules ? `.${runtime}` : `.${runtime === "none" ? "client" : runtime}.ts`;
   const httpInputFilename = getHttpInputFilename(resolvedInput);
   const defaultOutput =
     httpInputFilename && merged.inputDir ? join(merged.inputDir, httpInputFilename + suffix) : resolvedInput + suffix;

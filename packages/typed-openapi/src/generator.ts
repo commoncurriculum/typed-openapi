@@ -253,9 +253,9 @@ export const generateRuntimeTypeDeclarations = (options: GeneratorOptions): stri
 /** The runtime schemas and endpoints as one module each; the client, which needs every endpoint, is left out. */
 export const generateRuntimeModules = (options: GeneratorOptions): RuntimeModule[] => {
   const ctx = createGeneratorContext(options);
-  if (ctx.runtime === "none") throw new Error("Writing one module per schema needs a runtime");
+  if (ctx.runtime !== "arktype") throw new Error("--modules only supports --runtime arktype");
   return emitRuntimeModules({
-    adapter: getRuntimeAdapter(ctx.runtime as ShippedRuntime),
+    adapter: getRuntimeAdapter(ctx.runtime),
     namedSchemas: ctx.namedSchemasForEmit,
     endpointList: options.schemasOnly ? [] : ctx.endpointList,
     validation: ctx.validation,

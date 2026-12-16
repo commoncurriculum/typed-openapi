@@ -63,6 +63,20 @@ export type ParameterSerialization = {
   allowReserved: boolean;
 };
 
+/** OpenAPI 3.2 operations and parameters the mapping doesn't read; generating without them would silently drop them. */
+const assertNoUnreadOperations = (doc: OpenAPIObject) => {
+  for (const [path, pathItem] of Object.entries(doc.paths ?? {}) as Array<[string, Record<string, unknown>]>) {
+    if (pathItem["query"]) throw new Error(`${path}: OpenAPI 3.2 "query" operations aren't supported`);
+    if (pathItem["additionalOperations"])
+      throw new Error(`${path}: OpenAPI 3.2 "additionalOperations" aren't supported`);
+    for (const operation of [pathItem, ...Object.values(pathItem)] as Array<{ parameters?: Array<{ in?: string }> }>) {
+      if (operation?.parameters?.some((parameter) => parameter.in === "querystring")) {
+        throw new Error(`${path}: OpenAPI 3.2 "querystring" parameters aren't supported`);
+      }
+    }
+  }
+};
+
 export const mapOpenApiEndpoints = (
   doc: OpenAPIObject,
   options?: {
@@ -82,6 +96,7 @@ export const mapOpenApiEndpoints = (
   const endpointList = [] as Array<Endpoint>;
   const endpointAliases = new Set<string>();
 
+  assertNoUnreadOperations(doc);
   Object.entries(doc.paths ?? {}).forEach(([path, pathItemObj]) => {
     const pathItem = pick(pathItemObj, ["get", "put", "post", "delete", "options", "head", "patch", "trace"]);
     Object.entries(pathItem).forEach(([method, operation]) => {

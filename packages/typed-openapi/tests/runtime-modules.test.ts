@@ -3,11 +3,7 @@ import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { bundleApp } from "./helpers/bundle.ts";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
-import * as v from "valibot";
-import { Schema } from "effect";
-import { Schema as S } from "@effect/schema";
 import { type } from "arktype";
-import { Value } from "@sinclair/typebox/value";
 import { generateRuntimeModules } from "../src/generator.ts";
 import { mapOpenApiEndpoints } from "../src/map-openapi-endpoints.ts";
 
@@ -73,20 +69,12 @@ const doc = {
   },
 } as OpenAPIObject;
 
-const runtimes = {
-  arktype: (schema: any, value: unknown) => !(schema(value) instanceof type.errors),
-  zod: (schema: any, value: unknown) => schema.safeParse(value).success,
-  zod3: (schema: any, value: unknown) => schema.safeParse(value).success,
-  valibot: (schema: any, value: unknown) => v.safeParse(schema, value).success,
-  effect: (schema: any, value: unknown) => Schema.is(schema)(value),
-  effect3: (schema: any, value: unknown) => S.is(schema)(value),
-  typebox: (schema: any, value: unknown) => Value.Check(schema, value),
-} as const;
+const check = (schema: (value: unknown) => unknown, value: unknown) => !(schema(value) instanceof type.errors);
 
-const writeModules = (runtime: keyof typeof runtimes) => {
-  const directory = join(__dirname, "tmp/runtime-modules", runtime);
+const writeModules = () => {
+  const directory = join(__dirname, "tmp/runtime-modules");
   rmSync(directory, { recursive: true, force: true });
-  for (const { path, content } of generateRuntimeModules({ ...mapOpenApiEndpoints(doc), runtime })) {
+  for (const { path, content } of generateRuntimeModules({ ...mapOpenApiEndpoints(doc), runtime: "arktype" })) {
     mkdirSync(dirname(join(directory, path)), { recursive: true });
     writeFileSync(join(directory, path), content);
   }
@@ -98,7 +86,7 @@ const tree = { branches: [{ tree: { branches: [] }, leaf: used }] };
 
 describe("one module per schema and endpoint", () => {
   test("every schema and endpoint has its own module, and a cycle of schemas is declared in one of them", () => {
-    const modules = generateRuntimeModules({ ...mapOpenApiEndpoints(doc), runtime: "zod" });
+    const modules = generateRuntimeModules({ ...mapOpenApiEndpoints(doc), runtime: "arktype" });
     expect(modules.map(({ path }) => path).sort()).toEqual([
       "endpoints/get_GetUnused.ts",
       "endpoints/get_GetUsed.ts",
@@ -112,28 +100,28 @@ describe("one module per schema and endpoint", () => {
     );
   });
 
-  test.each(Object.keys(runtimes) as Array<keyof typeof runtimes>)(
-    "%s modules validate through their imports",
-    async (runtime) => {
-      const directory = writeModules(runtime);
-      const { get_GetUsed } = await import(join(directory, "endpoints/get_GetUsed.ts"));
-      const { Branch } = await import(join(directory, "schemas/Branch.ts"));
-      const { Tree } = await import(join(directory, "schemas/Tree.ts"));
-      const check = runtimes[runtime];
+  test("modules validate through their imports", async () => {
+    const directory = writeModules();
+    const { get_GetUsed } = await import(join(directory, "endpoints/get_GetUsed.ts"));
+    const { Branch } = await import(join(directory, "schemas/Branch.ts"));
+    const { Tree } = await import(join(directory, "schemas/Tree.ts"));
 
-      expect(check(get_GetUsed.responses[200], { used, tree })).toBe(true);
-      expect(check(get_GetUsed.responses[200], { used: { kind: "unused-schema-marker" }, tree })).toBe(false);
-      expect(check(get_GetUsed.responses[200], { used, tree: { branches: [{ tree: { branches: [{}] } }] } })).toBe(
-        false,
-      );
-      expect(check(Branch, { tree: { branches: [] }, leaf: { kind: "other" } })).toBe(false);
-      expect(check(Tree, tree)).toBe(true);
-      expect(check(Tree, { branches: [{ tree: { branches: "none" } }] })).toBe(false);
-    },
-  );
+    expect(check(get_GetUsed.responses[200], { used, tree })).toBe(true);
+    expect(check(get_GetUsed.responses[200], { used: { kind: "unused-schema-marker" }, tree })).toBe(false);
+    expect(check(get_GetUsed.responses[200], { used, tree: { branches: [{ tree: { branches: [{}] } }] } })).toBe(false);
+    expect(check(Branch, { tree: { branches: [] }, leaf: { kind: "other" } })).toBe(false);
+    expect(check(Tree, tree)).toBe(true);
+    expect(check(Tree, { branches: [{ tree: { branches: "none" } }] })).toBe(false);
+  });
+
+  test("other runtimes are refused", () => {
+    expect(() => generateRuntimeModules({ ...mapOpenApiEndpoints(doc), runtime: "zod" })).toThrow(
+      "--modules only supports --runtime arktype",
+    );
+  });
 
   test("a bundle of one endpoint holds only the schemas it references", async () => {
-    const directory = writeModules("arktype");
+    const directory = writeModules();
     writeFileSync(join(directory, "app.ts"), `export { get_GetUsed } from "./endpoints/get_GetUsed.js";\n`);
     const code = await bundleApp(directory);
 
