@@ -293,6 +293,8 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
       return inner;
     }
     case "not": {
+      // ArkType's "object" includes arrays, so this is every JSON value except null.
+      if (node.schema.kind === "null") return `type("string | number | boolean | object")`;
       const inner = asTypeExpr(emitNode(node.schema, ctx));
       return `type("unknown").narrow((data, ctx) => (${inner}.allows(data) ? ctx.mustBe("not") : true))`;
     }
