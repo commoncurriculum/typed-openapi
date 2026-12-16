@@ -132,7 +132,7 @@ describe("JSON Schema boolean schemas", () => {
     } as OpenAPIObject;
 
     const source = generateFile({ ...mapOpenApiEndpoints(doc), runtime: "typebox", schemasOnly: true });
-    expect(source).toContain("export const Forbidden = Type.Never()");
-    expect(source).toContain("export const Anything = Type.Unknown()");
+    expect(source).toContain("export const Forbidden = /* @__PURE__ */ Type.Never()");
+    expect(source).toContain("export const Anything = /* @__PURE__ */ Type.Unknown()");
   });
 });

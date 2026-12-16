@@ -116,6 +116,15 @@ const containsOneOf = (node: SchemaNode): boolean => {
   }
 };
 
+/** Bundlers keep any top-level call they can't prove side-effect free, so every unused validator would ship. */
+const pure = (expr: string): string => (/^[\w$.]+\(/.test(expr) ? `/* @__PURE__ */ ${expr}` : expr);
+
+const pureInitializers = (code: string): string =>
+  code.replace(
+    /^(export const [\w$]+(?::[^=\n]+)? = )(.+)$/gm,
+    (_line, head: string, expr: string) => head + pure(expr),
+  );
+
 /** Make an all-optional param group itself optional (`query?: …`) for InferSchemaInput. */
 const wrapOptionalParamGroup = (adapter: RuntimeAdapter, expr: string): string => {
   switch (adapter.name) {
@@ -156,7 +165,7 @@ const emitParameters = (
     if (node.kind === "object" && node.partial) {
       expr = wrapOptionalParamGroup(adapter, expr);
     }
-    parts.push(`${key}: ${expr}`);
+    parts.push(`${key}: ${pure(expr)}`);
   }
 
   return `{ ${parts.join(", ")} }`;
@@ -170,7 +179,7 @@ const emitResponses = (
   if (!responses) return `{ }`;
   const parts = Object.entries(responses).map(([status, node]) => {
     const expr = adapter.emitNode(node, ctx);
-    return `${wrapWithQuotesIfNeeded(status)}: ${expr}`;
+    return `${wrapWithQuotesIfNeeded(status)}: ${pure(expr)}`;
   });
   return `{ ${parts.join(", ")} }`;
 };
@@ -183,7 +192,7 @@ const emitResponseHeaders = (
   if (!headers) return "";
   const parts = Object.entries(headers).map(([status, node]) => {
     const expr = adapter.emitNode(node, ctx);
-    return `${wrapWithQuotesIfNeeded(status.toLowerCase())}: ${expr}`;
+    return `${wrapWithQuotesIfNeeded(status.toLowerCase())}: ${pure(expr)}`;
   });
   return `responseHeaders: { ${parts.join(", ")} },`;
 };
@@ -274,7 +283,7 @@ export const emitRuntimeFile = ({
       )}\n\n`;
     }
   }
-  schemasBlock += `// </Schemas>\n`;
+  schemasBlock = pureInitializers(schemasBlock) + `// </Schemas>\n`;
 
   let endpointsBlock = "";
   if (!schemasOnly) {
@@ -288,11 +297,11 @@ export const emitRuntimeFile = ({
       endpointsBlock += typeNamespace
         ? `export type ${endpoint.meta.alias} = ${endpointType};\nexport const ${endpoint.meta.alias} = {\n`
         : `export type ${endpoint.meta.alias} = typeof ${endpoint.meta.alias};\nexport const ${endpoint.meta.alias} = {\n`;
-      endpointsBlock += `  method: ${adapter.literalString(endpoint.method.toUpperCase())},\n`;
-      endpointsBlock += `  path: ${adapter.literalString(endpoint.path)},\n`;
-      endpointsBlock += `  requestFormat: ${adapter.literalString(endpoint.requestFormat)},\n`;
-      endpointsBlock += `  responseFormat: ${adapter.literalString(endpoint.responseFormat)},\n`;
-      endpointsBlock += `  parameters: ${endpoint.meta.hasParameters ? parameters : adapter.never()},\n`;
+      endpointsBlock += `  method: ${pure(adapter.literalString(endpoint.method.toUpperCase()))},\n`;
+      endpointsBlock += `  path: ${pure(adapter.literalString(endpoint.path))},\n`;
+      endpointsBlock += `  requestFormat: ${pure(adapter.literalString(endpoint.requestFormat))},\n`;
+      endpointsBlock += `  responseFormat: ${pure(adapter.literalString(endpoint.responseFormat))},\n`;
+      endpointsBlock += `  parameters: ${endpoint.meta.hasParameters ? parameters : pure(adapter.never())},\n`;
       endpointsBlock += `  responses: ${responses},\n`;
       if (responseHeaders) endpointsBlock += `  ${responseHeaders}\n`;
       endpointsBlock += `};\n\n`;

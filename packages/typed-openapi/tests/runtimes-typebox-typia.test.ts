@@ -55,7 +55,7 @@ describe("typebox and typia runtimes", () => {
     });
     expect(file).toContain('import { Type, type Static } from "@sinclair/typebox";');
     expect(file).toContain("export type Pet = Static<typeof Pet>;");
-    expect(file).toContain("export const Pet = Type.Object(");
+    expect(file).toContain("export const Pet = /* @__PURE__ */ Type.Object(");
     expect(file).toContain("Type.Integer({ minimum: 0 })");
   });
 

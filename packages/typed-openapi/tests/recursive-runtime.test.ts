@@ -78,7 +78,7 @@ describe("recursive runtime schemas", async () => {
   test("zod emits z.lazy and parses nested trees", () => {
     const src = generateFile({ ...ctx, runtime: "zod", schemasOnly: true, validation: "loose" });
     expect(src).toContain("z.lazy(() =>");
-    expect(src).toMatch(/export const Category(?:: z\.ZodType<Category>)? = z\.lazy/);
+    expect(src).toMatch(/export const Category(?:: z\.ZodType<Category>)? = \/\* @__PURE__ \*\/ z\.lazy/);
 
     const body = stripModuleNoise(src);
     const Category = new Function("z", `${body}\nreturn Category;`)(z) as z.ZodType;
@@ -97,7 +97,7 @@ describe("recursive runtime schemas", async () => {
       runtimeTypeDeclarations: "./recursive.types.js",
     });
     expect(src).toContain("export type Category = __TypedOpenapi.Schemas.Category;");
-    expect(src).toMatch(/export const Category = z\.lazy\(\(\) =>/);
+    expect(src).toMatch(/export const Category = \/\* @__PURE__ \*\/ z\.lazy\(\(\) =>/);
 
     const body = stripModuleNoise(src);
     const Category = new Function("z", `${body}\nreturn Category;`)(z) as z.ZodType;

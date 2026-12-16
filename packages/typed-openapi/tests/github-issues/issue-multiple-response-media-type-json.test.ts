@@ -110,7 +110,7 @@ describe("issue with multiple valid response media types", () => {
     });
 
     const generated = generateFile({ ...mapOpenApiEndpoints(doc), runtime: "zod", includeClient: false });
-    expect(generated).toContain("200: z.array(Response)");
+    expect(generated).toContain("200: /* @__PURE__ */ z.array(Response)");
     expect(generated).not.toContain("z.union([z.array(Response)");
   });
 });
