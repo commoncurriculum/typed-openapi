@@ -3,1394 +3,1394 @@
 
 // <Schemas>
 export type Port = v.InferOutput<typeof Port>;
-export const Port = /* @__PURE__ */ v.strictObject({ IP: v.optional(v.string()), PrivatePort: v.pipe(v.number(), v.integer()), PublicPort: v.optional(v.pipe(v.number(), v.integer())), Type: v.picklist(["tcp", "udp", "sctp"]) });
+export const Port = v.strictObject({ IP: v.optional(v.string()), PrivatePort: v.pipe(v.number(), v.integer()), PublicPort: v.optional(v.pipe(v.number(), v.integer())), Type: v.picklist(["tcp", "udp", "sctp"]) });
 
 export type MountPoint = v.InferOutput<typeof MountPoint>;
-export const MountPoint = /* @__PURE__ */ v.partial(v.strictObject({ Type: v.picklist(["bind", "volume", "tmpfs", "npipe", "cluster"]), Name: v.string(), Source: v.string(), Destination: v.string(), Driver: v.string(), Mode: v.string(), RW: v.boolean(), Propagation: v.string() }));
+export const MountPoint = v.partial(v.strictObject({ Type: v.picklist(["bind", "volume", "tmpfs", "npipe", "cluster"]), Name: v.string(), Source: v.string(), Destination: v.string(), Driver: v.string(), Mode: v.string(), RW: v.boolean(), Propagation: v.string() }));
 
 export type DeviceMapping = v.InferOutput<typeof DeviceMapping>;
-export const DeviceMapping = /* @__PURE__ */ v.partial(v.strictObject({ PathOnHost: v.string(), PathInContainer: v.string(), CgroupPermissions: v.string() }));
+export const DeviceMapping = v.partial(v.strictObject({ PathOnHost: v.string(), PathInContainer: v.string(), CgroupPermissions: v.string() }));
 
 export type DeviceRequest = v.InferOutput<typeof DeviceRequest>;
-export const DeviceRequest = /* @__PURE__ */ v.partial(v.strictObject({ Driver: v.string(), Count: v.pipe(v.number(), v.integer()), DeviceIDs: v.array(v.string()), Capabilities: v.array(v.array(v.string())), Options: v.record(v.string(), v.string()) }));
+export const DeviceRequest = v.partial(v.strictObject({ Driver: v.string(), Count: v.pipe(v.number(), v.integer()), DeviceIDs: v.array(v.string()), Capabilities: v.array(v.array(v.string())), Options: v.record(v.string(), v.string()) }));
 
 export type ThrottleDevice = v.InferOutput<typeof ThrottleDevice>;
-export const ThrottleDevice = /* @__PURE__ */ v.partial(v.strictObject({ Path: v.string(), Rate: v.pipe(v.number(), v.integer(), v.minValue(0)) }));
+export const ThrottleDevice = v.partial(v.strictObject({ Path: v.string(), Rate: v.pipe(v.number(), v.integer(), v.minValue(0)) }));
 
 export type Mount = v.InferOutput<typeof Mount>;
-export const Mount = /* @__PURE__ */ v.partial(v.strictObject({ Target: v.string(), Source: v.string(), Type: v.picklist(["bind", "volume", "tmpfs", "npipe", "cluster"]), ReadOnly: v.boolean(), Consistency: v.string(), BindOptions: v.partial(v.strictObject({ Propagation: v.picklist(["private", "rprivate", "shared", "rshared", "slave", "rslave"]), NonRecursive: v.optional(v.boolean(), false), CreateMountpoint: v.optional(v.boolean(), false) })), VolumeOptions: v.partial(v.strictObject({ NoCopy: v.optional(v.boolean(), false), Labels: v.record(v.string(), v.string()), DriverConfig: v.partial(v.strictObject({ Name: v.string(), Options: v.record(v.string(), v.string()) })) })), TmpfsOptions: v.partial(v.strictObject({ SizeBytes: v.pipe(v.number(), v.integer()), Mode: v.pipe(v.number(), v.integer()) })) }));
+export const Mount = v.partial(v.strictObject({ Target: v.string(), Source: v.string(), Type: v.picklist(["bind", "volume", "tmpfs", "npipe", "cluster"]), ReadOnly: v.boolean(), Consistency: v.string(), BindOptions: v.partial(v.strictObject({ Propagation: v.picklist(["private", "rprivate", "shared", "rshared", "slave", "rslave"]), NonRecursive: v.optional(v.boolean(), false), CreateMountpoint: v.optional(v.boolean(), false) })), VolumeOptions: v.partial(v.strictObject({ NoCopy: v.optional(v.boolean(), false), Labels: v.record(v.string(), v.string()), DriverConfig: v.partial(v.strictObject({ Name: v.string(), Options: v.record(v.string(), v.string()) })) })), TmpfsOptions: v.partial(v.strictObject({ SizeBytes: v.pipe(v.number(), v.integer()), Mode: v.pipe(v.number(), v.integer()) })) }));
 
 export type RestartPolicy = v.InferOutput<typeof RestartPolicy>;
-export const RestartPolicy = /* @__PURE__ */ v.partial(v.strictObject({ Name: v.picklist(["", "no", "always", "unless-stopped", "on-failure"]), MaximumRetryCount: v.pipe(v.number(), v.integer()) }));
+export const RestartPolicy = v.partial(v.strictObject({ Name: v.picklist(["", "no", "always", "unless-stopped", "on-failure"]), MaximumRetryCount: v.pipe(v.number(), v.integer()) }));
 
 export type Resources = v.InferOutput<typeof Resources>;
-export const Resources = /* @__PURE__ */ v.partial(v.strictObject({ CpuShares: v.pipe(v.number(), v.integer()), Memory: v.optional(v.pipe(v.number(), v.integer()), 0), CgroupParent: v.string(), BlkioWeight: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(1000)), BlkioWeightDevice: v.array(v.partial(v.strictObject({ Path: v.string(), Weight: v.pipe(v.number(), v.integer(), v.minValue(0)) }))), BlkioDeviceReadBps: v.array(ThrottleDevice), BlkioDeviceWriteBps: v.array(ThrottleDevice), BlkioDeviceReadIOps: v.array(ThrottleDevice), BlkioDeviceWriteIOps: v.array(ThrottleDevice), CpuPeriod: v.pipe(v.number(), v.integer()), CpuQuota: v.pipe(v.number(), v.integer()), CpuRealtimePeriod: v.pipe(v.number(), v.integer()), CpuRealtimeRuntime: v.pipe(v.number(), v.integer()), CpusetCpus: v.string(), CpusetMems: v.string(), Devices: v.array(DeviceMapping), DeviceCgroupRules: v.array(v.string()), DeviceRequests: v.array(DeviceRequest), KernelMemoryTCP: v.pipe(v.number(), v.integer()), MemoryReservation: v.pipe(v.number(), v.integer()), MemorySwap: v.pipe(v.number(), v.integer()), MemorySwappiness: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100)), NanoCpus: v.pipe(v.number(), v.integer()), OomKillDisable: v.boolean(), Init: v.nullable(v.boolean()), PidsLimit: v.nullable(v.pipe(v.number(), v.integer())), Ulimits: v.array(v.partial(v.strictObject({ Name: v.string(), Soft: v.pipe(v.number(), v.integer()), Hard: v.pipe(v.number(), v.integer()) }))), CpuCount: v.pipe(v.number(), v.integer()), CpuPercent: v.pipe(v.number(), v.integer()), IOMaximumIOps: v.pipe(v.number(), v.integer()), IOMaximumBandwidth: v.pipe(v.number(), v.integer()) }));
+export const Resources = v.partial(v.strictObject({ CpuShares: v.pipe(v.number(), v.integer()), Memory: v.optional(v.pipe(v.number(), v.integer()), 0), CgroupParent: v.string(), BlkioWeight: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(1000)), BlkioWeightDevice: v.array(v.partial(v.strictObject({ Path: v.string(), Weight: v.pipe(v.number(), v.integer(), v.minValue(0)) }))), BlkioDeviceReadBps: v.array(ThrottleDevice), BlkioDeviceWriteBps: v.array(ThrottleDevice), BlkioDeviceReadIOps: v.array(ThrottleDevice), BlkioDeviceWriteIOps: v.array(ThrottleDevice), CpuPeriod: v.pipe(v.number(), v.integer()), CpuQuota: v.pipe(v.number(), v.integer()), CpuRealtimePeriod: v.pipe(v.number(), v.integer()), CpuRealtimeRuntime: v.pipe(v.number(), v.integer()), CpusetCpus: v.string(), CpusetMems: v.string(), Devices: v.array(DeviceMapping), DeviceCgroupRules: v.array(v.string()), DeviceRequests: v.array(DeviceRequest), KernelMemoryTCP: v.pipe(v.number(), v.integer()), MemoryReservation: v.pipe(v.number(), v.integer()), MemorySwap: v.pipe(v.number(), v.integer()), MemorySwappiness: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(100)), NanoCpus: v.pipe(v.number(), v.integer()), OomKillDisable: v.boolean(), Init: v.nullable(v.boolean()), PidsLimit: v.nullable(v.pipe(v.number(), v.integer())), Ulimits: v.array(v.partial(v.strictObject({ Name: v.string(), Soft: v.pipe(v.number(), v.integer()), Hard: v.pipe(v.number(), v.integer()) }))), CpuCount: v.pipe(v.number(), v.integer()), CpuPercent: v.pipe(v.number(), v.integer()), IOMaximumIOps: v.pipe(v.number(), v.integer()), IOMaximumBandwidth: v.pipe(v.number(), v.integer()) }));
 
 export type Limit = v.InferOutput<typeof Limit>;
-export const Limit = /* @__PURE__ */ v.partial(v.strictObject({ NanoCPUs: v.pipe(v.number(), v.integer()), MemoryBytes: v.pipe(v.number(), v.integer()), Pids: v.optional(v.pipe(v.number(), v.integer()), 0) }));
+export const Limit = v.partial(v.strictObject({ NanoCPUs: v.pipe(v.number(), v.integer()), MemoryBytes: v.pipe(v.number(), v.integer()), Pids: v.optional(v.pipe(v.number(), v.integer()), 0) }));
 
 export type GenericResources = v.InferOutput<typeof GenericResources>;
-export const GenericResources = /* @__PURE__ */ v.array(v.partial(v.strictObject({ NamedResourceSpec: v.partial(v.strictObject({ Kind: v.string(), Value: v.string() })), DiscreteResourceSpec: v.partial(v.strictObject({ Kind: v.string(), Value: v.pipe(v.number(), v.integer()) })) })));
+export const GenericResources = v.array(v.partial(v.strictObject({ NamedResourceSpec: v.partial(v.strictObject({ Kind: v.string(), Value: v.string() })), DiscreteResourceSpec: v.partial(v.strictObject({ Kind: v.string(), Value: v.pipe(v.number(), v.integer()) })) })));
 
 export type ResourceObject = v.InferOutput<typeof ResourceObject>;
-export const ResourceObject = /* @__PURE__ */ v.partial(v.strictObject({ NanoCPUs: v.pipe(v.number(), v.integer()), MemoryBytes: v.pipe(v.number(), v.integer()), GenericResources: GenericResources }));
+export const ResourceObject = v.partial(v.strictObject({ NanoCPUs: v.pipe(v.number(), v.integer()), MemoryBytes: v.pipe(v.number(), v.integer()), GenericResources: GenericResources }));
 
 export type HealthConfig = v.InferOutput<typeof HealthConfig>;
-export const HealthConfig = /* @__PURE__ */ v.partial(v.strictObject({ Test: v.array(v.string()), Interval: v.pipe(v.number(), v.integer()), Timeout: v.pipe(v.number(), v.integer()), Retries: v.pipe(v.number(), v.integer()), StartPeriod: v.pipe(v.number(), v.integer()) }));
+export const HealthConfig = v.partial(v.strictObject({ Test: v.array(v.string()), Interval: v.pipe(v.number(), v.integer()), Timeout: v.pipe(v.number(), v.integer()), Retries: v.pipe(v.number(), v.integer()), StartPeriod: v.pipe(v.number(), v.integer()) }));
 
 export type HealthcheckResult = v.InferOutput<typeof HealthcheckResult>;
-export const HealthcheckResult = /* @__PURE__ */ v.nullable(v.partial(v.strictObject({ Start: v.string(), End: v.string(), ExitCode: v.pipe(v.number(), v.integer()), Output: v.string() })));
+export const HealthcheckResult = v.nullable(v.partial(v.strictObject({ Start: v.string(), End: v.string(), ExitCode: v.pipe(v.number(), v.integer()), Output: v.string() })));
 
 export type Health = v.InferOutput<typeof Health>;
-export const Health = /* @__PURE__ */ v.nullable(v.partial(v.strictObject({ Status: v.picklist(["none", "starting", "healthy", "unhealthy"]), FailingStreak: v.pipe(v.number(), v.integer()), Log: v.array(HealthcheckResult) })));
+export const Health = v.nullable(v.partial(v.strictObject({ Status: v.picklist(["none", "starting", "healthy", "unhealthy"]), FailingStreak: v.pipe(v.number(), v.integer()), Log: v.array(HealthcheckResult) })));
 
 export type PortBinding = v.InferOutput<typeof PortBinding>;
-export const PortBinding = /* @__PURE__ */ v.partial(v.strictObject({ HostIp: v.string(), HostPort: v.string() }));
+export const PortBinding = v.partial(v.strictObject({ HostIp: v.string(), HostPort: v.string() }));
 
 export type PortMap = v.InferOutput<typeof PortMap>;
-export const PortMap = /* @__PURE__ */ v.record(v.string(), v.nullable(v.array(PortBinding)));
+export const PortMap = v.record(v.string(), v.nullable(v.array(PortBinding)));
 
 export type HostConfig = v.InferOutput<typeof HostConfig>;
-export const HostConfig = /* @__PURE__ */ v.pipe(v.intersect([v.looseObject((Resources).entries), v.looseObject((v.partial(v.strictObject({ Binds: v.array(v.string()), ContainerIDFile: v.string(), LogConfig: v.partial(v.strictObject({ Type: v.picklist(["json-file", "syslog", "journald", "gelf", "fluentd", "awslogs", "splunk", "etwlogs", "none"]), Config: v.record(v.string(), v.string()) })), NetworkMode: v.string(), PortBindings: PortMap, RestartPolicy: RestartPolicy, AutoRemove: v.boolean(), VolumeDriver: v.string(), VolumesFrom: v.array(v.string()), Mounts: v.array(Mount), ConsoleSize: v.nullable(v.pipe(v.array(v.pipe(v.number(), v.integer(), v.minValue(0))), v.minLength(2), v.maxLength(2))), Annotations: v.record(v.string(), v.string()), CapAdd: v.array(v.string()), CapDrop: v.array(v.string()), CgroupnsMode: v.picklist(["private", "host"]), Dns: v.array(v.string()), DnsOptions: v.array(v.string()), DnsSearch: v.array(v.string()), ExtraHosts: v.array(v.string()), GroupAdd: v.array(v.string()), IpcMode: v.string(), Cgroup: v.string(), Links: v.array(v.string()), OomScoreAdj: v.pipe(v.number(), v.integer()), PidMode: v.string(), Privileged: v.boolean(), PublishAllPorts: v.boolean(), ReadonlyRootfs: v.boolean(), SecurityOpt: v.array(v.string()), StorageOpt: v.record(v.string(), v.string()), Tmpfs: v.record(v.string(), v.string()), UTSMode: v.string(), UsernsMode: v.string(), ShmSize: v.pipe(v.number(), v.integer(), v.minValue(0)), Sysctls: v.record(v.string(), v.string()), Runtime: v.string(), Isolation: v.picklist(["default", "process", "hyperv"]), MaskedPaths: v.array(v.string()), ReadonlyPaths: v.array(v.string()) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "CpuShares": 1, "Memory": 1, "CgroupParent": 1, "BlkioWeight": 1, "BlkioWeightDevice": 1, "BlkioDeviceReadBps": 1, "BlkioDeviceWriteBps": 1, "BlkioDeviceReadIOps": 1, "BlkioDeviceWriteIOps": 1, "CpuPeriod": 1, "CpuQuota": 1, "CpuRealtimePeriod": 1, "CpuRealtimeRuntime": 1, "CpusetCpus": 1, "CpusetMems": 1, "Devices": 1, "DeviceCgroupRules": 1, "DeviceRequests": 1, "KernelMemoryTCP": 1, "MemoryReservation": 1, "MemorySwap": 1, "MemorySwappiness": 1, "NanoCpus": 1, "OomKillDisable": 1, "Init": 1, "PidsLimit": 1, "Ulimits": 1, "CpuCount": 1, "CpuPercent": 1, "IOMaximumIOps": 1, "IOMaximumBandwidth": 1, "Binds": 1, "ContainerIDFile": 1, "LogConfig": 1, "NetworkMode": 1, "PortBindings": 1, "RestartPolicy": 1, "AutoRemove": 1, "VolumeDriver": 1, "VolumesFrom": 1, "Mounts": 1, "ConsoleSize": 1, "Annotations": 1, "CapAdd": 1, "CapDrop": 1, "CgroupnsMode": 1, "Dns": 1, "DnsOptions": 1, "DnsSearch": 1, "ExtraHosts": 1, "GroupAdd": 1, "IpcMode": 1, "Cgroup": 1, "Links": 1, "OomScoreAdj": 1, "PidMode": 1, "Privileged": 1, "PublishAllPorts": 1, "ReadonlyRootfs": 1, "SecurityOpt": 1, "StorageOpt": 1, "Tmpfs": 1, "UTSMode": 1, "UsernsMode": 1, "ShmSize": 1, "Sysctls": 1, "Runtime": 1, "Isolation": 1, "MaskedPaths": 1, "ReadonlyPaths": 1 }, key))));
+export const HostConfig = v.pipe(v.intersect([v.looseObject((Resources).entries), v.looseObject((v.partial(v.strictObject({ Binds: v.array(v.string()), ContainerIDFile: v.string(), LogConfig: v.partial(v.strictObject({ Type: v.picklist(["json-file", "syslog", "journald", "gelf", "fluentd", "awslogs", "splunk", "etwlogs", "none"]), Config: v.record(v.string(), v.string()) })), NetworkMode: v.string(), PortBindings: PortMap, RestartPolicy: RestartPolicy, AutoRemove: v.boolean(), VolumeDriver: v.string(), VolumesFrom: v.array(v.string()), Mounts: v.array(Mount), ConsoleSize: v.nullable(v.pipe(v.array(v.pipe(v.number(), v.integer(), v.minValue(0))), v.minLength(2), v.maxLength(2))), Annotations: v.record(v.string(), v.string()), CapAdd: v.array(v.string()), CapDrop: v.array(v.string()), CgroupnsMode: v.picklist(["private", "host"]), Dns: v.array(v.string()), DnsOptions: v.array(v.string()), DnsSearch: v.array(v.string()), ExtraHosts: v.array(v.string()), GroupAdd: v.array(v.string()), IpcMode: v.string(), Cgroup: v.string(), Links: v.array(v.string()), OomScoreAdj: v.pipe(v.number(), v.integer()), PidMode: v.string(), Privileged: v.boolean(), PublishAllPorts: v.boolean(), ReadonlyRootfs: v.boolean(), SecurityOpt: v.array(v.string()), StorageOpt: v.record(v.string(), v.string()), Tmpfs: v.record(v.string(), v.string()), UTSMode: v.string(), UsernsMode: v.string(), ShmSize: v.pipe(v.number(), v.integer(), v.minValue(0)), Sysctls: v.record(v.string(), v.string()), Runtime: v.string(), Isolation: v.picklist(["default", "process", "hyperv"]), MaskedPaths: v.array(v.string()), ReadonlyPaths: v.array(v.string()) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "CpuShares": 1, "Memory": 1, "CgroupParent": 1, "BlkioWeight": 1, "BlkioWeightDevice": 1, "BlkioDeviceReadBps": 1, "BlkioDeviceWriteBps": 1, "BlkioDeviceReadIOps": 1, "BlkioDeviceWriteIOps": 1, "CpuPeriod": 1, "CpuQuota": 1, "CpuRealtimePeriod": 1, "CpuRealtimeRuntime": 1, "CpusetCpus": 1, "CpusetMems": 1, "Devices": 1, "DeviceCgroupRules": 1, "DeviceRequests": 1, "KernelMemoryTCP": 1, "MemoryReservation": 1, "MemorySwap": 1, "MemorySwappiness": 1, "NanoCpus": 1, "OomKillDisable": 1, "Init": 1, "PidsLimit": 1, "Ulimits": 1, "CpuCount": 1, "CpuPercent": 1, "IOMaximumIOps": 1, "IOMaximumBandwidth": 1, "Binds": 1, "ContainerIDFile": 1, "LogConfig": 1, "NetworkMode": 1, "PortBindings": 1, "RestartPolicy": 1, "AutoRemove": 1, "VolumeDriver": 1, "VolumesFrom": 1, "Mounts": 1, "ConsoleSize": 1, "Annotations": 1, "CapAdd": 1, "CapDrop": 1, "CgroupnsMode": 1, "Dns": 1, "DnsOptions": 1, "DnsSearch": 1, "ExtraHosts": 1, "GroupAdd": 1, "IpcMode": 1, "Cgroup": 1, "Links": 1, "OomScoreAdj": 1, "PidMode": 1, "Privileged": 1, "PublishAllPorts": 1, "ReadonlyRootfs": 1, "SecurityOpt": 1, "StorageOpt": 1, "Tmpfs": 1, "UTSMode": 1, "UsernsMode": 1, "ShmSize": 1, "Sysctls": 1, "Runtime": 1, "Isolation": 1, "MaskedPaths": 1, "ReadonlyPaths": 1 }, key))));
 
 export type ContainerConfig = v.InferOutput<typeof ContainerConfig>;
-export const ContainerConfig = /* @__PURE__ */ v.partial(v.strictObject({ Hostname: v.string(), Domainname: v.string(), User: v.string(), AttachStdin: v.optional(v.boolean(), false), AttachStdout: v.optional(v.boolean(), true), AttachStderr: v.optional(v.boolean(), true), ExposedPorts: v.nullable(v.record(v.string(), v.partial(v.strictObject({  })))), Tty: v.optional(v.boolean(), false), OpenStdin: v.optional(v.boolean(), false), StdinOnce: v.optional(v.boolean(), false), Env: v.array(v.string()), Cmd: v.array(v.string()), Healthcheck: HealthConfig, ArgsEscaped: v.optional(v.nullable(v.boolean()), false), Image: v.string(), Volumes: v.record(v.string(), v.partial(v.strictObject({  }))), WorkingDir: v.string(), Entrypoint: v.array(v.string()), NetworkDisabled: v.nullable(v.boolean()), MacAddress: v.nullable(v.string()), OnBuild: v.nullable(v.array(v.string())), Labels: v.record(v.string(), v.string()), StopSignal: v.nullable(v.string()), StopTimeout: v.nullable(v.pipe(v.number(), v.integer())), Shell: v.nullable(v.array(v.string())) }));
+export const ContainerConfig = v.partial(v.strictObject({ Hostname: v.string(), Domainname: v.string(), User: v.string(), AttachStdin: v.optional(v.boolean(), false), AttachStdout: v.optional(v.boolean(), true), AttachStderr: v.optional(v.boolean(), true), ExposedPorts: v.nullable(v.record(v.string(), v.partial(v.strictObject({  })))), Tty: v.optional(v.boolean(), false), OpenStdin: v.optional(v.boolean(), false), StdinOnce: v.optional(v.boolean(), false), Env: v.array(v.string()), Cmd: v.array(v.string()), Healthcheck: HealthConfig, ArgsEscaped: v.optional(v.nullable(v.boolean()), false), Image: v.string(), Volumes: v.record(v.string(), v.partial(v.strictObject({  }))), WorkingDir: v.string(), Entrypoint: v.array(v.string()), NetworkDisabled: v.nullable(v.boolean()), MacAddress: v.nullable(v.string()), OnBuild: v.nullable(v.array(v.string())), Labels: v.record(v.string(), v.string()), StopSignal: v.nullable(v.string()), StopTimeout: v.nullable(v.pipe(v.number(), v.integer())), Shell: v.nullable(v.array(v.string())) }));
 
 export type EndpointIPAMConfig = v.InferOutput<typeof EndpointIPAMConfig>;
-export const EndpointIPAMConfig = /* @__PURE__ */ v.nullable(v.partial(v.strictObject({ IPv4Address: v.string(), IPv6Address: v.string(), LinkLocalIPs: v.array(v.string()) })));
+export const EndpointIPAMConfig = v.nullable(v.partial(v.strictObject({ IPv4Address: v.string(), IPv6Address: v.string(), LinkLocalIPs: v.array(v.string()) })));
 
 export type EndpointSettings = v.InferOutput<typeof EndpointSettings>;
-export const EndpointSettings = /* @__PURE__ */ v.partial(v.strictObject({ IPAMConfig: EndpointIPAMConfig, Links: v.array(v.string()), Aliases: v.array(v.string()), NetworkID: v.string(), EndpointID: v.string(), Gateway: v.string(), IPAddress: v.string(), IPPrefixLen: v.pipe(v.number(), v.integer()), IPv6Gateway: v.string(), GlobalIPv6Address: v.string(), GlobalIPv6PrefixLen: v.pipe(v.number(), v.integer()), MacAddress: v.string(), DriverOpts: v.nullable(v.record(v.string(), v.string())) }));
+export const EndpointSettings = v.partial(v.strictObject({ IPAMConfig: EndpointIPAMConfig, Links: v.array(v.string()), Aliases: v.array(v.string()), NetworkID: v.string(), EndpointID: v.string(), Gateway: v.string(), IPAddress: v.string(), IPPrefixLen: v.pipe(v.number(), v.integer()), IPv6Gateway: v.string(), GlobalIPv6Address: v.string(), GlobalIPv6PrefixLen: v.pipe(v.number(), v.integer()), MacAddress: v.string(), DriverOpts: v.nullable(v.record(v.string(), v.string())) }));
 
 export type NetworkingConfig = v.InferOutput<typeof NetworkingConfig>;
-export const NetworkingConfig = /* @__PURE__ */ v.partial(v.strictObject({ EndpointsConfig: v.record(v.string(), EndpointSettings) }));
+export const NetworkingConfig = v.partial(v.strictObject({ EndpointsConfig: v.record(v.string(), EndpointSettings) }));
 
 export type Address = v.InferOutput<typeof Address>;
-export const Address = /* @__PURE__ */ v.partial(v.strictObject({ Addr: v.string(), PrefixLen: v.pipe(v.number(), v.integer()) }));
+export const Address = v.partial(v.strictObject({ Addr: v.string(), PrefixLen: v.pipe(v.number(), v.integer()) }));
 
 export type NetworkSettings = v.InferOutput<typeof NetworkSettings>;
-export const NetworkSettings = /* @__PURE__ */ v.partial(v.strictObject({ Bridge: v.string(), SandboxID: v.string(), HairpinMode: v.boolean(), LinkLocalIPv6Address: v.string(), LinkLocalIPv6PrefixLen: v.pipe(v.number(), v.integer()), Ports: PortMap, SandboxKey: v.string(), SecondaryIPAddresses: v.nullable(v.array(Address)), SecondaryIPv6Addresses: v.nullable(v.array(Address)), EndpointID: v.string(), Gateway: v.string(), GlobalIPv6Address: v.string(), GlobalIPv6PrefixLen: v.pipe(v.number(), v.integer()), IPAddress: v.string(), IPPrefixLen: v.pipe(v.number(), v.integer()), IPv6Gateway: v.string(), MacAddress: v.string(), Networks: v.record(v.string(), EndpointSettings) }));
+export const NetworkSettings = v.partial(v.strictObject({ Bridge: v.string(), SandboxID: v.string(), HairpinMode: v.boolean(), LinkLocalIPv6Address: v.string(), LinkLocalIPv6PrefixLen: v.pipe(v.number(), v.integer()), Ports: PortMap, SandboxKey: v.string(), SecondaryIPAddresses: v.nullable(v.array(Address)), SecondaryIPv6Addresses: v.nullable(v.array(Address)), EndpointID: v.string(), Gateway: v.string(), GlobalIPv6Address: v.string(), GlobalIPv6PrefixLen: v.pipe(v.number(), v.integer()), IPAddress: v.string(), IPPrefixLen: v.pipe(v.number(), v.integer()), IPv6Gateway: v.string(), MacAddress: v.string(), Networks: v.record(v.string(), EndpointSettings) }));
 
 export type GraphDriverData = v.InferOutput<typeof GraphDriverData>;
-export const GraphDriverData = /* @__PURE__ */ v.strictObject({ Name: v.string(), Data: v.record(v.string(), v.string()) });
+export const GraphDriverData = v.strictObject({ Name: v.string(), Data: v.record(v.string(), v.string()) });
 
 export type ChangeType = v.InferOutput<typeof ChangeType>;
-export const ChangeType = /* @__PURE__ */ v.union([v.literal(0), v.literal(1), v.literal(2)]);
+export const ChangeType = v.union([v.literal(0), v.literal(1), v.literal(2)]);
 
 export type FilesystemChange = v.InferOutput<typeof FilesystemChange>;
-export const FilesystemChange = /* @__PURE__ */ v.strictObject({ Path: v.string(), Kind: ChangeType });
+export const FilesystemChange = v.strictObject({ Path: v.string(), Kind: ChangeType });
 
 export type ImageInspect = v.InferOutput<typeof ImageInspect>;
-export const ImageInspect = /* @__PURE__ */ v.partial(v.strictObject({ Id: v.string(), RepoTags: v.array(v.string()), RepoDigests: v.array(v.string()), Parent: v.string(), Comment: v.string(), Created: v.string(), Container: v.string(), ContainerConfig: ContainerConfig, DockerVersion: v.string(), Author: v.string(), Config: ContainerConfig, Architecture: v.string(), Variant: v.nullable(v.string()), Os: v.string(), OsVersion: v.nullable(v.string()), Size: v.pipe(v.number(), v.integer()), VirtualSize: v.pipe(v.number(), v.integer()), GraphDriver: GraphDriverData, RootFS: v.strictObject({ Type: v.string(), Layers: v.optional(v.array(v.string())) }), Metadata: v.partial(v.strictObject({ LastTagTime: v.nullable(v.string()) })) }));
+export const ImageInspect = v.partial(v.strictObject({ Id: v.string(), RepoTags: v.array(v.string()), RepoDigests: v.array(v.string()), Parent: v.string(), Comment: v.string(), Created: v.string(), Container: v.string(), ContainerConfig: ContainerConfig, DockerVersion: v.string(), Author: v.string(), Config: ContainerConfig, Architecture: v.string(), Variant: v.nullable(v.string()), Os: v.string(), OsVersion: v.nullable(v.string()), Size: v.pipe(v.number(), v.integer()), VirtualSize: v.pipe(v.number(), v.integer()), GraphDriver: GraphDriverData, RootFS: v.strictObject({ Type: v.string(), Layers: v.optional(v.array(v.string())) }), Metadata: v.partial(v.strictObject({ LastTagTime: v.nullable(v.string()) })) }));
 
 export type ImageSummary = v.InferOutput<typeof ImageSummary>;
-export const ImageSummary = /* @__PURE__ */ v.strictObject({ Id: v.string(), ParentId: v.string(), RepoTags: v.array(v.string()), RepoDigests: v.array(v.string()), Created: v.pipe(v.number(), v.integer()), Size: v.pipe(v.number(), v.integer()), SharedSize: v.pipe(v.number(), v.integer()), VirtualSize: v.optional(v.pipe(v.number(), v.integer())), Labels: v.record(v.string(), v.string()), Containers: v.pipe(v.number(), v.integer()) });
+export const ImageSummary = v.strictObject({ Id: v.string(), ParentId: v.string(), RepoTags: v.array(v.string()), RepoDigests: v.array(v.string()), Created: v.pipe(v.number(), v.integer()), Size: v.pipe(v.number(), v.integer()), SharedSize: v.pipe(v.number(), v.integer()), VirtualSize: v.optional(v.pipe(v.number(), v.integer())), Labels: v.record(v.string(), v.string()), Containers: v.pipe(v.number(), v.integer()) });
 
 export type AuthConfig = v.InferOutput<typeof AuthConfig>;
-export const AuthConfig = /* @__PURE__ */ v.partial(v.strictObject({ username: v.string(), password: v.string(), email: v.string(), serveraddress: v.string() }));
+export const AuthConfig = v.partial(v.strictObject({ username: v.string(), password: v.string(), email: v.string(), serveraddress: v.string() }));
 
 export type ProcessConfig = v.InferOutput<typeof ProcessConfig>;
-export const ProcessConfig = /* @__PURE__ */ v.partial(v.strictObject({ privileged: v.boolean(), user: v.string(), tty: v.boolean(), entrypoint: v.string(), arguments: v.array(v.string()) }));
+export const ProcessConfig = v.partial(v.strictObject({ privileged: v.boolean(), user: v.string(), tty: v.boolean(), entrypoint: v.string(), arguments: v.array(v.string()) }));
 
 export type ObjectVersion = v.InferOutput<typeof ObjectVersion>;
-export const ObjectVersion = /* @__PURE__ */ v.partial(v.strictObject({ Index: v.pipe(v.number(), v.integer()) }));
+export const ObjectVersion = v.partial(v.strictObject({ Index: v.pipe(v.number(), v.integer()) }));
 
 export type Topology = v.InferOutput<typeof Topology>;
-export const Topology = /* @__PURE__ */ v.record(v.string(), v.string());
+export const Topology = v.record(v.string(), v.string());
 
 export type ClusterVolumeSpec = v.InferOutput<typeof ClusterVolumeSpec>;
-export const ClusterVolumeSpec = /* @__PURE__ */ v.partial(v.strictObject({ Group: v.string(), AccessMode: v.partial(v.strictObject({ Scope: v.optional(v.picklist(["single", "multi"]), "single"), Sharing: v.optional(v.picklist(["none", "readonly", "onewriter", "all"]), "none"), MountVolume: v.partial(v.strictObject({  })), Secrets: v.array(v.partial(v.strictObject({ Key: v.string(), Secret: v.string() }))), AccessibilityRequirements: v.partial(v.strictObject({ Requisite: v.array(Topology), Preferred: v.array(Topology) })), CapacityRange: v.partial(v.strictObject({ RequiredBytes: v.pipe(v.number(), v.integer()), LimitBytes: v.pipe(v.number(), v.integer()) })), Availability: v.optional(v.picklist(["active", "pause", "drain"]), "active") })) }));
+export const ClusterVolumeSpec = v.partial(v.strictObject({ Group: v.string(), AccessMode: v.partial(v.strictObject({ Scope: v.optional(v.picklist(["single", "multi"]), "single"), Sharing: v.optional(v.picklist(["none", "readonly", "onewriter", "all"]), "none"), MountVolume: v.partial(v.strictObject({  })), Secrets: v.array(v.partial(v.strictObject({ Key: v.string(), Secret: v.string() }))), AccessibilityRequirements: v.partial(v.strictObject({ Requisite: v.array(Topology), Preferred: v.array(Topology) })), CapacityRange: v.partial(v.strictObject({ RequiredBytes: v.pipe(v.number(), v.integer()), LimitBytes: v.pipe(v.number(), v.integer()) })), Availability: v.optional(v.picklist(["active", "pause", "drain"]), "active") })) }));
 
 export type ClusterVolume = v.InferOutput<typeof ClusterVolume>;
-export const ClusterVolume = /* @__PURE__ */ v.partial(v.strictObject({ ID: v.string(), Version: ObjectVersion, CreatedAt: v.string(), UpdatedAt: v.string(), Spec: ClusterVolumeSpec, Info: v.partial(v.strictObject({ CapacityBytes: v.pipe(v.number(), v.integer()), VolumeContext: v.record(v.string(), v.string()), VolumeID: v.string(), AccessibleTopology: v.array(Topology) })), PublishStatus: v.array(v.partial(v.strictObject({ NodeID: v.string(), State: v.picklist(["pending-publish", "published", "pending-node-unpublish", "pending-controller-unpublish"]), PublishContext: v.record(v.string(), v.string()) }))) }));
+export const ClusterVolume = v.partial(v.strictObject({ ID: v.string(), Version: ObjectVersion, CreatedAt: v.string(), UpdatedAt: v.string(), Spec: ClusterVolumeSpec, Info: v.partial(v.strictObject({ CapacityBytes: v.pipe(v.number(), v.integer()), VolumeContext: v.record(v.string(), v.string()), VolumeID: v.string(), AccessibleTopology: v.array(Topology) })), PublishStatus: v.array(v.partial(v.strictObject({ NodeID: v.string(), State: v.picklist(["pending-publish", "published", "pending-node-unpublish", "pending-controller-unpublish"]), PublishContext: v.record(v.string(), v.string()) }))) }));
 
 export type Volume = v.InferOutput<typeof Volume>;
-export const Volume = /* @__PURE__ */ v.strictObject({ Name: v.string(), Driver: v.string(), Mountpoint: v.string(), CreatedAt: v.optional(v.string()), Status: v.optional(v.record(v.string(), v.partial(v.strictObject({  })))), Labels: v.record(v.string(), v.string()), Scope: v.optional(v.picklist(["local", "global"]), "local"), ClusterVolume: v.optional(ClusterVolume), Options: v.record(v.string(), v.string()), UsageData: v.optional(v.nullable(v.strictObject({ Size: v.optional(v.pipe(v.number(), v.integer()), -1), RefCount: v.optional(v.pipe(v.number(), v.integer()), -1) }))) });
+export const Volume = v.strictObject({ Name: v.string(), Driver: v.string(), Mountpoint: v.string(), CreatedAt: v.optional(v.string()), Status: v.optional(v.record(v.string(), v.partial(v.strictObject({  })))), Labels: v.record(v.string(), v.string()), Scope: v.optional(v.picklist(["local", "global"]), "local"), ClusterVolume: v.optional(ClusterVolume), Options: v.record(v.string(), v.string()), UsageData: v.optional(v.nullable(v.strictObject({ Size: v.optional(v.pipe(v.number(), v.integer()), -1), RefCount: v.optional(v.pipe(v.number(), v.integer()), -1) }))) });
 
 export type VolumeCreateOptions = v.InferOutput<typeof VolumeCreateOptions>;
-export const VolumeCreateOptions = /* @__PURE__ */ v.partial(v.strictObject({ Name: v.string(), Driver: v.optional(v.string(), "local"), DriverOpts: v.record(v.string(), v.string()), Labels: v.record(v.string(), v.string()), ClusterVolumeSpec: ClusterVolumeSpec }));
+export const VolumeCreateOptions = v.partial(v.strictObject({ Name: v.string(), Driver: v.optional(v.string(), "local"), DriverOpts: v.record(v.string(), v.string()), Labels: v.record(v.string(), v.string()), ClusterVolumeSpec: ClusterVolumeSpec }));
 
 export type VolumeListResponse = v.InferOutput<typeof VolumeListResponse>;
-export const VolumeListResponse = /* @__PURE__ */ v.partial(v.strictObject({ Volumes: v.array(Volume), Warnings: v.array(v.string()) }));
+export const VolumeListResponse = v.partial(v.strictObject({ Volumes: v.array(Volume), Warnings: v.array(v.string()) }));
 
 export type IPAMConfig = v.InferOutput<typeof IPAMConfig>;
-export const IPAMConfig = /* @__PURE__ */ v.partial(v.strictObject({ Subnet: v.string(), IPRange: v.string(), Gateway: v.string(), AuxiliaryAddresses: v.record(v.string(), v.string()) }));
+export const IPAMConfig = v.partial(v.strictObject({ Subnet: v.string(), IPRange: v.string(), Gateway: v.string(), AuxiliaryAddresses: v.record(v.string(), v.string()) }));
 
 export type IPAM = v.InferOutput<typeof IPAM>;
-export const IPAM = /* @__PURE__ */ v.partial(v.strictObject({ Driver: v.optional(v.string(), "default"), Config: v.array(IPAMConfig), Options: v.record(v.string(), v.string()) }));
+export const IPAM = v.partial(v.strictObject({ Driver: v.optional(v.string(), "default"), Config: v.array(IPAMConfig), Options: v.record(v.string(), v.string()) }));
 
 export type NetworkContainer = v.InferOutput<typeof NetworkContainer>;
-export const NetworkContainer = /* @__PURE__ */ v.partial(v.strictObject({ Name: v.string(), EndpointID: v.string(), MacAddress: v.string(), IPv4Address: v.string(), IPv6Address: v.string() }));
+export const NetworkContainer = v.partial(v.strictObject({ Name: v.string(), EndpointID: v.string(), MacAddress: v.string(), IPv4Address: v.string(), IPv6Address: v.string() }));
 
 export type Network = v.InferOutput<typeof Network>;
-export const Network = /* @__PURE__ */ v.partial(v.strictObject({ Name: v.string(), Id: v.string(), Created: v.string(), Scope: v.string(), Driver: v.string(), EnableIPv6: v.boolean(), IPAM: IPAM, Internal: v.boolean(), Attachable: v.boolean(), Ingress: v.boolean(), Containers: v.record(v.string(), NetworkContainer), Options: v.record(v.string(), v.string()), Labels: v.record(v.string(), v.string()) }));
+export const Network = v.partial(v.strictObject({ Name: v.string(), Id: v.string(), Created: v.string(), Scope: v.string(), Driver: v.string(), EnableIPv6: v.boolean(), IPAM: IPAM, Internal: v.boolean(), Attachable: v.boolean(), Ingress: v.boolean(), Containers: v.record(v.string(), NetworkContainer), Options: v.record(v.string(), v.string()), Labels: v.record(v.string(), v.string()) }));
 
 export type ErrorDetail = v.InferOutput<typeof ErrorDetail>;
-export const ErrorDetail = /* @__PURE__ */ v.partial(v.strictObject({ code: v.pipe(v.number(), v.integer()), message: v.string() }));
+export const ErrorDetail = v.partial(v.strictObject({ code: v.pipe(v.number(), v.integer()), message: v.string() }));
 
 export type ProgressDetail = v.InferOutput<typeof ProgressDetail>;
-export const ProgressDetail = /* @__PURE__ */ v.partial(v.strictObject({ current: v.pipe(v.number(), v.integer()), total: v.pipe(v.number(), v.integer()) }));
+export const ProgressDetail = v.partial(v.strictObject({ current: v.pipe(v.number(), v.integer()), total: v.pipe(v.number(), v.integer()) }));
 
 export type ImageID = v.InferOutput<typeof ImageID>;
-export const ImageID = /* @__PURE__ */ v.partial(v.strictObject({ ID: v.string() }));
+export const ImageID = v.partial(v.strictObject({ ID: v.string() }));
 
 export type BuildInfo = v.InferOutput<typeof BuildInfo>;
-export const BuildInfo = /* @__PURE__ */ v.partial(v.strictObject({ id: v.string(), stream: v.string(), error: v.string(), errorDetail: ErrorDetail, status: v.string(), progress: v.string(), progressDetail: ProgressDetail, aux: ImageID }));
+export const BuildInfo = v.partial(v.strictObject({ id: v.string(), stream: v.string(), error: v.string(), errorDetail: ErrorDetail, status: v.string(), progress: v.string(), progressDetail: ProgressDetail, aux: ImageID }));
 
 export type BuildCache = v.InferOutput<typeof BuildCache>;
-export const BuildCache = /* @__PURE__ */ v.partial(v.strictObject({ ID: v.string(), Parent: v.nullable(v.string()), Parents: v.nullable(v.array(v.string())), Type: v.picklist(["internal", "frontend", "source.local", "source.git.checkout", "exec.cachemount", "regular"]), Description: v.string(), InUse: v.boolean(), Shared: v.boolean(), Size: v.pipe(v.number(), v.integer()), CreatedAt: v.string(), LastUsedAt: v.nullable(v.string()), UsageCount: v.pipe(v.number(), v.integer()) }));
+export const BuildCache = v.partial(v.strictObject({ ID: v.string(), Parent: v.nullable(v.string()), Parents: v.nullable(v.array(v.string())), Type: v.picklist(["internal", "frontend", "source.local", "source.git.checkout", "exec.cachemount", "regular"]), Description: v.string(), InUse: v.boolean(), Shared: v.boolean(), Size: v.pipe(v.number(), v.integer()), CreatedAt: v.string(), LastUsedAt: v.nullable(v.string()), UsageCount: v.pipe(v.number(), v.integer()) }));
 
 export type CreateImageInfo = v.InferOutput<typeof CreateImageInfo>;
-export const CreateImageInfo = /* @__PURE__ */ v.partial(v.strictObject({ id: v.string(), error: v.string(), errorDetail: ErrorDetail, status: v.string(), progress: v.string(), progressDetail: ProgressDetail }));
+export const CreateImageInfo = v.partial(v.strictObject({ id: v.string(), error: v.string(), errorDetail: ErrorDetail, status: v.string(), progress: v.string(), progressDetail: ProgressDetail }));
 
 export type PushImageInfo = v.InferOutput<typeof PushImageInfo>;
-export const PushImageInfo = /* @__PURE__ */ v.partial(v.strictObject({ error: v.string(), status: v.string(), progress: v.string(), progressDetail: ProgressDetail }));
+export const PushImageInfo = v.partial(v.strictObject({ error: v.string(), status: v.string(), progress: v.string(), progressDetail: ProgressDetail }));
 
 export type ErrorResponse = v.InferOutput<typeof ErrorResponse>;
-export const ErrorResponse = /* @__PURE__ */ v.strictObject({ message: v.string() });
+export const ErrorResponse = v.strictObject({ message: v.string() });
 
 export type IdResponse = v.InferOutput<typeof IdResponse>;
-export const IdResponse = /* @__PURE__ */ v.strictObject({ Id: v.string() });
+export const IdResponse = v.strictObject({ Id: v.string() });
 
 export type PluginMount = v.InferOutput<typeof PluginMount>;
-export const PluginMount = /* @__PURE__ */ v.strictObject({ Name: v.string(), Description: v.string(), Settable: v.array(v.string()), Source: v.string(), Destination: v.string(), Type: v.string(), Options: v.array(v.string()) });
+export const PluginMount = v.strictObject({ Name: v.string(), Description: v.string(), Settable: v.array(v.string()), Source: v.string(), Destination: v.string(), Type: v.string(), Options: v.array(v.string()) });
 
 export type PluginDevice = v.InferOutput<typeof PluginDevice>;
-export const PluginDevice = /* @__PURE__ */ v.strictObject({ Name: v.string(), Description: v.string(), Settable: v.array(v.string()), Path: v.string() });
+export const PluginDevice = v.strictObject({ Name: v.string(), Description: v.string(), Settable: v.array(v.string()), Path: v.string() });
 
 export type PluginEnv = v.InferOutput<typeof PluginEnv>;
-export const PluginEnv = /* @__PURE__ */ v.strictObject({ Name: v.string(), Description: v.string(), Settable: v.array(v.string()), Value: v.string() });
+export const PluginEnv = v.strictObject({ Name: v.string(), Description: v.string(), Settable: v.array(v.string()), Value: v.string() });
 
 export type PluginInterfaceType = v.InferOutput<typeof PluginInterfaceType>;
-export const PluginInterfaceType = /* @__PURE__ */ v.strictObject({ Prefix: v.string(), Capability: v.string(), Version: v.string() });
+export const PluginInterfaceType = v.strictObject({ Prefix: v.string(), Capability: v.string(), Version: v.string() });
 
 export type PluginPrivilege = v.InferOutput<typeof PluginPrivilege>;
-export const PluginPrivilege = /* @__PURE__ */ v.partial(v.strictObject({ Name: v.string(), Description: v.string(), Value: v.array(v.string()) }));
+export const PluginPrivilege = v.partial(v.strictObject({ Name: v.string(), Description: v.string(), Value: v.array(v.string()) }));
 
 export type Plugin = v.InferOutput<typeof Plugin>;
-export const Plugin = /* @__PURE__ */ v.strictObject({ Id: v.optional(v.string()), Name: v.string(), Enabled: v.boolean(), Settings: v.strictObject({ Mounts: v.array(PluginMount), Env: v.array(v.string()), Args: v.array(v.string()), Devices: v.array(PluginDevice) }), PluginReference: v.optional(v.string()), Config: v.strictObject({ DockerVersion: v.optional(v.string()), Description: v.string(), Documentation: v.string(), Interface: v.strictObject({ Types: v.array(PluginInterfaceType), Socket: v.string(), ProtocolScheme: v.optional(v.picklist(["", "moby.plugins.http/v1"])) }), Entrypoint: v.array(v.string()), WorkDir: v.string(), User: v.optional(v.partial(v.strictObject({ UID: v.pipe(v.number(), v.integer()), GID: v.pipe(v.number(), v.integer()) }))), Network: v.strictObject({ Type: v.string() }), Linux: v.strictObject({ Capabilities: v.array(v.string()), AllowAllDevices: v.boolean(), Devices: v.array(PluginDevice) }), PropagatedMount: v.string(), IpcHost: v.boolean(), PidHost: v.boolean(), Mounts: v.array(PluginMount), Env: v.array(PluginEnv), Args: v.strictObject({ Name: v.string(), Description: v.string(), Settable: v.array(v.string()), Value: v.array(v.string()) }), rootfs: v.optional(v.partial(v.strictObject({ type: v.string(), diff_ids: v.array(v.string()) }))) }) });
+export const Plugin = v.strictObject({ Id: v.optional(v.string()), Name: v.string(), Enabled: v.boolean(), Settings: v.strictObject({ Mounts: v.array(PluginMount), Env: v.array(v.string()), Args: v.array(v.string()), Devices: v.array(PluginDevice) }), PluginReference: v.optional(v.string()), Config: v.strictObject({ DockerVersion: v.optional(v.string()), Description: v.string(), Documentation: v.string(), Interface: v.strictObject({ Types: v.array(PluginInterfaceType), Socket: v.string(), ProtocolScheme: v.optional(v.picklist(["", "moby.plugins.http/v1"])) }), Entrypoint: v.array(v.string()), WorkDir: v.string(), User: v.optional(v.partial(v.strictObject({ UID: v.pipe(v.number(), v.integer()), GID: v.pipe(v.number(), v.integer()) }))), Network: v.strictObject({ Type: v.string() }), Linux: v.strictObject({ Capabilities: v.array(v.string()), AllowAllDevices: v.boolean(), Devices: v.array(PluginDevice) }), PropagatedMount: v.string(), IpcHost: v.boolean(), PidHost: v.boolean(), Mounts: v.array(PluginMount), Env: v.array(PluginEnv), Args: v.strictObject({ Name: v.string(), Description: v.string(), Settable: v.array(v.string()), Value: v.array(v.string()) }), rootfs: v.optional(v.partial(v.strictObject({ type: v.string(), diff_ids: v.array(v.string()) }))) }) });
 
 export type NodeSpec = v.InferOutput<typeof NodeSpec>;
-export const NodeSpec = /* @__PURE__ */ v.partial(v.strictObject({ Name: v.string(), Labels: v.record(v.string(), v.string()), Role: v.picklist(["worker", "manager"]), Availability: v.picklist(["active", "pause", "drain"]) }));
+export const NodeSpec = v.partial(v.strictObject({ Name: v.string(), Labels: v.record(v.string(), v.string()), Role: v.picklist(["worker", "manager"]), Availability: v.picklist(["active", "pause", "drain"]) }));
 
 export type Platform = v.InferOutput<typeof Platform>;
-export const Platform = /* @__PURE__ */ v.partial(v.strictObject({ Architecture: v.string(), OS: v.string() }));
+export const Platform = v.partial(v.strictObject({ Architecture: v.string(), OS: v.string() }));
 
 export type EngineDescription = v.InferOutput<typeof EngineDescription>;
-export const EngineDescription = /* @__PURE__ */ v.partial(v.strictObject({ EngineVersion: v.string(), Labels: v.record(v.string(), v.string()), Plugins: v.array(v.partial(v.strictObject({ Type: v.string(), Name: v.string() }))) }));
+export const EngineDescription = v.partial(v.strictObject({ EngineVersion: v.string(), Labels: v.record(v.string(), v.string()), Plugins: v.array(v.partial(v.strictObject({ Type: v.string(), Name: v.string() }))) }));
 
 export type TLSInfo = v.InferOutput<typeof TLSInfo>;
-export const TLSInfo = /* @__PURE__ */ v.partial(v.strictObject({ TrustRoot: v.string(), CertIssuerSubject: v.string(), CertIssuerPublicKey: v.string() }));
+export const TLSInfo = v.partial(v.strictObject({ TrustRoot: v.string(), CertIssuerSubject: v.string(), CertIssuerPublicKey: v.string() }));
 
 export type NodeDescription = v.InferOutput<typeof NodeDescription>;
-export const NodeDescription = /* @__PURE__ */ v.partial(v.strictObject({ Hostname: v.string(), Platform: Platform, Resources: ResourceObject, Engine: EngineDescription, TLSInfo: TLSInfo }));
+export const NodeDescription = v.partial(v.strictObject({ Hostname: v.string(), Platform: Platform, Resources: ResourceObject, Engine: EngineDescription, TLSInfo: TLSInfo }));
 
 export type NodeState = v.InferOutput<typeof NodeState>;
-export const NodeState = /* @__PURE__ */ v.picklist(["unknown", "down", "ready", "disconnected"]);
+export const NodeState = v.picklist(["unknown", "down", "ready", "disconnected"]);
 
 export type NodeStatus = v.InferOutput<typeof NodeStatus>;
-export const NodeStatus = /* @__PURE__ */ v.partial(v.strictObject({ State: NodeState, Message: v.string(), Addr: v.string() }));
+export const NodeStatus = v.partial(v.strictObject({ State: NodeState, Message: v.string(), Addr: v.string() }));
 
 export type Reachability = v.InferOutput<typeof Reachability>;
-export const Reachability = /* @__PURE__ */ v.picklist(["unknown", "unreachable", "reachable"]);
+export const Reachability = v.picklist(["unknown", "unreachable", "reachable"]);
 
 export type ManagerStatus = v.InferOutput<typeof ManagerStatus>;
-export const ManagerStatus = /* @__PURE__ */ v.nullable(v.partial(v.strictObject({ Leader: v.optional(v.boolean(), false), Reachability: Reachability, Addr: v.string() })));
+export const ManagerStatus = v.nullable(v.partial(v.strictObject({ Leader: v.optional(v.boolean(), false), Reachability: Reachability, Addr: v.string() })));
 
 export type Node = v.InferOutput<typeof Node>;
-export const Node = /* @__PURE__ */ v.partial(v.strictObject({ ID: v.string(), Version: ObjectVersion, CreatedAt: v.string(), UpdatedAt: v.string(), Spec: NodeSpec, Description: NodeDescription, Status: NodeStatus, ManagerStatus: ManagerStatus }));
+export const Node = v.partial(v.strictObject({ ID: v.string(), Version: ObjectVersion, CreatedAt: v.string(), UpdatedAt: v.string(), Spec: NodeSpec, Description: NodeDescription, Status: NodeStatus, ManagerStatus: ManagerStatus }));
 
 export type SwarmSpec = v.InferOutput<typeof SwarmSpec>;
-export const SwarmSpec = /* @__PURE__ */ v.partial(v.strictObject({ Name: v.string(), Labels: v.record(v.string(), v.string()), Orchestration: v.nullable(v.partial(v.strictObject({ TaskHistoryRetentionLimit: v.pipe(v.number(), v.integer()) }))), Raft: v.partial(v.strictObject({ SnapshotInterval: v.pipe(v.number(), v.integer()), KeepOldSnapshots: v.pipe(v.number(), v.integer()), LogEntriesForSlowFollowers: v.pipe(v.number(), v.integer()), ElectionTick: v.pipe(v.number(), v.integer()), HeartbeatTick: v.pipe(v.number(), v.integer()) })), Dispatcher: v.nullable(v.partial(v.strictObject({ HeartbeatPeriod: v.pipe(v.number(), v.integer()) }))), CAConfig: v.nullable(v.partial(v.strictObject({ NodeCertExpiry: v.pipe(v.number(), v.integer()), ExternalCAs: v.array(v.partial(v.strictObject({ Protocol: v.literal("cfssl"), URL: v.string(), Options: v.record(v.string(), v.string()), CACert: v.string() }))), SigningCACert: v.string(), SigningCAKey: v.string(), ForceRotate: v.pipe(v.number(), v.integer()) }))), EncryptionConfig: v.partial(v.strictObject({ AutoLockManagers: v.boolean() })), TaskDefaults: v.partial(v.strictObject({ LogDriver: v.partial(v.strictObject({ Name: v.string(), Options: v.record(v.string(), v.string()) })) })) }));
+export const SwarmSpec = v.partial(v.strictObject({ Name: v.string(), Labels: v.record(v.string(), v.string()), Orchestration: v.nullable(v.partial(v.strictObject({ TaskHistoryRetentionLimit: v.pipe(v.number(), v.integer()) }))), Raft: v.partial(v.strictObject({ SnapshotInterval: v.pipe(v.number(), v.integer()), KeepOldSnapshots: v.pipe(v.number(), v.integer()), LogEntriesForSlowFollowers: v.pipe(v.number(), v.integer()), ElectionTick: v.pipe(v.number(), v.integer()), HeartbeatTick: v.pipe(v.number(), v.integer()) })), Dispatcher: v.nullable(v.partial(v.strictObject({ HeartbeatPeriod: v.pipe(v.number(), v.integer()) }))), CAConfig: v.nullable(v.partial(v.strictObject({ NodeCertExpiry: v.pipe(v.number(), v.integer()), ExternalCAs: v.array(v.partial(v.strictObject({ Protocol: v.literal("cfssl"), URL: v.string(), Options: v.record(v.string(), v.string()), CACert: v.string() }))), SigningCACert: v.string(), SigningCAKey: v.string(), ForceRotate: v.pipe(v.number(), v.integer()) }))), EncryptionConfig: v.partial(v.strictObject({ AutoLockManagers: v.boolean() })), TaskDefaults: v.partial(v.strictObject({ LogDriver: v.partial(v.strictObject({ Name: v.string(), Options: v.record(v.string(), v.string()) })) })) }));
 
 export type ClusterInfo = v.InferOutput<typeof ClusterInfo>;
-export const ClusterInfo = /* @__PURE__ */ v.nullable(v.partial(v.strictObject({ ID: v.string(), Version: ObjectVersion, CreatedAt: v.string(), UpdatedAt: v.string(), Spec: SwarmSpec, TLSInfo: TLSInfo, RootRotationInProgress: v.boolean(), DataPathPort: v.pipe(v.number(), v.integer()), DefaultAddrPool: v.array(v.string()), SubnetSize: v.pipe(v.number(), v.integer(), v.maxValue(29)) })));
+export const ClusterInfo = v.nullable(v.partial(v.strictObject({ ID: v.string(), Version: ObjectVersion, CreatedAt: v.string(), UpdatedAt: v.string(), Spec: SwarmSpec, TLSInfo: TLSInfo, RootRotationInProgress: v.boolean(), DataPathPort: v.pipe(v.number(), v.integer()), DefaultAddrPool: v.array(v.string()), SubnetSize: v.pipe(v.number(), v.integer(), v.maxValue(29)) })));
 
 export type JoinTokens = v.InferOutput<typeof JoinTokens>;
-export const JoinTokens = /* @__PURE__ */ v.partial(v.strictObject({ Worker: v.string(), Manager: v.string() }));
+export const JoinTokens = v.partial(v.strictObject({ Worker: v.string(), Manager: v.string() }));
 
 export type Swarm = v.InferOutput<typeof Swarm>;
-export const Swarm = /* @__PURE__ */ v.pipe(v.intersect([v.nullable(v.looseObject((ClusterInfo).wrapped.entries)), v.looseObject((v.partial(v.strictObject({ JoinTokens: JoinTokens }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "ID": 1, "Version": 1, "CreatedAt": 1, "UpdatedAt": 1, "Spec": 1, "TLSInfo": 1, "RootRotationInProgress": 1, "DataPathPort": 1, "DefaultAddrPool": 1, "SubnetSize": 1, "JoinTokens": 1 }, key))));
+export const Swarm = v.pipe(v.intersect([v.nullable(v.looseObject((ClusterInfo).wrapped.entries)), v.looseObject((v.partial(v.strictObject({ JoinTokens: JoinTokens }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "ID": 1, "Version": 1, "CreatedAt": 1, "UpdatedAt": 1, "Spec": 1, "TLSInfo": 1, "RootRotationInProgress": 1, "DataPathPort": 1, "DefaultAddrPool": 1, "SubnetSize": 1, "JoinTokens": 1 }, key))));
 
 export type NetworkAttachmentConfig = v.InferOutput<typeof NetworkAttachmentConfig>;
-export const NetworkAttachmentConfig = /* @__PURE__ */ v.partial(v.strictObject({ Target: v.string(), Aliases: v.array(v.string()), DriverOpts: v.record(v.string(), v.string()) }));
+export const NetworkAttachmentConfig = v.partial(v.strictObject({ Target: v.string(), Aliases: v.array(v.string()), DriverOpts: v.record(v.string(), v.string()) }));
 
 export type TaskSpec = v.InferOutput<typeof TaskSpec>;
-export const TaskSpec = /* @__PURE__ */ v.partial(v.strictObject({ PluginSpec: v.partial(v.strictObject({ Name: v.string(), Remote: v.string(), Disabled: v.boolean(), PluginPrivilege: v.array(PluginPrivilege) })), ContainerSpec: v.partial(v.strictObject({ Image: v.string(), Labels: v.record(v.string(), v.string()), Command: v.array(v.string()), Args: v.array(v.string()), Hostname: v.string(), Env: v.array(v.string()), Dir: v.string(), User: v.string(), Groups: v.array(v.string()), Privileges: v.partial(v.strictObject({ CredentialSpec: v.partial(v.strictObject({ Config: v.string(), File: v.string(), Registry: v.string() })), SELinuxContext: v.partial(v.strictObject({ Disable: v.boolean(), User: v.string(), Role: v.string(), Type: v.string(), Level: v.string() })) })), TTY: v.boolean(), OpenStdin: v.boolean(), ReadOnly: v.boolean(), Mounts: v.array(Mount), StopSignal: v.string(), StopGracePeriod: v.pipe(v.number(), v.integer()), HealthCheck: HealthConfig, Hosts: v.array(v.string()), DNSConfig: v.partial(v.strictObject({ Nameservers: v.array(v.string()), Search: v.array(v.string()), Options: v.array(v.string()) })), Secrets: v.array(v.partial(v.strictObject({ File: v.partial(v.strictObject({ Name: v.string(), UID: v.string(), GID: v.string(), Mode: v.pipe(v.number(), v.integer()) })), SecretID: v.string(), SecretName: v.string() }))), Configs: v.array(v.partial(v.strictObject({ File: v.partial(v.strictObject({ Name: v.string(), UID: v.string(), GID: v.string(), Mode: v.pipe(v.number(), v.integer()) })), Runtime: v.partial(v.strictObject({  })), ConfigID: v.string(), ConfigName: v.string() }))), Isolation: v.picklist(["default", "process", "hyperv"]), Init: v.nullable(v.boolean()), Sysctls: v.record(v.string(), v.string()), CapabilityAdd: v.array(v.string()), CapabilityDrop: v.array(v.string()), Ulimits: v.array(v.partial(v.strictObject({ Name: v.string(), Soft: v.pipe(v.number(), v.integer()), Hard: v.pipe(v.number(), v.integer()) }))) })), NetworkAttachmentSpec: v.partial(v.strictObject({ ContainerID: v.string() })), Resources: v.partial(v.strictObject({ Limits: Limit, Reservations: ResourceObject })), RestartPolicy: v.partial(v.strictObject({ Condition: v.picklist(["none", "on-failure", "any"]), Delay: v.pipe(v.number(), v.integer()), MaxAttempts: v.optional(v.pipe(v.number(), v.integer()), 0), Window: v.optional(v.pipe(v.number(), v.integer()), 0) })), Placement: v.partial(v.strictObject({ Constraints: v.array(v.string()), Preferences: v.array(v.partial(v.strictObject({ Spread: v.partial(v.strictObject({ SpreadDescriptor: v.string() })) }))), MaxReplicas: v.optional(v.pipe(v.number(), v.integer()), 0), Platforms: v.array(Platform) })), ForceUpdate: v.pipe(v.number(), v.integer()), Runtime: v.string(), Networks: v.array(NetworkAttachmentConfig), LogDriver: v.partial(v.strictObject({ Name: v.string(), Options: v.record(v.string(), v.string()) })) }));
+export const TaskSpec = v.partial(v.strictObject({ PluginSpec: v.partial(v.strictObject({ Name: v.string(), Remote: v.string(), Disabled: v.boolean(), PluginPrivilege: v.array(PluginPrivilege) })), ContainerSpec: v.partial(v.strictObject({ Image: v.string(), Labels: v.record(v.string(), v.string()), Command: v.array(v.string()), Args: v.array(v.string()), Hostname: v.string(), Env: v.array(v.string()), Dir: v.string(), User: v.string(), Groups: v.array(v.string()), Privileges: v.partial(v.strictObject({ CredentialSpec: v.partial(v.strictObject({ Config: v.string(), File: v.string(), Registry: v.string() })), SELinuxContext: v.partial(v.strictObject({ Disable: v.boolean(), User: v.string(), Role: v.string(), Type: v.string(), Level: v.string() })) })), TTY: v.boolean(), OpenStdin: v.boolean(), ReadOnly: v.boolean(), Mounts: v.array(Mount), StopSignal: v.string(), StopGracePeriod: v.pipe(v.number(), v.integer()), HealthCheck: HealthConfig, Hosts: v.array(v.string()), DNSConfig: v.partial(v.strictObject({ Nameservers: v.array(v.string()), Search: v.array(v.string()), Options: v.array(v.string()) })), Secrets: v.array(v.partial(v.strictObject({ File: v.partial(v.strictObject({ Name: v.string(), UID: v.string(), GID: v.string(), Mode: v.pipe(v.number(), v.integer()) })), SecretID: v.string(), SecretName: v.string() }))), Configs: v.array(v.partial(v.strictObject({ File: v.partial(v.strictObject({ Name: v.string(), UID: v.string(), GID: v.string(), Mode: v.pipe(v.number(), v.integer()) })), Runtime: v.partial(v.strictObject({  })), ConfigID: v.string(), ConfigName: v.string() }))), Isolation: v.picklist(["default", "process", "hyperv"]), Init: v.nullable(v.boolean()), Sysctls: v.record(v.string(), v.string()), CapabilityAdd: v.array(v.string()), CapabilityDrop: v.array(v.string()), Ulimits: v.array(v.partial(v.strictObject({ Name: v.string(), Soft: v.pipe(v.number(), v.integer()), Hard: v.pipe(v.number(), v.integer()) }))) })), NetworkAttachmentSpec: v.partial(v.strictObject({ ContainerID: v.string() })), Resources: v.partial(v.strictObject({ Limits: Limit, Reservations: ResourceObject })), RestartPolicy: v.partial(v.strictObject({ Condition: v.picklist(["none", "on-failure", "any"]), Delay: v.pipe(v.number(), v.integer()), MaxAttempts: v.optional(v.pipe(v.number(), v.integer()), 0), Window: v.optional(v.pipe(v.number(), v.integer()), 0) })), Placement: v.partial(v.strictObject({ Constraints: v.array(v.string()), Preferences: v.array(v.partial(v.strictObject({ Spread: v.partial(v.strictObject({ SpreadDescriptor: v.string() })) }))), MaxReplicas: v.optional(v.pipe(v.number(), v.integer()), 0), Platforms: v.array(Platform) })), ForceUpdate: v.pipe(v.number(), v.integer()), Runtime: v.string(), Networks: v.array(NetworkAttachmentConfig), LogDriver: v.partial(v.strictObject({ Name: v.string(), Options: v.record(v.string(), v.string()) })) }));
 
 export type TaskState = v.InferOutput<typeof TaskState>;
-export const TaskState = /* @__PURE__ */ v.picklist(["new", "allocated", "pending", "assigned", "accepted", "preparing", "ready", "starting", "running", "complete", "shutdown", "failed", "rejected", "remove", "orphaned"]);
+export const TaskState = v.picklist(["new", "allocated", "pending", "assigned", "accepted", "preparing", "ready", "starting", "running", "complete", "shutdown", "failed", "rejected", "remove", "orphaned"]);
 
 export type Task = v.InferOutput<typeof Task>;
-export const Task = /* @__PURE__ */ v.partial(v.strictObject({ ID: v.string(), Version: ObjectVersion, CreatedAt: v.string(), UpdatedAt: v.string(), Name: v.string(), Labels: v.record(v.string(), v.string()), Spec: TaskSpec, ServiceID: v.string(), Slot: v.pipe(v.number(), v.integer()), NodeID: v.string(), AssignedGenericResources: GenericResources, Status: v.partial(v.strictObject({ Timestamp: v.string(), State: TaskState, Message: v.string(), Err: v.string(), ContainerStatus: v.partial(v.strictObject({ ContainerID: v.string(), PID: v.pipe(v.number(), v.integer()), ExitCode: v.pipe(v.number(), v.integer()) })) })), DesiredState: TaskState, JobIteration: ObjectVersion }));
+export const Task = v.partial(v.strictObject({ ID: v.string(), Version: ObjectVersion, CreatedAt: v.string(), UpdatedAt: v.string(), Name: v.string(), Labels: v.record(v.string(), v.string()), Spec: TaskSpec, ServiceID: v.string(), Slot: v.pipe(v.number(), v.integer()), NodeID: v.string(), AssignedGenericResources: GenericResources, Status: v.partial(v.strictObject({ Timestamp: v.string(), State: TaskState, Message: v.string(), Err: v.string(), ContainerStatus: v.partial(v.strictObject({ ContainerID: v.string(), PID: v.pipe(v.number(), v.integer()), ExitCode: v.pipe(v.number(), v.integer()) })) })), DesiredState: TaskState, JobIteration: ObjectVersion }));
 
 export type EndpointPortConfig = v.InferOutput<typeof EndpointPortConfig>;
-export const EndpointPortConfig = /* @__PURE__ */ v.partial(v.strictObject({ Name: v.string(), Protocol: v.picklist(["tcp", "udp", "sctp"]), TargetPort: v.pipe(v.number(), v.integer()), PublishedPort: v.pipe(v.number(), v.integer()), PublishMode: v.optional(v.picklist(["ingress", "host"]), "ingress") }));
+export const EndpointPortConfig = v.partial(v.strictObject({ Name: v.string(), Protocol: v.picklist(["tcp", "udp", "sctp"]), TargetPort: v.pipe(v.number(), v.integer()), PublishedPort: v.pipe(v.number(), v.integer()), PublishMode: v.optional(v.picklist(["ingress", "host"]), "ingress") }));
 
 export type EndpointSpec = v.InferOutput<typeof EndpointSpec>;
-export const EndpointSpec = /* @__PURE__ */ v.partial(v.strictObject({ Mode: v.optional(v.picklist(["vip", "dnsrr"]), "vip"), Ports: v.array(EndpointPortConfig) }));
+export const EndpointSpec = v.partial(v.strictObject({ Mode: v.optional(v.picklist(["vip", "dnsrr"]), "vip"), Ports: v.array(EndpointPortConfig) }));
 
 export type ServiceSpec = v.InferOutput<typeof ServiceSpec>;
-export const ServiceSpec = /* @__PURE__ */ v.partial(v.strictObject({ Name: v.string(), Labels: v.record(v.string(), v.string()), TaskTemplate: TaskSpec, Mode: v.partial(v.strictObject({ Replicated: v.partial(v.strictObject({ Replicas: v.pipe(v.number(), v.integer()) })), Global: v.partial(v.strictObject({  })), ReplicatedJob: v.partial(v.strictObject({ MaxConcurrent: v.optional(v.pipe(v.number(), v.integer()), 1), TotalCompletions: v.pipe(v.number(), v.integer()) })), GlobalJob: v.partial(v.strictObject({  })) })), UpdateConfig: v.partial(v.strictObject({ Parallelism: v.pipe(v.number(), v.integer()), Delay: v.pipe(v.number(), v.integer()), FailureAction: v.picklist(["continue", "pause", "rollback"]), Monitor: v.pipe(v.number(), v.integer()), MaxFailureRatio: v.number(), Order: v.picklist(["stop-first", "start-first"]) })), RollbackConfig: v.partial(v.strictObject({ Parallelism: v.pipe(v.number(), v.integer()), Delay: v.pipe(v.number(), v.integer()), FailureAction: v.picklist(["continue", "pause"]), Monitor: v.pipe(v.number(), v.integer()), MaxFailureRatio: v.number(), Order: v.picklist(["stop-first", "start-first"]) })), Networks: v.array(NetworkAttachmentConfig), EndpointSpec: EndpointSpec }));
+export const ServiceSpec = v.partial(v.strictObject({ Name: v.string(), Labels: v.record(v.string(), v.string()), TaskTemplate: TaskSpec, Mode: v.partial(v.strictObject({ Replicated: v.partial(v.strictObject({ Replicas: v.pipe(v.number(), v.integer()) })), Global: v.partial(v.strictObject({  })), ReplicatedJob: v.partial(v.strictObject({ MaxConcurrent: v.optional(v.pipe(v.number(), v.integer()), 1), TotalCompletions: v.pipe(v.number(), v.integer()) })), GlobalJob: v.partial(v.strictObject({  })) })), UpdateConfig: v.partial(v.strictObject({ Parallelism: v.pipe(v.number(), v.integer()), Delay: v.pipe(v.number(), v.integer()), FailureAction: v.picklist(["continue", "pause", "rollback"]), Monitor: v.pipe(v.number(), v.integer()), MaxFailureRatio: v.number(), Order: v.picklist(["stop-first", "start-first"]) })), RollbackConfig: v.partial(v.strictObject({ Parallelism: v.pipe(v.number(), v.integer()), Delay: v.pipe(v.number(), v.integer()), FailureAction: v.picklist(["continue", "pause"]), Monitor: v.pipe(v.number(), v.integer()), MaxFailureRatio: v.number(), Order: v.picklist(["stop-first", "start-first"]) })), Networks: v.array(NetworkAttachmentConfig), EndpointSpec: EndpointSpec }));
 
 export type Service = v.InferOutput<typeof Service>;
-export const Service = /* @__PURE__ */ v.partial(v.strictObject({ ID: v.string(), Version: ObjectVersion, CreatedAt: v.string(), UpdatedAt: v.string(), Spec: ServiceSpec, Endpoint: v.partial(v.strictObject({ Spec: EndpointSpec, Ports: v.array(EndpointPortConfig), VirtualIPs: v.array(v.partial(v.strictObject({ NetworkID: v.string(), Addr: v.string() }))) })), UpdateStatus: v.partial(v.strictObject({ State: v.picklist(["updating", "paused", "completed"]), StartedAt: v.string(), CompletedAt: v.string(), Message: v.string() })), ServiceStatus: v.partial(v.strictObject({ RunningTasks: v.pipe(v.number(), v.integer()), DesiredTasks: v.pipe(v.number(), v.integer()), CompletedTasks: v.pipe(v.number(), v.integer()) })), JobStatus: v.partial(v.strictObject({ JobIteration: ObjectVersion, LastExecution: v.string() })) }));
+export const Service = v.partial(v.strictObject({ ID: v.string(), Version: ObjectVersion, CreatedAt: v.string(), UpdatedAt: v.string(), Spec: ServiceSpec, Endpoint: v.partial(v.strictObject({ Spec: EndpointSpec, Ports: v.array(EndpointPortConfig), VirtualIPs: v.array(v.partial(v.strictObject({ NetworkID: v.string(), Addr: v.string() }))) })), UpdateStatus: v.partial(v.strictObject({ State: v.picklist(["updating", "paused", "completed"]), StartedAt: v.string(), CompletedAt: v.string(), Message: v.string() })), ServiceStatus: v.partial(v.strictObject({ RunningTasks: v.pipe(v.number(), v.integer()), DesiredTasks: v.pipe(v.number(), v.integer()), CompletedTasks: v.pipe(v.number(), v.integer()) })), JobStatus: v.partial(v.strictObject({ JobIteration: ObjectVersion, LastExecution: v.string() })) }));
 
 export type ImageDeleteResponseItem = v.InferOutput<typeof ImageDeleteResponseItem>;
-export const ImageDeleteResponseItem = /* @__PURE__ */ v.partial(v.strictObject({ Untagged: v.string(), Deleted: v.string() }));
+export const ImageDeleteResponseItem = v.partial(v.strictObject({ Untagged: v.string(), Deleted: v.string() }));
 
 export type ServiceUpdateResponse = v.InferOutput<typeof ServiceUpdateResponse>;
-export const ServiceUpdateResponse = /* @__PURE__ */ v.partial(v.strictObject({ Warnings: v.array(v.string()) }));
+export const ServiceUpdateResponse = v.partial(v.strictObject({ Warnings: v.array(v.string()) }));
 
 export type ContainerSummary = v.InferOutput<typeof ContainerSummary>;
-export const ContainerSummary = /* @__PURE__ */ v.partial(v.strictObject({ Id: v.string(), Names: v.array(v.string()), Image: v.string(), ImageID: v.string(), Command: v.string(), Created: v.pipe(v.number(), v.integer()), Ports: v.array(Port), SizeRw: v.pipe(v.number(), v.integer()), SizeRootFs: v.pipe(v.number(), v.integer()), Labels: v.record(v.string(), v.string()), State: v.string(), Status: v.string(), HostConfig: v.partial(v.strictObject({ NetworkMode: v.string() })), NetworkSettings: v.partial(v.strictObject({ Networks: v.record(v.string(), EndpointSettings) })), Mounts: v.array(MountPoint) }));
+export const ContainerSummary = v.partial(v.strictObject({ Id: v.string(), Names: v.array(v.string()), Image: v.string(), ImageID: v.string(), Command: v.string(), Created: v.pipe(v.number(), v.integer()), Ports: v.array(Port), SizeRw: v.pipe(v.number(), v.integer()), SizeRootFs: v.pipe(v.number(), v.integer()), Labels: v.record(v.string(), v.string()), State: v.string(), Status: v.string(), HostConfig: v.partial(v.strictObject({ NetworkMode: v.string() })), NetworkSettings: v.partial(v.strictObject({ Networks: v.record(v.string(), EndpointSettings) })), Mounts: v.array(MountPoint) }));
 
 export type Driver = v.InferOutput<typeof Driver>;
-export const Driver = /* @__PURE__ */ v.strictObject({ Name: v.string(), Options: v.optional(v.record(v.string(), v.string())) });
+export const Driver = v.strictObject({ Name: v.string(), Options: v.optional(v.record(v.string(), v.string())) });
 
 export type SecretSpec = v.InferOutput<typeof SecretSpec>;
-export const SecretSpec = /* @__PURE__ */ v.partial(v.strictObject({ Name: v.string(), Labels: v.record(v.string(), v.string()), Data: v.string(), Driver: Driver, Templating: Driver }));
+export const SecretSpec = v.partial(v.strictObject({ Name: v.string(), Labels: v.record(v.string(), v.string()), Data: v.string(), Driver: Driver, Templating: Driver }));
 
 export type Secret = v.InferOutput<typeof Secret>;
-export const Secret = /* @__PURE__ */ v.partial(v.strictObject({ ID: v.string(), Version: ObjectVersion, CreatedAt: v.string(), UpdatedAt: v.string(), Spec: SecretSpec }));
+export const Secret = v.partial(v.strictObject({ ID: v.string(), Version: ObjectVersion, CreatedAt: v.string(), UpdatedAt: v.string(), Spec: SecretSpec }));
 
 export type ConfigSpec = v.InferOutput<typeof ConfigSpec>;
-export const ConfigSpec = /* @__PURE__ */ v.partial(v.strictObject({ Name: v.string(), Labels: v.record(v.string(), v.string()), Data: v.string(), Templating: Driver }));
+export const ConfigSpec = v.partial(v.strictObject({ Name: v.string(), Labels: v.record(v.string(), v.string()), Data: v.string(), Templating: Driver }));
 
 export type Config = v.InferOutput<typeof Config>;
-export const Config = /* @__PURE__ */ v.partial(v.strictObject({ ID: v.string(), Version: ObjectVersion, CreatedAt: v.string(), UpdatedAt: v.string(), Spec: ConfigSpec }));
+export const Config = v.partial(v.strictObject({ ID: v.string(), Version: ObjectVersion, CreatedAt: v.string(), UpdatedAt: v.string(), Spec: ConfigSpec }));
 
 export type ContainerState = v.InferOutput<typeof ContainerState>;
-export const ContainerState = /* @__PURE__ */ v.nullable(v.partial(v.strictObject({ Status: v.picklist(["created", "running", "paused", "restarting", "removing", "exited", "dead"]), Running: v.boolean(), Paused: v.boolean(), Restarting: v.boolean(), OOMKilled: v.boolean(), Dead: v.boolean(), Pid: v.pipe(v.number(), v.integer()), ExitCode: v.pipe(v.number(), v.integer()), Error: v.string(), StartedAt: v.string(), FinishedAt: v.string(), Health: Health })));
+export const ContainerState = v.nullable(v.partial(v.strictObject({ Status: v.picklist(["created", "running", "paused", "restarting", "removing", "exited", "dead"]), Running: v.boolean(), Paused: v.boolean(), Restarting: v.boolean(), OOMKilled: v.boolean(), Dead: v.boolean(), Pid: v.pipe(v.number(), v.integer()), ExitCode: v.pipe(v.number(), v.integer()), Error: v.string(), StartedAt: v.string(), FinishedAt: v.string(), Health: Health })));
 
 export type ContainerCreateResponse = v.InferOutput<typeof ContainerCreateResponse>;
-export const ContainerCreateResponse = /* @__PURE__ */ v.strictObject({ Id: v.string(), Warnings: v.array(v.string()) });
+export const ContainerCreateResponse = v.strictObject({ Id: v.string(), Warnings: v.array(v.string()) });
 
 export type ContainerWaitExitError = v.InferOutput<typeof ContainerWaitExitError>;
-export const ContainerWaitExitError = /* @__PURE__ */ v.partial(v.strictObject({ Message: v.string() }));
+export const ContainerWaitExitError = v.partial(v.strictObject({ Message: v.string() }));
 
 export type ContainerWaitResponse = v.InferOutput<typeof ContainerWaitResponse>;
-export const ContainerWaitResponse = /* @__PURE__ */ v.strictObject({ StatusCode: v.pipe(v.number(), v.integer()), Error: v.optional(ContainerWaitExitError) });
+export const ContainerWaitResponse = v.strictObject({ StatusCode: v.pipe(v.number(), v.integer()), Error: v.optional(ContainerWaitExitError) });
 
 export type SystemVersion = v.InferOutput<typeof SystemVersion>;
-export const SystemVersion = /* @__PURE__ */ v.partial(v.strictObject({ Platform: v.strictObject({ Name: v.string() }), Components: v.array(v.strictObject({ Name: v.string(), Version: v.string(), Details: v.optional(v.nullable(v.partial(v.strictObject({  })))) })), Version: v.string(), ApiVersion: v.string(), MinAPIVersion: v.string(), GitCommit: v.string(), GoVersion: v.string(), Os: v.string(), Arch: v.string(), KernelVersion: v.string(), Experimental: v.boolean(), BuildTime: v.string() }));
+export const SystemVersion = v.partial(v.strictObject({ Platform: v.strictObject({ Name: v.string() }), Components: v.array(v.strictObject({ Name: v.string(), Version: v.string(), Details: v.optional(v.nullable(v.partial(v.strictObject({  })))) })), Version: v.string(), ApiVersion: v.string(), MinAPIVersion: v.string(), GitCommit: v.string(), GoVersion: v.string(), Os: v.string(), Arch: v.string(), KernelVersion: v.string(), Experimental: v.boolean(), BuildTime: v.string() }));
 
 export type PluginsInfo = v.InferOutput<typeof PluginsInfo>;
-export const PluginsInfo = /* @__PURE__ */ v.partial(v.strictObject({ Volume: v.array(v.string()), Network: v.array(v.string()), Authorization: v.array(v.string()), Log: v.array(v.string()) }));
+export const PluginsInfo = v.partial(v.strictObject({ Volume: v.array(v.string()), Network: v.array(v.string()), Authorization: v.array(v.string()), Log: v.array(v.string()) }));
 
 export type IndexInfo = v.InferOutput<typeof IndexInfo>;
-export const IndexInfo = /* @__PURE__ */ v.nullable(v.partial(v.strictObject({ Name: v.string(), Mirrors: v.array(v.string()), Secure: v.boolean(), Official: v.boolean() })));
+export const IndexInfo = v.nullable(v.partial(v.strictObject({ Name: v.string(), Mirrors: v.array(v.string()), Secure: v.boolean(), Official: v.boolean() })));
 
 export type RegistryServiceConfig = v.InferOutput<typeof RegistryServiceConfig>;
-export const RegistryServiceConfig = /* @__PURE__ */ v.nullable(v.partial(v.strictObject({ AllowNondistributableArtifactsCIDRs: v.array(v.string()), AllowNondistributableArtifactsHostnames: v.array(v.string()), InsecureRegistryCIDRs: v.array(v.string()), IndexConfigs: v.record(v.string(), IndexInfo), Mirrors: v.array(v.string()) })));
+export const RegistryServiceConfig = v.nullable(v.partial(v.strictObject({ AllowNondistributableArtifactsCIDRs: v.array(v.string()), AllowNondistributableArtifactsHostnames: v.array(v.string()), InsecureRegistryCIDRs: v.array(v.string()), IndexConfigs: v.record(v.string(), IndexInfo), Mirrors: v.array(v.string()) })));
 
 export type Runtime = v.InferOutput<typeof Runtime>;
-export const Runtime = /* @__PURE__ */ v.partial(v.strictObject({ path: v.string(), runtimeArgs: v.nullable(v.array(v.string())) }));
+export const Runtime = v.partial(v.strictObject({ path: v.string(), runtimeArgs: v.nullable(v.array(v.string())) }));
 
 export type LocalNodeState = v.InferOutput<typeof LocalNodeState>;
-export const LocalNodeState = /* @__PURE__ */ v.optional(v.picklist(["", "inactive", "pending", "active", "error", "locked"]), "");
+export const LocalNodeState = v.optional(v.picklist(["", "inactive", "pending", "active", "error", "locked"]), "");
 
 export type PeerNode = v.InferOutput<typeof PeerNode>;
-export const PeerNode = /* @__PURE__ */ v.partial(v.strictObject({ NodeID: v.string(), Addr: v.string() }));
+export const PeerNode = v.partial(v.strictObject({ NodeID: v.string(), Addr: v.string() }));
 
 export type SwarmInfo = v.InferOutput<typeof SwarmInfo>;
-export const SwarmInfo = /* @__PURE__ */ v.partial(v.strictObject({ NodeID: v.optional(v.string(), ""), NodeAddr: v.optional(v.string(), ""), LocalNodeState: LocalNodeState, ControlAvailable: v.optional(v.boolean(), false), Error: v.optional(v.string(), ""), RemoteManagers: v.nullable(v.array(PeerNode)), Nodes: v.nullable(v.pipe(v.number(), v.integer())), Managers: v.nullable(v.pipe(v.number(), v.integer())), Cluster: ClusterInfo }));
+export const SwarmInfo = v.partial(v.strictObject({ NodeID: v.optional(v.string(), ""), NodeAddr: v.optional(v.string(), ""), LocalNodeState: LocalNodeState, ControlAvailable: v.optional(v.boolean(), false), Error: v.optional(v.string(), ""), RemoteManagers: v.nullable(v.array(PeerNode)), Nodes: v.nullable(v.pipe(v.number(), v.integer())), Managers: v.nullable(v.pipe(v.number(), v.integer())), Cluster: ClusterInfo }));
 
 export type Commit = v.InferOutput<typeof Commit>;
-export const Commit = /* @__PURE__ */ v.partial(v.strictObject({ ID: v.string(), Expected: v.string() }));
+export const Commit = v.partial(v.strictObject({ ID: v.string(), Expected: v.string() }));
 
 export type SystemInfo = v.InferOutput<typeof SystemInfo>;
-export const SystemInfo = /* @__PURE__ */ v.partial(v.strictObject({ ID: v.string(), Containers: v.pipe(v.number(), v.integer()), ContainersRunning: v.pipe(v.number(), v.integer()), ContainersPaused: v.pipe(v.number(), v.integer()), ContainersStopped: v.pipe(v.number(), v.integer()), Images: v.pipe(v.number(), v.integer()), Driver: v.string(), DriverStatus: v.array(v.array(v.string())), DockerRootDir: v.string(), Plugins: PluginsInfo, MemoryLimit: v.boolean(), SwapLimit: v.boolean(), KernelMemoryTCP: v.boolean(), CpuCfsPeriod: v.boolean(), CpuCfsQuota: v.boolean(), CPUShares: v.boolean(), CPUSet: v.boolean(), PidsLimit: v.boolean(), OomKillDisable: v.boolean(), IPv4Forwarding: v.boolean(), BridgeNfIptables: v.boolean(), BridgeNfIp6tables: v.boolean(), Debug: v.boolean(), NFd: v.pipe(v.number(), v.integer()), NGoroutines: v.pipe(v.number(), v.integer()), SystemTime: v.string(), LoggingDriver: v.string(), CgroupDriver: v.optional(v.picklist(["cgroupfs", "systemd", "none"]), "cgroupfs"), CgroupVersion: v.optional(v.picklist(["1", "2"]), "1"), NEventsListener: v.pipe(v.number(), v.integer()), KernelVersion: v.string(), OperatingSystem: v.string(), OSVersion: v.string(), OSType: v.string(), Architecture: v.string(), NCPU: v.pipe(v.number(), v.integer()), MemTotal: v.pipe(v.number(), v.integer()), IndexServerAddress: v.optional(v.string(), "https://index.docker.io/v1/"), RegistryConfig: RegistryServiceConfig, GenericResources: GenericResources, HttpProxy: v.string(), HttpsProxy: v.string(), NoProxy: v.string(), Name: v.string(), Labels: v.array(v.string()), ExperimentalBuild: v.boolean(), ServerVersion: v.string(), Runtimes: v.record(v.string(), Runtime), DefaultRuntime: v.optional(v.string(), "runc"), Swarm: SwarmInfo, LiveRestoreEnabled: v.optional(v.boolean(), false), Isolation: v.optional(v.picklist(["default", "hyperv", "process"]), "default"), InitBinary: v.string(), ContainerdCommit: Commit, RuncCommit: Commit, InitCommit: Commit, SecurityOptions: v.array(v.string()), ProductLicense: v.string(), DefaultAddressPools: v.array(v.partial(v.strictObject({ Base: v.string(), Size: v.pipe(v.number(), v.integer()) }))), Warnings: v.array(v.string()) }));
+export const SystemInfo = v.partial(v.strictObject({ ID: v.string(), Containers: v.pipe(v.number(), v.integer()), ContainersRunning: v.pipe(v.number(), v.integer()), ContainersPaused: v.pipe(v.number(), v.integer()), ContainersStopped: v.pipe(v.number(), v.integer()), Images: v.pipe(v.number(), v.integer()), Driver: v.string(), DriverStatus: v.array(v.array(v.string())), DockerRootDir: v.string(), Plugins: PluginsInfo, MemoryLimit: v.boolean(), SwapLimit: v.boolean(), KernelMemoryTCP: v.boolean(), CpuCfsPeriod: v.boolean(), CpuCfsQuota: v.boolean(), CPUShares: v.boolean(), CPUSet: v.boolean(), PidsLimit: v.boolean(), OomKillDisable: v.boolean(), IPv4Forwarding: v.boolean(), BridgeNfIptables: v.boolean(), BridgeNfIp6tables: v.boolean(), Debug: v.boolean(), NFd: v.pipe(v.number(), v.integer()), NGoroutines: v.pipe(v.number(), v.integer()), SystemTime: v.string(), LoggingDriver: v.string(), CgroupDriver: v.optional(v.picklist(["cgroupfs", "systemd", "none"]), "cgroupfs"), CgroupVersion: v.optional(v.picklist(["1", "2"]), "1"), NEventsListener: v.pipe(v.number(), v.integer()), KernelVersion: v.string(), OperatingSystem: v.string(), OSVersion: v.string(), OSType: v.string(), Architecture: v.string(), NCPU: v.pipe(v.number(), v.integer()), MemTotal: v.pipe(v.number(), v.integer()), IndexServerAddress: v.optional(v.string(), "https://index.docker.io/v1/"), RegistryConfig: RegistryServiceConfig, GenericResources: GenericResources, HttpProxy: v.string(), HttpsProxy: v.string(), NoProxy: v.string(), Name: v.string(), Labels: v.array(v.string()), ExperimentalBuild: v.boolean(), ServerVersion: v.string(), Runtimes: v.record(v.string(), Runtime), DefaultRuntime: v.optional(v.string(), "runc"), Swarm: SwarmInfo, LiveRestoreEnabled: v.optional(v.boolean(), false), Isolation: v.optional(v.picklist(["default", "hyperv", "process"]), "default"), InitBinary: v.string(), ContainerdCommit: Commit, RuncCommit: Commit, InitCommit: Commit, SecurityOptions: v.array(v.string()), ProductLicense: v.string(), DefaultAddressPools: v.array(v.partial(v.strictObject({ Base: v.string(), Size: v.pipe(v.number(), v.integer()) }))), Warnings: v.array(v.string()) }));
 
 export type EventActor = v.InferOutput<typeof EventActor>;
-export const EventActor = /* @__PURE__ */ v.partial(v.strictObject({ ID: v.string(), Attributes: v.record(v.string(), v.string()) }));
+export const EventActor = v.partial(v.strictObject({ ID: v.string(), Attributes: v.record(v.string(), v.string()) }));
 
 export type EventMessage = v.InferOutput<typeof EventMessage>;
-export const EventMessage = /* @__PURE__ */ v.partial(v.strictObject({ Type: v.picklist(["builder", "config", "container", "daemon", "image", "network", "node", "plugin", "secret", "service", "volume"]), Action: v.string(), Actor: EventActor, scope: v.picklist(["local", "swarm"]), time: v.pipe(v.number(), v.integer()), timeNano: v.pipe(v.number(), v.integer()) }));
+export const EventMessage = v.partial(v.strictObject({ Type: v.picklist(["builder", "config", "container", "daemon", "image", "network", "node", "plugin", "secret", "service", "volume"]), Action: v.string(), Actor: EventActor, scope: v.picklist(["local", "swarm"]), time: v.pipe(v.number(), v.integer()), timeNano: v.pipe(v.number(), v.integer()) }));
 
 export type OCIDescriptor = v.InferOutput<typeof OCIDescriptor>;
-export const OCIDescriptor = /* @__PURE__ */ v.partial(v.strictObject({ mediaType: v.string(), digest: v.string(), size: v.pipe(v.number(), v.integer()) }));
+export const OCIDescriptor = v.partial(v.strictObject({ mediaType: v.string(), digest: v.string(), size: v.pipe(v.number(), v.integer()) }));
 
 export type OCIPlatform = v.InferOutput<typeof OCIPlatform>;
-export const OCIPlatform = /* @__PURE__ */ v.partial(v.strictObject({ architecture: v.string(), os: v.string(), "os.version": v.string(), "os.features": v.array(v.string()), variant: v.string() }));
+export const OCIPlatform = v.partial(v.strictObject({ architecture: v.string(), os: v.string(), "os.version": v.string(), "os.features": v.array(v.string()), variant: v.string() }));
 
 export type DistributionInspect = v.InferOutput<typeof DistributionInspect>;
-export const DistributionInspect = /* @__PURE__ */ v.strictObject({ Descriptor: OCIDescriptor, Platforms: v.array(OCIPlatform) });
+export const DistributionInspect = v.strictObject({ Descriptor: OCIDescriptor, Platforms: v.array(OCIPlatform) });
 
 // </Schemas>
 
 // <Endpoints>
 export type get_ContainerList = typeof get_ContainerList;
 export const get_ContainerList = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/containers/json"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ all: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), limit: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), size: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), filters: v.string() }))) },
-  responses: { 200: /* @__PURE__ */ v.array(ContainerSummary), 400: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/containers/json"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ all: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), limit: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), size: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), filters: v.string() }))) },
+  responses: { 200: v.array(ContainerSummary), 400: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerCreate = typeof post_ContainerCreate;
 export const post_ContainerCreate = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/containers/create"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ name: v.pipe(v.string(), v.regex(new RegExp("^/?[a-zA-Z0-9][a-zA-Z0-9_.-]+$"))), platform: v.string() }))), body: /* @__PURE__ */ v.pipe(v.intersect([v.looseObject((ContainerConfig).entries), v.looseObject((v.partial(v.strictObject({ HostConfig: HostConfig, NetworkingConfig: NetworkingConfig }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "Hostname": 1, "Domainname": 1, "User": 1, "AttachStdin": 1, "AttachStdout": 1, "AttachStderr": 1, "ExposedPorts": 1, "Tty": 1, "OpenStdin": 1, "StdinOnce": 1, "Env": 1, "Cmd": 1, "Healthcheck": 1, "ArgsEscaped": 1, "Image": 1, "Volumes": 1, "WorkingDir": 1, "Entrypoint": 1, "NetworkDisabled": 1, "MacAddress": 1, "OnBuild": 1, "Labels": 1, "StopSignal": 1, "StopTimeout": 1, "Shell": 1, "HostConfig": 1, "NetworkingConfig": 1 }, key)))) },
+  method: v.literal("POST"),
+  path: v.literal("/containers/create"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ name: v.pipe(v.string(), v.regex(new RegExp("^/?[a-zA-Z0-9][a-zA-Z0-9_.-]+$"))), platform: v.string() }))), body: v.pipe(v.intersect([v.looseObject((ContainerConfig).entries), v.looseObject((v.partial(v.strictObject({ HostConfig: HostConfig, NetworkingConfig: NetworkingConfig }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "Hostname": 1, "Domainname": 1, "User": 1, "AttachStdin": 1, "AttachStdout": 1, "AttachStderr": 1, "ExposedPorts": 1, "Tty": 1, "OpenStdin": 1, "StdinOnce": 1, "Env": 1, "Cmd": 1, "Healthcheck": 1, "ArgsEscaped": 1, "Image": 1, "Volumes": 1, "WorkingDir": 1, "Entrypoint": 1, "NetworkDisabled": 1, "MacAddress": 1, "OnBuild": 1, "Labels": 1, "StopSignal": 1, "StopTimeout": 1, "Shell": 1, "HostConfig": 1, "NetworkingConfig": 1 }, key)))) },
   responses: { 201: ContainerCreateResponse, 400: ErrorResponse, 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ContainerInspect = typeof get_ContainerInspect;
 export const get_ContainerInspect = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/json"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ size: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.partial(v.strictObject({ Id: v.string(), Created: v.string(), Path: v.string(), Args: v.array(v.string()), State: ContainerState, Image: v.string(), ResolvConfPath: v.string(), HostnamePath: v.string(), HostsPath: v.string(), LogPath: v.string(), Name: v.string(), RestartCount: v.pipe(v.number(), v.integer()), Driver: v.string(), Platform: v.string(), MountLabel: v.string(), ProcessLabel: v.string(), AppArmorProfile: v.string(), ExecIDs: v.nullable(v.array(v.string())), HostConfig: HostConfig, GraphDriver: GraphDriverData, SizeRw: v.pipe(v.number(), v.integer()), SizeRootFs: v.pipe(v.number(), v.integer()), Mounts: v.array(MountPoint), Config: ContainerConfig, NetworkSettings: NetworkSettings })), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/containers/{id}/json"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ size: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.partial(v.strictObject({ Id: v.string(), Created: v.string(), Path: v.string(), Args: v.array(v.string()), State: ContainerState, Image: v.string(), ResolvConfPath: v.string(), HostnamePath: v.string(), HostsPath: v.string(), LogPath: v.string(), Name: v.string(), RestartCount: v.pipe(v.number(), v.integer()), Driver: v.string(), Platform: v.string(), MountLabel: v.string(), ProcessLabel: v.string(), AppArmorProfile: v.string(), ExecIDs: v.nullable(v.array(v.string())), HostConfig: HostConfig, GraphDriver: GraphDriverData, SizeRw: v.pipe(v.number(), v.integer()), SizeRootFs: v.pipe(v.number(), v.integer()), Mounts: v.array(MountPoint), Config: ContainerConfig, NetworkSettings: NetworkSettings })), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ContainerTop = typeof get_ContainerTop;
 export const get_ContainerTop = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/top"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ ps_args: v.optional(v.string(), "-ef") }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.partial(v.strictObject({ Titles: v.array(v.string()), Processes: v.array(v.array(v.string())) })), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/containers/{id}/top"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ ps_args: v.optional(v.string(), "-ef") }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.partial(v.strictObject({ Titles: v.array(v.string()), Processes: v.array(v.array(v.string())) })), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ContainerLogs = typeof get_ContainerLogs;
 export const get_ContainerLogs = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/logs"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ follow: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stdout: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stderr: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), since: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), 0), until: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), 0), timestamps: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), tail: v.optional(v.string(), "all") }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 404: /* @__PURE__ */ v.unknown(), 500: /* @__PURE__ */ v.unknown() },
+  method: v.literal("GET"),
+  path: v.literal("/containers/{id}/logs"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ follow: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stdout: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stderr: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), since: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), 0), until: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), 0), timestamps: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), tail: v.optional(v.string(), "all") }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.unknown(), 404: v.unknown(), 500: v.unknown() },
 };
 
 export type get_ContainerChanges = typeof get_ContainerChanges;
 export const get_ContainerChanges = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/changes"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.array(FilesystemChange), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/containers/{id}/changes"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.array(FilesystemChange), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ContainerExport = typeof get_ContainerExport;
 export const get_ContainerExport = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/export"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 404: /* @__PURE__ */ v.union([ErrorResponse, v.unknown()]), 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/containers/{id}/export"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.unknown(), 404: v.union([ErrorResponse, v.unknown()]), 500: ErrorResponse },
 };
 
 export type get_ContainerStats = typeof get_ContainerStats;
 export const get_ContainerStats = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/stats"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ stream: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), true), "one-shot": v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.record(v.string(), v.unknown()), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/containers/{id}/stats"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ stream: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), true), "one-shot": v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.record(v.string(), v.unknown()), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerResize = typeof post_ContainerResize;
 export const post_ContainerResize = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/resize"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ h: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), w: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 404: /* @__PURE__ */ v.union([ErrorResponse, v.unknown()]), 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/containers/{id}/resize"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ h: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), w: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.unknown(), 404: v.union([ErrorResponse, v.unknown()]), 500: ErrorResponse },
 };
 
 export type post_ContainerStart = typeof post_ContainerStart;
 export const post_ContainerStart = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/start"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ detachKeys: v.string() }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 304: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/containers/{id}/start"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ detachKeys: v.string() }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 204: v.unknown(), 304: v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerStop = typeof post_ContainerStop;
 export const post_ContainerStop = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/stop"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ signal: v.string(), t: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 304: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/containers/{id}/stop"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ signal: v.string(), t: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 204: v.unknown(), 304: v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerRestart = typeof post_ContainerRestart;
 export const post_ContainerRestart = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/restart"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ signal: v.string(), t: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/containers/{id}/restart"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ signal: v.string(), t: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 204: v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerKill = typeof post_ContainerKill;
 export const post_ContainerKill = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/kill"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ signal: v.optional(v.string(), "SIGKILL") }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/containers/{id}/kill"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ signal: v.optional(v.string(), "SIGKILL") }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 204: v.unknown(), 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerUpdate = typeof post_ContainerUpdate;
 export const post_ContainerUpdate = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/update"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }), body: /* @__PURE__ */ v.pipe(v.intersect([v.looseObject((Resources).entries), v.looseObject((v.partial(v.strictObject({ RestartPolicy: RestartPolicy }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "CpuShares": 1, "Memory": 1, "CgroupParent": 1, "BlkioWeight": 1, "BlkioWeightDevice": 1, "BlkioDeviceReadBps": 1, "BlkioDeviceWriteBps": 1, "BlkioDeviceReadIOps": 1, "BlkioDeviceWriteIOps": 1, "CpuPeriod": 1, "CpuQuota": 1, "CpuRealtimePeriod": 1, "CpuRealtimeRuntime": 1, "CpusetCpus": 1, "CpusetMems": 1, "Devices": 1, "DeviceCgroupRules": 1, "DeviceRequests": 1, "KernelMemoryTCP": 1, "MemoryReservation": 1, "MemorySwap": 1, "MemorySwappiness": 1, "NanoCpus": 1, "OomKillDisable": 1, "Init": 1, "PidsLimit": 1, "Ulimits": 1, "CpuCount": 1, "CpuPercent": 1, "IOMaximumIOps": 1, "IOMaximumBandwidth": 1, "RestartPolicy": 1 }, key)))) },
-  responses: { 200: /* @__PURE__ */ v.partial(v.strictObject({ Warnings: v.array(v.string()) })), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/containers/{id}/update"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }), body: v.pipe(v.intersect([v.looseObject((Resources).entries), v.looseObject((v.partial(v.strictObject({ RestartPolicy: RestartPolicy }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "CpuShares": 1, "Memory": 1, "CgroupParent": 1, "BlkioWeight": 1, "BlkioWeightDevice": 1, "BlkioDeviceReadBps": 1, "BlkioDeviceWriteBps": 1, "BlkioDeviceReadIOps": 1, "BlkioDeviceWriteIOps": 1, "CpuPeriod": 1, "CpuQuota": 1, "CpuRealtimePeriod": 1, "CpuRealtimeRuntime": 1, "CpusetCpus": 1, "CpusetMems": 1, "Devices": 1, "DeviceCgroupRules": 1, "DeviceRequests": 1, "KernelMemoryTCP": 1, "MemoryReservation": 1, "MemorySwap": 1, "MemorySwappiness": 1, "NanoCpus": 1, "OomKillDisable": 1, "Init": 1, "PidsLimit": 1, "Ulimits": 1, "CpuCount": 1, "CpuPercent": 1, "IOMaximumIOps": 1, "IOMaximumBandwidth": 1, "RestartPolicy": 1 }, key)))) },
+  responses: { 200: v.partial(v.strictObject({ Warnings: v.array(v.string()) })), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerRename = typeof post_ContainerRename;
 export const post_ContainerRename = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/rename"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ name: v.string() }), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/containers/{id}/rename"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ name: v.string() }), path: v.strictObject({ id: v.string() }) },
+  responses: { 204: v.unknown(), 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerPause = typeof post_ContainerPause;
 export const post_ContainerPause = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/pause"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/containers/{id}/pause"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }) },
+  responses: { 204: v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerUnpause = typeof post_ContainerUnpause;
 export const post_ContainerUnpause = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/unpause"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/containers/{id}/unpause"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }) },
+  responses: { 204: v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerAttach = typeof post_ContainerAttach;
 export const post_ContainerAttach = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/attach"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ detachKeys: v.string(), logs: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stream: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stdin: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stdout: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stderr: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 101: /* @__PURE__ */ v.unknown(), 200: /* @__PURE__ */ v.unknown(), 400: /* @__PURE__ */ v.unknown(), 404: /* @__PURE__ */ v.unknown(), 500: /* @__PURE__ */ v.unknown() },
+  method: v.literal("POST"),
+  path: v.literal("/containers/{id}/attach"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ detachKeys: v.string(), logs: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stream: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stdin: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stdout: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stderr: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 101: v.unknown(), 200: v.unknown(), 400: v.unknown(), 404: v.unknown(), 500: v.unknown() },
 };
 
 export type get_ContainerAttachWebsocket = typeof get_ContainerAttachWebsocket;
 export const get_ContainerAttachWebsocket = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/attach/ws"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ detachKeys: v.string(), logs: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stream: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stdin: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stdout: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stderr: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 101: /* @__PURE__ */ v.unknown(), 200: /* @__PURE__ */ v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/containers/{id}/attach/ws"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ detachKeys: v.string(), logs: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stream: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stdin: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stdout: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stderr: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 101: v.unknown(), 200: v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerWait = typeof post_ContainerWait;
 export const post_ContainerWait = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/wait"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ condition: v.optional(v.picklist(["not-running", "next-exit", "removed"]), "not-running") }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
+  method: v.literal("POST"),
+  path: v.literal("/containers/{id}/wait"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ condition: v.optional(v.picklist(["not-running", "next-exit", "removed"]), "not-running") }))), path: v.strictObject({ id: v.string() }) },
   responses: { 200: ContainerWaitResponse, 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type delete_ContainerDelete = typeof delete_ContainerDelete;
 export const delete_ContainerDelete = {
-  method: /* @__PURE__ */ v.literal("DELETE"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ v: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), force: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), link: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("DELETE"),
+  path: v.literal("/containers/{id}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ v: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), force: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), link: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 204: v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ContainerArchive = typeof get_ContainerArchive;
 export const get_ContainerArchive = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/archive"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ path: v.string() }), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 400: /* @__PURE__ */ v.unknown(), 404: /* @__PURE__ */ v.unknown(), 500: /* @__PURE__ */ v.unknown() },
+  method: v.literal("GET"),
+  path: v.literal("/containers/{id}/archive"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ path: v.string() }), path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.unknown(), 400: v.unknown(), 404: v.unknown(), 500: v.unknown() },
 };
 
 export type put_PutContainerArchive = typeof put_PutContainerArchive;
 export const put_PutContainerArchive = {
-  method: /* @__PURE__ */ v.literal("PUT"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/archive"),
-  requestFormat: /* @__PURE__ */ v.literal("binary"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ path: v.string(), noOverwriteDirNonDir: v.optional(v.string()), copyUIDGID: v.optional(v.string()) }), path: /* @__PURE__ */ v.strictObject({ id: v.string() }), body: v.custom<Blob>((v) => typeof Blob !== "undefined" && v instanceof Blob) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 400: ErrorResponse, 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("PUT"),
+  path: v.literal("/containers/{id}/archive"),
+  requestFormat: v.literal("binary"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ path: v.string(), noOverwriteDirNonDir: v.optional(v.string()), copyUIDGID: v.optional(v.string()) }), path: v.strictObject({ id: v.string() }), body: v.custom<Blob>((v) => typeof Blob !== "undefined" && v instanceof Blob) },
+  responses: { 200: v.unknown(), 400: ErrorResponse, 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type head_ContainerArchiveInfo = typeof head_ContainerArchiveInfo;
 export const head_ContainerArchiveInfo = {
-  method: /* @__PURE__ */ v.literal("HEAD"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/archive"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ path: v.string() }), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
-  responseHeaders: { 200: /* @__PURE__ */ v.strictObject({ "X-Docker-Container-Path-Stat": v.string() }) },
+  method: v.literal("HEAD"),
+  path: v.literal("/containers/{id}/archive"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ path: v.string() }), path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
+  responseHeaders: { 200: v.strictObject({ "X-Docker-Container-Path-Stat": v.string() }) },
 };
 
 export type post_ContainerPrune = typeof post_ContainerPrune;
 export const post_ContainerPrune = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/containers/prune"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
-  responses: { 200: /* @__PURE__ */ v.partial(v.strictObject({ ContainersDeleted: v.array(v.string()), SpaceReclaimed: v.pipe(v.number(), v.integer()) })), 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/containers/prune"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
+  responses: { 200: v.partial(v.strictObject({ ContainersDeleted: v.array(v.string()), SpaceReclaimed: v.pipe(v.number(), v.integer()) })), 500: ErrorResponse },
 };
 
 export type get_ImageList = typeof get_ImageList;
 export const get_ImageList = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/images/json"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ all: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), filters: v.string(), "shared-size": v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), digests: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))) },
-  responses: { 200: /* @__PURE__ */ v.array(ImageSummary), 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/images/json"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ all: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), filters: v.string(), "shared-size": v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), digests: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))) },
+  responses: { 200: v.array(ImageSummary), 500: ErrorResponse },
 };
 
 export type post_ImageBuild = typeof post_ImageBuild;
 export const post_ImageBuild = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/build"),
-  requestFormat: /* @__PURE__ */ v.literal("binary"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ dockerfile: v.optional(v.string(), "Dockerfile"), t: v.string(), extrahosts: v.string(), remote: v.string(), q: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), nocache: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), cachefrom: v.string(), pull: v.string(), rm: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), true), forcerm: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), memory: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), memswap: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), cpushares: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), cpusetcpus: v.string(), cpuperiod: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), cpuquota: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), buildargs: v.string(), shmsize: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), squash: v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), labels: v.string(), networkmode: v.string(), platform: v.string(), target: v.string(), outputs: v.string() }))), header: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ "Content-type": v.literal("application/x-tar"), "X-Registry-Config": v.string() }))), body: v.custom<Blob>((v) => typeof Blob !== "undefined" && v instanceof Blob) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 400: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/build"),
+  requestFormat: v.literal("binary"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ dockerfile: v.optional(v.string(), "Dockerfile"), t: v.string(), extrahosts: v.string(), remote: v.string(), q: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), nocache: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), cachefrom: v.string(), pull: v.string(), rm: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), true), forcerm: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), memory: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), memswap: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), cpushares: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), cpusetcpus: v.string(), cpuperiod: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), cpuquota: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), buildargs: v.string(), shmsize: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), squash: v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), labels: v.string(), networkmode: v.string(), platform: v.string(), target: v.string(), outputs: v.string() }))), header: v.optional(v.partial(v.strictObject({ "Content-type": v.literal("application/x-tar"), "X-Registry-Config": v.string() }))), body: v.custom<Blob>((v) => typeof Blob !== "undefined" && v instanceof Blob) },
+  responses: { 200: v.unknown(), 400: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_BuildPrune = typeof post_BuildPrune;
 export const post_BuildPrune = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/build/prune"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ "keep-storage": v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), all: v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), filters: v.string() }))) },
-  responses: { 200: /* @__PURE__ */ v.partial(v.strictObject({ CachesDeleted: v.array(v.string()), SpaceReclaimed: v.pipe(v.number(), v.integer()) })), 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/build/prune"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ "keep-storage": v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), all: v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), filters: v.string() }))) },
+  responses: { 200: v.partial(v.strictObject({ CachesDeleted: v.array(v.string()), SpaceReclaimed: v.pipe(v.number(), v.integer()) })), 500: ErrorResponse },
 };
 
 export type post_ImageCreate = typeof post_ImageCreate;
 export const post_ImageCreate = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/images/create"),
-  requestFormat: /* @__PURE__ */ v.literal("text"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ fromImage: v.string(), fromSrc: v.string(), repo: v.string(), tag: v.string(), message: v.string(), changes: v.array(v.string()), platform: v.string() }))), header: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ "X-Registry-Auth": v.string() }))), body: /* @__PURE__ */ v.string() },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/images/create"),
+  requestFormat: v.literal("text"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ fromImage: v.string(), fromSrc: v.string(), repo: v.string(), tag: v.string(), message: v.string(), changes: v.array(v.string()), platform: v.string() }))), header: v.optional(v.partial(v.strictObject({ "X-Registry-Auth": v.string() }))), body: v.string() },
+  responses: { 200: v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ImageInspect = typeof get_ImageInspect;
 export const get_ImageInspect = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/images/{name}/json"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ name: v.string() }) },
+  method: v.literal("GET"),
+  path: v.literal("/images/{name}/json"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ name: v.string() }) },
   responses: { 200: ImageInspect, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ImageHistory = typeof get_ImageHistory;
 export const get_ImageHistory = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/images/{name}/history"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ name: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.array(v.strictObject({ Id: v.string(), Created: v.pipe(v.number(), v.integer()), CreatedBy: v.string(), Tags: v.array(v.string()), Size: v.pipe(v.number(), v.integer()), Comment: v.string() })), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/images/{name}/history"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ name: v.string() }) },
+  responses: { 200: v.array(v.strictObject({ Id: v.string(), Created: v.pipe(v.number(), v.integer()), CreatedBy: v.string(), Tags: v.array(v.string()), Size: v.pipe(v.number(), v.integer()), Comment: v.string() })), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ImagePush = typeof post_ImagePush;
 export const post_ImagePush = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/images/{name}/push"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ tag: v.string() }))), path: /* @__PURE__ */ v.strictObject({ name: v.string() }), header: /* @__PURE__ */ v.strictObject({ "X-Registry-Auth": v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/images/{name}/push"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ tag: v.string() }))), path: v.strictObject({ name: v.string() }), header: v.strictObject({ "X-Registry-Auth": v.string() }) },
+  responses: { 200: v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ImageTag = typeof post_ImageTag;
 export const post_ImageTag = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/images/{name}/tag"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ repo: v.string(), tag: v.string() }))), path: /* @__PURE__ */ v.strictObject({ name: v.string() }) },
-  responses: { 201: /* @__PURE__ */ v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/images/{name}/tag"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ repo: v.string(), tag: v.string() }))), path: v.strictObject({ name: v.string() }) },
+  responses: { 201: v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type delete_ImageDelete = typeof delete_ImageDelete;
 export const delete_ImageDelete = {
-  method: /* @__PURE__ */ v.literal("DELETE"),
-  path: /* @__PURE__ */ v.literal("/images/{name}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ force: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), noprune: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: /* @__PURE__ */ v.strictObject({ name: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.array(ImageDeleteResponseItem), 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("DELETE"),
+  path: v.literal("/images/{name}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ force: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), noprune: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: v.strictObject({ name: v.string() }) },
+  responses: { 200: v.array(ImageDeleteResponseItem), 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ImageSearch = typeof get_ImageSearch;
 export const get_ImageSearch = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/images/search"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ term: v.string(), limit: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer()))), filters: v.optional(v.string()) }) },
-  responses: { 200: /* @__PURE__ */ v.array(v.partial(v.strictObject({ description: v.string(), is_official: v.boolean(), is_automated: v.boolean(), name: v.string(), star_count: v.pipe(v.number(), v.integer()) }))), 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/images/search"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ term: v.string(), limit: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer()))), filters: v.optional(v.string()) }) },
+  responses: { 200: v.array(v.partial(v.strictObject({ description: v.string(), is_official: v.boolean(), is_automated: v.boolean(), name: v.string(), star_count: v.pipe(v.number(), v.integer()) }))), 500: ErrorResponse },
 };
 
 export type post_ImagePrune = typeof post_ImagePrune;
 export const post_ImagePrune = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/images/prune"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
-  responses: { 200: /* @__PURE__ */ v.partial(v.strictObject({ ImagesDeleted: v.array(ImageDeleteResponseItem), SpaceReclaimed: v.pipe(v.number(), v.integer()) })), 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/images/prune"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
+  responses: { 200: v.partial(v.strictObject({ ImagesDeleted: v.array(ImageDeleteResponseItem), SpaceReclaimed: v.pipe(v.number(), v.integer()) })), 500: ErrorResponse },
 };
 
 export type post_SystemAuth = typeof post_SystemAuth;
 export const post_SystemAuth = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/auth"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
+  method: v.literal("POST"),
+  path: v.literal("/auth"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
   parameters: { body: AuthConfig },
-  responses: { 200: /* @__PURE__ */ v.strictObject({ Status: v.string(), IdentityToken: v.optional(v.string()) }), 204: /* @__PURE__ */ v.unknown(), 401: ErrorResponse, 500: ErrorResponse },
+  responses: { 200: v.strictObject({ Status: v.string(), IdentityToken: v.optional(v.string()) }), 204: v.unknown(), 401: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_SystemInfo = typeof get_SystemInfo;
 export const get_SystemInfo = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/info"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: /* @__PURE__ */ v.never(),
+  method: v.literal("GET"),
+  path: v.literal("/info"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: v.never(),
   responses: { 200: SystemInfo, 500: ErrorResponse },
 };
 
 export type get_SystemVersion = typeof get_SystemVersion;
 export const get_SystemVersion = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/version"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: /* @__PURE__ */ v.never(),
+  method: v.literal("GET"),
+  path: v.literal("/version"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: v.never(),
   responses: { 200: SystemVersion, 500: ErrorResponse },
 };
 
 export type get_SystemPing = typeof get_SystemPing;
 export const get_SystemPing = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/_ping"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: /* @__PURE__ */ v.never(),
-  responses: { 200: /* @__PURE__ */ v.string(), 500: ErrorResponse },
-  responseHeaders: { 200: /* @__PURE__ */ v.strictObject({ Swarm: v.optional(v.picklist(["inactive", "pending", "error", "locked", "active/worker", "active/manager"]), "inactive"), "Docker-Experimental": v.boolean(), "Cache-Control": v.optional(v.string(), "no-cache, no-store, must-revalidate"), Pragma: v.optional(v.string(), "no-cache"), "API-Version": v.string(), "Builder-Version": v.optional(v.string(), "2") }), 500: /* @__PURE__ */ v.strictObject({ "Cache-Control": v.optional(v.string(), "no-cache, no-store, must-revalidate"), Pragma: v.optional(v.string(), "no-cache") }) },
+  method: v.literal("GET"),
+  path: v.literal("/_ping"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: v.never(),
+  responses: { 200: v.string(), 500: ErrorResponse },
+  responseHeaders: { 200: v.strictObject({ Swarm: v.optional(v.picklist(["inactive", "pending", "error", "locked", "active/worker", "active/manager"]), "inactive"), "Docker-Experimental": v.boolean(), "Cache-Control": v.optional(v.string(), "no-cache, no-store, must-revalidate"), Pragma: v.optional(v.string(), "no-cache"), "API-Version": v.string(), "Builder-Version": v.optional(v.string(), "2") }), 500: v.strictObject({ "Cache-Control": v.optional(v.string(), "no-cache, no-store, must-revalidate"), Pragma: v.optional(v.string(), "no-cache") }) },
 };
 
 export type head_SystemPingHead = typeof head_SystemPingHead;
 export const head_SystemPingHead = {
-  method: /* @__PURE__ */ v.literal("HEAD"),
-  path: /* @__PURE__ */ v.literal("/_ping"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: /* @__PURE__ */ v.never(),
-  responses: { 200: /* @__PURE__ */ v.string(), 500: ErrorResponse },
-  responseHeaders: { 200: /* @__PURE__ */ v.strictObject({ Swarm: v.optional(v.picklist(["inactive", "pending", "error", "locked", "active/worker", "active/manager"]), "inactive"), "Docker-Experimental": v.boolean(), "Cache-Control": v.optional(v.string(), "no-cache, no-store, must-revalidate"), Pragma: v.optional(v.string(), "no-cache"), "API-Version": v.string(), "Builder-Version": v.string() }) },
+  method: v.literal("HEAD"),
+  path: v.literal("/_ping"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: v.never(),
+  responses: { 200: v.string(), 500: ErrorResponse },
+  responseHeaders: { 200: v.strictObject({ Swarm: v.optional(v.picklist(["inactive", "pending", "error", "locked", "active/worker", "active/manager"]), "inactive"), "Docker-Experimental": v.boolean(), "Cache-Control": v.optional(v.string(), "no-cache, no-store, must-revalidate"), Pragma: v.optional(v.string(), "no-cache"), "API-Version": v.string(), "Builder-Version": v.string() }) },
 };
 
 export type post_ImageCommit = typeof post_ImageCommit;
 export const post_ImageCommit = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/commit"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ container: v.string(), repo: v.string(), tag: v.string(), comment: v.string(), author: v.string(), pause: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), true), changes: v.string() }))), body: ContainerConfig },
+  method: v.literal("POST"),
+  path: v.literal("/commit"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ container: v.string(), repo: v.string(), tag: v.string(), comment: v.string(), author: v.string(), pause: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), true), changes: v.string() }))), body: ContainerConfig },
   responses: { 201: IdResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_SystemEvents = typeof get_SystemEvents;
 export const get_SystemEvents = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/events"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ since: v.string(), until: v.string(), filters: v.string() }))) },
+  method: v.literal("GET"),
+  path: v.literal("/events"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ since: v.string(), until: v.string(), filters: v.string() }))) },
   responses: { 200: EventMessage, 400: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_SystemDataUsage = typeof get_SystemDataUsage;
 export const get_SystemDataUsage = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/system/df"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ type: v.array(v.picklist(["container", "image", "volume", "build-cache"])) }))) },
-  responses: { 200: /* @__PURE__ */ v.partial(v.strictObject({ LayersSize: v.pipe(v.number(), v.integer()), Images: v.array(ImageSummary), Containers: v.array(ContainerSummary), Volumes: v.array(Volume), BuildCache: v.array(BuildCache) })), 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/system/df"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ type: v.array(v.picklist(["container", "image", "volume", "build-cache"])) }))) },
+  responses: { 200: v.partial(v.strictObject({ LayersSize: v.pipe(v.number(), v.integer()), Images: v.array(ImageSummary), Containers: v.array(ContainerSummary), Volumes: v.array(Volume), BuildCache: v.array(BuildCache) })), 500: ErrorResponse },
 };
 
 export type get_ImageGet = typeof get_ImageGet;
 export const get_ImageGet = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/images/{name}/get"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ name: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 500: /* @__PURE__ */ v.unknown() },
+  method: v.literal("GET"),
+  path: v.literal("/images/{name}/get"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ name: v.string() }) },
+  responses: { 200: v.unknown(), 500: v.unknown() },
 };
 
 export type get_ImageGetAll = typeof get_ImageGetAll;
 export const get_ImageGetAll = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/images/get"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ names: v.array(v.string()) }))) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 500: /* @__PURE__ */ v.unknown() },
+  method: v.literal("GET"),
+  path: v.literal("/images/get"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ names: v.array(v.string()) }))) },
+  responses: { 200: v.unknown(), 500: v.unknown() },
 };
 
 export type post_ImageLoad = typeof post_ImageLoad;
 export const post_ImageLoad = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/images/load"),
-  requestFormat: /* @__PURE__ */ v.literal("text"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ quiet: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/images/load"),
+  requestFormat: v.literal("text"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ quiet: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))) },
+  responses: { 200: v.unknown(), 500: ErrorResponse },
 };
 
 export type post_ContainerExec = typeof post_ContainerExec;
 export const post_ContainerExec = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/containers/{id}/exec"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }), body: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ AttachStdin: v.boolean(), AttachStdout: v.boolean(), AttachStderr: v.boolean(), ConsoleSize: v.nullable(v.pipe(v.array(v.pipe(v.number(), v.integer(), v.minValue(0))), v.minLength(2), v.maxLength(2))), DetachKeys: v.string(), Tty: v.boolean(), Env: v.array(v.string()), Cmd: v.array(v.string()), Privileged: v.optional(v.boolean(), false), User: v.string(), WorkingDir: v.string() }))) },
+  method: v.literal("POST"),
+  path: v.literal("/containers/{id}/exec"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }), body: v.optional(v.partial(v.strictObject({ AttachStdin: v.boolean(), AttachStdout: v.boolean(), AttachStderr: v.boolean(), ConsoleSize: v.nullable(v.pipe(v.array(v.pipe(v.number(), v.integer(), v.minValue(0))), v.minLength(2), v.maxLength(2))), DetachKeys: v.string(), Tty: v.boolean(), Env: v.array(v.string()), Cmd: v.array(v.string()), Privileged: v.optional(v.boolean(), false), User: v.string(), WorkingDir: v.string() }))) },
   responses: { 201: IdResponse, 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ExecStart = typeof post_ExecStart;
 export const post_ExecStart = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/exec/{id}/start"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }), body: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ Detach: v.boolean(), Tty: v.boolean(), ConsoleSize: v.nullable(v.pipe(v.array(v.pipe(v.number(), v.integer(), v.minValue(0))), v.minLength(2), v.maxLength(2))) }))) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 404: /* @__PURE__ */ v.unknown(), 409: /* @__PURE__ */ v.unknown() },
+  method: v.literal("POST"),
+  path: v.literal("/exec/{id}/start"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }), body: v.optional(v.partial(v.strictObject({ Detach: v.boolean(), Tty: v.boolean(), ConsoleSize: v.nullable(v.pipe(v.array(v.pipe(v.number(), v.integer(), v.minValue(0))), v.minLength(2), v.maxLength(2))) }))) },
+  responses: { 200: v.unknown(), 404: v.unknown(), 409: v.unknown() },
 };
 
 export type post_ExecResize = typeof post_ExecResize;
 export const post_ExecResize = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/exec/{id}/resize"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ h: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), w: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/exec/{id}/resize"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ h: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), w: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ExecInspect = typeof get_ExecInspect;
 export const get_ExecInspect = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/exec/{id}/json"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.partial(v.strictObject({ CanRemove: v.boolean(), DetachKeys: v.string(), ID: v.string(), Running: v.boolean(), ExitCode: v.pipe(v.number(), v.integer()), ProcessConfig: ProcessConfig, OpenStdin: v.boolean(), OpenStderr: v.boolean(), OpenStdout: v.boolean(), ContainerID: v.string(), Pid: v.pipe(v.number(), v.integer()) })), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/exec/{id}/json"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.partial(v.strictObject({ CanRemove: v.boolean(), DetachKeys: v.string(), ID: v.string(), Running: v.boolean(), ExitCode: v.pipe(v.number(), v.integer()), ProcessConfig: ProcessConfig, OpenStdin: v.boolean(), OpenStderr: v.boolean(), OpenStdout: v.boolean(), ContainerID: v.string(), Pid: v.pipe(v.number(), v.integer()) })), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_VolumeList = typeof get_VolumeList;
 export const get_VolumeList = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/volumes"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
+  method: v.literal("GET"),
+  path: v.literal("/volumes"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
   responses: { 200: VolumeListResponse, 500: ErrorResponse },
 };
 
 export type post_VolumeCreate = typeof post_VolumeCreate;
 export const post_VolumeCreate = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/volumes/create"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
+  method: v.literal("POST"),
+  path: v.literal("/volumes/create"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
   parameters: { body: VolumeCreateOptions },
   responses: { 201: Volume, 500: ErrorResponse },
 };
 
 export type get_VolumeInspect = typeof get_VolumeInspect;
 export const get_VolumeInspect = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/volumes/{name}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ name: v.string() }) },
+  method: v.literal("GET"),
+  path: v.literal("/volumes/{name}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ name: v.string() }) },
   responses: { 200: Volume, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type put_VolumeUpdate = typeof put_VolumeUpdate;
 export const put_VolumeUpdate = {
-  method: /* @__PURE__ */ v.literal("PUT"),
-  path: /* @__PURE__ */ v.literal("/volumes/{name}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ version: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }), path: /* @__PURE__ */ v.strictObject({ name: v.string() }), body: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ Spec: ClusterVolumeSpec }))) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("PUT"),
+  path: v.literal("/volumes/{name}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ version: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }), path: v.strictObject({ name: v.string() }), body: v.optional(v.partial(v.strictObject({ Spec: ClusterVolumeSpec }))) },
+  responses: { 200: v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type delete_VolumeDelete = typeof delete_VolumeDelete;
 export const delete_VolumeDelete = {
-  method: /* @__PURE__ */ v.literal("DELETE"),
-  path: /* @__PURE__ */ v.literal("/volumes/{name}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ force: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: /* @__PURE__ */ v.strictObject({ name: v.string() }) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("DELETE"),
+  path: v.literal("/volumes/{name}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ force: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: v.strictObject({ name: v.string() }) },
+  responses: { 204: v.unknown(), 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_VolumePrune = typeof post_VolumePrune;
 export const post_VolumePrune = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/volumes/prune"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
-  responses: { 200: /* @__PURE__ */ v.partial(v.strictObject({ VolumesDeleted: v.array(v.string()), SpaceReclaimed: v.pipe(v.number(), v.integer()) })), 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/volumes/prune"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
+  responses: { 200: v.partial(v.strictObject({ VolumesDeleted: v.array(v.string()), SpaceReclaimed: v.pipe(v.number(), v.integer()) })), 500: ErrorResponse },
 };
 
 export type get_NetworkList = typeof get_NetworkList;
 export const get_NetworkList = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/networks"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
-  responses: { 200: /* @__PURE__ */ v.array(Network), 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/networks"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
+  responses: { 200: v.array(Network), 500: ErrorResponse },
 };
 
 export type get_NetworkInspect = typeof get_NetworkInspect;
 export const get_NetworkInspect = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/networks/{id}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ verbose: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), scope: v.string() }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
+  method: v.literal("GET"),
+  path: v.literal("/networks/{id}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ verbose: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), scope: v.string() }))), path: v.strictObject({ id: v.string() }) },
   responses: { 200: Network, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type delete_NetworkDelete = typeof delete_NetworkDelete;
 export const delete_NetworkDelete = {
-  method: /* @__PURE__ */ v.literal("DELETE"),
-  path: /* @__PURE__ */ v.literal("/networks/{id}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("DELETE"),
+  path: v.literal("/networks/{id}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }) },
+  responses: { 204: v.unknown(), 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_NetworkCreate = typeof post_NetworkCreate;
 export const post_NetworkCreate = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/networks/create"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { body: /* @__PURE__ */ v.strictObject({ Name: v.string(), CheckDuplicate: v.optional(v.boolean()), Driver: v.optional(v.string(), "bridge"), Internal: v.optional(v.boolean()), Attachable: v.optional(v.boolean()), Ingress: v.optional(v.boolean()), IPAM: v.optional(IPAM), EnableIPv6: v.optional(v.boolean()), Options: v.optional(v.record(v.string(), v.string())), Labels: v.optional(v.record(v.string(), v.string())) }) },
-  responses: { 201: /* @__PURE__ */ v.partial(v.strictObject({ Id: v.string(), Warning: v.string() })), 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/networks/create"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { body: v.strictObject({ Name: v.string(), CheckDuplicate: v.optional(v.boolean()), Driver: v.optional(v.string(), "bridge"), Internal: v.optional(v.boolean()), Attachable: v.optional(v.boolean()), Ingress: v.optional(v.boolean()), IPAM: v.optional(IPAM), EnableIPv6: v.optional(v.boolean()), Options: v.optional(v.record(v.string(), v.string())), Labels: v.optional(v.record(v.string(), v.string())) }) },
+  responses: { 201: v.partial(v.strictObject({ Id: v.string(), Warning: v.string() })), 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_NetworkConnect = typeof post_NetworkConnect;
 export const post_NetworkConnect = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/networks/{id}/connect"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }), body: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ Container: v.string(), EndpointConfig: EndpointSettings }))) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/networks/{id}/connect"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }), body: v.optional(v.partial(v.strictObject({ Container: v.string(), EndpointConfig: EndpointSettings }))) },
+  responses: { 200: v.unknown(), 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_NetworkDisconnect = typeof post_NetworkDisconnect;
 export const post_NetworkDisconnect = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/networks/{id}/disconnect"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }), body: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ Container: v.string(), Force: v.boolean() }))) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/networks/{id}/disconnect"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }), body: v.optional(v.partial(v.strictObject({ Container: v.string(), Force: v.boolean() }))) },
+  responses: { 200: v.unknown(), 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_NetworkPrune = typeof post_NetworkPrune;
 export const post_NetworkPrune = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/networks/prune"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
-  responses: { 200: /* @__PURE__ */ v.partial(v.strictObject({ NetworksDeleted: v.array(v.string()) })), 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/networks/prune"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
+  responses: { 200: v.partial(v.strictObject({ NetworksDeleted: v.array(v.string()) })), 500: ErrorResponse },
 };
 
 export type get_PluginList = typeof get_PluginList;
 export const get_PluginList = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/plugins"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
-  responses: { 200: /* @__PURE__ */ v.array(Plugin), 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/plugins"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
+  responses: { 200: v.array(Plugin), 500: ErrorResponse },
 };
 
 export type get_GetPluginPrivileges = typeof get_GetPluginPrivileges;
 export const get_GetPluginPrivileges = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/plugins/privileges"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ remote: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.array(PluginPrivilege), 500: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/plugins/privileges"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ remote: v.string() }) },
+  responses: { 200: v.array(PluginPrivilege), 500: ErrorResponse },
 };
 
 export type post_PluginPull = typeof post_PluginPull;
 export const post_PluginPull = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/plugins/pull"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ remote: v.string(), name: v.optional(v.string()) }), header: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ "X-Registry-Auth": v.string() }))), body: /* @__PURE__ */ v.array(PluginPrivilege) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/plugins/pull"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ remote: v.string(), name: v.optional(v.string()) }), header: v.optional(v.partial(v.strictObject({ "X-Registry-Auth": v.string() }))), body: v.array(PluginPrivilege) },
+  responses: { 204: v.unknown(), 500: ErrorResponse },
 };
 
 export type get_PluginInspect = typeof get_PluginInspect;
 export const get_PluginInspect = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/plugins/{name}/json"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ name: v.string() }) },
+  method: v.literal("GET"),
+  path: v.literal("/plugins/{name}/json"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ name: v.string() }) },
   responses: { 200: Plugin, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type delete_PluginDelete = typeof delete_PluginDelete;
 export const delete_PluginDelete = {
-  method: /* @__PURE__ */ v.literal("DELETE"),
-  path: /* @__PURE__ */ v.literal("/plugins/{name}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ force: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: /* @__PURE__ */ v.strictObject({ name: v.string() }) },
+  method: v.literal("DELETE"),
+  path: v.literal("/plugins/{name}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ force: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: v.strictObject({ name: v.string() }) },
   responses: { 200: Plugin, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_PluginEnable = typeof post_PluginEnable;
 export const post_PluginEnable = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/plugins/{name}/enable"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ timeout: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), 0) }))), path: /* @__PURE__ */ v.strictObject({ name: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/plugins/{name}/enable"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ timeout: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), 0) }))), path: v.strictObject({ name: v.string() }) },
+  responses: { 200: v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_PluginDisable = typeof post_PluginDisable;
 export const post_PluginDisable = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/plugins/{name}/disable"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ force: v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")) }))), path: /* @__PURE__ */ v.strictObject({ name: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/plugins/{name}/disable"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ force: v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")) }))), path: v.strictObject({ name: v.string() }) },
+  responses: { 200: v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_PluginUpgrade = typeof post_PluginUpgrade;
 export const post_PluginUpgrade = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/plugins/{name}/upgrade"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ remote: v.string() }), path: /* @__PURE__ */ v.strictObject({ name: v.string() }), header: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ "X-Registry-Auth": v.string() }))), body: /* @__PURE__ */ v.array(PluginPrivilege) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/plugins/{name}/upgrade"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ remote: v.string() }), path: v.strictObject({ name: v.string() }), header: v.optional(v.partial(v.strictObject({ "X-Registry-Auth": v.string() }))), body: v.array(PluginPrivilege) },
+  responses: { 204: v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_PluginCreate = typeof post_PluginCreate;
 export const post_PluginCreate = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/plugins/create"),
-  requestFormat: /* @__PURE__ */ v.literal("text"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ name: v.string() }) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/plugins/create"),
+  requestFormat: v.literal("text"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ name: v.string() }) },
+  responses: { 204: v.unknown(), 500: ErrorResponse },
 };
 
 export type post_PluginPush = typeof post_PluginPush;
 export const post_PluginPush = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/plugins/{name}/push"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ name: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/plugins/{name}/push"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ name: v.string() }) },
+  responses: { 200: v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_PluginSet = typeof post_PluginSet;
 export const post_PluginSet = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/plugins/{name}/set"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ name: v.string() }), body: /* @__PURE__ */ v.array(v.string()) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/plugins/{name}/set"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ name: v.string() }), body: v.array(v.string()) },
+  responses: { 204: v.unknown(), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_NodeList = typeof get_NodeList;
 export const get_NodeList = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/nodes"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
-  responses: { 200: /* @__PURE__ */ v.array(Node), 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/nodes"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
+  responses: { 200: v.array(Node), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_NodeInspect = typeof get_NodeInspect;
 export const get_NodeInspect = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/nodes/{id}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
+  method: v.literal("GET"),
+  path: v.literal("/nodes/{id}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }) },
   responses: { 200: Node, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type delete_NodeDelete = typeof delete_NodeDelete;
 export const delete_NodeDelete = {
-  method: /* @__PURE__ */ v.literal("DELETE"),
-  path: /* @__PURE__ */ v.literal("/nodes/{id}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ force: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("DELETE"),
+  path: v.literal("/nodes/{id}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ force: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.unknown(), 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_NodeUpdate = typeof post_NodeUpdate;
 export const post_NodeUpdate = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/nodes/{id}/update"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ version: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }), path: /* @__PURE__ */ v.strictObject({ id: v.string() }), body: NodeSpec },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/nodes/{id}/update"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ version: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }), path: v.strictObject({ id: v.string() }), body: NodeSpec },
+  responses: { 200: v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_SwarmInspect = typeof get_SwarmInspect;
 export const get_SwarmInspect = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/swarm"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: /* @__PURE__ */ v.never(),
+  method: v.literal("GET"),
+  path: v.literal("/swarm"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: v.never(),
   responses: { 200: Swarm, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_SwarmInit = typeof post_SwarmInit;
 export const post_SwarmInit = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/swarm/init"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { body: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ ListenAddr: v.string(), AdvertiseAddr: v.string(), DataPathAddr: v.string(), DataPathPort: v.pipe(v.number(), v.integer()), DefaultAddrPool: v.array(v.string()), ForceNewCluster: v.boolean(), SubnetSize: v.pipe(v.number(), v.integer()), Spec: SwarmSpec }))) },
-  responses: { 200: /* @__PURE__ */ v.string(), 400: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/swarm/init"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { body: v.optional(v.partial(v.strictObject({ ListenAddr: v.string(), AdvertiseAddr: v.string(), DataPathAddr: v.string(), DataPathPort: v.pipe(v.number(), v.integer()), DefaultAddrPool: v.array(v.string()), ForceNewCluster: v.boolean(), SubnetSize: v.pipe(v.number(), v.integer()), Spec: SwarmSpec }))) },
+  responses: { 200: v.string(), 400: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_SwarmJoin = typeof post_SwarmJoin;
 export const post_SwarmJoin = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/swarm/join"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { body: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ ListenAddr: v.string(), AdvertiseAddr: v.string(), DataPathAddr: v.string(), RemoteAddrs: v.array(v.string()), JoinToken: v.string() }))) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 400: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/swarm/join"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { body: v.optional(v.partial(v.strictObject({ ListenAddr: v.string(), AdvertiseAddr: v.string(), DataPathAddr: v.string(), RemoteAddrs: v.array(v.string()), JoinToken: v.string() }))) },
+  responses: { 200: v.unknown(), 400: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_SwarmLeave = typeof post_SwarmLeave;
 export const post_SwarmLeave = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/swarm/leave"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ force: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/swarm/leave"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ force: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))) },
+  responses: { 200: v.unknown(), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_SwarmUpdate = typeof post_SwarmUpdate;
 export const post_SwarmUpdate = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/swarm/update"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ version: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), rotateWorkerToken: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), rotateManagerToken: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), rotateManagerUnlockKey: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }), body: SwarmSpec },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 400: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/swarm/update"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ version: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), rotateWorkerToken: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), rotateManagerToken: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), rotateManagerUnlockKey: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }), body: SwarmSpec },
+  responses: { 200: v.unknown(), 400: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_SwarmUnlockkey = typeof get_SwarmUnlockkey;
 export const get_SwarmUnlockkey = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/swarm/unlockkey"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: /* @__PURE__ */ v.never(),
-  responses: { 200: /* @__PURE__ */ v.partial(v.strictObject({ UnlockKey: v.string() })), 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/swarm/unlockkey"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: v.never(),
+  responses: { 200: v.partial(v.strictObject({ UnlockKey: v.string() })), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_SwarmUnlock = typeof post_SwarmUnlock;
 export const post_SwarmUnlock = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/swarm/unlock"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { body: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ UnlockKey: v.string() }))) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/swarm/unlock"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { body: v.optional(v.partial(v.strictObject({ UnlockKey: v.string() }))) },
+  responses: { 200: v.unknown(), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_ServiceList = typeof get_ServiceList;
 export const get_ServiceList = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/services"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ filters: v.string(), status: v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")) }))) },
-  responses: { 200: /* @__PURE__ */ v.array(Service), 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/services"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ filters: v.string(), status: v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")) }))) },
+  responses: { 200: v.array(Service), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_ServiceCreate = typeof post_ServiceCreate;
 export const post_ServiceCreate = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/services/create"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { header: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ "X-Registry-Auth": v.string() }))), body: /* @__PURE__ */ v.intersect([v.looseObject((ServiceSpec).entries), v.record(v.string(), v.unknown())]) },
-  responses: { 201: /* @__PURE__ */ v.partial(v.strictObject({ ID: v.string(), Warning: v.string() })), 400: ErrorResponse, 403: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/services/create"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { header: v.optional(v.partial(v.strictObject({ "X-Registry-Auth": v.string() }))), body: v.intersect([v.looseObject((ServiceSpec).entries), v.record(v.string(), v.unknown())]) },
+  responses: { 201: v.partial(v.strictObject({ ID: v.string(), Warning: v.string() })), 400: ErrorResponse, 403: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_ServiceInspect = typeof get_ServiceInspect;
 export const get_ServiceInspect = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/services/{id}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ insertDefaults: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
+  method: v.literal("GET"),
+  path: v.literal("/services/{id}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ insertDefaults: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false) }))), path: v.strictObject({ id: v.string() }) },
   responses: { 200: Service, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type delete_ServiceDelete = typeof delete_ServiceDelete;
 export const delete_ServiceDelete = {
-  method: /* @__PURE__ */ v.literal("DELETE"),
-  path: /* @__PURE__ */ v.literal("/services/{id}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("DELETE"),
+  path: v.literal("/services/{id}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.unknown(), 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_ServiceUpdate = typeof post_ServiceUpdate;
 export const post_ServiceUpdate = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/services/{id}/update"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ version: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), registryAuthFrom: v.optional(v.picklist(["spec", "previous-spec"]), "spec"), rollback: v.optional(v.string()) }), path: /* @__PURE__ */ v.strictObject({ id: v.string() }), header: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ "X-Registry-Auth": v.string() }))), body: /* @__PURE__ */ v.intersect([v.looseObject((ServiceSpec).entries), v.record(v.string(), v.unknown())]) },
+  method: v.literal("POST"),
+  path: v.literal("/services/{id}/update"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ version: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), registryAuthFrom: v.optional(v.picklist(["spec", "previous-spec"]), "spec"), rollback: v.optional(v.string()) }), path: v.strictObject({ id: v.string() }), header: v.optional(v.partial(v.strictObject({ "X-Registry-Auth": v.string() }))), body: v.intersect([v.looseObject((ServiceSpec).entries), v.record(v.string(), v.unknown())]) },
   responses: { 200: ServiceUpdateResponse, 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_ServiceLogs = typeof get_ServiceLogs;
 export const get_ServiceLogs = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/services/{id}/logs"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ details: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), follow: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stdout: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stderr: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), since: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), 0), timestamps: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), tail: v.optional(v.string(), "all") }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 404: /* @__PURE__ */ v.unknown(), 500: /* @__PURE__ */ v.unknown(), 503: /* @__PURE__ */ v.unknown() },
+  method: v.literal("GET"),
+  path: v.literal("/services/{id}/logs"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ details: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), follow: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stdout: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stderr: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), since: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), 0), timestamps: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), tail: v.optional(v.string(), "all") }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.unknown(), 404: v.unknown(), 500: v.unknown(), 503: v.unknown() },
 };
 
 export type get_TaskList = typeof get_TaskList;
 export const get_TaskList = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/tasks"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
-  responses: { 200: /* @__PURE__ */ v.array(Task), 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/tasks"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
+  responses: { 200: v.array(Task), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_TaskInspect = typeof get_TaskInspect;
 export const get_TaskInspect = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/tasks/{id}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
+  method: v.literal("GET"),
+  path: v.literal("/tasks/{id}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }) },
   responses: { 200: Task, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_TaskLogs = typeof get_TaskLogs;
 export const get_TaskLogs = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/tasks/{id}/logs"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ details: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), follow: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stdout: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stderr: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), since: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), 0), timestamps: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), tail: v.optional(v.string(), "all") }))), path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 404: /* @__PURE__ */ v.unknown(), 500: /* @__PURE__ */ v.unknown(), 503: /* @__PURE__ */ v.unknown() },
+  method: v.literal("GET"),
+  path: v.literal("/tasks/{id}/logs"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ details: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), follow: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stdout: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), stderr: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), since: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())), 0), timestamps: v.optional(v.pipe(v.union([v.boolean(), v.string(), v.number()]), v.transform((x) => x === true || x === "true" || x === 1 || x === "1")), false), tail: v.optional(v.string(), "all") }))), path: v.strictObject({ id: v.string() }) },
+  responses: { 200: v.unknown(), 404: v.unknown(), 500: v.unknown(), 503: v.unknown() },
 };
 
 export type get_SecretList = typeof get_SecretList;
 export const get_SecretList = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/secrets"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
-  responses: { 200: /* @__PURE__ */ v.array(Secret), 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/secrets"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
+  responses: { 200: v.array(Secret), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_SecretCreate = typeof post_SecretCreate;
 export const post_SecretCreate = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/secrets/create"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { body: /* @__PURE__ */ v.intersect([v.looseObject((SecretSpec).entries), v.record(v.string(), v.unknown())]) },
+  method: v.literal("POST"),
+  path: v.literal("/secrets/create"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { body: v.intersect([v.looseObject((SecretSpec).entries), v.record(v.string(), v.unknown())]) },
   responses: { 201: IdResponse, 409: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_SecretInspect = typeof get_SecretInspect;
 export const get_SecretInspect = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/secrets/{id}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
+  method: v.literal("GET"),
+  path: v.literal("/secrets/{id}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }) },
   responses: { 200: Secret, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type delete_SecretDelete = typeof delete_SecretDelete;
 export const delete_SecretDelete = {
-  method: /* @__PURE__ */ v.literal("DELETE"),
-  path: /* @__PURE__ */ v.literal("/secrets/{id}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("DELETE"),
+  path: v.literal("/secrets/{id}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }) },
+  responses: { 204: v.unknown(), 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_SecretUpdate = typeof post_SecretUpdate;
 export const post_SecretUpdate = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/secrets/{id}/update"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ version: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }), path: /* @__PURE__ */ v.strictObject({ id: v.string() }), body: SecretSpec },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/secrets/{id}/update"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ version: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }), path: v.strictObject({ id: v.string() }), body: SecretSpec },
+  responses: { 200: v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_ConfigList = typeof get_ConfigList;
 export const get_ConfigList = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/configs"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
-  responses: { 200: /* @__PURE__ */ v.array(Config), 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("GET"),
+  path: v.literal("/configs"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.optional(v.partial(v.strictObject({ filters: v.string() }))) },
+  responses: { 200: v.array(Config), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_ConfigCreate = typeof post_ConfigCreate;
 export const post_ConfigCreate = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/configs/create"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { body: /* @__PURE__ */ v.intersect([v.looseObject((ConfigSpec).entries), v.record(v.string(), v.unknown())]) },
+  method: v.literal("POST"),
+  path: v.literal("/configs/create"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { body: v.intersect([v.looseObject((ConfigSpec).entries), v.record(v.string(), v.unknown())]) },
   responses: { 201: IdResponse, 409: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_ConfigInspect = typeof get_ConfigInspect;
 export const get_ConfigInspect = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/configs/{id}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
+  method: v.literal("GET"),
+  path: v.literal("/configs/{id}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }) },
   responses: { 200: Config, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type delete_ConfigDelete = typeof delete_ConfigDelete;
 export const delete_ConfigDelete = {
-  method: /* @__PURE__ */ v.literal("DELETE"),
-  path: /* @__PURE__ */ v.literal("/configs/{id}"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ id: v.string() }) },
-  responses: { 204: /* @__PURE__ */ v.unknown(), 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("DELETE"),
+  path: v.literal("/configs/{id}"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ id: v.string() }) },
+  responses: { 204: v.unknown(), 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_ConfigUpdate = typeof post_ConfigUpdate;
 export const post_ConfigUpdate = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/configs/{id}/update"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { query: /* @__PURE__ */ v.strictObject({ version: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }), path: /* @__PURE__ */ v.strictObject({ id: v.string() }), body: ConfigSpec },
-  responses: { 200: /* @__PURE__ */ v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
+  method: v.literal("POST"),
+  path: v.literal("/configs/{id}/update"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { query: v.strictObject({ version: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer())) }), path: v.strictObject({ id: v.string() }), body: ConfigSpec },
+  responses: { 200: v.unknown(), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_DistributionInspect = typeof get_DistributionInspect;
 export const get_DistributionInspect = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/distribution/{name}/json"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { path: /* @__PURE__ */ v.strictObject({ name: v.string() }) },
+  method: v.literal("GET"),
+  path: v.literal("/distribution/{name}/json"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { path: v.strictObject({ name: v.string() }) },
   responses: { 200: DistributionInspect, 401: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_Session = typeof post_Session;
 export const post_Session = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/session"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: /* @__PURE__ */ v.never(),
-  responses: { 101: /* @__PURE__ */ v.unknown(), 400: /* @__PURE__ */ v.unknown(), 500: /* @__PURE__ */ v.unknown() },
+  method: v.literal("POST"),
+  path: v.literal("/session"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: v.never(),
+  responses: { 101: v.unknown(), 400: v.unknown(), 500: v.unknown() },
 };
 
 // </Endpoints>

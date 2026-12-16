@@ -6,23 +6,23 @@ import * as v from "valibot";
 // <Endpoints>
 export type get_Get_users = typeof get_Get_users;
 export const get_Get_users = {
-  method: /* @__PURE__ */ v.literal("GET"),
-  path: /* @__PURE__ */ v.literal("/users"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: /* @__PURE__ */ v.never(),
-  responses: { 200: /* @__PURE__ */ v.array(v.string()) },
+  method: v.literal("GET"),
+  path: v.literal("/users"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: v.never(),
+  responses: { 200: v.array(v.string()) },
 };
 
 export type post_Very_very_very_very_very_very_very_very_very_very_long =
   typeof post_Very_very_very_very_very_very_very_very_very_very_long;
 export const post_Very_very_very_very_very_very_very_very_very_very_long = {
-  method: /* @__PURE__ */ v.literal("POST"),
-  path: /* @__PURE__ */ v.literal("/users"),
-  requestFormat: /* @__PURE__ */ v.literal("json"),
-  responseFormat: /* @__PURE__ */ v.literal("json"),
-  parameters: { body: /* @__PURE__ */ v.optional(v.partial(v.strictObject({ username: v.string() }))) },
-  responses: { 201: /* @__PURE__ */ v.unknown() },
+  method: v.literal("POST"),
+  path: v.literal("/users"),
+  requestFormat: v.literal("json"),
+  responseFormat: v.literal("json"),
+  parameters: { body: v.optional(v.partial(v.strictObject({ username: v.string() }))) },
+  responses: { 201: v.unknown() },
 };
 
 // </Endpoints>

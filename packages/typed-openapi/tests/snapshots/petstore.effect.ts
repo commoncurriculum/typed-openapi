@@ -8,7 +8,7 @@ const Schema_default_available_prop = Schema.Literals(["available", "pending", "
 // </DefaultSchemas>
 
 // <Schemas>
-export const Order = /* @__PURE__ */ Schema.Struct({
+export const Order = Schema.Struct({
   id: Schema.optional(Schema.Int),
   petId: Schema.optional(Schema.Int),
   quantity: Schema.optional(Schema.Int),
@@ -18,7 +18,7 @@ export const Order = /* @__PURE__ */ Schema.Struct({
 });
 export type Order = Schema.Schema.Type<typeof Order>;
 
-export const Address = /* @__PURE__ */ Schema.Struct({
+export const Address = Schema.Struct({
   street: Schema.optional(Schema.String),
   city: Schema.optional(Schema.String),
   state: Schema.optional(Schema.String),
@@ -26,20 +26,17 @@ export const Address = /* @__PURE__ */ Schema.Struct({
 });
 export type Address = Schema.Schema.Type<typeof Address>;
 
-export const Customer = /* @__PURE__ */ Schema.Struct({
+export const Customer = Schema.Struct({
   id: Schema.optional(Schema.Int),
   username: Schema.optional(Schema.String),
   address: Schema.optional(Schema.Array(Address)),
 });
 export type Customer = Schema.Schema.Type<typeof Customer>;
 
-export const Category = /* @__PURE__ */ Schema.Struct({
-  id: Schema.optional(Schema.Int),
-  name: Schema.optional(Schema.String),
-});
+export const Category = Schema.Struct({ id: Schema.optional(Schema.Int), name: Schema.optional(Schema.String) });
 export type Category = Schema.Schema.Type<typeof Category>;
 
-export const User = /* @__PURE__ */ Schema.Struct({
+export const User = Schema.Struct({
   id: Schema.optional(Schema.Int),
   username: Schema.optional(Schema.String),
   firstName: Schema.optional(Schema.String),
@@ -51,13 +48,10 @@ export const User = /* @__PURE__ */ Schema.Struct({
 });
 export type User = Schema.Schema.Type<typeof User>;
 
-export const Tag = /* @__PURE__ */ Schema.Struct({
-  id: Schema.optional(Schema.Int),
-  name: Schema.optional(Schema.String),
-});
+export const Tag = Schema.Struct({ id: Schema.optional(Schema.Int), name: Schema.optional(Schema.String) });
 export type Tag = Schema.Schema.Type<typeof Tag>;
 
-export const Pet = /* @__PURE__ */ Schema.Struct({
+export const Pet = Schema.Struct({
   id: Schema.optional(Schema.Int),
   name: Schema.String,
   category: Schema.optional(Category),
@@ -67,7 +61,7 @@ export const Pet = /* @__PURE__ */ Schema.Struct({
 });
 export type Pet = Schema.Schema.Type<typeof Pet>;
 
-export const ApiResponse = /* @__PURE__ */ Schema.Struct({
+export const ApiResponse = Schema.Struct({
   code: Schema.optional(Schema.Int),
   type: Schema.optional(Schema.String),
   message: Schema.optional(Schema.String),
@@ -79,258 +73,253 @@ export type ApiResponse = Schema.Schema.Type<typeof ApiResponse>;
 // <Endpoints>
 export type put_UpdatePet = typeof put_UpdatePet;
 export const put_UpdatePet = {
-  method: /* @__PURE__ */ Schema.Literal("PUT"),
-  path: /* @__PURE__ */ Schema.Literal("/pet"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
+  method: Schema.Literal("PUT"),
+  path: Schema.Literal("/pet"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
   parameters: { body: Pet },
   responses: { 200: Pet, 400: Schema.Unknown, 404: Schema.Unknown, 405: Schema.Unknown },
 };
 
 export type post_AddPet = typeof post_AddPet;
 export const post_AddPet = {
-  method: /* @__PURE__ */ Schema.Literal("POST"),
-  path: /* @__PURE__ */ Schema.Literal("/pet"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
+  method: Schema.Literal("POST"),
+  path: Schema.Literal("/pet"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
   parameters: { body: Pet },
   responses: { 200: Pet, 405: Schema.Unknown },
 };
 
 export type get_FindPetsByStatus = typeof get_FindPetsByStatus;
 export const get_FindPetsByStatus = {
-  method: /* @__PURE__ */ Schema.Literal("GET"),
-  path: /* @__PURE__ */ Schema.Literal("/pet/findByStatus"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
-  parameters: { query: /* @__PURE__ */ Schema.optional(Schema.Struct({ status: Schema_default_available_prop })) },
+  method: Schema.Literal("GET"),
+  path: Schema.Literal("/pet/findByStatus"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
+  parameters: { query: Schema.optional(Schema.Struct({ status: Schema_default_available_prop })) },
   responses: {
-    200: /* @__PURE__ */ Schema.Array(Pet),
+    200: Schema.Array(Pet),
     304: Schema.Unknown,
-    400: /* @__PURE__ */ Schema.Struct({ code: Schema.Int, message: Schema.String }),
+    400: Schema.Struct({ code: Schema.Int, message: Schema.String }),
   },
 };
 
 export type get_FindPetsByTags = typeof get_FindPetsByTags;
 export const get_FindPetsByTags = {
-  method: /* @__PURE__ */ Schema.Literal("GET"),
-  path: /* @__PURE__ */ Schema.Literal("/pet/findByTags"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
-  parameters: {
-    query: /* @__PURE__ */ Schema.optional(Schema.Struct({ tags: Schema.optional(Schema.Array(Schema.String)) })),
-  },
-  responses: {
-    200: /* @__PURE__ */ Schema.Union([Schema.Array(Pet), Schema.Array(User), Schema.Array(Tag)]),
-    400: Schema.Unknown,
-  },
+  method: Schema.Literal("GET"),
+  path: Schema.Literal("/pet/findByTags"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
+  parameters: { query: Schema.optional(Schema.Struct({ tags: Schema.optional(Schema.Array(Schema.String)) })) },
+  responses: { 200: Schema.Union([Schema.Array(Pet), Schema.Array(User), Schema.Array(Tag)]), 400: Schema.Unknown },
 };
 
 export type get_GetPetById = typeof get_GetPetById;
 export const get_GetPetById = {
-  method: /* @__PURE__ */ Schema.Literal("GET"),
-  path: /* @__PURE__ */ Schema.Literal("/pet/{petId}"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
-  parameters: { path: /* @__PURE__ */ Schema.Struct({ petId: Schema.NumberFromString.check(Schema.isInt()) }) },
+  method: Schema.Literal("GET"),
+  path: Schema.Literal("/pet/{petId}"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
+  parameters: { path: Schema.Struct({ petId: Schema.NumberFromString.check(Schema.isInt()) }) },
   responses: {
     200: Pet,
-    400: /* @__PURE__ */ Schema.Struct({ code: Schema.Int, message: Schema.String }),
-    404: /* @__PURE__ */ Schema.Struct({ code: Schema.Int, message: Schema.String }),
+    400: Schema.Struct({ code: Schema.Int, message: Schema.String }),
+    404: Schema.Struct({ code: Schema.Int, message: Schema.String }),
   },
 };
 
 export type post_UpdatePetWithForm = typeof post_UpdatePetWithForm;
 export const post_UpdatePetWithForm = {
-  method: /* @__PURE__ */ Schema.Literal("POST"),
-  path: /* @__PURE__ */ Schema.Literal("/pet/{petId}"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
+  method: Schema.Literal("POST"),
+  path: Schema.Literal("/pet/{petId}"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
   parameters: {
-    query: /* @__PURE__ */ Schema.optional(
+    query: Schema.optional(
       Schema.Struct({ name: Schema.optional(Schema.String), status: Schema.optional(Schema.String) }),
     ),
-    path: /* @__PURE__ */ Schema.Struct({ petId: Schema.NumberFromString.check(Schema.isInt()) }),
+    path: Schema.Struct({ petId: Schema.NumberFromString.check(Schema.isInt()) }),
   },
   responses: { 405: Schema.Unknown },
 };
 
 export type delete_DeletePet = typeof delete_DeletePet;
 export const delete_DeletePet = {
-  method: /* @__PURE__ */ Schema.Literal("DELETE"),
-  path: /* @__PURE__ */ Schema.Literal("/pet/{petId}"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
+  method: Schema.Literal("DELETE"),
+  path: Schema.Literal("/pet/{petId}"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
   parameters: {
-    path: /* @__PURE__ */ Schema.Struct({ petId: Schema.NumberFromString.check(Schema.isInt()) }),
-    header: /* @__PURE__ */ Schema.optional(Schema.Struct({ api_key: Schema.optional(Schema.String) })),
+    path: Schema.Struct({ petId: Schema.NumberFromString.check(Schema.isInt()) }),
+    header: Schema.optional(Schema.Struct({ api_key: Schema.optional(Schema.String) })),
   },
   responses: { 400: Schema.Unknown },
 };
 
 export type post_UploadFile = typeof post_UploadFile;
 export const post_UploadFile = {
-  method: /* @__PURE__ */ Schema.Literal("POST"),
-  path: /* @__PURE__ */ Schema.Literal("/pet/{petId}/uploadImage"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("binary"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
+  method: Schema.Literal("POST"),
+  path: Schema.Literal("/pet/{petId}/uploadImage"),
+  requestFormat: Schema.Literal("binary"),
+  responseFormat: Schema.Literal("json"),
   parameters: {
-    query: /* @__PURE__ */ Schema.optional(Schema.Struct({ additionalMetadata: Schema.optional(Schema.String) })),
-    path: /* @__PURE__ */ Schema.Struct({ petId: Schema.NumberFromString.check(Schema.isInt()) }),
-    body: /* @__PURE__ */ Schema.declare((v): v is Blob => typeof Blob !== "undefined" && v instanceof Blob),
+    query: Schema.optional(Schema.Struct({ additionalMetadata: Schema.optional(Schema.String) })),
+    path: Schema.Struct({ petId: Schema.NumberFromString.check(Schema.isInt()) }),
+    body: Schema.declare((v): v is Blob => typeof Blob !== "undefined" && v instanceof Blob),
   },
   responses: { 200: ApiResponse },
 };
 
 export type get_GetInventory = typeof get_GetInventory;
 export const get_GetInventory = {
-  method: /* @__PURE__ */ Schema.Literal("GET"),
-  path: /* @__PURE__ */ Schema.Literal("/store/inventory"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
+  method: Schema.Literal("GET"),
+  path: Schema.Literal("/store/inventory"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
   parameters: Schema.Never,
-  responses: { 200: /* @__PURE__ */ Schema.Record(Schema.String, Schema.Int) },
+  responses: { 200: Schema.Record(Schema.String, Schema.Int) },
 };
 
 export type post_PlaceOrder = typeof post_PlaceOrder;
 export const post_PlaceOrder = {
-  method: /* @__PURE__ */ Schema.Literal("POST"),
-  path: /* @__PURE__ */ Schema.Literal("/store/order"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
+  method: Schema.Literal("POST"),
+  path: Schema.Literal("/store/order"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
   parameters: { body: Order },
   responses: { 200: Order, 405: Schema.Unknown },
 };
 
 export type get_GetOrderById = typeof get_GetOrderById;
 export const get_GetOrderById = {
-  method: /* @__PURE__ */ Schema.Literal("GET"),
-  path: /* @__PURE__ */ Schema.Literal("/store/order/{orderId}"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
-  parameters: { path: /* @__PURE__ */ Schema.Struct({ orderId: Schema.NumberFromString.check(Schema.isInt()) }) },
+  method: Schema.Literal("GET"),
+  path: Schema.Literal("/store/order/{orderId}"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
+  parameters: { path: Schema.Struct({ orderId: Schema.NumberFromString.check(Schema.isInt()) }) },
   responses: { 200: Order, 400: Schema.Unknown, 404: Schema.Unknown },
 };
 
 export type delete_DeleteOrder = typeof delete_DeleteOrder;
 export const delete_DeleteOrder = {
-  method: /* @__PURE__ */ Schema.Literal("DELETE"),
-  path: /* @__PURE__ */ Schema.Literal("/store/order/{orderId}"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
-  parameters: { path: /* @__PURE__ */ Schema.Struct({ orderId: Schema.NumberFromString.check(Schema.isInt()) }) },
+  method: Schema.Literal("DELETE"),
+  path: Schema.Literal("/store/order/{orderId}"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
+  parameters: { path: Schema.Struct({ orderId: Schema.NumberFromString.check(Schema.isInt()) }) },
   responses: { 400: Schema.Unknown, 404: Schema.Unknown },
 };
 
 export type post_CreateUser = typeof post_CreateUser;
 export const post_CreateUser = {
-  method: /* @__PURE__ */ Schema.Literal("POST"),
-  path: /* @__PURE__ */ Schema.Literal("/user"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
+  method: Schema.Literal("POST"),
+  path: Schema.Literal("/user"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
   parameters: { body: User },
   responses: { default: User },
 };
 
 export type post_CreateUsersWithListInput = typeof post_CreateUsersWithListInput;
 export const post_CreateUsersWithListInput = {
-  method: /* @__PURE__ */ Schema.Literal("POST"),
-  path: /* @__PURE__ */ Schema.Literal("/user/createWithList"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
-  parameters: { body: /* @__PURE__ */ Schema.Array(User) },
+  method: Schema.Literal("POST"),
+  path: Schema.Literal("/user/createWithList"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
+  parameters: { body: Schema.Array(User) },
   responses: { 200: User, default: Schema.Unknown },
 };
 
 export type get_LoginUser = typeof get_LoginUser;
 export const get_LoginUser = {
-  method: /* @__PURE__ */ Schema.Literal("GET"),
-  path: /* @__PURE__ */ Schema.Literal("/user/login"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
+  method: Schema.Literal("GET"),
+  path: Schema.Literal("/user/login"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
   parameters: {
-    query: /* @__PURE__ */ Schema.optional(
+    query: Schema.optional(
       Schema.Struct({ username: Schema.optional(Schema.String), password: Schema.optional(Schema.String) }),
     ),
   },
   responses: { 200: Schema.String, 400: Schema.Unknown },
   responseHeaders: {
-    200: /* @__PURE__ */ Schema.Struct({ "X-Rate-Limit": Schema.Int, "X-Expires-After": Schema.String }),
-    400: /* @__PURE__ */ Schema.Struct({ "X-Error": Schema.String }),
+    200: Schema.Struct({ "X-Rate-Limit": Schema.Int, "X-Expires-After": Schema.String }),
+    400: Schema.Struct({ "X-Error": Schema.String }),
   },
 };
 
 export type get_LogoutUser = typeof get_LogoutUser;
 export const get_LogoutUser = {
-  method: /* @__PURE__ */ Schema.Literal("GET"),
-  path: /* @__PURE__ */ Schema.Literal("/user/logout"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
+  method: Schema.Literal("GET"),
+  path: Schema.Literal("/user/logout"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
   parameters: Schema.Never,
   responses: { default: Schema.Unknown },
 };
 
 export type get_GetUserByName = typeof get_GetUserByName;
 export const get_GetUserByName = {
-  method: /* @__PURE__ */ Schema.Literal("GET"),
-  path: /* @__PURE__ */ Schema.Literal("/user/{username}"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
-  parameters: { path: /* @__PURE__ */ Schema.Struct({ username: Schema.String }) },
+  method: Schema.Literal("GET"),
+  path: Schema.Literal("/user/{username}"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
+  parameters: { path: Schema.Struct({ username: Schema.String }) },
   responses: {
     200: User,
-    201: /* @__PURE__ */ Schema.Struct({ id: Schema.Int, username: Schema.String }),
-    400: /* @__PURE__ */ Schema.Struct({ code: Schema.Int, message: Schema.String }),
+    201: Schema.Struct({ id: Schema.Int, username: Schema.String }),
+    400: Schema.Struct({ code: Schema.Int, message: Schema.String }),
     404: Schema.Unknown,
   },
 };
 
 export type put_UpdateUser = typeof put_UpdateUser;
 export const put_UpdateUser = {
-  method: /* @__PURE__ */ Schema.Literal("PUT"),
-  path: /* @__PURE__ */ Schema.Literal("/user/{username}"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
-  parameters: { path: /* @__PURE__ */ Schema.Struct({ username: Schema.String }), body: User },
+  method: Schema.Literal("PUT"),
+  path: Schema.Literal("/user/{username}"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
+  parameters: { path: Schema.Struct({ username: Schema.String }), body: User },
   responses: { default: Schema.Unknown },
 };
 
 export type delete_DeleteUser = typeof delete_DeleteUser;
 export const delete_DeleteUser = {
-  method: /* @__PURE__ */ Schema.Literal("DELETE"),
-  path: /* @__PURE__ */ Schema.Literal("/user/{username}"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
-  parameters: { path: /* @__PURE__ */ Schema.Struct({ username: Schema.String }) },
+  method: Schema.Literal("DELETE"),
+  path: Schema.Literal("/user/{username}"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
+  parameters: { path: Schema.Struct({ username: Schema.String }) },
   responses: { 400: Schema.Unknown, 404: Schema.Unknown },
 };
 
 export type get_GetPetTextPlain = typeof get_GetPetTextPlain;
 export const get_GetPetTextPlain = {
-  method: /* @__PURE__ */ Schema.Literal("GET"),
-  path: /* @__PURE__ */ Schema.Literal("/pet/text"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
+  method: Schema.Literal("GET"),
+  path: Schema.Literal("/pet/text"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
   parameters: Schema.Never,
   responses: { 200: User },
 };
 
 export type get_GetPetEmpty = typeof get_GetPetEmpty;
 export const get_GetPetEmpty = {
-  method: /* @__PURE__ */ Schema.Literal("GET"),
-  path: /* @__PURE__ */ Schema.Literal("/pet/empty"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
+  method: Schema.Literal("GET"),
+  path: Schema.Literal("/pet/empty"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
   parameters: Schema.Never,
   responses: { 204: Schema.Unknown },
 };
 
 export type get_GetPetCustom = typeof get_GetPetCustom;
 export const get_GetPetCustom = {
-  method: /* @__PURE__ */ Schema.Literal("GET"),
-  path: /* @__PURE__ */ Schema.Literal("/pet/custom"),
-  requestFormat: /* @__PURE__ */ Schema.Literal("json"),
-  responseFormat: /* @__PURE__ */ Schema.Literal("json"),
+  method: Schema.Literal("GET"),
+  path: Schema.Literal("/pet/custom"),
+  requestFormat: Schema.Literal("json"),
+  responseFormat: Schema.Literal("json"),
   parameters: Schema.Never,
   responses: { 200: Pet },
 };

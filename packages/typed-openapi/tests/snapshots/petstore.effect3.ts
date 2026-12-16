@@ -9,7 +9,7 @@ const Union_default_available_prop = S.optionalWith(
 // </DefaultSchemas>
 
 // <Schemas>
-export const Order = /* @__PURE__ */ S.Struct({
+export const Order = S.Struct({
   id: S.optional(S.Int),
   petId: S.optional(S.Int),
   quantity: S.optional(S.Int),
@@ -19,7 +19,7 @@ export const Order = /* @__PURE__ */ S.Struct({
 });
 export type Order = S.Schema.Type<typeof Order>;
 
-export const Address = /* @__PURE__ */ S.Struct({
+export const Address = S.Struct({
   street: S.optional(S.String),
   city: S.optional(S.String),
   state: S.optional(S.String),
@@ -27,17 +27,17 @@ export const Address = /* @__PURE__ */ S.Struct({
 });
 export type Address = S.Schema.Type<typeof Address>;
 
-export const Customer = /* @__PURE__ */ S.Struct({
+export const Customer = S.Struct({
   id: S.optional(S.Int),
   username: S.optional(S.String),
   address: S.optional(S.Array(Address)),
 });
 export type Customer = S.Schema.Type<typeof Customer>;
 
-export const Category = /* @__PURE__ */ S.Struct({ id: S.optional(S.Int), name: S.optional(S.String) });
+export const Category = S.Struct({ id: S.optional(S.Int), name: S.optional(S.String) });
 export type Category = S.Schema.Type<typeof Category>;
 
-export const User = /* @__PURE__ */ S.Struct({
+export const User = S.Struct({
   id: S.optional(S.Int),
   username: S.optional(S.String),
   firstName: S.optional(S.String),
@@ -49,10 +49,10 @@ export const User = /* @__PURE__ */ S.Struct({
 });
 export type User = S.Schema.Type<typeof User>;
 
-export const Tag = /* @__PURE__ */ S.Struct({ id: S.optional(S.Int), name: S.optional(S.String) });
+export const Tag = S.Struct({ id: S.optional(S.Int), name: S.optional(S.String) });
 export type Tag = S.Schema.Type<typeof Tag>;
 
-export const Pet = /* @__PURE__ */ S.Struct({
+export const Pet = S.Struct({
   id: S.optional(S.Int),
   name: S.String,
   category: S.optional(Category),
@@ -62,7 +62,7 @@ export const Pet = /* @__PURE__ */ S.Struct({
 });
 export type Pet = S.Schema.Type<typeof Pet>;
 
-export const ApiResponse = /* @__PURE__ */ S.Struct({
+export const ApiResponse = S.Struct({
   code: S.optional(S.Int),
   type: S.optional(S.String),
   message: S.optional(S.String),
@@ -74,249 +74,243 @@ export type ApiResponse = S.Schema.Type<typeof ApiResponse>;
 // <Endpoints>
 export type put_UpdatePet = typeof put_UpdatePet;
 export const put_UpdatePet = {
-  method: /* @__PURE__ */ S.Literal("PUT"),
-  path: /* @__PURE__ */ S.Literal("/pet"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
+  method: S.Literal("PUT"),
+  path: S.Literal("/pet"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
   parameters: { body: Pet },
   responses: { 200: Pet, 400: S.Unknown, 404: S.Unknown, 405: S.Unknown },
 };
 
 export type post_AddPet = typeof post_AddPet;
 export const post_AddPet = {
-  method: /* @__PURE__ */ S.Literal("POST"),
-  path: /* @__PURE__ */ S.Literal("/pet"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
+  method: S.Literal("POST"),
+  path: S.Literal("/pet"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
   parameters: { body: Pet },
   responses: { 200: Pet, 405: S.Unknown },
 };
 
 export type get_FindPetsByStatus = typeof get_FindPetsByStatus;
 export const get_FindPetsByStatus = {
-  method: /* @__PURE__ */ S.Literal("GET"),
-  path: /* @__PURE__ */ S.Literal("/pet/findByStatus"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
-  parameters: { query: /* @__PURE__ */ S.optional(S.Struct({ status: Union_default_available_prop })) },
-  responses: {
-    200: /* @__PURE__ */ S.Array(Pet),
-    304: S.Unknown,
-    400: /* @__PURE__ */ S.Struct({ code: S.Int, message: S.String }),
-  },
+  method: S.Literal("GET"),
+  path: S.Literal("/pet/findByStatus"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
+  parameters: { query: S.optional(S.Struct({ status: Union_default_available_prop })) },
+  responses: { 200: S.Array(Pet), 304: S.Unknown, 400: S.Struct({ code: S.Int, message: S.String }) },
 };
 
 export type get_FindPetsByTags = typeof get_FindPetsByTags;
 export const get_FindPetsByTags = {
-  method: /* @__PURE__ */ S.Literal("GET"),
-  path: /* @__PURE__ */ S.Literal("/pet/findByTags"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
-  parameters: { query: /* @__PURE__ */ S.optional(S.Struct({ tags: S.optional(S.Array(S.String)) })) },
-  responses: { 200: /* @__PURE__ */ S.Union(S.Array(Pet), S.Array(User), S.Array(Tag)), 400: S.Unknown },
+  method: S.Literal("GET"),
+  path: S.Literal("/pet/findByTags"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
+  parameters: { query: S.optional(S.Struct({ tags: S.optional(S.Array(S.String)) })) },
+  responses: { 200: S.Union(S.Array(Pet), S.Array(User), S.Array(Tag)), 400: S.Unknown },
 };
 
 export type get_GetPetById = typeof get_GetPetById;
 export const get_GetPetById = {
-  method: /* @__PURE__ */ S.Literal("GET"),
-  path: /* @__PURE__ */ S.Literal("/pet/{petId}"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
-  parameters: { path: /* @__PURE__ */ S.Struct({ petId: S.NumberFromString.pipe(S.int()) }) },
+  method: S.Literal("GET"),
+  path: S.Literal("/pet/{petId}"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
+  parameters: { path: S.Struct({ petId: S.NumberFromString.pipe(S.int()) }) },
   responses: {
     200: Pet,
-    400: /* @__PURE__ */ S.Struct({ code: S.Int, message: S.String }),
-    404: /* @__PURE__ */ S.Struct({ code: S.Int, message: S.String }),
+    400: S.Struct({ code: S.Int, message: S.String }),
+    404: S.Struct({ code: S.Int, message: S.String }),
   },
 };
 
 export type post_UpdatePetWithForm = typeof post_UpdatePetWithForm;
 export const post_UpdatePetWithForm = {
-  method: /* @__PURE__ */ S.Literal("POST"),
-  path: /* @__PURE__ */ S.Literal("/pet/{petId}"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
+  method: S.Literal("POST"),
+  path: S.Literal("/pet/{petId}"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
   parameters: {
-    query: /* @__PURE__ */ S.optional(S.Struct({ name: S.optional(S.String), status: S.optional(S.String) })),
-    path: /* @__PURE__ */ S.Struct({ petId: S.NumberFromString.pipe(S.int()) }),
+    query: S.optional(S.Struct({ name: S.optional(S.String), status: S.optional(S.String) })),
+    path: S.Struct({ petId: S.NumberFromString.pipe(S.int()) }),
   },
   responses: { 405: S.Unknown },
 };
 
 export type delete_DeletePet = typeof delete_DeletePet;
 export const delete_DeletePet = {
-  method: /* @__PURE__ */ S.Literal("DELETE"),
-  path: /* @__PURE__ */ S.Literal("/pet/{petId}"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
+  method: S.Literal("DELETE"),
+  path: S.Literal("/pet/{petId}"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
   parameters: {
-    path: /* @__PURE__ */ S.Struct({ petId: S.NumberFromString.pipe(S.int()) }),
-    header: /* @__PURE__ */ S.optional(S.Struct({ api_key: S.optional(S.String) })),
+    path: S.Struct({ petId: S.NumberFromString.pipe(S.int()) }),
+    header: S.optional(S.Struct({ api_key: S.optional(S.String) })),
   },
   responses: { 400: S.Unknown },
 };
 
 export type post_UploadFile = typeof post_UploadFile;
 export const post_UploadFile = {
-  method: /* @__PURE__ */ S.Literal("POST"),
-  path: /* @__PURE__ */ S.Literal("/pet/{petId}/uploadImage"),
-  requestFormat: /* @__PURE__ */ S.Literal("binary"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
+  method: S.Literal("POST"),
+  path: S.Literal("/pet/{petId}/uploadImage"),
+  requestFormat: S.Literal("binary"),
+  responseFormat: S.Literal("json"),
   parameters: {
-    query: /* @__PURE__ */ S.optional(S.Struct({ additionalMetadata: S.optional(S.String) })),
-    path: /* @__PURE__ */ S.Struct({ petId: S.NumberFromString.pipe(S.int()) }),
-    body: /* @__PURE__ */ S.declare((v): v is Blob => typeof Blob !== "undefined" && v instanceof Blob),
+    query: S.optional(S.Struct({ additionalMetadata: S.optional(S.String) })),
+    path: S.Struct({ petId: S.NumberFromString.pipe(S.int()) }),
+    body: S.declare((v): v is Blob => typeof Blob !== "undefined" && v instanceof Blob),
   },
   responses: { 200: ApiResponse },
 };
 
 export type get_GetInventory = typeof get_GetInventory;
 export const get_GetInventory = {
-  method: /* @__PURE__ */ S.Literal("GET"),
-  path: /* @__PURE__ */ S.Literal("/store/inventory"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
+  method: S.Literal("GET"),
+  path: S.Literal("/store/inventory"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
   parameters: S.Never,
-  responses: { 200: /* @__PURE__ */ S.Record({ key: S.String, value: S.Int }) },
+  responses: { 200: S.Record({ key: S.String, value: S.Int }) },
 };
 
 export type post_PlaceOrder = typeof post_PlaceOrder;
 export const post_PlaceOrder = {
-  method: /* @__PURE__ */ S.Literal("POST"),
-  path: /* @__PURE__ */ S.Literal("/store/order"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
+  method: S.Literal("POST"),
+  path: S.Literal("/store/order"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
   parameters: { body: Order },
   responses: { 200: Order, 405: S.Unknown },
 };
 
 export type get_GetOrderById = typeof get_GetOrderById;
 export const get_GetOrderById = {
-  method: /* @__PURE__ */ S.Literal("GET"),
-  path: /* @__PURE__ */ S.Literal("/store/order/{orderId}"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
-  parameters: { path: /* @__PURE__ */ S.Struct({ orderId: S.NumberFromString.pipe(S.int()) }) },
+  method: S.Literal("GET"),
+  path: S.Literal("/store/order/{orderId}"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
+  parameters: { path: S.Struct({ orderId: S.NumberFromString.pipe(S.int()) }) },
   responses: { 200: Order, 400: S.Unknown, 404: S.Unknown },
 };
 
 export type delete_DeleteOrder = typeof delete_DeleteOrder;
 export const delete_DeleteOrder = {
-  method: /* @__PURE__ */ S.Literal("DELETE"),
-  path: /* @__PURE__ */ S.Literal("/store/order/{orderId}"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
-  parameters: { path: /* @__PURE__ */ S.Struct({ orderId: S.NumberFromString.pipe(S.int()) }) },
+  method: S.Literal("DELETE"),
+  path: S.Literal("/store/order/{orderId}"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
+  parameters: { path: S.Struct({ orderId: S.NumberFromString.pipe(S.int()) }) },
   responses: { 400: S.Unknown, 404: S.Unknown },
 };
 
 export type post_CreateUser = typeof post_CreateUser;
 export const post_CreateUser = {
-  method: /* @__PURE__ */ S.Literal("POST"),
-  path: /* @__PURE__ */ S.Literal("/user"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
+  method: S.Literal("POST"),
+  path: S.Literal("/user"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
   parameters: { body: User },
   responses: { default: User },
 };
 
 export type post_CreateUsersWithListInput = typeof post_CreateUsersWithListInput;
 export const post_CreateUsersWithListInput = {
-  method: /* @__PURE__ */ S.Literal("POST"),
-  path: /* @__PURE__ */ S.Literal("/user/createWithList"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
-  parameters: { body: /* @__PURE__ */ S.Array(User) },
+  method: S.Literal("POST"),
+  path: S.Literal("/user/createWithList"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
+  parameters: { body: S.Array(User) },
   responses: { 200: User, default: S.Unknown },
 };
 
 export type get_LoginUser = typeof get_LoginUser;
 export const get_LoginUser = {
-  method: /* @__PURE__ */ S.Literal("GET"),
-  path: /* @__PURE__ */ S.Literal("/user/login"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
-  parameters: {
-    query: /* @__PURE__ */ S.optional(S.Struct({ username: S.optional(S.String), password: S.optional(S.String) })),
-  },
+  method: S.Literal("GET"),
+  path: S.Literal("/user/login"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
+  parameters: { query: S.optional(S.Struct({ username: S.optional(S.String), password: S.optional(S.String) })) },
   responses: { 200: S.String, 400: S.Unknown },
   responseHeaders: {
-    200: /* @__PURE__ */ S.Struct({ "X-Rate-Limit": S.Int, "X-Expires-After": S.String }),
-    400: /* @__PURE__ */ S.Struct({ "X-Error": S.String }),
+    200: S.Struct({ "X-Rate-Limit": S.Int, "X-Expires-After": S.String }),
+    400: S.Struct({ "X-Error": S.String }),
   },
 };
 
 export type get_LogoutUser = typeof get_LogoutUser;
 export const get_LogoutUser = {
-  method: /* @__PURE__ */ S.Literal("GET"),
-  path: /* @__PURE__ */ S.Literal("/user/logout"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
+  method: S.Literal("GET"),
+  path: S.Literal("/user/logout"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
   parameters: S.Never,
   responses: { default: S.Unknown },
 };
 
 export type get_GetUserByName = typeof get_GetUserByName;
 export const get_GetUserByName = {
-  method: /* @__PURE__ */ S.Literal("GET"),
-  path: /* @__PURE__ */ S.Literal("/user/{username}"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
-  parameters: { path: /* @__PURE__ */ S.Struct({ username: S.String }) },
+  method: S.Literal("GET"),
+  path: S.Literal("/user/{username}"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
+  parameters: { path: S.Struct({ username: S.String }) },
   responses: {
     200: User,
-    201: /* @__PURE__ */ S.Struct({ id: S.Int, username: S.String }),
-    400: /* @__PURE__ */ S.Struct({ code: S.Int, message: S.String }),
+    201: S.Struct({ id: S.Int, username: S.String }),
+    400: S.Struct({ code: S.Int, message: S.String }),
     404: S.Unknown,
   },
 };
 
 export type put_UpdateUser = typeof put_UpdateUser;
 export const put_UpdateUser = {
-  method: /* @__PURE__ */ S.Literal("PUT"),
-  path: /* @__PURE__ */ S.Literal("/user/{username}"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
-  parameters: { path: /* @__PURE__ */ S.Struct({ username: S.String }), body: User },
+  method: S.Literal("PUT"),
+  path: S.Literal("/user/{username}"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
+  parameters: { path: S.Struct({ username: S.String }), body: User },
   responses: { default: S.Unknown },
 };
 
 export type delete_DeleteUser = typeof delete_DeleteUser;
 export const delete_DeleteUser = {
-  method: /* @__PURE__ */ S.Literal("DELETE"),
-  path: /* @__PURE__ */ S.Literal("/user/{username}"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
-  parameters: { path: /* @__PURE__ */ S.Struct({ username: S.String }) },
+  method: S.Literal("DELETE"),
+  path: S.Literal("/user/{username}"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
+  parameters: { path: S.Struct({ username: S.String }) },
   responses: { 400: S.Unknown, 404: S.Unknown },
 };
 
 export type get_GetPetTextPlain = typeof get_GetPetTextPlain;
 export const get_GetPetTextPlain = {
-  method: /* @__PURE__ */ S.Literal("GET"),
-  path: /* @__PURE__ */ S.Literal("/pet/text"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
+  method: S.Literal("GET"),
+  path: S.Literal("/pet/text"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
   parameters: S.Never,
   responses: { 200: User },
 };
 
 export type get_GetPetEmpty = typeof get_GetPetEmpty;
 export const get_GetPetEmpty = {
-  method: /* @__PURE__ */ S.Literal("GET"),
-  path: /* @__PURE__ */ S.Literal("/pet/empty"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
+  method: S.Literal("GET"),
+  path: S.Literal("/pet/empty"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
   parameters: S.Never,
   responses: { 204: S.Unknown },
 };
 
 export type get_GetPetCustom = typeof get_GetPetCustom;
 export const get_GetPetCustom = {
-  method: /* @__PURE__ */ S.Literal("GET"),
-  path: /* @__PURE__ */ S.Literal("/pet/custom"),
-  requestFormat: /* @__PURE__ */ S.Literal("json"),
-  responseFormat: /* @__PURE__ */ S.Literal("json"),
+  method: S.Literal("GET"),
+  path: S.Literal("/pet/custom"),
+  requestFormat: S.Literal("json"),
+  responseFormat: S.Literal("json"),
   parameters: S.Never,
   responses: { 200: Pet },
 };
