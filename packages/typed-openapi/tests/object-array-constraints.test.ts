@@ -113,4 +113,25 @@ describe("arktype array length and uniqueness", () => {
     expect(Node({ tags: ["a"], cousins: [child, { tags: ["b"] }] }) instanceof type.errors).toBe(false);
     expect(Node({ tags: ["a"], cousins: [child, child] }) instanceof type.errors).toBe(true);
   });
+
+  test("a schema named Set", async () => {
+    const doc = {
+      openapi: "3.1.0",
+      info: { title: "set", version: "1" },
+      paths: {},
+      components: {
+        schemas: { Set: { type: "array", items: { type: "string" }, uniqueItems: true } },
+      },
+    } as OpenAPIObject;
+    const source = generateFile({ ...mapOpenApiEndpoints(doc), runtime: "arktype", schemasOnly: true });
+    const directory = join(__dirname, "tmp/array-bounds");
+    mkdirSync(directory, { recursive: true });
+    const file = join(directory, "set.ts");
+    writeFileSync(file, source);
+    const { Set } = (await import(pathToFileURL(file).href + `?t=${Date.now()}`)) as {
+      Set: (value: unknown) => unknown;
+    };
+    expect(Set(["a", "b"]) instanceof type.errors).toBe(false);
+    expect(Set(["a", "a"]) instanceof type.errors).toBe(true);
+  });
 });

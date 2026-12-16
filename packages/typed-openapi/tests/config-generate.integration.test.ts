@@ -87,6 +87,21 @@ describe("generateClientFiles + config file integration", () => {
     await generateClientFiles(specPath, { runtime: "arktype", modules: true, format: false });
     expect(existsSync(join(tmp, "api.json.arktype/schemas/Pet.ts"))).toBe(true);
     expect(existsSync(join(tmp, "api.json.arktype/endpoints/get_GetHello.ts"))).toBe(true);
+
+    writeFileSync(
+      specPath,
+      JSON.stringify({
+        openapi: "3.1.0",
+        info: { title: "modules", version: "1" },
+        paths: { "/bye": { get: { operationId: "getBye", responses: { "200": { description: "ok" } } } } },
+        components: { schemas: { Cat: { type: "object", properties: { name: { type: "string" } } } } },
+      }),
+    );
+    await generateClientFiles(specPath, { runtime: "arktype", modules: true, format: false });
+    expect(existsSync(join(tmp, "api.json.arktype/schemas/Cat.ts"))).toBe(true);
+    expect(existsSync(join(tmp, "api.json.arktype/schemas/Pet.ts"))).toBe(false);
+    expect(existsSync(join(tmp, "api.json.arktype/endpoints/get_GetHello.ts"))).toBe(false);
+
     await expect(
       generateClientFiles(specPath, { runtime: "arktype", modules: true, tanstack: true, format: false }),
     ).rejects.toThrow("--modules writes no client");

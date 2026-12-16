@@ -2,7 +2,7 @@ import { $RefParser } from "@apidevtools/json-schema-ref-parser";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
 import { basename, join, dirname, isAbsolute } from "pathe";
 import { type } from "arktype";
-import { mkdir, writeFile } from "fs/promises";
+import { mkdir, rm, writeFile } from "fs/promises";
 import {
   allowedRuntimes,
   generateFile,
@@ -278,7 +278,11 @@ export async function generateClientFiles(input: string | undefined, options: Ge
         "--modules writes no client, so it can't be combined with --tanstack, --default-fetcher or --msw",
       );
     }
-    for (const { path, content } of generateRuntimeModules(generatorOptions)) {
+    const modules = generateRuntimeModules(generatorOptions);
+    for (const directory of ["schemas", "endpoints"]) {
+      await rm(join(outputPath, directory), { recursive: true, force: true });
+    }
+    for (const { path, content } of modules) {
       const modulePath = join(outputPath, path);
       await ensureDir(dirname(modulePath));
       await writeFile(modulePath, await prettify(content, { enabled: shouldFormat, filePath: modulePath }));

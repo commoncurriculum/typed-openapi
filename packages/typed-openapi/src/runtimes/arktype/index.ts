@@ -187,7 +187,7 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
         .join(", ")})`;
     case "array": {
       const c = applyArrayConstraints(node.constraints, ctx.validation);
-      const unique = "(data) => new Set(data).size === data.length";
+      const unique = "(data) => new globalThis.Set(data).size === data.length";
       const items = emitNode(node.items, ctx);
       if (ctx.moduleSchemaNames && !ctx.moduleRuntimeRefs && isModuleStringDef(items)) {
         const array = `${unquote(items)}[]`;
