@@ -46,9 +46,22 @@ describe("generateClientFiles + config file integration", () => {
     write({ swagger: "2.0", info, paths: {} });
     await expect(generate()).rejects.toThrow('is not an OpenAPI 3 document: its "openapi" field is undefined');
     write({ openapi: "3.2.0", info, paths: { "/search": { query: ok } } });
-    await expect(generate()).rejects.toThrow('/search: OpenAPI 3.2 "query" operations aren\'t supported');
+    await expect(generate()).rejects.toThrow('/search: OpenAPI 3.2 "query" isn\'t supported');
     write({ openapi: "3.2.0", info, paths: { "/x": { additionalOperations: { LINK: ok } } } });
-    await expect(generate()).rejects.toThrow('/x: OpenAPI 3.2 "additionalOperations" aren\'t supported');
+    await expect(generate()).rejects.toThrow('/x: OpenAPI 3.2 "additionalOperations" isn\'t supported');
+    write({
+      openapi: "3.2.0",
+      info,
+      paths: { "/x": { get: { ...ok, parameters: [{ $ref: "#/components/parameters/Q" }] } } },
+      components: { parameters: { Q: { in: "querystring", name: "q", content: {} } } },
+    });
+    await expect(generate()).rejects.toThrow('/x: OpenAPI 3.2 "querystring" parameters aren\'t supported');
+    write({
+      openapi: "3.2.0",
+      info,
+      paths: { "/x": { parameters: [{ in: "querystring", name: "q", content: {} }], get: ok } },
+    });
+    await expect(generate()).rejects.toThrow('/x: OpenAPI 3.2 "querystring" parameters aren\'t supported');
     write({
       openapi: "3.2.0",
       info,

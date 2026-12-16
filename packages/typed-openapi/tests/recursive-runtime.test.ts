@@ -171,10 +171,9 @@ describe("recursive runtime schemas", async () => {
   });
 
   test("zod defers a later schema reference even when declaration order is supplied externally", () => {
-    const { ctx, namedSchemas } = reversedNamedSchemas();
+    const { namedSchemas } = reversedNamedSchemas();
     const generated = emitRuntimeFile({
       adapter: getRuntimeAdapter("zod"),
-      refs: ctx.refs,
       endpointList: [],
       validation: resolveValidationPolicy("strict"),
       schemasOnly: true,
@@ -191,10 +190,9 @@ describe("recursive runtime schemas", async () => {
   test.each(["zod", "zod3", "effect", "effect3", "valibot", "arktype", "typebox"] as const)(
     "%s defers externally reversed forward references at runtime",
     async (runtime) => {
-      const { ctx, namedSchemas } = reversedNamedSchemas();
+      const { namedSchemas } = reversedNamedSchemas();
       const generated = emitRuntimeFile({
         adapter: getRuntimeAdapter(runtime),
-        refs: ctx.refs,
         endpointList: [],
         validation: resolveValidationPolicy("strict"),
         schemasOnly: true,

@@ -25,7 +25,7 @@ const values = (node: SchemaNode): LiteralValue[] | undefined => {
   return undefined;
 };
 
-const domains = (node: SchemaNode, schemaNodes: SchemaNodes): Set<Domain> | undefined => {
+const domains = (node: SchemaNode, schemaNodes: SchemaNodes, seen = new Set<string>()): Set<Domain> | undefined => {
   const listed = values(node);
   if (listed) return new Set(listed.map(domainOfValue));
   switch (node.kind) {
@@ -42,7 +42,9 @@ const domains = (node: SchemaNode, schemaNodes: SchemaNodes): Set<Domain> | unde
     case "union": {
       const all = new Set<Domain>();
       for (const member of node.members) {
-        const memberDomains = domains(resolve(member, schemaNodes), schemaNodes);
+        if (member.kind === "ref" && seen.has(member.name)) continue;
+        const memberSeen = member.kind === "ref" ? new Set(seen).add(member.name) : seen;
+        const memberDomains = domains(resolve(member, schemaNodes), schemaNodes, memberSeen);
         if (!memberDomains) return undefined;
         for (const domain of memberDomains) all.add(domain);
       }
@@ -70,12 +72,11 @@ const areDisjoint = (
   b: SchemaNode,
   schemaNodes: SchemaNodes,
   required: ReadonlySet<string>,
-  visiting: ReadonlySet<string>,
+  visiting: ReadonlyArray<readonly [SchemaNode, SchemaNode]>,
 ): boolean => {
-  if (a.kind === "ref" && b.kind === "ref") {
-    const pair = `${a.name}\u0000${b.name}`;
-    if (visiting.has(pair)) return false;
-    visiting = new Set(visiting).add(pair);
+  if (a.kind === "ref" || b.kind === "ref") {
+    if (visiting.some(([x, y]) => x === a && y === b)) return false;
+    visiting = [...visiting, [a, b]];
   }
   const left = resolve(a, schemaNodes);
   const right = resolve(b, schemaNodes);
@@ -119,7 +120,7 @@ const areDisjoint = (
 
 const membersAreDisjoint = (members: SchemaNode[], schemaNodes: SchemaNodes, required: ReadonlySet<string>) =>
   members.every((member, index) =>
-    members.slice(index + 1).every((other) => areDisjoint(member, other, schemaNodes, required, new Set())),
+    members.slice(index + 1).every((other) => areDisjoint(member, other, schemaNodes, required, [])),
   );
 
 const requiredKeys = (node: SchemaNode, schemaNodes: SchemaNodes): string[] =>

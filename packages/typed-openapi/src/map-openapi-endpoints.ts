@@ -63,16 +63,11 @@ export type ParameterSerialization = {
   allowReserved: boolean;
 };
 
-/** OpenAPI 3.2 operations and parameters the mapping doesn't read; generating without them would silently drop them. */
+/** OpenAPI 3.2 operations the mapping doesn't read; generating without them would silently drop them. */
 const assertNoUnreadOperations = (doc: OpenAPIObject) => {
   for (const [path, pathItem] of Object.entries(doc.paths ?? {}) as Array<[string, Record<string, unknown>]>) {
-    if (pathItem["query"]) throw new Error(`${path}: OpenAPI 3.2 "query" operations aren't supported`);
-    if (pathItem["additionalOperations"])
-      throw new Error(`${path}: OpenAPI 3.2 "additionalOperations" aren't supported`);
-    for (const operation of [pathItem, ...Object.values(pathItem)] as Array<{ parameters?: Array<{ in?: string }> }>) {
-      if (operation?.parameters?.some((parameter) => parameter.in === "querystring")) {
-        throw new Error(`${path}: OpenAPI 3.2 "querystring" parameters aren't supported`);
-      }
+    for (const key of ["query", "additionalOperations"]) {
+      if (pathItem[key]) throw new Error(`${path}: OpenAPI 3.2 "${key}" isn't supported`);
     }
   }
 };
@@ -139,6 +134,9 @@ export const mapOpenApiEndpoints = (
       const parametersByLocationAndName = new Map<string, ParameterObject>();
       for (const paramOrRef of [...(pathItemObj.parameters ?? []), ...(operation.parameters ?? [])]) {
         const param = refs.unwrap(paramOrRef);
+        if ((param.in as string) === "querystring") {
+          throw new Error(`${path}: OpenAPI 3.2 "querystring" parameters aren't supported`);
+        }
         parametersByLocationAndName.set(`${param.in}:${param.name}`, param);
       }
 

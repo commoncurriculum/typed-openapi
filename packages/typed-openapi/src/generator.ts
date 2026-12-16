@@ -281,7 +281,6 @@ export const generateFile = (options: GeneratorOptions) => {
     const adapter = getRuntimeAdapter(ctx.runtime as ShippedRuntime);
     const runtimeSchemasAndEndpoints = emitRuntimeFile({
       adapter,
-      refs: ctx.refs,
       endpointList: ctx.endpointList,
       validation: ctx.validation,
       schemasOnly: options.schemasOnly ?? false,
@@ -290,7 +289,6 @@ export const generateFile = (options: GeneratorOptions) => {
       transformBigInt: ctx.transformBigInt,
       includeDescriptions: ctx.includeDescriptions,
       ...(options.runtimeTypeDeclarations ? { typeNamespace: "__TypedOpenapi" } : {}),
-      ...(ctx.keptSchemaNames ? { keptSchemaNames: ctx.keptSchemaNames } : {}),
       namedSchemas: ctx.namedSchemasForEmit,
     });
 

@@ -168,4 +168,27 @@ describe("arktype oneOf without an exactly-one check when members cannot overlap
 
     expect(source).toMatch(exactlyOneCheck);
   });
+
+  test.each(["none", "zod", "arktype"] as const)(
+    "%s generates members that recurse only through unions, keeping the check",
+    (runtime) => {
+      const doc = {
+        openapi: "3.1.0",
+        info: { title: "recursive-unions", version: "1" },
+        paths: {},
+        components: {
+          schemas: {
+            A: { anyOf: [{ type: "string" }, { $ref: "#/components/schemas/B" }] },
+            B: { anyOf: [{ type: "number" }, { $ref: "#/components/schemas/A" }] },
+            C: { oneOf: [{ $ref: "#/components/schemas/A" }, { type: "boolean" }] },
+          },
+        },
+      } as OpenAPIObject;
+
+      const source = generateFile({ ...mapOpenApiEndpoints(doc), runtime, schemasOnly: true });
+
+      if (runtime === "arktype") expect(source).toMatch(exactlyOneCheck);
+      else expect(source).toContain("C");
+    },
+  );
 });

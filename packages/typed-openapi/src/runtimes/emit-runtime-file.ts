@@ -1,21 +1,16 @@
 import type { Endpoint } from "../map-openapi-endpoints.ts";
-import type { RefResolver } from "../ref-resolver.ts";
 import type { SchemaNode } from "../schema-ir/types.ts";
 import { wrapWithQuotesIfNeeded } from "../string-utils.ts";
-import { shouldEmitSchema } from "../filter-spec.ts";
 import { findRecursiveSchemaNames, renderInternedDefaults } from "./shared.ts";
 import { createEmitCtx, type EmitCtx, type RuntimeAdapter } from "./types.ts";
 import type { ValidationPolicy } from "./validation.ts";
 
 export type EmitRuntimeFileArgs = {
   adapter: RuntimeAdapter;
-  refs: RefResolver;
   endpointList: Endpoint[];
   validation: ValidationPolicy;
   schemasOnly?: boolean;
-  keptSchemaNames?: Set<string>;
-  /** When set, use these instead of refs.getOrderedSchemas() (after naming/inline policy). */
-  namedSchemas?: Array<{ name: string; node: SchemaNode }>;
+  namedSchemas: Array<{ name: string; node: SchemaNode }>;
   /**
    * Coerce number/boolean path|query|cookie|header params from strings.
    * Default true for runtime adapters.
@@ -199,26 +194,16 @@ const emitResponseHeaders = (
 
 export const emitRuntimeFile = ({
   adapter,
-  refs,
   endpointList,
   validation,
   schemasOnly,
-  keptSchemaNames,
-  namedSchemas: namedSchemasOption,
+  namedSchemas,
   coerce = true,
   transformDates = false,
   transformBigInt = false,
   includeDescriptions = false,
   typeNamespace,
 }: EmitRuntimeFileArgs): string => {
-  const namedSchemas =
-    namedSchemasOption ??
-    refs
-      .getOrderedSchemas()
-      .filter(([, infos]) => infos?.name && infos.kind === "schemas")
-      .filter(([, infos]) => shouldEmitSchema(keptSchemaNames, infos.normalized))
-      .map(([node, infos]) => ({ name: infos.normalized, node }));
-
   const recursiveNames = findRecursiveSchemaNames(namedSchemas);
   const schemaOrder = new Map(namedSchemas.map(({ name }, index) => [name, index] as const));
   const ctx = createEmitCtx(validation, recursiveNames, {
