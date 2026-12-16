@@ -2,7 +2,6 @@
   import { type } from "arktype";
 
 // <Schemas>
-let __moduleSchemas: any;
 const __schemas = type.module({
   GetCheckApiKeyPositiveResponse: { status: type("'success'"), data: { environment_id: type("string"), customer_id: type("string"), "+": "reject" }, "+": "reject" },
   PostForceSyncPositiveResponse: { status: type("'success'"), data: { already_queued: type("boolean"), sync_id: type("string"), type: type.enumerated("FULL", "DELTA"), "+": "reject" }, "+": "reject" },
@@ -545,7 +544,6 @@ const __schemas = type.module({
   BulkImportJobPostingInput: { url: type("string.url"), career_site_label: type("string"), "job_code?": type("string"), "location?": "BulkImportJobPostingLocation | null", "+": "reject" },
   BulkImportResponse: { status: type("'success'"), data: { created: type("number.integer"), processed: type("number.integer"), archived: type("number.integer"), "+": "reject" }, "+": "reject" },
 });
-__moduleSchemas = __schemas;
 
 export const GetCheckApiKeyPositiveResponse = __schemas.GetCheckApiKeyPositiveResponse;
 export type GetCheckApiKeyPositiveResponse = typeof GetCheckApiKeyPositiveResponse.infer;
