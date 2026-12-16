@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
-import SwaggerParser from "@apidevtools/swagger-parser";
+import { $RefParser } from "@apidevtools/json-schema-ref-parser";
 import { generateClientFiles } from "../src/generate-client-files.ts";
 
 const tmp = join(__dirname, "../tmp/config-generate-integration");
@@ -34,11 +34,56 @@ describe("generateClientFiles + config file integration", () => {
     expect(existsSync(join(tmp, "types-only.types.d.ts"))).toBe(false);
   });
 
+  test("accepts OpenAPI 3.2 documents and still resolves their refs", async () => {
+    rmSync(tmp, { recursive: true, force: true });
+    mkdirSync(tmp, { recursive: true });
+    const specPath = join(tmp, "openapi-3.2.json");
+    writeFileSync(
+      specPath,
+      JSON.stringify({
+        openapi: "3.2.0",
+        info: { title: "3.2", version: "1" },
+        paths: {
+          "/pets": {
+            get: {
+              operationId: "listPets",
+              responses: {
+                "200": {
+                  description: "ok",
+                  content: { "application/json": { schema: { $ref: "#/components/schemas/Pet" } } },
+                },
+              },
+            },
+          },
+        },
+        components: {
+          schemas: { Pet: { type: "object", required: ["name"], properties: { name: { type: "string" } } } },
+        },
+      }),
+    );
+
+    const output = join(tmp, "openapi-3.2.ts");
+    await generateClientFiles(specPath, { output, runtime: "none", format: false });
+    const client = readFileSync(output, "utf8");
+    expect(client).toContain("export type Pet = { name: string }");
+    expect(client).toContain("Schemas.Pet");
+
+    writeFileSync(
+      specPath,
+      JSON.stringify({
+        openapi: "3.2.0",
+        info: { title: "3.2", version: "1" },
+        paths: { "/x": { $ref: "#/missing" } },
+      }),
+    );
+    await expect(generateClientFiles(specPath, { output, runtime: "none", format: false })).rejects.toThrow(/missing/);
+  });
+
   test("writes HTTP input output to inputDir when no output is specified", async () => {
     rmSync(tmp, { recursive: true, force: true });
     mkdirSync(tmp, { recursive: true });
 
-    const bundle = vi.spyOn(SwaggerParser, "bundle").mockResolvedValue({
+    const bundle = vi.spyOn($RefParser.prototype, "bundle").mockResolvedValue({
       openapi: "3.0.3",
       info: { title: "remote", version: "1" },
       paths: {},

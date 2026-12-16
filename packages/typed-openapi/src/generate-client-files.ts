@@ -1,4 +1,4 @@
-import SwaggerParser from "@apidevtools/swagger-parser";
+import { $RefParser } from "@apidevtools/json-schema-ref-parser";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
 import { basename, join, dirname, isAbsolute } from "pathe";
 import { type } from "arktype";
@@ -168,7 +168,8 @@ export async function generateClientFiles(input: string | undefined, options: Ge
   if (!resolvedInput) {
     throw new Error("No OpenAPI input: pass a path argument or set `input` in typed-openapi.config.(ts|json)");
   }
-  const openApiDoc = (await SwaggerParser.bundle(resolvedInput)) as OpenAPIObject;
+  // swagger-parser's bundle refuses any `openapi` version it doesn't list (3.2 included); its ref parser doesn't.
+  const openApiDoc = (await new $RefParser().bundle(resolvedInput)) as OpenAPIObject;
 
   const includeDeprecated = parseIncludeDeprecatedOption(merged.includeDeprecated) ?? ["schemas", "properties"];
   const additionalPropertiesDefault =
