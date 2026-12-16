@@ -111,7 +111,7 @@ const containsOneOf = (node: SchemaNode): boolean => {
   }
 };
 
-/** Bundlers keep any top-level call they can't prove side-effect free, so every unused validator would ship. */
+/** Lets bundlers drop unused ArkType validators; other runtimes' nested calls stay unmarked, so theirs still ship. */
 const pure = (expr: string): string => (/^[\w$.]+\(/.test(expr) ? `/* @__PURE__ */ ${expr}` : expr);
 
 const pureInitializers = (code: string): string =>

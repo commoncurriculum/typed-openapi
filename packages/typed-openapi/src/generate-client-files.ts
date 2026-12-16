@@ -2,7 +2,7 @@ import { $RefParser } from "@apidevtools/json-schema-ref-parser";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
 import { basename, join, dirname, isAbsolute } from "pathe";
 import { type } from "arktype";
-import { mkdir, rm, writeFile } from "fs/promises";
+import { mkdir, readFile, rm, writeFile } from "fs/promises";
 import {
   allowedRuntimes,
   generateFile,
@@ -279,14 +279,18 @@ export async function generateClientFiles(input: string | undefined, options: Ge
       );
     }
     const modules = generateRuntimeModules(generatorOptions);
-    for (const directory of ["schemas", "endpoints"]) {
-      await rm(join(outputPath, directory), { recursive: true, force: true });
-    }
+    const manifestPath = join(outputPath, ".typed-openapi-modules.json");
+    const previous = JSON.parse(await readFile(manifestPath, "utf8").catch(() => "[]")) as string[];
     for (const { path, content } of modules) {
       const modulePath = join(outputPath, path);
       await ensureDir(dirname(modulePath));
       await writeFile(modulePath, await prettify(content, { enabled: shouldFormat, filePath: modulePath }));
     }
+    const written = new Set(modules.map(({ path }) => path));
+    for (const path of previous.filter((path) => !written.has(path))) {
+      await rm(join(outputPath, path), { force: true });
+    }
+    await writeFile(manifestPath, `${JSON.stringify([...written], null, 2)}\n`);
     console.log(`Generated modules in ${outputPath}, done in ${new Date().getTime() - now.getTime()}ms !`);
     return;
   }

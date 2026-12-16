@@ -112,6 +112,67 @@ describe("arktype array length and uniqueness", () => {
     expect(Node({ tags: ["a"], twins: [child, child, child] }) instanceof type.errors).toBe(true);
     expect(Node({ tags: ["a"], cousins: [child, { tags: ["b"] }] }) instanceof type.errors).toBe(false);
     expect(Node({ tags: ["a"], cousins: [child, child] }) instanceof type.errors).toBe(true);
+    expect(Node({ tags: ["a"], cousins: [{ tags: ["a"] }, { tags: ["a"] }] }) instanceof type.errors).toBe(true);
+  });
+
+  test("nullable items with bounds inside a recursive type.module", async () => {
+    const doc = {
+      openapi: "3.0.3",
+      info: { title: "nullable-bounds", version: "1" },
+      paths: {},
+      components: {
+        schemas: {
+          Node: {
+            type: "object",
+            properties: {
+              a: {
+                type: "array",
+                minItems: 1,
+                maxItems: 2,
+                items: { allOf: [{ $ref: "#/components/schemas/Node" }], nullable: true },
+              },
+              b: { type: "array", items: { allOf: [{ $ref: "#/components/schemas/Node" }], nullable: true } },
+            },
+          },
+        },
+      },
+    } as OpenAPIObject;
+    const source = generateFile({ ...mapOpenApiEndpoints(doc), runtime: "arktype", schemasOnly: true });
+    const directory = join(__dirname, "tmp/array-bounds");
+    mkdirSync(directory, { recursive: true });
+    const file = join(directory, "nullable.ts");
+    writeFileSync(file, source);
+    const { Node } = (await import(pathToFileURL(file).href + `?t=${Date.now()}`)) as {
+      Node: (value: unknown) => unknown;
+    };
+    expect(Node({ a: [null, {}] }) instanceof type.errors).toBe(false);
+    expect(Node({ a: [] }) instanceof type.errors).toBe(true);
+    expect(Node({ a: [{}, {}, {}] }) instanceof type.errors).toBe(true);
+    expect(Node({ b: [null] }) instanceof type.errors).toBe(false);
+    expect(Node({ b: { b: [] } }) instanceof type.errors).toBe(true);
+  });
+
+  test("uniqueItems compares objects by value, in any key order", () => {
+    const node = openApiToIr(
+      { type: "array", items: { type: "object" }, uniqueItems: true },
+      { getRefName: (ref) => ref },
+    );
+    const validate = new Function(
+      "type",
+      `return ${arktypeAdapter.emitNode(node, createEmitCtx(resolveValidationPolicy("strict")))}`,
+    )(type) as (value: unknown) => unknown;
+    expect(
+      validate([
+        { a: 1, b: 2 },
+        { a: 1, b: 3 },
+      ]) instanceof type.errors,
+    ).toBe(false);
+    expect(
+      validate([
+        { a: 1, b: 2 },
+        { b: 2, a: 1 },
+      ]) instanceof type.errors,
+    ).toBe(true);
   });
 
   test("a schema named Set", async () => {

@@ -317,10 +317,16 @@ const openApiToIrInnerBody = (input: unknown, ctx: SchemaIrConvertContext, path:
   }
 
   if ((schemaType === "array" || schemaType === "object") && schema.enum) {
-    const allowed = schema.enum.filter(
+    const { enum: listed, nullable: _nullable, ...constraints } = schema;
+    const allowed = listed.filter(
       (value) => typeof value === "object" && value !== null && Array.isArray(value) === (schemaType === "array"),
     );
-    return withNullable(enumToIr(allowed, meta), schema);
+    const listedNode = enumToIr(allowed, meta);
+    if (listedNode.kind === "never") return withNullable(listedNode, schema);
+    return withNullable(
+      { kind: "intersection", members: [listedNode, openApiToIrInternal(constraints, ctx, path)], meta },
+      schema,
+    );
   }
 
   if (schemaType === "array") {

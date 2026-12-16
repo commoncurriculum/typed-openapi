@@ -127,6 +127,22 @@ const containsExclusiveUnion = (node: SchemaNode): boolean => {
 
 const unquote = (expr: string): string => expr.slice(1, -1);
 
+/** ArkType only accepts a left bound when a right bound follows it. */
+const boundedArrayDef = (array: string, min: number | undefined, max: number | undefined): string => {
+  if (min !== undefined && max !== undefined) return `${min} <= ${array} <= ${max}`;
+  if (min !== undefined) return `${array} >= ${min}`;
+  if (max !== undefined) return `${array} <= ${max}`;
+  return array;
+};
+
+const primitiveKinds = new Set<SchemaNode["kind"]>(["string", "number", "boolean", "null", "literal", "enum"]);
+
+/** JSON Schema compares items by value, with object keys in any order; primitives already compare so in a Set. */
+const unique = (items: SchemaNode) =>
+  primitiveKinds.has(items.kind)
+    ? "(data) => new globalThis.Set(data).size === data.length"
+    : `(data) => new globalThis.Set(data.map((item) => globalThis.JSON.stringify(item, (_key, value) => value && typeof value === "object" && !globalThis.Array.isArray(value) ? globalThis.Object.fromEntries(globalThis.Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1))) : value))).size === data.length`;
+
 /** Ensure expr is an ArkType Type (has .or / .array), wrapping raw `{...}` / `[...]` module literals. */
 const asTypeExpr = (expr: string): string => {
   const trimmed = expr.trimStart();
@@ -187,26 +203,16 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
         .join(", ")})`;
     case "array": {
       const c = applyArrayConstraints(node.constraints, ctx.validation);
-      const unique = "(data) => new globalThis.Set(data).size === data.length";
       const items = emitNode(node.items, ctx);
       if (ctx.moduleSchemaNames && !ctx.moduleRuntimeRefs && isModuleStringDef(items)) {
-        const array = `${unquote(items)}[]`;
-        // ArkType only accepts a left bound when a right bound follows it.
-        const def = quote(
-          c.minItems !== undefined && c.maxItems !== undefined
-            ? `${c.minItems} <= ${array} <= ${c.maxItems}`
-            : c.minItems !== undefined
-              ? `${array} >= ${c.minItems}`
-              : c.maxItems !== undefined
-                ? `${array} <= ${c.maxItems}`
-                : array,
-        );
-        return c.uniqueItems ? `[${def}, ":", ${unique}]` : def;
+        const item = unquote(items);
+        const def = quote(boundedArrayDef(`${/^[\w$.]+$/.test(item) ? item : `(${item})`}[]`, c.minItems, c.maxItems));
+        return c.uniqueItems ? `[${def}, ":", ${unique(node.items)}]` : def;
       }
       let expr = `${asTypeExpr(items)}.array()`;
       if (c.minItems !== undefined) expr += `.atLeastLength(${c.minItems})`;
       if (c.maxItems !== undefined) expr += `.atMostLength(${c.maxItems})`;
-      if (c.uniqueItems) expr += `.narrow(${unique})`;
+      if (c.uniqueItems) expr += `.narrow(${unique(node.items)})`;
       return expr;
     }
     case "tuple": {

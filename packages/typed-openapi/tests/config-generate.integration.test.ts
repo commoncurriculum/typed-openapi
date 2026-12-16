@@ -87,6 +87,7 @@ describe("generateClientFiles + config file integration", () => {
     await generateClientFiles(specPath, { runtime: "arktype", modules: true, format: false });
     expect(existsSync(join(tmp, "api.json.arktype/schemas/Pet.ts"))).toBe(true);
     expect(existsSync(join(tmp, "api.json.arktype/endpoints/get_GetHello.ts"))).toBe(true);
+    writeFileSync(join(tmp, "api.json.arktype/schemas/handwritten.ts"), "export const kept = 1;\n");
 
     writeFileSync(
       specPath,
@@ -101,6 +102,7 @@ describe("generateClientFiles + config file integration", () => {
     expect(existsSync(join(tmp, "api.json.arktype/schemas/Cat.ts"))).toBe(true);
     expect(existsSync(join(tmp, "api.json.arktype/schemas/Pet.ts"))).toBe(false);
     expect(existsSync(join(tmp, "api.json.arktype/endpoints/get_GetHello.ts"))).toBe(false);
+    expect(existsSync(join(tmp, "api.json.arktype/schemas/handwritten.ts"))).toBe(true);
 
     await expect(
       generateClientFiles(specPath, { runtime: "arktype", modules: true, tanstack: true, format: false }),
