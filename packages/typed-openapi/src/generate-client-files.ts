@@ -179,13 +179,12 @@ async function writeModulesDirectory(output: string, modules: RuntimeModule[], f
   const staging = await mkdtemp(`${outputPath}.tmp-`);
   const previous = `${staging}.previous`;
   try {
-    await Promise.all(
-      modules.map(async ({ path, content }) => {
-        const filePath = join(staging, path);
-        await ensureDir(dirname(filePath));
-        await writeFile(filePath, await prettify(content, { enabled: format, filePath }));
-      }),
-    );
+    // One at a time: a spec has hundreds of modules, more than a default open-file limit allows at once.
+    for (const { path, content } of modules) {
+      const filePath = join(staging, path);
+      await ensureDir(dirname(filePath));
+      await writeFile(filePath, await prettify(content, { enabled: format, filePath }));
+    }
     await writeFile(join(staging, modulesMarker), "");
     if (existing) await rename(outputPath, previous);
     await rename(staging, outputPath).catch(async (error) => {
