@@ -231,26 +231,34 @@ describe("complex enum runtime + e2e (C002)", () => {
     expect(schema.safeParse({ op: "mul", n: 1 }).success).toBe(false);
   });
 
-  test("an array schema's enum is the list of arrays it allows", () => {
-    const adapter = getRuntimeAdapter("arktype");
+  const arktypeOf = (schema: object) => {
     const ctx = createEmitCtx(resolveValidationPolicy("formats"), new Set());
-    const node = openApiToIr(
-      {
-        type: "array",
-        items: { type: "string" },
-        enum: [
-          ["user", "name"],
-          ["user", "email"],
-        ],
-      },
-      irCtx,
-    );
-    const schema = new Function("type", `return ${adapter.emitNode(node, ctx)}`)(type) as Type;
-    expect(schema.allows(["user", "name"])).toBe(true);
-    expect(schema.allows(["user", "email"])).toBe(true);
-    expect(schema.allows(["user"])).toBe(false);
-    expect(schema.allows(["user", "id"])).toBe(false);
-    expect(schema.allows(["user", "name", "x"])).toBe(false);
+    const expression = getRuntimeAdapter("arktype").emitNode(openApiToIr(schema, irCtx), ctx);
+    return new Function("type", `return ${expression}`)(type) as Type;
+  };
+  const pairs = [
+    ["user", "name"],
+    ["user", "email"],
+  ];
+
+  test("an array schema's enum is the list of arrays it allows", () => {
+    for (const schema of [
+      arktypeOf({ type: "array", items: { type: "string" }, enum: pairs }),
+      arktypeOf({ type: "array", prefixItems: [{ type: "string" }, { type: "string" }], enum: pairs }),
+    ]) {
+      expect(schema.allows(["user", "name"])).toBe(true);
+      expect(schema.allows(["user", "email"])).toBe(true);
+      expect(schema.allows(["user"])).toBe(false);
+      expect(schema.allows(["user", "id"])).toBe(false);
+      expect(schema.allows(["user", "name", "x"])).toBe(false);
+    }
+  });
+
+  test("an object schema's enum is the list of objects it allows", () => {
+    const schema = arktypeOf({ type: "object", properties: { op: { type: "string" } }, enum: [{ op: "add" }] });
+    expect(schema.allows({ op: "add" })).toBe(true);
+    expect(schema.allows({ op: "sub" })).toBe(false);
+    expect(schema.allows({})).toBe(false);
   });
 
   test("generated none client typechecks object enum", { timeout: 60_000 }, async () => {

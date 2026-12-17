@@ -267,6 +267,10 @@ const openApiToIrInnerBody = (input: unknown, ctx: SchemaIrConvertContext, path:
     return simplifyIntersection(members, meta, schema);
   }
 
+  if (schema.enum) {
+    return withNullable(enumToIr(schema.enum, meta), schema);
+  }
+
   // OAS 3.1 prefixItems → tuple
   if (schema.type === "array" && Array.isArray((schema as { prefixItems?: unknown }).prefixItems)) {
     const prefixItems = (schema as { prefixItems: Array<LibSchemaObject | ReferenceObject> }).prefixItems;
@@ -282,10 +286,6 @@ const openApiToIrInnerBody = (input: unknown, ctx: SchemaIrConvertContext, path:
   const schemaType = schema.type ? (schema.type.toLowerCase() as NonNullable<typeof schema.type>) : undefined;
 
   if (schemaType && isPrimitiveType(schemaType)) {
-    if (schema.enum) {
-      return withNullable(enumToIr(schema.enum, meta), schema);
-    }
-
     if (schemaType === "string") {
       const format = schema.format;
       if (format === "binary" || format === "byte") {
@@ -310,10 +310,6 @@ const openApiToIrInnerBody = (input: unknown, ctx: SchemaIrConvertContext, path:
     if (schemaType === "null") {
       return { kind: "null", meta };
     }
-  }
-
-  if (schema.enum) {
-    return withNullable(enumToIr(schema.enum, meta), schema);
   }
 
   if (schemaType === "array") {
