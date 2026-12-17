@@ -133,7 +133,7 @@ const asTypeExpr = (expr: string): string => {
   return expr;
 };
 
-const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
+const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
   const nullInner = isNullOr(node);
   if (nullInner) {
     const inner = emitNode(nullInner, ctx);
@@ -293,7 +293,7 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
           const keyLit = (optional || forceOptional) && !hasDefault ? quote(`${key}?`) : objectKey(key);
           // ArkType defaults only valid on object/tuple properties as string defs.
           if (hasDefault) {
-            const plainTypeArg = expr.match(/^type\(("(?:\\.|[^"\\])*")\)$/);
+            const plainTypeArg = expr.match(/^(?:\/\* @__PURE__ \*\/ )?type\(("(?:\\.|[^"\\])*")\)$/);
             if (plainTypeArg?.[1]) {
               const withDef = arktypeDefaultDef(plainTypeArg[1], meta);
               if (withDef) return `${keyLit}: ${withDef}`;
@@ -351,13 +351,17 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
   }
 };
 
-// A bundler reads the mark only before a call; a bare schema name needs none.
+// Every call is marked, nested ones too, or a bundler keeps it and the schemas it names.
+// A bundler reads the mark only before a call; an expression that starts with one is already covered.
 const pure = (expression: string): string =>
   /^[\w$.]+\(/.test(expression) ? `/* @__PURE__ */ ${expression}` : expression;
 
+const emitNode = (node: SchemaNode, ctx: EmitCtx): string =>
+  node.kind === "custom" ? emitUnmarked(node, ctx) : pure(emitUnmarked(node, ctx));
+
 const emitNamedSchema = (name: string, node: SchemaNode, ctx: EmitCtx, typeReference?: string): string => {
   const childCtx = { ...ctx, currentSchemaName: name };
-  const body = pure(emitNode(node, childCtx));
+  const body = emitNode(node, childCtx);
   if (typeReference) {
     return `export type ${name} = ${typeReference};\nexport const ${name} = ${body};`;
   }
@@ -410,5 +414,4 @@ export const arktypeAdapter: RuntimeAdapter = {
   never: () => pure(`type("never")`),
   emitNamedSchema,
   emitNamedSchemas,
-  pure,
 };

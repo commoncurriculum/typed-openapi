@@ -23,7 +23,7 @@ export const post_Very_very_very_very_very_very_very_very_very_very_long = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: {
-    body: /* @__PURE__ */ type({ username: type("string") })
+    body: /* @__PURE__ */ type({ username: /* @__PURE__ */ type("string") })
       .partial()
       .onUndeclaredKey("reject")
       .optional(),

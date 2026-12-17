@@ -24,7 +24,17 @@ test("a bundle that imports one arktype endpoint leaves out the schemas and endp
         get: {
           operationId: "dropped",
           parameters: [{ in: "query", name: "droppedQuery", schema: { type: "string" } }],
-          responses: { "200": { description: "ok", content: json({ $ref: "#/components/schemas/DroppedResult" }) } },
+          responses: {
+            "200": {
+              description: "ok",
+              content: json({
+                anyOf: [
+                  { type: "array", items: { $ref: "#/components/schemas/DroppedResult" } },
+                  { type: "array", items: { $ref: "#/components/schemas/DroppedItem" } },
+                ],
+              }),
+            },
+          },
         },
       },
     },
@@ -32,7 +42,17 @@ test("a bundle that imports one arktype endpoint leaves out the schemas and endp
       schemas: {
         KeptBody: { type: "object", properties: { keptField: { type: "string" } } },
         KeptResult: { type: "object", properties: { keptAnswer: { type: "integer" } } },
-        DroppedResult: { type: "object", properties: { droppedField: { type: "string" } } },
+        DroppedResult: {
+          type: "object",
+          properties: {
+            droppedField: { type: "string" },
+            droppedNullable: { type: ["string", "null"] },
+            droppedList: { type: "array", items: { $ref: "#/components/schemas/DroppedItem" } },
+            droppedEither: { anyOf: [{ $ref: "#/components/schemas/DroppedItem" }, { type: "integer" }] },
+            droppedPair: { type: "array", prefixItems: [{ type: "boolean" }, { type: "number" }] },
+          },
+        },
+        DroppedItem: { type: "object", properties: { droppedItemField: { type: "string" } } },
       },
     },
   };
@@ -49,6 +69,7 @@ test("a bundle that imports one arktype endpoint leaves out the schemas and endp
     `import { post_Kept } from "./api.ts";\nexport const check = post_Kept.responses[200];\n`,
   );
 
+  const warnings: string[] = [];
   const [output] = (await build({
     configFile: false,
     logLevel: "silent",
@@ -57,13 +78,18 @@ test("a bundle that imports one arktype endpoint leaves out the schemas and endp
       write: false,
       minify: false,
       lib: { entry: join(directory, "app.ts"), formats: ["es"], fileName: "app" },
-      rollupOptions: { external: ["arktype"] },
+      rollupOptions: { external: ["arktype"], onwarn: (warning) => void warnings.push(warning.message) },
     },
   })) as Rollup.RollupOutput[];
   const code = output!.output.map((chunk) => (chunk.type === "chunk" ? chunk.code : "")).join("\n");
 
+  expect(warnings).toEqual([]);
   expect(code).toContain("keptAnswer");
   expect(code).not.toContain("droppedField");
   expect(code).not.toContain("droppedQuery");
   expect(code).not.toContain("/dropped");
+  expect(code).not.toContain("DroppedItem");
+  expect(code).not.toContain("droppedItemField");
+  expect(code).not.toContain('"null"');
+  expect(code).not.toContain('"boolean"');
 });

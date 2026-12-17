@@ -156,7 +156,7 @@ const emitParameters = (
     if (node.kind === "object" && node.partial) {
       expr = wrapOptionalParamGroup(adapter, expr);
     }
-    parts.push(`${key}: ${adapter.pure?.(expr) ?? expr}`);
+    parts.push(`${key}: ${expr}`);
   }
 
   return `{ ${parts.join(", ")} }`;
@@ -170,7 +170,7 @@ const emitResponses = (
   if (!responses) return `{ }`;
   const parts = Object.entries(responses).map(([status, node]) => {
     const expr = adapter.emitNode(node, ctx);
-    return `${wrapWithQuotesIfNeeded(status)}: ${adapter.pure?.(expr) ?? expr}`;
+    return `${wrapWithQuotesIfNeeded(status)}: ${expr}`;
   });
   return `{ ${parts.join(", ")} }`;
 };
@@ -183,7 +183,7 @@ const emitResponseHeaders = (
   if (!headers) return "";
   const parts = Object.entries(headers).map(([status, node]) => {
     const expr = adapter.emitNode(node, ctx);
-    return `${wrapWithQuotesIfNeeded(status.toLowerCase())}: ${adapter.pure?.(expr) ?? expr}`;
+    return `${wrapWithQuotesIfNeeded(status.toLowerCase())}: ${expr}`;
   });
   return `responseHeaders: { ${parts.join(", ")} },`;
 };

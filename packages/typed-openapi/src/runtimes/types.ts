@@ -94,8 +94,6 @@ export type RuntimeAdapter = {
   literalString: (value: string) => string;
   unknown: () => string;
   never: () => string;
-  /** Wraps a top-level validator so a bundler can drop it when nothing imports it. */
-  pure?: (expression: string) => string;
 };
 
 export const createEmitCtx = (
