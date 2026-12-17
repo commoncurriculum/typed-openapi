@@ -1,5 +1,6 @@
-import type { LiteralValue, SchemaNode } from "../../schema-ir/types.ts";
+import type { ContainsCheck, LiteralValue, SchemaNode } from "../../schema-ir/types.ts";
 import {
+  applyArrayConstraints,
   applyNumberConstraints,
   applyStringConstraints,
   arktypeDefaultDef,
@@ -26,13 +27,15 @@ const emitStringDef = (node: Extract<SchemaNode, { kind: "string" }>, ctx: EmitC
   if (c.format === "uri" || c.format === "url") return quote("string.url");
   if (c.format === "date-time") return quote("string.date");
   // Patterns handled in emitNode via .narrow() — avoid `/[...]/` string-def pitfalls.
-  // Both bounds: `0 <= string <= 30` (ArkType rejects `string >= 0 <= 30` — one right bound max).
-  if (c.minLength !== undefined && c.maxLength !== undefined) {
-    return quote(`${c.minLength} <= string <= ${c.maxLength}`);
-  }
-  if (c.minLength !== undefined) return quote(`string >= ${c.minLength}`);
-  if (c.maxLength !== undefined) return quote(`string <= ${c.maxLength}`);
-  return quote("string");
+  return quote(lengthBounds("string", c.minLength, c.maxLength));
+};
+
+/** Both bounds: `0 <= string <= 30` (ArkType rejects `string >= 0 <= 30` — one right bound max). */
+const lengthBounds = (def: string, min: number | undefined, max: number | undefined): string => {
+  if (min !== undefined && max !== undefined) return `${min} <= ${def} <= ${max}`;
+  if (min !== undefined) return `${def} >= ${min}`;
+  if (max !== undefined) return `${def} <= ${max}`;
+  return def;
 };
 
 const emitNumberDef = (node: Extract<SchemaNode, { kind: "number" }>, ctx: EmitCtx): string => {
@@ -95,35 +98,6 @@ const arkUnitDef = (value: LiteralValue): string => {
 const isModuleStringDef = (expr: string): boolean =>
   expr.length >= 2 && expr.startsWith('"') && expr.endsWith('"') && !expr.includes("type(");
 
-const containsExclusiveUnion = (node: SchemaNode): boolean => {
-  switch (node.kind) {
-    case "union":
-      return Boolean(node.exclusive) || node.members.some(containsExclusiveUnion);
-    case "object":
-      return (
-        Object.values(node.properties).some(containsExclusiveUnion) ||
-        (typeof node.additionalProperties === "object" && containsExclusiveUnion(node.additionalProperties)) ||
-        Object.values(node.patternProperties ?? {}).some(containsExclusiveUnion)
-      );
-    case "array":
-      return containsExclusiveUnion(node.items);
-    case "tuple":
-      return node.items.some(containsExclusiveUnion) || (node.rest ? containsExclusiveUnion(node.rest) : false);
-    case "intersection":
-      return node.members.some(containsExclusiveUnion);
-    case "not":
-      return containsExclusiveUnion(node.schema);
-    case "record":
-      return containsExclusiveUnion(node.key) || containsExclusiveUnion(node.value);
-    case "ref":
-      return node.generics?.some(containsExclusiveUnion) ?? false;
-    case "custom":
-      return node.fallback ? containsExclusiveUnion(node.fallback) : false;
-    default:
-      return false;
-  }
-};
-
 const unquote = (expr: string): string => expr.slice(1, -1);
 
 // A bundler keeps any unmarked call and the schemas it names. One mark at the start of an expression
@@ -137,6 +111,19 @@ const asTypeExpr = (expr: string): string => {
   const trimmed = expr.trimStart();
   if (trimmed.startsWith("{") || trimmed.startsWith("[")) return pure(`type(${expr})`);
   return expr;
+};
+
+/** A narrow predicate: how many items match one `contains` schema. */
+const containsPredicate = ({ schema, min, max }: ContainsCheck, ctx: EmitCtx): string => {
+  const matches = asTypeExpr(emitNode(schema, ctx));
+  const range =
+    min === max
+      ? `count === ${min}`
+      : [min > 0 && `count >= ${min}`, max !== undefined && `count <= ${max}`].filter(Boolean).join(" && ");
+  const expected = max === undefined ? `at least ${min}` : min === max ? `exactly ${min}` : `${min} to ${max}`;
+  const items = (max ?? min) === 1 && (min === max || max === undefined) ? "item" : "items";
+  const name = schema.kind === "ref" ? schema.name : "its contains schema";
+  return `(data, ctx) => { const count = data.filter((item) => ${matches}.allows(item)).length; return (${range}) || ctx.mustBe(${quote(`an array with ${expected} ${items} matching ${name}`)}); }`;
 };
 
 const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
@@ -192,10 +179,24 @@ const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
         .join(", ")})`;
     case "array": {
       const items = emitNode(node.items, ctx);
-      if (ctx.moduleSchemaNames && !ctx.moduleRuntimeRefs && isModuleStringDef(items)) {
-        return quote(`${unquote(items)}[]`);
+      const { minItems, maxItems } = applyArrayConstraints(node.constraints, ctx.validation);
+      const contains = ctx.validation.arrayConstraints ? (node.contains ?? []) : [];
+      // Inside type.module a predicate names the module's schemas at runtime.
+      const inModule = ctx.moduleSchemaNames && !ctx.moduleRuntimeRefs;
+      const predicateCtx = inModule ? { ...ctx, moduleRuntimeRefs: true } : ctx;
+      if (inModule && isModuleStringDef(items)) {
+        // A narrow on a string def is a tuple expression.
+        return contains.reduce(
+          (def, check) => `[${def}, ":", ${containsPredicate(check, predicateCtx)}]`,
+          quote(lengthBounds(`${unquote(items)}[]`, minItems, maxItems)),
+        );
       }
-      return `${asTypeExpr(items)}.array()`;
+      return [
+        `${asTypeExpr(items)}.array()`,
+        minItems === undefined ? "" : `.atLeastLength(${minItems})`,
+        maxItems === undefined ? "" : `.atMostLength(${maxItems})`,
+        ...contains.map((check) => `.narrow(${containsPredicate(check, predicateCtx)})`),
+      ].join("");
     }
     case "tuple": {
       const items = node.items.map((i) => emitNode(i, ctx));
@@ -285,6 +286,7 @@ const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
         return quote(node.name);
       }
       if (ctx.moduleRuntimeRefs && ctx.moduleSchemaNames?.has(node.name)) {
+        ctx.moduleRuntimeRefNames?.add(node.name);
         return `__moduleSchemas.${node.name}`;
       }
       return node.name;
@@ -382,8 +384,7 @@ export const emitNamedSchemas = (
   }
 
   const moduleSchemaNames = new Set(schemas.map((s) => s.name));
-  const moduleCtx: EmitCtx = { ...ctx, moduleSchemaNames };
-  const hasExclusiveUnion = schemas.some(({ node }) => containsExclusiveUnion(node));
+  const moduleCtx: EmitCtx = { ...ctx, moduleSchemaNames, moduleRuntimeRefNames: new Set() };
 
   const entries = schemas
     .map(({ name, node }) => {
@@ -393,9 +394,9 @@ export const emitNamedSchemas = (
     .join("\n");
 
   const module = `type.module({\n${entries}\n})`;
-  // Exclusive-union predicates read the module through `__moduleSchemas`; assigning it inside the
+  // Predicates read the module through `__moduleSchemas`; assigning it inside the
   // marked call lets a bundler drop both when nothing reads a schema.
-  let out = hasExclusiveUnion
+  let out = moduleCtx.moduleRuntimeRefNames!.size
     ? `let __moduleSchemas: any;\nconst __schemas = /* @__PURE__ */ (() => (__moduleSchemas = ${module}))();\n\n`
     : `const __schemas = /* @__PURE__ */ ${module};\n\n`;
   for (const { name } of schemas) {

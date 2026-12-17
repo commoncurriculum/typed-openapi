@@ -92,7 +92,16 @@ export const inlineSchemaRefs = (
       return inlineSchemaRefs(target, byName, inlineNames, nextStack);
     }
     case "array":
-      return { ...node, items: inlineSchemaRefs(node.items, byName, inlineNames, stack) };
+      return {
+        ...node,
+        items: inlineSchemaRefs(node.items, byName, inlineNames, stack),
+        ...(node.contains && {
+          contains: node.contains.map((check) => ({
+            ...check,
+            schema: inlineSchemaRefs(check.schema, byName, inlineNames, stack),
+          })),
+        }),
+      };
     case "tuple":
       return {
         ...node,

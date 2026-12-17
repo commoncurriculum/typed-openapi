@@ -39,6 +39,8 @@ export type EmitCtx = {
    * `__schemas` rather than raw module definitions. Used by module predicates.
    */
   moduleRuntimeRefs?: boolean;
+  /** Collects the module schemas a predicate reads through `__moduleSchemas`. */
+  moduleRuntimeRefNames?: Set<string>;
   /**
    * When true, emit number/boolean (and integer) schemas with string coercion —
    * for path/query/cookie/header params that arrive as strings over HTTP.

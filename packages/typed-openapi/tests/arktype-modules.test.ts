@@ -116,6 +116,157 @@ test("a module imports schemas its declaration names through an allOf it flatten
   expect(get_GetA.responses[200].allows({ value: { size: "big" } })).toBe(false);
 });
 
+test("arrays keep their length bounds and how many items match each contains schema", async () => {
+  const directory = freshDirectory("array-constraints");
+  const kind = (name: string) => ({
+    type: "object",
+    properties: {
+      kind: { const: name },
+      values: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 2 },
+    },
+    required: ["kind", "values"],
+  });
+  await generate(directory, {
+    openapi: "3.1.0",
+    info: { title: "contains", version: "1" },
+    paths: {
+      "/filters": {
+        get: { operationId: "getFilters", responses: { "200": { description: "ok", content: json(ref("Filters")) } } },
+      },
+    },
+    components: {
+      schemas: {
+        Date: kind("date"),
+        User: kind("user"),
+        Group: kind("group"),
+        Filters: {
+          type: "array",
+          items: { anyOf: [ref("Date"), ref("User"), ref("Group")] },
+          allOf: [
+            { contains: ref("Date"), maxContains: 1 },
+            { contains: ref("Group"), minContains: 0, maxContains: 1 },
+          ],
+        },
+      },
+    },
+  });
+  const { get_GetFilters } = await import(join(directory, "api/endpoints/get_GetFilters.ts"));
+  const filters = get_GetFilters.responses[200];
+  const date = { kind: "date", values: ["2026-01-01"] };
+  const user = { kind: "user", values: ["a"] };
+  const group = { kind: "group", values: ["g"] };
+
+  expect(filters.allows([date])).toBe(true);
+  expect(filters.allows([user, date, group])).toBe(true);
+  expect(filters.allows([user])).toBe(false);
+  expect(filters.allows([])).toBe(false);
+  expect(filters.allows([date, date])).toBe(false);
+  expect(filters.allows([date, group, group])).toBe(false);
+  expect(filters.allows([{ kind: "date", values: [] }])).toBe(false);
+  expect(filters.allows([{ kind: "date", values: ["a", "b", "c"] }])).toBe(false);
+  expect(filters.allows([{ kind: "date", values: ["a", "b"] }])).toBe(true);
+});
+
+test("a recursive schema's arrays keep their length bounds and contains counts", async () => {
+  const directory = freshDirectory("recursive-array-constraints");
+  await generate(directory, {
+    openapi: "3.1.0",
+    info: { title: "contains", version: "1" },
+    paths: {
+      "/tree": {
+        get: { operationId: "getTree", responses: { "200": { description: "ok", content: json(ref("Tree")) } } },
+      },
+    },
+    components: {
+      schemas: {
+        Tree: {
+          type: "object",
+          properties: {
+            name: { type: "string" },
+            children: {
+              type: "array",
+              items: ref("Tree"),
+              maxItems: 3,
+              contains: { type: "object", properties: { name: { const: "leaf" } }, required: ["name"] },
+              minContains: 0,
+              maxContains: 1,
+            },
+          },
+          required: ["name"],
+        },
+      },
+    },
+  });
+  const { get_GetTree } = await import(join(directory, "api/endpoints/get_GetTree.ts"));
+  const tree = get_GetTree.responses[200];
+  const node = (name: string, children?: object[]) => (children ? { name, children } : { name });
+
+  expect(tree.allows(node("root", [node("a"), node("leaf"), node("b", [node("leaf")])]))).toBe(true);
+  expect(tree.allows(node("root", [node("leaf"), node("leaf")]))).toBe(false);
+  expect(tree.allows(node("root", [node("a", [node("leaf"), node("leaf")])]))).toBe(false);
+  expect(tree.allows(node("root", [node("a"), node("b"), node("c"), node("d")]))).toBe(false);
+});
+
+const containsCycle = (): OpenAPIObject => ({
+  openapi: "3.1.0",
+  info: { title: "contains cycle", version: "1" },
+  paths: {
+    "/tree": {
+      get: { operationId: "getTree", responses: { "200": { description: "ok", content: json(ref("Tree")) } } },
+    },
+  },
+  components: {
+    schemas: {
+      Tree: {
+        type: "object",
+        properties: {
+          children: { type: "array", items: { type: "object" }, contains: ref("Leaf"), maxContains: 1 },
+        },
+        required: ["children"],
+      },
+      Leaf: {
+        type: "object",
+        properties: { leaf: { const: true }, parent: ref("Tree") },
+        required: ["leaf"],
+      },
+    },
+  },
+});
+
+test("a cycle through contains shares one module, and its predicate reads the module", async () => {
+  const directory = freshDirectory("contains-cycle");
+  await generate(directory, containsCycle());
+  expect(readFileSync(join(directory, "api/schemas/Leaf.ts"), "utf8")).toMatch(
+    /^export \{ Leaf \} from "\.\/Tree\.js";\n$/,
+  );
+  const { get_GetTree } = await import(join(directory, "api/endpoints/get_GetTree.ts"));
+  const tree = get_GetTree.responses[200];
+
+  expect(tree.allows({ children: [{ leaf: true }, { other: 1 }] })).toBe(true);
+  expect(tree.allows({ children: [{ leaf: true }, { leaf: true }] })).toBe(false);
+  expect(tree.allows({ children: [{ leaf: true, parent: { children: [{ leaf: true }, { leaf: true }] } }] })).toBe(
+    false,
+  );
+});
+
+test("a schema used only through contains is declared when schemas are inlined", async () => {
+  const directory = freshDirectory("contains-inline");
+  const doc = containsCycle();
+  doc.components!.schemas!.Leaf = { type: "object", properties: { leaf: { const: true } }, required: ["leaf"] };
+  const output = join(directory, "api.ts");
+  writeFileSync(join(directory, "openapi.json"), JSON.stringify(doc));
+  await generateClientFiles(join(directory, "openapi.json"), {
+    runtime: "arktype",
+    schemaNaming: "prefer-inline",
+    output,
+  });
+  const { get_GetTree } = await import(output);
+  const tree = get_GetTree.responses[200];
+
+  expect(tree.allows({ children: [{ leaf: true }] })).toBe(true);
+  expect(tree.allows({ children: [{ leaf: true }, { leaf: true }] })).toBe(false);
+});
+
 test("regenerating replaces the whole directory, so modules of removed endpoints and schemas are gone", async () => {
   const directory = freshDirectory("replace");
   await generate(directory, spec());

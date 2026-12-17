@@ -35,7 +35,13 @@ export const stripReadWrite = (node: SchemaNode, mode: ReadWriteMode): SchemaNod
       };
     }
     case "array":
-      return { ...node, items: stripReadWrite(node.items, mode) };
+      return {
+        ...node,
+        items: stripReadWrite(node.items, mode),
+        ...(node.contains && {
+          contains: node.contains.map((check) => ({ ...check, schema: stripReadWrite(check.schema, mode) })),
+        }),
+      };
     case "tuple":
       return {
         ...node,

@@ -31,6 +31,7 @@ export const collectRefNamesFromNode = (node: SchemaNode, into: Set<string> = ne
       break;
     case "array":
       collectRefNamesFromNode(node.items, into);
+      node.contains?.forEach(({ schema }) => collectRefNamesFromNode(schema, into));
       break;
     case "tuple":
       node.items.forEach((i) => collectRefNamesFromNode(i, into));
