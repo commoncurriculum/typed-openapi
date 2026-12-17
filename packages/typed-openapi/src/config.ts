@@ -22,6 +22,7 @@ export const configFileSchema = type({
   "validation?": type("'loose' | 'formats' | 'strict'").or(validationOverrideSchema),
   "output?": "string",
   "schemasOnly?": "boolean",
+  "modules?": "boolean",
   "includeClient?": "boolean",
   "jsdoc?": "boolean",
   "includeDescriptions?": "boolean",

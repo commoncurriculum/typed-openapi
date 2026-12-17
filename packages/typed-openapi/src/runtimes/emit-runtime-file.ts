@@ -188,6 +188,31 @@ const emitResponseHeaders = (
   return `responseHeaders: { ${parts.join(", ")} },`;
 };
 
+export const emitEndpointDeclaration = (
+  adapter: RuntimeAdapter,
+  endpoint: Endpoint,
+  ctx: ReturnType<typeof createEmitCtx>,
+  coerce: boolean,
+  typeNamespace?: string,
+): string => {
+  const alias = endpoint.meta.alias;
+  const parameters = emitParameters(adapter, endpoint.parameters, ctx, coerce);
+  const responses = emitResponses(adapter, endpoint.responses, ctx);
+  const responseHeaders = emitResponseHeaders(adapter, endpoint.responseHeaders, ctx);
+
+  let out = typeNamespace
+    ? `export type ${alias} = ${typeNamespace}.Endpoints.${alias};\nexport const ${alias} = {\n`
+    : `export type ${alias} = typeof ${alias};\nexport const ${alias} = {\n`;
+  out += `  method: ${adapter.literalString(endpoint.method.toUpperCase())},\n`;
+  out += `  path: ${adapter.literalString(endpoint.path)},\n`;
+  out += `  requestFormat: ${adapter.literalString(endpoint.requestFormat)},\n`;
+  out += `  responseFormat: ${adapter.literalString(endpoint.responseFormat)},\n`;
+  out += `  parameters: ${endpoint.meta.hasParameters ? parameters : adapter.never()},\n`;
+  out += `  responses: ${responses},\n`;
+  if (responseHeaders) out += `  ${responseHeaders}\n`;
+  return `${out}};\n\n`;
+};
+
 export const emitRuntimeFile = ({
   adapter,
   refs,
@@ -280,22 +305,7 @@ export const emitRuntimeFile = ({
   if (!schemasOnly) {
     endpointsBlock += `\n// <Endpoints>\n`;
     for (const endpoint of endpointList) {
-      const endpointType = typeNamespace ? `${typeNamespace}.Endpoints.${endpoint.meta.alias}` : undefined;
-      const parameters = emitParameters(adapter, endpoint.parameters, ctx, coerce);
-      const responses = emitResponses(adapter, endpoint.responses, ctx);
-      const responseHeaders = emitResponseHeaders(adapter, endpoint.responseHeaders, ctx);
-
-      endpointsBlock += typeNamespace
-        ? `export type ${endpoint.meta.alias} = ${endpointType};\nexport const ${endpoint.meta.alias} = {\n`
-        : `export type ${endpoint.meta.alias} = typeof ${endpoint.meta.alias};\nexport const ${endpoint.meta.alias} = {\n`;
-      endpointsBlock += `  method: ${adapter.literalString(endpoint.method.toUpperCase())},\n`;
-      endpointsBlock += `  path: ${adapter.literalString(endpoint.path)},\n`;
-      endpointsBlock += `  requestFormat: ${adapter.literalString(endpoint.requestFormat)},\n`;
-      endpointsBlock += `  responseFormat: ${adapter.literalString(endpoint.responseFormat)},\n`;
-      endpointsBlock += `  parameters: ${endpoint.meta.hasParameters ? parameters : adapter.never()},\n`;
-      endpointsBlock += `  responses: ${responses},\n`;
-      if (responseHeaders) endpointsBlock += `  ${responseHeaders}\n`;
-      endpointsBlock += `};\n\n`;
+      endpointsBlock += emitEndpointDeclaration(adapter, endpoint, ctx, coerce, typeNamespace);
     }
     endpointsBlock += `// </Endpoints>\n`;
   }

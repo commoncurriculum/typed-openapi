@@ -280,6 +280,7 @@ const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
       if (node.name === "Record" && node.generics?.length === 2) {
         return emitRecord(emitNode(node.generics[1]!, ctx), ctx);
       }
+      ctx.referencedSchemaNames?.add(node.name);
       if (ctx.moduleSchemaNames?.has(node.name) && !ctx.moduleRuntimeRefs) {
         return quote(node.name);
       }
@@ -368,7 +369,7 @@ const emitNamedSchema = (name: string, node: SchemaNode, ctx: EmitCtx, typeRefer
   return `export const ${name} = ${body};\nexport type ${name} = typeof ${name}.infer;`;
 };
 
-const emitNamedSchemas = (
+export const emitNamedSchemas = (
   schemas: NamedSchema[],
   ctx: EmitCtx,
   typeReferenceForName?: (name: string) => string,

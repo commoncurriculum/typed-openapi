@@ -25,6 +25,10 @@ cli
   )
   .option("--format", "Format generated files with oxfmt (defaults to false)")
   .option("--schemas-only", "Only generate schemas, skipping client generation (defaults to false)")
+  .option(
+    "--modules",
+    "Write a directory with one module per schema and per endpoint and no client (arktype only); replaces the whole directory",
+  )
   .option("--include-client", "Include API client types and implementation (defaults to true)")
   .option("--jsdoc", "Emit OpenAPI descriptions as JSDoc comments (defaults to true)")
   .option("--include-descriptions", "Emit OpenAPI descriptions as runtime .describe() calls (defaults to false)")

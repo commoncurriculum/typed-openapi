@@ -1,11 +1,13 @@
 import SwaggerParser from "@apidevtools/swagger-parser";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
-import { basename, join, dirname, isAbsolute } from "pathe";
+import { basename, join, dirname, isAbsolute, resolve } from "pathe";
 import { type } from "arktype";
-import { mkdir, writeFile } from "fs/promises";
+import { mkdir, mkdtemp, readdir, rename, rm, writeFile } from "fs/promises";
+import type { RuntimeModule } from "./runtimes/arktype/modules.ts";
 import {
   allowedRuntimes,
   generateFile,
+  generateArktypeModules,
   generateRuntimeTypeDeclarations,
   DEFAULT_SUCCESS_STATUS_CODES,
   DEFAULT_ERROR_STATUS_CODES,
@@ -67,6 +69,7 @@ export const optionsSchema = type({
     }),
   ),
   "schemasOnly?": "boolean",
+  "modules?": "boolean",
   "includeClient?": "boolean | 'true' | 'false'",
   "jsdoc?": "boolean | 'true' | 'false'",
   "includeDescriptions?": "boolean | 'true' | 'false'",
@@ -153,6 +156,47 @@ const getHttpInputFilename = (input: string): string | undefined => {
   }
 };
 
+const modulesMarker = ".typed-openapi-modules";
+
+/** Builds the whole directory beside the old one, then swaps it in, so no module of an older spec survives. */
+async function writeModulesDirectory(output: string, modules: RuntimeModule[], format: boolean): Promise<void> {
+  const outputPath = resolve(output);
+  const paths = new Map<string, string>();
+  for (const { path } of modules) {
+    const clash = paths.get(path.toLowerCase());
+    if (clash) throw new Error(`${clash} and ${path} differ only in case, so not every filesystem can hold both`);
+    paths.set(path.toLowerCase(), path);
+  }
+  const existing = await readdir(outputPath).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") return undefined;
+    if (error.code === "ENOTDIR") throw new Error(`${outputPath} is a file; --modules writes a directory there`);
+    throw error;
+  });
+  if (existing?.length && !existing.includes(modulesMarker)) {
+    throw new Error(`${outputPath} has files --modules didn't write; it replaces the whole directory, so pick another`);
+  }
+  await ensureDir(dirname(outputPath));
+  const staging = await mkdtemp(`${outputPath}.tmp-`);
+  const previous = `${staging}.previous`;
+  try {
+    // One at a time: a spec has hundreds of modules, more than a default open-file limit allows at once.
+    for (const { path, content } of modules) {
+      const filePath = join(staging, path);
+      await ensureDir(dirname(filePath));
+      await writeFile(filePath, await prettify(content, { enabled: format, filePath }));
+    }
+    await writeFile(join(staging, modulesMarker), "");
+    if (existing) await rename(outputPath, previous);
+    await rename(staging, outputPath).catch(async (error) => {
+      if (existing) await rename(previous, outputPath);
+      throw error;
+    });
+    await rm(previous, { recursive: true, force: true });
+  } finally {
+    await rm(staging, { recursive: true, force: true });
+  }
+}
+
 export async function generateClientFiles(input: string | undefined, options: GenerateClientFilesOptions) {
   const configPath = options.config ?? findDefaultConfigPath(cwd);
   const fileConfig = configPath ? await loadConfig(configPath) : undefined;
@@ -162,6 +206,12 @@ export async function generateClientFiles(input: string | undefined, options: Ge
     mergeConfigWithCli(fileConfig, options as Record<string, unknown>) as GenerateClientFilesOptions,
   ) as GenerateClientFilesOptions;
   const runtime = (merged.runtime ?? "none") as NonNullable<GenerateClientFilesOptions["runtime"]>;
+  if (merged.modules && runtime !== "arktype") throw new Error("--modules only supports --runtime arktype");
+  if (merged.modules && (merged.schemasOnly || merged.tanstack || merged.defaultFetcher || merged.msw)) {
+    throw new Error(
+      "--modules writes every schema and endpoint and no client, so it can't be combined with --schemas-only, --tanstack, --default-fetcher or --msw",
+    );
+  }
 
   // Prefer CLI positional input; fall back to config `input`.
   const resolvedInput = input || (merged as { input?: string }).input;
@@ -254,12 +304,19 @@ export async function generateClientFiles(input: string | undefined, options: Ge
     })(),
   };
 
-  const suffix = `.${runtime === "none" ? "client" : runtime}.ts`;
+  const suffix = merged.modules ? `.${runtime}` : `.${runtime === "none" ? "client" : runtime}.ts`;
   const httpInputFilename = getHttpInputFilename(resolvedInput);
   const defaultOutput =
     httpInputFilename && merged.inputDir ? join(merged.inputDir, httpInputFilename + suffix) : resolvedInput + suffix;
   const output = merged.output ?? defaultOutput;
   const outputPath = isAbsolute(output) ? output : join(cwd, output);
+
+  if (merged.modules) {
+    const modules = generateArktypeModules(generatorOptions);
+    await writeModulesDirectory(outputPath, modules, shouldFormat);
+    console.log(`Generated ${modules.length} modules in ${outputPath}, done in ${Date.now() - now.getTime()}ms !`);
+    return;
+  }
   const runtimeTypes = runtime !== "none" && (merged.runtimeTypes ?? true);
   const runtimeTypesPath = outputPath.endsWith(".ts")
     ? `${outputPath.slice(0, -3)}.types.d.ts`

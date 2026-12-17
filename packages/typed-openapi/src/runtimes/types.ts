@@ -64,6 +64,8 @@ export type EmitCtx = {
    * Keyed by `${kind}:${baseExpr}:${defaultLit}`.
    */
   internedDefaults?: Map<string, InternedDefaultSchema>;
+  /** Collects every named schema the emitted code refers to, which can include refs reached through a flattened allOf. */
+  referencedSchemaNames?: Set<string>;
   /** Indent level helper */
   indent: string;
 };

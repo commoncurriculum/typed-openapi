@@ -4,6 +4,7 @@ import { type } from "arktype";
 import { wrapWithQuotesIfNeeded } from "./string-utils.ts";
 import type { NameTransformOptions, SchemaTransform } from "./types.ts";
 import { emitRuntimeFile } from "./runtimes/emit-runtime-file.ts";
+import { emitArktypeModules, type RuntimeModule } from "./runtimes/arktype/modules.ts";
 import { getRuntimeAdapter, type ShippedRuntime } from "./runtimes/registry.ts";
 import { resolveValidationPolicy, type ValidationPreset, type ValidationPolicy } from "./runtimes/validation.ts";
 import type { OutputRuntime as RuntimeName } from "./runtimes/types.ts";
@@ -240,6 +241,19 @@ export const generateRuntimeTypeDeclarations = (options: GeneratorOptions): stri
   const typeContext = { ...ctx, runtime: "none" as const } as GeneratorContext;
   return `${generateSchemaList(typeContext)}${generateEndpointSchemaList(typeContext)}${generateEndpointByMethod(typeContext)}`;
 };
+export const generateArktypeModules = (options: GeneratorOptions): RuntimeModule[] => {
+  const ctx = createGeneratorContext(options);
+  return emitArktypeModules({
+    namedSchemas: ctx.namedSchemasForEmit!,
+    endpointList: ctx.endpointList,
+    validation: ctx.validation,
+    coerce: ctx.coerce,
+    transformDates: ctx.transformDates,
+    transformBigInt: ctx.transformBigInt,
+    includeDescriptions: ctx.includeDescriptions,
+  });
+};
+
 export const generateFile = (options: GeneratorOptions) => {
   const ctx = createGeneratorContext(options);
 
