@@ -2,7 +2,8 @@ import SwaggerParser from "@apidevtools/swagger-parser";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
 import { basename, join, dirname, isAbsolute, resolve } from "pathe";
 import { type } from "arktype";
-import { mkdir, mkdtemp, readdir, rename, rm, writeFile } from "fs/promises";
+import { randomUUID } from "node:crypto";
+import { mkdir, readdir, rename, rm, writeFile } from "fs/promises";
 import type { RuntimeModule } from "./runtimes/arktype/modules.ts";
 import {
   allowedRuntimes,
@@ -176,7 +177,9 @@ async function writeModulesDirectory(output: string, modules: RuntimeModule[], f
     throw new Error(`${outputPath} has files --modules didn't write; it replaces the whole directory, so pick another`);
   }
   await ensureDir(dirname(outputPath));
-  const staging = await mkdtemp(`${outputPath}.tmp-`);
+  // mkdtemp makes the directory 0700, and the staging directory becomes the output.
+  const staging = `${outputPath}.tmp-${randomUUID()}`;
+  await mkdir(staging);
   const previous = `${staging}.previous`;
   try {
     // One at a time: a spec has hundreds of modules, more than a default open-file limit allows at once.
