@@ -261,6 +261,18 @@ describe("complex enum runtime + e2e (C002)", () => {
     expect(schema.allows({})).toBe(false);
   });
 
+  test("a one-value enum allows only that value and keeps the schema's description", () => {
+    const nothing = arktypeOf({ type: "object", nullable: true, enum: [null] });
+    expect(nothing.allows(null)).toBe(true);
+    expect(nothing.allows({})).toBe(false);
+    const empty = arktypeOf({ type: "array", items: { type: "string" }, enum: [[]] });
+    expect(empty.allows([])).toBe(true);
+    expect(empty.allows(["a"])).toBe(false);
+    expect(openApiToIr({ type: "string", description: "Only ok", enum: ["ok"] }, irCtx).meta.description).toBe(
+      "Only ok",
+    );
+  });
+
   test("generated none client typechecks object enum", { timeout: 60_000 }, async () => {
     rmSync(tmp, { recursive: true, force: true });
     mkdirSync(tmp, { recursive: true });
