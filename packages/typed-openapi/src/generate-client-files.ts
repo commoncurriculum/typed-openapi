@@ -192,9 +192,9 @@ async function writeModulesDirectory(output: string, modules: RuntimeModule[], f
       if (existing) await rename(previous, outputPath);
       throw error;
     });
+    await rm(previous, { recursive: true, force: true });
   } finally {
     await rm(staging, { recursive: true, force: true });
-    await rm(previous, { recursive: true, force: true });
   }
 }
 
