@@ -4315,7 +4315,7 @@ export type OnValidate = (ctx: {
 // </ApiClientTypes>
 
 // <TypedStatusError>
-export class TypedStatusError<TData = unknown> extends globalThis.Error {
+export class TypedStatusError<TData = unknown> extends Error {
   response: TypedErrorResponse<TData, ErrorStatusCode, unknown>;
   status: number;
   constructor(response: TypedErrorResponse<TData, ErrorStatusCode, unknown>) {
