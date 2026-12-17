@@ -50,11 +50,32 @@ const numberConstraints = (schema: LibSchemaObject): NumberConstraints => {
   return c;
 };
 
-const arrayConstraints = (schema: LibSchemaObject): ArrayConstraints => {
+type ContainsFragment = { contains: LibSchemaObject | ReferenceObject; minContains?: number; maxContains?: number };
+
+const containsKeys = new Set(["contains", "minContains", "maxContains"]);
+
+/** An `allOf` member that only counts matching items, so it belongs to the array beside it. */
+const isContainsFragment = (schema: unknown): schema is ContainsFragment =>
+  typeof schema === "object" &&
+  schema !== null &&
+  "contains" in schema &&
+  Object.keys(schema).every((key) => containsKeys.has(key));
+
+const arrayConstraints = (
+  schema: LibSchemaObject,
+  fragments: Array<{ fragment: ContainsFragment; path: string[] }>,
+  ctx: SchemaIrConvertContext,
+): ArrayConstraints => {
   const c: ArrayConstraints = {};
   if (typeof schema.minItems === "number") c.minItems = schema.minItems;
   if (typeof schema.maxItems === "number") c.maxItems = schema.maxItems;
   if (schema.uniqueItems === true) c.uniqueItems = true;
+  const contains = fragments.map(({ fragment, path }) => ({
+    schema: openApiToIrInternal(fragment.contains, ctx, [...path, "contains"]),
+    min: fragment.minContains ?? 1,
+    ...(fragment.maxContains === undefined ? {} : { max: fragment.maxContains }),
+  }));
+  if (contains.length) c.contains = contains;
   return c;
 };
 
@@ -142,6 +163,25 @@ const enumToIr = (values: unknown[], meta: SchemaMeta): SchemaNode => {
 
 export const openApiToIr = (input: unknown, ctx: SchemaIrConvertContext): SchemaNode => {
   return openApiToIrInternal(input, ctx, ctx.path ?? []);
+};
+
+/** `allOfFragments`: the array's `allOf` members that only count matching items. */
+const lowerArray = (
+  schema: LibSchemaObject,
+  allOfFragments: Array<{ fragment: ContainsFragment; path: string[] }>,
+  ctx: SchemaIrConvertContext,
+  path: string[],
+): SchemaNode => {
+  const items =
+    schema.items !== undefined
+      ? openApiToIrInternal(schema.items, ctx, [...path, "items"])
+      : ({ kind: "any", meta: emptyMeta() } as SchemaNode);
+  const fragments =
+    "contains" in schema ? [{ fragment: schema as ContainsFragment, path }, ...allOfFragments] : allOfFragments;
+  return withNullable(
+    { kind: "array", items, constraints: arrayConstraints(schema, fragments, ctx), meta: extractMeta(schema) },
+    schema,
+  );
 };
 
 const openApiToIrInternal = (input: unknown, ctx: SchemaIrConvertContext, path: string[]): SchemaNode => {
@@ -256,6 +296,15 @@ const openApiToIrInnerBody = (input: unknown, ctx: SchemaIrConvertContext, path:
     );
   }
 
+  if (schema.allOf && schema.type === "array" && schema.allOf.every(isContainsFragment)) {
+    const { allOf, ...array } = schema;
+    const fragments = (allOf as ContainsFragment[]).map((fragment, i) => ({
+      fragment,
+      path: [...path, "allOf", String(i)],
+    }));
+    return lowerArray(array, fragments, ctx, path);
+  }
+
   if (schema.allOf) {
     const members = schema.allOf.map((prop: unknown, i) =>
       openApiToIrInternal(prop, ctx, [...path, "allOf", String(i)]),
@@ -313,11 +362,7 @@ const openApiToIrInnerBody = (input: unknown, ctx: SchemaIrConvertContext, path:
   }
 
   if (schemaType === "array") {
-    const items =
-      schema.items !== undefined
-        ? openApiToIrInternal(schema.items, ctx, [...path, "items"])
-        : ({ kind: "any", meta: emptyMeta() } as SchemaNode);
-    return withNullable({ kind: "array", items, constraints: arrayConstraints(schema), meta }, schema);
+    return lowerArray(schema, [], ctx, path);
   }
 
   if (

@@ -449,6 +449,7 @@ export type AppliedArrayConstraints = {
   minItems?: number;
   maxItems?: number;
   uniqueItems?: boolean;
+  contains?: ArrayConstraints["contains"];
 };
 
 export type AppliedObjectConstraints = {
@@ -506,6 +507,7 @@ export const applyArrayConstraints = (
   if (constraints.minItems !== undefined) out.minItems = constraints.minItems;
   if (constraints.maxItems !== undefined) out.maxItems = constraints.maxItems;
   if (constraints.uniqueItems) out.uniqueItems = true;
+  if (constraints.contains) out.contains = constraints.contains;
   return out;
 };
 

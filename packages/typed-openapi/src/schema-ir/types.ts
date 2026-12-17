@@ -36,6 +36,8 @@ export type ArrayConstraints = {
   minItems?: number;
   maxItems?: number;
   uniqueItems?: boolean;
+  /** Each `contains`: how many items must match its schema. */
+  contains?: Array<{ schema: SchemaNode; min: number; max?: number }>;
 };
 
 export type ObjectConstraints = {

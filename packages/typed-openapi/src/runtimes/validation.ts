@@ -8,7 +8,7 @@ export type ValidationPolicy = {
   stringConstraints: boolean;
   /** Apply minimum/maximum/multipleOf/… */
   numberConstraints: boolean;
-  /** Apply minItems/maxItems/uniqueItems */
+  /** Apply minItems/maxItems/uniqueItems/contains */
   arrayConstraints: boolean;
   /** Apply minProperties/maxProperties */
   objectConstraints: boolean;

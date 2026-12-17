@@ -1,5 +1,6 @@
-import type { LiteralValue, SchemaNode } from "../../schema-ir/types.ts";
+import type { ArrayConstraints, LiteralValue, SchemaNode } from "../../schema-ir/types.ts";
 import {
+  applyArrayConstraints,
   applyNumberConstraints,
   applyStringConstraints,
   arktypeDefaultDef,
@@ -139,6 +140,18 @@ const asTypeExpr = (expr: string): string => {
   return expr;
 };
 
+/** A narrow predicate: how many items match one `contains` schema. */
+const containsPredicate = (
+  { schema, min, max }: NonNullable<ArrayConstraints["contains"]>[number],
+  ctx: EmitCtx,
+): string => {
+  const matches = asTypeExpr(emitNode(schema, ctx));
+  const range = max === undefined ? `count >= ${min}` : `count >= ${min} && count <= ${max}`;
+  const expected = max === undefined ? `at least ${min}` : min === max ? `exactly ${min}` : `${min} to ${max}`;
+  const name = schema.kind === "ref" ? schema.name : "its contains schema";
+  return `(data, ctx) => { const count = data.filter((item) => ${matches}.allows(item)).length; return (${range}) || ctx.mustBe(${quote(`an array with ${expected} items matching ${name}`)}); }`;
+};
+
 const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
   const nullInner = isNullOr(node);
   if (nullInner) {
@@ -192,10 +205,31 @@ const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
         .join(", ")})`;
     case "array": {
       const items = emitNode(node.items, ctx);
+      const { minItems, maxItems, contains = [] } = applyArrayConstraints(node.constraints, ctx.validation);
+      const counted = contains.filter(({ min, max }) => min > 0 || max !== undefined);
       if (ctx.moduleSchemaNames && !ctx.moduleRuntimeRefs && isModuleStringDef(items)) {
-        return quote(`${unquote(items)}[]`);
+        const array = `${unquote(items)}[]`;
+        const bounded =
+          minItems !== undefined && maxItems !== undefined
+            ? `${minItems} <= ${array} <= ${maxItems}`
+            : minItems !== undefined
+              ? `${array} >= ${minItems}`
+              : maxItems !== undefined
+                ? `${array} <= ${maxItems}`
+                : array;
+        // A narrow inside type.module is a tuple expression, and its predicate names schemas at runtime.
+        const predicateCtx = { ...ctx, moduleRuntimeRefs: true };
+        return counted.reduce(
+          (def, check) => `[${def}, ":", ${containsPredicate(check, predicateCtx)}]`,
+          quote(bounded),
+        );
       }
-      return `${asTypeExpr(items)}.array()`;
+      return [
+        `${asTypeExpr(items)}.array()`,
+        minItems === undefined ? "" : `.atLeastLength(${minItems})`,
+        maxItems === undefined ? "" : `.atMostLength(${maxItems})`,
+        ...counted.map((check) => `.narrow(${containsPredicate(check, ctx)})`),
+      ].join("");
     }
     case "tuple": {
       const items = node.items.map((i) => emitNode(i, ctx));
