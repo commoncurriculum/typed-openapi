@@ -2,10 +2,12 @@ import SwaggerParser from "@apidevtools/swagger-parser";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
 import { basename, join, dirname, isAbsolute } from "pathe";
 import { type } from "arktype";
-import { mkdir, writeFile } from "fs/promises";
+import { mkdir, readdir, rename, rm, writeFile } from "fs/promises";
+import type { RuntimeModule } from "./runtimes/emit-runtime-modules.ts";
 import {
   allowedRuntimes,
   generateFile,
+  generateRuntimeModules,
   generateRuntimeTypeDeclarations,
   DEFAULT_SUCCESS_STATUS_CODES,
   DEFAULT_ERROR_STATUS_CODES,
@@ -67,6 +69,7 @@ export const optionsSchema = type({
     }),
   ),
   "schemasOnly?": "boolean",
+  "modules?": "boolean",
   "includeClient?": "boolean | 'true' | 'false'",
   "jsdoc?": "boolean | 'true' | 'false'",
   "includeDescriptions?": "boolean | 'true' | 'false'",
@@ -152,6 +155,29 @@ const getHttpInputFilename = (input: string): string | undefined => {
     return undefined;
   }
 };
+
+const modulesMarker = ".typed-openapi-modules";
+
+/** Builds the whole directory beside the old one, then swaps it in, so no module of an older spec survives. */
+async function writeModulesDirectory(outputPath: string, modules: RuntimeModule[], format: boolean): Promise<void> {
+  const existing = await readdir(outputPath).catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") return undefined;
+    throw error;
+  });
+  if (existing?.length && !existing.includes(modulesMarker)) {
+    throw new Error(`${outputPath} has files --modules didn't write; it replaces the whole directory, so pick another`);
+  }
+  const staging = `${outputPath}.${process.pid}.tmp`;
+  await rm(staging, { recursive: true, force: true });
+  for (const { path, content } of modules) {
+    const filePath = join(staging, path);
+    await ensureDir(dirname(filePath));
+    await writeFile(filePath, await prettify(content, { enabled: format, filePath }));
+  }
+  await writeFile(join(staging, modulesMarker), "");
+  await rm(outputPath, { recursive: true, force: true });
+  await rename(staging, outputPath);
+}
 
 export async function generateClientFiles(input: string | undefined, options: GenerateClientFilesOptions) {
   const configPath = options.config ?? findDefaultConfigPath(cwd);
@@ -254,12 +280,24 @@ export async function generateClientFiles(input: string | undefined, options: Ge
     })(),
   };
 
-  const suffix = `.${runtime === "none" ? "client" : runtime}.ts`;
+  const suffix = merged.modules ? `.${runtime}` : `.${runtime === "none" ? "client" : runtime}.ts`;
   const httpInputFilename = getHttpInputFilename(resolvedInput);
   const defaultOutput =
     httpInputFilename && merged.inputDir ? join(merged.inputDir, httpInputFilename + suffix) : resolvedInput + suffix;
   const output = merged.output ?? defaultOutput;
   const outputPath = isAbsolute(output) ? output : join(cwd, output);
+
+  if (merged.modules) {
+    if (options.tanstack || merged.tanstack || merged.defaultFetcher || options.msw || merged.msw) {
+      throw new Error(
+        "--modules writes no client, so it can't be combined with --tanstack, --default-fetcher or --msw",
+      );
+    }
+    const modules = generateRuntimeModules(generatorOptions);
+    await writeModulesDirectory(outputPath, modules, shouldFormat);
+    console.log(`Generated ${modules.length} modules in ${outputPath}, done in ${Date.now() - now.getTime()}ms !`);
+    return;
+  }
   const runtimeTypes = runtime !== "none" && (merged.runtimeTypes ?? true);
   const runtimeTypesPath = outputPath.endsWith(".ts")
     ? `${outputPath.slice(0, -3)}.types.d.ts`
