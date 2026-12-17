@@ -621,7 +621,7 @@ export type access_any_valid_service_token_rule = v.InferOutput<typeof access_an
 export const access_any_valid_service_token_rule = v.strictObject({ any_valid_service_token: v.record(v.string(), v.unknown()) });
 
 export type access_api_response_common_failure = v.InferOutput<typeof access_api_response_common_failure>;
-export const access_api_response_common_failure = v.strictObject({ errors: access_messages, messages: access_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const access_api_response_common_failure = v.strictObject({ errors: access_messages, messages: access_messages, result: v.null(), success: v.literal(false) });
 
 export type access_app_count = v.InferOutput<typeof access_app_count>;
 export const access_app_count = v.pipe(v.number(), v.integer());
@@ -2013,7 +2013,7 @@ export type addressing_api_response_collection = v.InferOutput<typeof addressing
 export const addressing_api_response_collection = v.intersect([v.looseObject((addressing_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type addressing_api_response_common_failure = v.InferOutput<typeof addressing_api_response_common_failure>;
-export const addressing_api_response_common_failure = v.strictObject({ errors: addressing_messages, messages: addressing_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const addressing_api_response_common_failure = v.strictObject({ errors: addressing_messages, messages: addressing_messages, result: v.null(), success: v.literal(false) });
 
 export type addressing_approved = v.InferOutput<typeof addressing_approved>;
 export const addressing_approved = v.string();
@@ -2319,7 +2319,7 @@ export type alexandria_api_response_collection = v.InferOutput<typeof alexandria
 export const alexandria_api_response_collection = v.intersect([v.looseObject((alexandria_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type alexandria_api_response_common_failure = v.InferOutput<typeof alexandria_api_response_common_failure>;
-export const alexandria_api_response_common_failure = v.strictObject({ errors: alexandria_messages, messages: alexandria_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const alexandria_api_response_common_failure = v.strictObject({ errors: alexandria_messages, messages: alexandria_messages, result: v.null(), success: v.literal(false) });
 
 export type alexandria_application_confidence_score = v.InferOutput<typeof alexandria_application_confidence_score>;
 export const alexandria_application_confidence_score = v.number();
@@ -2514,7 +2514,7 @@ export type api_shield_api_response_collection = v.InferOutput<typeof api_shield
 export const api_shield_api_response_collection = v.intersect([v.looseObject((api_shield_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type api_shield_api_response_common_failure = v.InferOutput<typeof api_shield_api_response_common_failure>;
-export const api_shield_api_response_common_failure = v.strictObject({ errors: api_shield_messages, messages: api_shield_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const api_shield_api_response_common_failure = v.strictObject({ errors: api_shield_messages, messages: api_shield_messages, result: v.null(), success: v.literal(false) });
 
 export type api_shield_api_response_single = v.InferOutput<typeof api_shield_api_response_single>;
 export const api_shield_api_response_single = v.intersect([v.looseObject((api_shield_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -2868,7 +2868,7 @@ export type argo_analytics_api_response_common = v.InferOutput<typeof argo_analy
 export const argo_analytics_api_response_common = v.strictObject({ errors: argo_analytics_messages, messages: argo_analytics_messages, result: v.union([v.record(v.string(), v.unknown()), v.array(v.unknown()), v.string()]), success: v.literal(true) });
 
 export type argo_analytics_api_response_common_failure = v.InferOutput<typeof argo_analytics_api_response_common_failure>;
-export const argo_analytics_api_response_common_failure = v.strictObject({ errors: argo_analytics_messages, messages: argo_analytics_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const argo_analytics_api_response_common_failure = v.strictObject({ errors: argo_analytics_messages, messages: argo_analytics_messages, result: v.null(), success: v.literal(false) });
 
 export type argo_analytics_api_response_single = v.InferOutput<typeof argo_analytics_api_response_single>;
 export const argo_analytics_api_response_single = v.intersect([v.looseObject((argo_analytics_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.union([v.nullable(v.record(v.string(), v.unknown())), v.nullable(v.string())]) }))).entries), v.record(v.string(), v.unknown())]);
@@ -2883,7 +2883,7 @@ export type argo_config_messages = v.InferOutput<typeof argo_config_messages>;
 export const argo_config_messages = v.array(v.strictObject({ code: v.pipe(v.number(), v.integer(), v.minValue(1000)), message: v.string() }));
 
 export type argo_config_api_response_common_failure = v.InferOutput<typeof argo_config_api_response_common_failure>;
-export const argo_config_api_response_common_failure = v.strictObject({ errors: argo_config_messages, messages: argo_config_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const argo_config_api_response_common_failure = v.strictObject({ errors: argo_config_messages, messages: argo_config_messages, result: v.null(), success: v.literal(false) });
 
 export type argo_config_editable = v.InferOutput<typeof argo_config_editable>;
 export const argo_config_editable = v.boolean();
@@ -3042,7 +3042,7 @@ export type bill_subs_api_amount = v.InferOutput<typeof bill_subs_api_amount>;
 export const bill_subs_api_amount = v.number();
 
 export type bill_subs_api_api_response_common_failure = v.InferOutput<typeof bill_subs_api_api_response_common_failure>;
-export const bill_subs_api_api_response_common_failure = v.strictObject({ errors: bill_subs_api_messages, messages: bill_subs_api_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const bill_subs_api_api_response_common_failure = v.strictObject({ errors: bill_subs_api_messages, messages: bill_subs_api_messages, result: v.null(), success: v.literal(false) });
 
 export type bill_subs_api_can_subscribe = v.InferOutput<typeof bill_subs_api_can_subscribe>;
 export const bill_subs_api_can_subscribe = v.optional(v.boolean(), false);
@@ -3183,7 +3183,7 @@ export type bot_management_api_response_common = v.InferOutput<typeof bot_manage
 export const bot_management_api_response_common = v.strictObject({ errors: bot_management_messages, messages: bot_management_messages, success: v.literal(true) });
 
 export type bot_management_api_response_common_failure = v.InferOutput<typeof bot_management_api_response_common_failure>;
-export const bot_management_api_response_common_failure = v.strictObject({ errors: bot_management_messages, messages: bot_management_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const bot_management_api_response_common_failure = v.strictObject({ errors: bot_management_messages, messages: bot_management_messages, result: v.null(), success: v.literal(false) });
 
 export type bot_management_api_response_single = v.InferOutput<typeof bot_management_api_response_single>;
 export const bot_management_api_response_single = v.intersect([v.looseObject((bot_management_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -3627,7 +3627,7 @@ export type cache_rules_api_response_common = v.InferOutput<typeof cache_rules_a
 export const cache_rules_api_response_common = v.strictObject({ errors: cache_rules_messages, messages: cache_rules_messages, success: v.literal(true) });
 
 export type cache_rules_api_response_common_failure = v.InferOutput<typeof cache_rules_api_response_common_failure>;
-export const cache_rules_api_response_common_failure = v.strictObject({ errors: v.intersect([cache_rules_messages, v.array(v.record(v.string(), v.unknown()))]), messages: v.intersect([cache_rules_messages, v.array(v.record(v.string(), v.unknown()))]), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const cache_rules_api_response_common_failure = v.strictObject({ errors: v.intersect([cache_rules_messages, v.array(v.record(v.string(), v.unknown()))]), messages: v.intersect([cache_rules_messages, v.array(v.record(v.string(), v.unknown()))]), result: v.null(), success: v.literal(false) });
 
 export type cache_rules_cache_reserve = v.InferOutput<typeof cache_rules_cache_reserve>;
 export const cache_rules_cache_reserve = v.intersect([v.looseObject((cache_rules_base).entries), v.looseObject((v.partial(v.strictObject({ id: v.literal("cache_reserve") }))).entries), v.record(v.string(), v.unknown())]);
@@ -3849,7 +3849,7 @@ export type calls_api_response_common = v.InferOutput<typeof calls_api_response_
 export const calls_api_response_common = v.strictObject({ errors: calls_messages, messages: calls_messages, success: v.literal(true) });
 
 export type calls_api_response_common_failure = v.InferOutput<typeof calls_api_response_common_failure>;
-export const calls_api_response_common_failure = v.strictObject({ errors: calls_messages, messages: calls_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const calls_api_response_common_failure = v.strictObject({ errors: calls_messages, messages: calls_messages, result: v.null(), success: v.literal(false) });
 
 export type calls_api_response_single = v.InferOutput<typeof calls_api_response_single>;
 export const calls_api_response_single = v.intersect([v.looseObject((calls_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -4173,7 +4173,7 @@ export type cc_ModifyApplicationRequestBody = v.InferOutput<typeof cc_ModifyAppl
 export const cc_ModifyApplicationRequestBody = v.partial(v.strictObject({ configuration: cc_ModifyUserDeploymentConfiguration, constraints: cc_ApplicationConstraints, instances: v.pipe(v.number(), v.integer()), max_instances: v.pipe(v.number(), v.integer()), name: v.string(), observability: cc_ApplicationObservability, rollout_active_grace_period: cc_ApplicationRolloutActiveGracePeriod, scheduling_policy: cc_SchedulingPolicy }));
 
 export type cc_V4BaseErrorResponse = v.InferOutput<typeof cc_V4BaseErrorResponse>;
-export const cc_V4BaseErrorResponse = v.strictObject({ errors: cc_Messages, messages: cc_Messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.boolean() });
+export const cc_V4BaseErrorResponse = v.strictObject({ errors: cc_Messages, messages: cc_Messages, result: v.null(), success: v.boolean() });
 
 export type cc_V4BaseResponse = v.InferOutput<typeof cc_V4BaseResponse>;
 export const cc_V4BaseResponse = v.strictObject({ errors: cc_Messages, messages: cc_Messages, success: v.boolean() });
@@ -4191,7 +4191,7 @@ export type cloud_connector_api_response_common = v.InferOutput<typeof cloud_con
 export const cloud_connector_api_response_common = v.strictObject({ errors: cloud_connector_messages, messages: cloud_connector_messages, success: v.literal(true) });
 
 export type cloud_connector_api_response_common_failure = v.InferOutput<typeof cloud_connector_api_response_common_failure>;
-export const cloud_connector_api_response_common_failure = v.strictObject({ errors: cloud_connector_messages, messages: cloud_connector_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const cloud_connector_api_response_common_failure = v.strictObject({ errors: cloud_connector_messages, messages: cloud_connector_messages, result: v.null(), success: v.literal(false) });
 
 export type cloud_connector_identifier = v.InferOutput<typeof cloud_connector_identifier>;
 export const cloud_connector_identifier = v.pipe(v.string(), v.maxLength(32));
@@ -4422,7 +4422,7 @@ export type cloudforce_one_whois_messages = v.InferOutput<typeof cloudforce_one_
 export const cloudforce_one_whois_messages = v.array(v.strictObject({ code: v.pipe(v.number(), v.integer(), v.minValue(1000)), message: v.string() }));
 
 export type cloudforce_one_whois_api_response_common_failure = v.InferOutput<typeof cloudforce_one_whois_api_response_common_failure>;
-export const cloudforce_one_whois_api_response_common_failure = v.strictObject({ errors: cloudforce_one_whois_messages, messages: cloudforce_one_whois_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const cloudforce_one_whois_api_response_common_failure = v.strictObject({ errors: cloudforce_one_whois_messages, messages: cloudforce_one_whois_messages, result: v.null(), success: v.literal(false) });
 
 export type cloudforce_one_whois_api_response_single = v.InferOutput<typeof cloudforce_one_whois_api_response_single>;
 export const cloudforce_one_whois_api_response_single = v.intersect([v.looseObject((cloudforce_one_whois_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -4545,7 +4545,7 @@ export type custom_indicator_feeds_messages = v.InferOutput<typeof custom_indica
 export const custom_indicator_feeds_messages = v.array(v.strictObject({ code: v.pipe(v.number(), v.integer(), v.minValue(1000)), message: v.string() }));
 
 export type custom_indicator_feeds_api_response_common_failure = v.InferOutput<typeof custom_indicator_feeds_api_response_common_failure>;
-export const custom_indicator_feeds_api_response_common_failure = v.strictObject({ errors: custom_indicator_feeds_messages, messages: custom_indicator_feeds_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const custom_indicator_feeds_api_response_common_failure = v.strictObject({ errors: custom_indicator_feeds_messages, messages: custom_indicator_feeds_messages, result: v.null(), success: v.literal(false) });
 
 export type custom_indicator_feeds_description = v.InferOutput<typeof custom_indicator_feeds_description>;
 export const custom_indicator_feeds_description = v.string();
@@ -4647,7 +4647,7 @@ export type custom_pages_api_response_collection = v.InferOutput<typeof custom_p
 export const custom_pages_api_response_collection = v.intersect([v.looseObject((custom_pages_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type custom_pages_api_response_common_failure = v.InferOutput<typeof custom_pages_api_response_common_failure>;
-export const custom_pages_api_response_common_failure = v.strictObject({ errors: custom_pages_messages, messages: custom_pages_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const custom_pages_api_response_common_failure = v.strictObject({ errors: custom_pages_messages, messages: custom_pages_messages, result: v.null(), success: v.literal(false) });
 
 export type custom_pages_api_response_single = v.InferOutput<typeof custom_pages_api_response_single>;
 export const custom_pages_api_response_single = v.intersect([v.looseObject((custom_pages_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -4713,7 +4713,7 @@ export type d1_api_response_common = v.InferOutput<typeof d1_api_response_common
 export const d1_api_response_common = v.strictObject({ errors: d1_messages, messages: d1_messages, result: v.record(v.string(), v.unknown()), success: v.literal(true) });
 
 export type d1_api_response_common_failure = v.InferOutput<typeof d1_api_response_common_failure>;
-export const d1_api_response_common_failure = v.strictObject({ errors: d1_messages, messages: d1_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const d1_api_response_common_failure = v.strictObject({ errors: d1_messages, messages: d1_messages, result: v.null(), success: v.literal(false) });
 
 export type d1_params = v.InferOutput<typeof d1_params>;
 export const d1_params = v.array(v.string());
@@ -4821,7 +4821,7 @@ export type digital_experience_monitoring_api_response_collection_common = v.Inf
 export const digital_experience_monitoring_api_response_collection_common = v.intersect([v.looseObject((digital_experience_monitoring_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.unknown())) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type digital_experience_monitoring_api_response_common_failure = v.InferOutput<typeof digital_experience_monitoring_api_response_common_failure>;
-export const digital_experience_monitoring_api_response_common_failure = v.strictObject({ errors: digital_experience_monitoring_messages, messages: digital_experience_monitoring_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const digital_experience_monitoring_api_response_common_failure = v.strictObject({ errors: digital_experience_monitoring_messages, messages: digital_experience_monitoring_messages, result: v.null(), success: v.literal(false) });
 
 export type digital_experience_monitoring_api_response_single = v.InferOutput<typeof digital_experience_monitoring_api_response_single>;
 export const digital_experience_monitoring_api_response_single = v.intersect([v.looseObject((digital_experience_monitoring_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -5478,7 +5478,7 @@ export type dlp_api_response_collection = v.InferOutput<typeof dlp_api_response_
 export const dlp_api_response_collection = v.intersect([v.looseObject((dlp_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type dlp_api_response_common_failure = v.InferOutput<typeof dlp_api_response_common_failure>;
-export const dlp_api_response_common_failure = v.strictObject({ errors: dlp_messages, messages: dlp_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const dlp_api_response_common_failure = v.strictObject({ errors: dlp_messages, messages: dlp_messages, result: v.null(), success: v.literal(false) });
 
 export type dlp_api_response_single = v.InferOutput<typeof dlp_api_response_single>;
 export const dlp_api_response_single = v.intersect([v.looseObject((dlp_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -5529,7 +5529,7 @@ export type dls_api_response_collection = v.InferOutput<typeof dls_api_response_
 export const dls_api_response_collection = v.intersect([v.looseObject((dls_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type dls_api_response_common_failure = v.InferOutput<typeof dls_api_response_common_failure>;
-export const dls_api_response_common_failure = v.strictObject({ errors: dls_messages, messages: dls_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const dls_api_response_common_failure = v.strictObject({ errors: dls_messages, messages: dls_messages, result: v.null(), success: v.literal(false) });
 
 export type dls_none = v.InferOutput<typeof dls_none>;
 export const dls_none = v.nullable(v.record(v.string(), v.unknown()));
@@ -5562,7 +5562,7 @@ export type dns_analytics_api_response_common = v.InferOutput<typeof dns_analyti
 export const dns_analytics_api_response_common = v.strictObject({ errors: dns_analytics_messages, messages: dns_analytics_messages, success: v.literal(true) });
 
 export type dns_analytics_api_response_common_failure = v.InferOutput<typeof dns_analytics_api_response_common_failure>;
-export const dns_analytics_api_response_common_failure = v.strictObject({ errors: dns_analytics_messages, messages: dns_analytics_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const dns_analytics_api_response_common_failure = v.strictObject({ errors: dns_analytics_messages, messages: dns_analytics_messages, result: v.null(), success: v.literal(false) });
 
 export type dns_analytics_api_response_single = v.InferOutput<typeof dns_analytics_api_response_single>;
 export const dns_analytics_api_response_single = v.intersect([v.looseObject((dns_analytics_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -5646,7 +5646,7 @@ export type dns_custom_nameservers_acns_response_single = v.InferOutput<typeof d
 export const dns_custom_nameservers_acns_response_single = v.intersect([dns_custom_nameservers_api_response_single, v.looseObject((v.partial(v.strictObject({ result: dns_custom_nameservers_CustomNS }))).entries), v.record(v.string(), v.unknown())]);
 
 export type dns_custom_nameservers_api_response_common_failure = v.InferOutput<typeof dns_custom_nameservers_api_response_common_failure>;
-export const dns_custom_nameservers_api_response_common_failure = v.strictObject({ errors: dns_custom_nameservers_messages, messages: dns_custom_nameservers_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const dns_custom_nameservers_api_response_common_failure = v.strictObject({ errors: dns_custom_nameservers_messages, messages: dns_custom_nameservers_messages, result: v.null(), success: v.literal(false) });
 
 export type dns_custom_nameservers_empty_response = v.InferOutput<typeof dns_custom_nameservers_empty_response>;
 export const dns_custom_nameservers_empty_response = v.intersect([dns_custom_nameservers_api_response_collection, v.looseObject((v.partial(v.strictObject({ result: v.pipe(v.array(v.string()), v.maxLength(0)) }))).entries), v.record(v.string(), v.unknown())]);
@@ -5682,7 +5682,7 @@ export type dns_firewall_api_response_collection = v.InferOutput<typeof dns_fire
 export const dns_firewall_api_response_collection = v.intersect([v.looseObject((dns_firewall_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type dns_firewall_api_response_common_failure = v.InferOutput<typeof dns_firewall_api_response_common_failure>;
-export const dns_firewall_api_response_common_failure = v.strictObject({ errors: dns_firewall_messages, messages: dns_firewall_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const dns_firewall_api_response_common_failure = v.strictObject({ errors: dns_firewall_messages, messages: dns_firewall_messages, result: v.null(), success: v.literal(false) });
 
 export type dns_firewall_api_response_single = v.InferOutput<typeof dns_firewall_api_response_single>;
 export const dns_firewall_api_response_single = v.intersect([v.looseObject((dns_firewall_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -5856,7 +5856,7 @@ export type dns_records_api_response_collection = v.InferOutput<typeof dns_recor
 export const dns_records_api_response_collection = v.intersect([v.looseObject((dns_records_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type dns_records_api_response_common_failure = v.InferOutput<typeof dns_records_api_response_common_failure>;
-export const dns_records_api_response_common_failure = v.strictObject({ errors: dns_records_messages, messages: dns_records_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const dns_records_api_response_common_failure = v.strictObject({ errors: dns_records_messages, messages: dns_records_messages, result: v.null(), success: v.literal(false) });
 
 export type dns_records_api_response_single = v.InferOutput<typeof dns_records_api_response_single>;
 export const dns_records_api_response_single = v.intersect([v.looseObject((dns_records_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -6021,7 +6021,7 @@ export type dns_settings_api_response_collection = v.InferOutput<typeof dns_sett
 export const dns_settings_api_response_collection = v.intersect([v.looseObject((dns_settings_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type dns_settings_api_response_common_failure = v.InferOutput<typeof dns_settings_api_response_common_failure>;
-export const dns_settings_api_response_common_failure = v.strictObject({ errors: dns_settings_messages, messages: dns_settings_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const dns_settings_api_response_common_failure = v.strictObject({ errors: dns_settings_messages, messages: dns_settings_messages, result: v.null(), success: v.literal(false) });
 
 export type dns_settings_api_response_single = v.InferOutput<typeof dns_settings_api_response_single>;
 export const dns_settings_api_response_single = v.intersect([v.looseObject((dns_settings_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -6096,7 +6096,7 @@ export type dnssec_api_response_common = v.InferOutput<typeof dnssec_api_respons
 export const dnssec_api_response_common = v.strictObject({ errors: dnssec_messages, messages: dnssec_messages, success: v.literal(true) });
 
 export type dnssec_api_response_common_failure = v.InferOutput<typeof dnssec_api_response_common_failure>;
-export const dnssec_api_response_common_failure = v.strictObject({ errors: dnssec_messages, messages: dnssec_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const dnssec_api_response_common_failure = v.strictObject({ errors: dnssec_messages, messages: dnssec_messages, result: v.null(), success: v.literal(false) });
 
 export type dnssec_api_response_single = v.InferOutput<typeof dnssec_api_response_single>;
 export const dnssec_api_response_single = v.intersect([v.looseObject((dnssec_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -6243,7 +6243,7 @@ export type dos_api_response_collection = v.InferOutput<typeof dos_api_response_
 export const dos_api_response_collection = v.intersect([v.looseObject((dos_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type dos_api_response_common_failure = v.InferOutput<typeof dos_api_response_common_failure>;
-export const dos_api_response_common_failure = v.strictObject({ errors: dos_messages, messages: dos_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const dos_api_response_common_failure = v.strictObject({ errors: dos_messages, messages: dos_messages, result: v.null(), success: v.literal(false) });
 
 export type dos_api_response_common_paginated = v.InferOutput<typeof dos_api_response_common_paginated>;
 export const dos_api_response_common_paginated = dos_api_response_collection;
@@ -6345,7 +6345,7 @@ export type email_auth_api_response_common = v.InferOutput<typeof email_auth_api
 export const email_auth_api_response_common = v.strictObject({ errors: email_auth_messages, messages: email_auth_messages, success: v.literal(true) });
 
 export type email_auth_api_response_common_failure = v.InferOutput<typeof email_auth_api_response_common_failure>;
-export const email_auth_api_response_common_failure = v.strictObject({ errors: email_auth_messages, messages: email_auth_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const email_auth_api_response_common_failure = v.strictObject({ errors: email_auth_messages, messages: email_auth_messages, result: v.null(), success: v.literal(false) });
 
 export type email_auth_api_response_single = v.InferOutput<typeof email_auth_api_response_single>;
 export const email_auth_api_response_single = v.intersect([v.looseObject((email_auth_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -6636,7 +6636,7 @@ export type email_security_api_response_collection = v.InferOutput<typeof email_
 export const email_security_api_response_collection = v.intersect([v.looseObject((email_security_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type email_security_api_response_common_failure = v.InferOutput<typeof email_security_api_response_common_failure>;
-export const email_security_api_response_common_failure = v.strictObject({ errors: email_security_messages, messages: email_security_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const email_security_api_response_common_failure = v.strictObject({ errors: email_security_messages, messages: email_security_messages, result: v.null(), success: v.literal(false) });
 
 export type email_security_api_response_single = v.InferOutput<typeof email_security_api_response_single>;
 export const email_security_api_response_single = v.intersect([v.looseObject((email_security_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -6996,7 +6996,7 @@ export type firewall_api_response_collection = v.InferOutput<typeof firewall_api
 export const firewall_api_response_collection = v.intersect([v.looseObject((firewall_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.record(v.string(), v.unknown()))), result_info: firewall_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type firewall_api_response_common_failure = v.InferOutput<typeof firewall_api_response_common_failure>;
-export const firewall_api_response_common_failure = v.strictObject({ errors: firewall_messages, messages: firewall_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const firewall_api_response_common_failure = v.strictObject({ errors: firewall_messages, messages: firewall_messages, result: v.null(), success: v.literal(false) });
 
 export type firewall_api_response_single = v.InferOutput<typeof firewall_api_response_single>;
 export const firewall_api_response_single = v.intersect([v.looseObject((firewall_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.union([v.nullable(v.record(v.string(), v.unknown())), v.nullable(v.string())]) }))).entries), v.record(v.string(), v.unknown())]);
@@ -7371,7 +7371,7 @@ export type flagship_DeleteFlagResult = v.InferOutput<typeof flagship_DeleteFlag
 export const flagship_DeleteFlagResult = v.strictObject({ key: v.string() });
 
 export type flagship_Error = v.InferOutput<typeof flagship_Error>;
-export const flagship_Error = v.strictObject({ errors: v.array(flagship_ApiMessage), messages: v.array(flagship_ApiMessage), result: v.nullable(v.record(v.string(), v.unknown())), success: v.boolean() });
+export const flagship_Error = v.strictObject({ errors: v.array(flagship_ApiMessage), messages: v.array(flagship_ApiMessage), result: v.null(), success: v.boolean() });
 
 export type flagship_EvaluationResult = v.InferOutput<typeof flagship_EvaluationResult>;
 export const flagship_EvaluationResult = v.strictObject({ flagKey: v.string(), reason: v.picklist(["TARGETING_MATCH", "DEFAULT", "DISABLED", "SPLIT"]), value: v.optional(flagship_JsonValue), variant: v.string() });
@@ -7389,7 +7389,7 @@ export type fraud_api_response_common = v.InferOutput<typeof fraud_api_response_
 export const fraud_api_response_common = v.strictObject({ errors: fraud_messages, messages: fraud_messages, success: v.literal(true) });
 
 export type fraud_api_response_common_failure = v.InferOutput<typeof fraud_api_response_common_failure>;
-export const fraud_api_response_common_failure = v.strictObject({ errors: fraud_messages, messages: fraud_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const fraud_api_response_common_failure = v.strictObject({ errors: fraud_messages, messages: fraud_messages, result: v.null(), success: v.literal(false) });
 
 export type fraud_api_response_single = v.InferOutput<typeof fraud_api_response_single>;
 export const fraud_api_response_single = v.intersect([v.looseObject((fraud_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -7422,7 +7422,7 @@ export type google_tag_gateway_api_response_common = v.InferOutput<typeof google
 export const google_tag_gateway_api_response_common = v.strictObject({ errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, success: v.literal(true) });
 
 export type google_tag_gateway_api_response_common_failure = v.InferOutput<typeof google_tag_gateway_api_response_common_failure>;
-export const google_tag_gateway_api_response_common_failure = v.strictObject({ errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const google_tag_gateway_api_response_common_failure = v.strictObject({ errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, result: v.null(), success: v.literal(false) });
 
 export type google_tag_gateway_google_tag_gateway_config = v.InferOutput<typeof google_tag_gateway_google_tag_gateway_config>;
 export const google_tag_gateway_google_tag_gateway_config = v.strictObject({ enabled: v.boolean(), endpoint: v.string(), hideOriginalIp: v.boolean(), measurementId: v.string(), setUpTag: v.optional(v.nullable(v.boolean())) });
@@ -7449,7 +7449,7 @@ export type healthchecks_api_response_collection = v.InferOutput<typeof healthch
 export const healthchecks_api_response_collection = v.intersect([v.looseObject((healthchecks_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.unknown())), result_info: healthchecks_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type healthchecks_api_response_common_failure = v.InferOutput<typeof healthchecks_api_response_common_failure>;
-export const healthchecks_api_response_common_failure = v.strictObject({ errors: healthchecks_messages, messages: healthchecks_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const healthchecks_api_response_common_failure = v.strictObject({ errors: healthchecks_messages, messages: healthchecks_messages, result: v.null(), success: v.literal(false) });
 
 export type healthchecks_api_response_single = v.InferOutput<typeof healthchecks_api_response_single>;
 export const healthchecks_api_response_single = v.intersect([v.looseObject((healthchecks_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.pipe(v.union([v.record(v.string(), v.unknown()), v.string()]), v.check((data) => [v.safeParse(v.record(v.string(), v.unknown()), data).success, v.safeParse(v.string(), data).success].filter(Boolean).length === 1, "oneOf")) }))).entries), v.record(v.string(), v.unknown())]);
@@ -7530,7 +7530,7 @@ export type hyperdrive_api_response_collection = v.InferOutput<typeof hyperdrive
 export const hyperdrive_api_response_collection = v.intersect([v.looseObject((hyperdrive_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: hyperdrive_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type hyperdrive_api_response_common_failure = v.InferOutput<typeof hyperdrive_api_response_common_failure>;
-export const hyperdrive_api_response_common_failure = v.strictObject({ errors: hyperdrive_messages, messages: hyperdrive_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const hyperdrive_api_response_common_failure = v.strictObject({ errors: hyperdrive_messages, messages: hyperdrive_messages, result: v.null(), success: v.literal(false) });
 
 export type hyperdrive_api_response_single = v.InferOutput<typeof hyperdrive_api_response_single>;
 export const hyperdrive_api_response_single = v.intersect([v.looseObject((hyperdrive_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -7617,7 +7617,7 @@ export type iam_api_response_collection = v.InferOutput<typeof iam_api_response_
 export const iam_api_response_collection = v.intersect([v.looseObject((iam_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: iam_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type iam_api_response_common_failure = v.InferOutput<typeof iam_api_response_common_failure>;
-export const iam_api_response_common_failure = v.strictObject({ errors: iam_messages_2, messages: iam_messages_2, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const iam_api_response_common_failure = v.strictObject({ errors: iam_messages_2, messages: iam_messages_2, result: v.null(), success: v.literal(false) });
 
 export type iam_api_response_single = v.InferOutput<typeof iam_api_response_single>;
 export const iam_api_response_single = v.intersect([v.looseObject((iam_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -8175,7 +8175,7 @@ export type images_api_response_collection_v2 = v.InferOutput<typeof images_api_
 export const images_api_response_collection_v2 = v.intersect([v.looseObject((images_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.partial(v.strictObject({ continuation_token: images_images_list_continuation_token })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type images_api_response_common_failure = v.InferOutput<typeof images_api_response_common_failure>;
-export const images_api_response_common_failure = v.strictObject({ errors: images_messages, messages: images_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const images_api_response_common_failure = v.strictObject({ errors: images_messages, messages: images_messages, result: v.null(), success: v.literal(false) });
 
 export type images_api_response_single = v.InferOutput<typeof images_api_response_single>;
 export const images_api_response_single = v.intersect([v.looseObject((images_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.union([v.record(v.string(), v.unknown()), v.string()]) }))).entries), v.record(v.string(), v.unknown())]);
@@ -8463,7 +8463,7 @@ export type infra_api_response_collection = v.InferOutput<typeof infra_api_respo
 export const infra_api_response_collection = v.intersect([v.looseObject((infra_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type infra_api_response_common_failure = v.InferOutput<typeof infra_api_response_common_failure>;
-export const infra_api_response_common_failure = v.strictObject({ errors: infra_messages, messages: infra_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const infra_api_response_common_failure = v.strictObject({ errors: infra_messages, messages: infra_messages, result: v.null(), success: v.literal(false) });
 
 export type infra_api_response_single = v.InferOutput<typeof infra_api_response_single>;
 export const infra_api_response_single = v.intersect([v.looseObject((infra_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -8475,7 +8475,7 @@ export type intel_sinkholes_api_response_common = v.InferOutput<typeof intel_sin
 export const intel_sinkholes_api_response_common = v.strictObject({ errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, success: v.literal(true) });
 
 export type intel_sinkholes_api_response_common_failure = v.InferOutput<typeof intel_sinkholes_api_response_common_failure>;
-export const intel_sinkholes_api_response_common_failure = v.strictObject({ errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const intel_sinkholes_api_response_common_failure = v.strictObject({ errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, result: v.null(), success: v.literal(false) });
 
 export type intel_sinkholes_api_response_common_failure_schemas = v.InferOutput<typeof intel_sinkholes_api_response_common_failure_schemas>;
 export const intel_sinkholes_api_response_common_failure_schemas = intel_sinkholes_api_response_common_failure;
@@ -8526,7 +8526,7 @@ export type intel_api_response_collection = v.InferOutput<typeof intel_api_respo
 export const intel_api_response_collection = v.intersect([v.looseObject((intel_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.pipe(v.union([v.string(), v.record(v.string(), v.unknown())]), v.check((data) => [v.safeParse(v.string(), data).success, v.safeParse(v.record(v.string(), v.unknown()), data).success].filter(Boolean).length === 1, "oneOf")))), result_info: intel_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type intel_api_response_common_failure = v.InferOutput<typeof intel_api_response_common_failure>;
-export const intel_api_response_common_failure = v.strictObject({ errors: intel_messages, messages: intel_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.boolean() });
+export const intel_api_response_common_failure = v.strictObject({ errors: intel_messages, messages: intel_messages, result: v.null(), success: v.boolean() });
 
 export type intel_schemas_messages = v.InferOutput<typeof intel_schemas_messages>;
 export const intel_schemas_messages = v.array(v.strictObject({ code: v.pipe(v.number(), v.integer(), v.minValue(1000)), documentation_url: v.optional(v.string()), message: v.string(), source: v.optional(v.partial(v.strictObject({ pointer: v.string() }))) }));
@@ -8775,7 +8775,7 @@ export type lists_api_response_collection = v.InferOutput<typeof lists_api_respo
 export const lists_api_response_collection = v.intersect([v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.record(v.string(), v.unknown()))) }))).entries), v.looseObject((lists_api_response_common).entries), v.record(v.string(), v.unknown())]);
 
 export type lists_api_response_common_failure = v.InferOutput<typeof lists_api_response_common_failure>;
-export const lists_api_response_common_failure = v.strictObject({ errors: lists_messages, messages: lists_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const lists_api_response_common_failure = v.strictObject({ errors: lists_messages, messages: lists_messages, result: v.null(), success: v.literal(false) });
 
 export type lists_operation_id = v.InferOutput<typeof lists_operation_id>;
 export const lists_operation_id = v.string();
@@ -8961,7 +8961,7 @@ export type load_balancing_api_paginated_response_collection = v.InferOutput<typ
 export const load_balancing_api_paginated_response_collection = v.intersect([v.looseObject((load_balancing_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: load_balancing_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type load_balancing_api_response_common_failure = v.InferOutput<typeof load_balancing_api_response_common_failure>;
-export const load_balancing_api_response_common_failure = v.strictObject({ errors: load_balancing_messages, messages: load_balancing_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const load_balancing_api_response_common_failure = v.strictObject({ errors: load_balancing_messages, messages: load_balancing_messages, result: v.null(), success: v.literal(false) });
 
 export type load_balancing_api_response_single = v.InferOutput<typeof load_balancing_api_response_single>;
 export const load_balancing_api_response_single = v.intersect([v.looseObject((load_balancing_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.union([v.nullable(v.record(v.string(), v.unknown())), v.nullable(v.string())]) }))).entries), v.record(v.string(), v.unknown())]);
@@ -9324,7 +9324,7 @@ export type logcontrol_api_response_common = v.InferOutput<typeof logcontrol_api
 export const logcontrol_api_response_common = v.strictObject({ errors: logcontrol_messages, messages: logcontrol_messages, success: v.literal(true) });
 
 export type logcontrol_api_response_common_failure = v.InferOutput<typeof logcontrol_api_response_common_failure>;
-export const logcontrol_api_response_common_failure = v.strictObject({ errors: logcontrol_messages, messages: logcontrol_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const logcontrol_api_response_common_failure = v.strictObject({ errors: logcontrol_messages, messages: logcontrol_messages, result: v.null(), success: v.literal(false) });
 
 export type logcontrol_api_response_single = v.InferOutput<typeof logcontrol_api_response_single>;
 export const logcontrol_api_response_single = v.intersect([v.looseObject((logcontrol_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -9378,7 +9378,7 @@ export type logpush_api_response_common = v.InferOutput<typeof logpush_api_respo
 export const logpush_api_response_common = v.strictObject({ errors: logpush_messages, messages: logpush_messages, success: v.literal(true) });
 
 export type logpush_api_response_common_failure = v.InferOutput<typeof logpush_api_response_common_failure>;
-export const logpush_api_response_common_failure = v.strictObject({ errors: logpush_messages, messages: logpush_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const logpush_api_response_common_failure = v.strictObject({ errors: logpush_messages, messages: logpush_messages, result: v.null(), success: v.literal(false) });
 
 export type logpush_api_response_single = v.InferOutput<typeof logpush_api_response_single>;
 export const logpush_api_response_single = v.intersect([v.looseObject((logpush_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -9489,7 +9489,7 @@ export type logshare_messages = v.InferOutput<typeof logshare_messages>;
 export const logshare_messages = v.array(v.strictObject({ code: v.pipe(v.number(), v.integer(), v.minValue(1000)), documentation_url: v.optional(v.string()), message: v.string(), source: v.optional(v.partial(v.strictObject({ pointer: v.string() }))) }));
 
 export type logshare_api_response_common_failure = v.InferOutput<typeof logshare_api_response_common_failure>;
-export const logshare_api_response_common_failure = v.strictObject({ errors: logshare_messages, messages: logshare_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const logshare_api_response_common_failure = v.strictObject({ errors: logshare_messages, messages: logshare_messages, result: v.null(), success: v.literal(false) });
 
 export type logshare_count = v.InferOutput<typeof logshare_count>;
 export const logshare_count = v.pipe(v.number(), v.integer(), v.minValue(1));
@@ -9531,7 +9531,7 @@ export type magic_transit_api_response_common = v.InferOutput<typeof magic_trans
 export const magic_transit_api_response_common = v.strictObject({ errors: magic_transit_messages, messages: magic_transit_messages, success: v.literal(true) });
 
 export type magic_transit_api_response_common_failure = v.InferOutput<typeof magic_transit_api_response_common_failure>;
-export const magic_transit_api_response_common_failure = v.strictObject({ errors: magic_transit_messages, messages: magic_transit_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const magic_transit_api_response_common_failure = v.strictObject({ errors: magic_transit_messages, messages: magic_transit_messages, result: v.null(), success: v.literal(false) });
 
 export type magic_transit_asn = v.InferOutput<typeof magic_transit_asn>;
 export const magic_transit_asn = v.string();
@@ -9666,7 +9666,7 @@ export type magic_visibility_mnm_api_response_collection = v.InferOutput<typeof 
 export const magic_visibility_mnm_api_response_collection = v.intersect([v.looseObject((magic_visibility_mnm_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.unknown())), result_info: magic_visibility_mnm_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type magic_visibility_mnm_api_response_common_failure = v.InferOutput<typeof magic_visibility_mnm_api_response_common_failure>;
-export const magic_visibility_mnm_api_response_common_failure = v.strictObject({ errors: magic_visibility_mnm_messages, messages: magic_visibility_mnm_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const magic_visibility_mnm_api_response_common_failure = v.strictObject({ errors: magic_visibility_mnm_messages, messages: magic_visibility_mnm_messages, result: v.null(), success: v.literal(false) });
 
 export type magic_visibility_mnm_api_response_single = v.InferOutput<typeof magic_visibility_mnm_api_response_single>;
 export const magic_visibility_mnm_api_response_single = v.intersect([v.looseObject((magic_visibility_mnm_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.union([v.nullable(v.record(v.string(), v.unknown())), v.nullable(v.string())]) }))).entries), v.record(v.string(), v.unknown())]);
@@ -9768,7 +9768,7 @@ export type magic_visibility_pcaps_api_response_collection = v.InferOutput<typeo
 export const magic_visibility_pcaps_api_response_collection = v.intersect([v.looseObject((magic_visibility_pcaps_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.unknown())), result_info: magic_visibility_pcaps_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type magic_visibility_pcaps_api_response_common_failure = v.InferOutput<typeof magic_visibility_pcaps_api_response_common_failure>;
-export const magic_visibility_pcaps_api_response_common_failure = v.strictObject({ errors: magic_visibility_pcaps_messages, messages: magic_visibility_pcaps_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const magic_visibility_pcaps_api_response_common_failure = v.strictObject({ errors: magic_visibility_pcaps_messages, messages: magic_visibility_pcaps_messages, result: v.null(), success: v.literal(false) });
 
 export type magic_visibility_pcaps_api_response_single = v.InferOutput<typeof magic_visibility_pcaps_api_response_single>;
 export const magic_visibility_pcaps_api_response_single = v.intersect([v.looseObject((magic_visibility_pcaps_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.union([v.record(v.string(), v.unknown()), v.string()]) }))).entries), v.record(v.string(), v.unknown())]);
@@ -9945,7 +9945,7 @@ export type magic_allow_null_cipher = v.InferOutput<typeof magic_allow_null_ciph
 export const magic_allow_null_cipher = v.boolean();
 
 export type magic_api_response_common_failure = v.InferOutput<typeof magic_api_response_common_failure>;
-export const magic_api_response_common_failure = v.strictObject({ errors: magic_messages, messages: magic_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const magic_api_response_common_failure = v.strictObject({ errors: magic_messages, messages: magic_messages, result: v.null(), success: v.literal(false) });
 
 export type magic_managed_app_id = v.InferOutput<typeof magic_managed_app_id>;
 export const magic_managed_app_id = v.string();
@@ -10491,7 +10491,7 @@ export type mcn_response = v.InferOutput<typeof mcn_response>;
 export const mcn_response = v.strictObject({ messages: v.array(mcn_error), success: v.boolean() });
 
 export type mcn_bad_response = v.InferOutput<typeof mcn_bad_response>;
-export const mcn_bad_response = v.intersect([v.looseObject((mcn_response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.array(mcn_error), result: v.nullable(v.record(v.string(), v.unknown())) }))).entries), v.record(v.string(), v.unknown())]);
+export const mcn_bad_response = v.intersect([v.looseObject((mcn_response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.array(mcn_error), result: v.null() }))).entries), v.record(v.string(), v.unknown())]);
 
 export type mcn_catalog_sync_destination_id = v.InferOutput<typeof mcn_catalog_sync_destination_id>;
 export const mcn_catalog_sync_destination_id = v.pipe(v.string(), v.uuid());
@@ -11208,7 +11208,7 @@ export type observatory_messages_2 = v.InferOutput<typeof observatory_messages_2
 export const observatory_messages_2 = v.array(v.strictObject({ code: v.pipe(v.number(), v.integer(), v.minValue(1000)), documentation_url: v.optional(v.string()), message: v.string(), source: v.optional(v.partial(v.strictObject({ pointer: v.string() }))) }));
 
 export type observatory_api_response_common_failure = v.InferOutput<typeof observatory_api_response_common_failure>;
-export const observatory_api_response_common_failure = v.strictObject({ errors: observatory_messages_2, messages: observatory_messages_2, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const observatory_api_response_common_failure = v.strictObject({ errors: observatory_messages_2, messages: observatory_messages_2, result: v.null(), success: v.literal(false) });
 
 export type observatory_api_response_single = v.InferOutput<typeof observatory_api_response_single>;
 export const observatory_api_response_single = v.intersect([v.looseObject((observatory_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -11442,7 +11442,7 @@ export type page_shield_api_list_response_collection = v.InferOutput<typeof page
 export const page_shield_api_list_response_collection = v.intersect([v.looseObject((page_shield_api_response_common).entries), v.looseObject((v.strictObject({ result_info: page_shield_result_info })).entries), v.record(v.string(), v.unknown())]);
 
 export type page_shield_api_response_common_failure = v.InferOutput<typeof page_shield_api_response_common_failure>;
-export const page_shield_api_response_common_failure = v.strictObject({ errors: page_shield_messages, messages: v.optional(page_shield_messages), result: v.optional(v.nullable(v.record(v.string(), v.unknown()))), success: v.literal(false) });
+export const page_shield_api_response_common_failure = v.strictObject({ errors: page_shield_messages, messages: v.optional(page_shield_messages), result: v.optional(v.null()), success: v.literal(false) });
 
 export type page_shield_api_response_single = v.InferOutput<typeof page_shield_api_response_single>;
 export const page_shield_api_response_single = v.intersect([v.looseObject((page_shield_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.union([v.record(v.string(), v.unknown()), v.array(v.unknown()), v.string()]) }))).entries), v.record(v.string(), v.unknown())]);
@@ -11562,7 +11562,7 @@ export type pages_api_response_collection = v.InferOutput<typeof pages_api_respo
 export const pages_api_response_collection = v.intersect([v.looseObject((pages_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type pages_api_response_common_failure = v.InferOutput<typeof pages_api_response_common_failure>;
-export const pages_api_response_common_failure = v.strictObject({ errors: pages_messages, messages: pages_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const pages_api_response_common_failure = v.strictObject({ errors: pages_messages, messages: pages_messages, result: v.null(), success: v.literal(false) });
 
 export type pages_build_config = v.InferOutput<typeof pages_build_config>;
 export const pages_build_config = v.strictObject({ build_caching: v.optional(v.nullable(v.boolean())), build_command: v.optional(v.nullable(v.string())), destination_dir: v.optional(v.nullable(v.string())), root_dir: v.optional(v.nullable(v.string())), web_analytics_tag: v.nullable(v.string()), web_analytics_token: v.nullable(v.string()) });
@@ -11952,7 +11952,7 @@ export type precursor_api_response_common = v.InferOutput<typeof precursor_api_r
 export const precursor_api_response_common = v.strictObject({ errors: precursor_messages, messages: precursor_messages, success: v.literal(true) });
 
 export type precursor_api_response_common_failure = v.InferOutput<typeof precursor_api_response_common_failure>;
-export const precursor_api_response_common_failure = v.strictObject({ errors: precursor_messages, messages: precursor_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const precursor_api_response_common_failure = v.strictObject({ errors: precursor_messages, messages: precursor_messages, result: v.null(), success: v.literal(false) });
 
 export type precursor_api_response_single = v.InferOutput<typeof precursor_api_response_single>;
 export const precursor_api_response_single = v.intersect([v.looseObject((precursor_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -11985,7 +11985,7 @@ export type public_ip_api_response_common = v.InferOutput<typeof public_ip_api_r
 export const public_ip_api_response_common = v.strictObject({ errors: public_ip_messages, messages: public_ip_messages, success: v.literal(true) });
 
 export type public_ip_api_response_common_failure = v.InferOutput<typeof public_ip_api_response_common_failure>;
-export const public_ip_api_response_common_failure = v.strictObject({ errors: public_ip_messages, messages: public_ip_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const public_ip_api_response_common_failure = v.strictObject({ errors: public_ip_messages, messages: public_ip_messages, result: v.null(), success: v.literal(false) });
 
 export type public_ip_api_response_single = v.InferOutput<typeof public_ip_api_response_single>;
 export const public_ip_api_response_single = v.intersect([v.looseObject((public_ip_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -12327,7 +12327,7 @@ export type r2_v4_response = v.InferOutput<typeof r2_v4_response>;
 export const r2_v4_response = v.strictObject({ errors: r2_errors, messages: r2_messages, result: v.record(v.string(), v.unknown()), success: v.literal(true) });
 
 export type r2_v4_response_failure = v.InferOutput<typeof r2_v4_response_failure>;
-export const r2_v4_response_failure = v.strictObject({ errors: r2_errors, messages: r2_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const r2_v4_response_failure = v.strictObject({ errors: r2_errors, messages: r2_messages, result: v.null(), success: v.literal(false) });
 
 export type r2_v4_response_list = v.InferOutput<typeof r2_v4_response_list>;
 export const r2_v4_response_list = v.pipe(v.intersect([v.looseObject((r2_v4_response).entries), v.looseObject((v.partial(v.strictObject({ result_info: r2_result_info }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1, "result_info": 1 }, key))));
@@ -12558,7 +12558,7 @@ export type registrar_api_sandbox_api_response_collection = v.InferOutput<typeof
 export const registrar_api_sandbox_api_response_collection = v.intersect([v.looseObject((registrar_api_sandbox_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.unknown())), result_info: registrar_api_sandbox_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type registrar_api_sandbox_api_response_common_failure = v.InferOutput<typeof registrar_api_sandbox_api_response_common_failure>;
-export const registrar_api_sandbox_api_response_common_failure = v.strictObject({ errors: registrar_api_sandbox_messages, messages: registrar_api_sandbox_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const registrar_api_sandbox_api_response_common_failure = v.strictObject({ errors: registrar_api_sandbox_messages, messages: registrar_api_sandbox_messages, result: v.null(), success: v.literal(false) });
 
 export type registrar_api_sandbox_api_response_single = v.InferOutput<typeof registrar_api_sandbox_api_response_single>;
 export const registrar_api_sandbox_api_response_single = v.intersect([v.looseObject((registrar_api_sandbox_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())) }))).entries), v.record(v.string(), v.unknown())]);
@@ -12753,7 +12753,7 @@ export type registrar_api_api_response_collection = v.InferOutput<typeof registr
 export const registrar_api_api_response_collection = v.intersect([v.looseObject((registrar_api_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.unknown())), result_info: registrar_api_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type registrar_api_api_response_common_failure = v.InferOutput<typeof registrar_api_api_response_common_failure>;
-export const registrar_api_api_response_common_failure = v.strictObject({ errors: registrar_api_messages, messages: registrar_api_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const registrar_api_api_response_common_failure = v.strictObject({ errors: registrar_api_messages, messages: registrar_api_messages, result: v.null(), success: v.literal(false) });
 
 export type registrar_api_api_response_single = v.InferOutput<typeof registrar_api_api_response_single>;
 export const registrar_api_api_response_single = v.intersect([v.looseObject((registrar_api_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())) }))).entries), v.record(v.string(), v.unknown())]);
@@ -12942,7 +12942,7 @@ export type request_tracer_api_response_common = v.InferOutput<typeof request_tr
 export const request_tracer_api_response_common = v.strictObject({ errors: request_tracer_messages, messages: request_tracer_messages, success: v.literal(true) });
 
 export type request_tracer_api_response_common_failure = v.InferOutput<typeof request_tracer_api_response_common_failure>;
-export const request_tracer_api_response_common_failure = v.strictObject({ errors: request_tracer_messages, messages: request_tracer_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const request_tracer_api_response_common_failure = v.strictObject({ errors: request_tracer_messages, messages: request_tracer_messages, result: v.null(), success: v.literal(false) });
 
 export type request_tracer_trace = Array<Partial<{ action: string, action_parameters: Record<string, unknown>, description: string, expression: string, kind: string, matched: boolean, name: string, step_name: string, trace: request_tracer_trace, type: string }>>
 export const request_tracer_trace: v.GenericSchema<request_tracer_trace> = v.lazy(() => v.array(v.partial(v.strictObject({ action: v.pipe(v.string(), v.regex(new RegExp("^[a-z_]+$"))), action_parameters: v.record(v.string(), v.unknown()), description: v.string(), expression: v.string(), kind: v.string(), matched: v.boolean(), name: v.string(), step_name: v.string(), trace: request_tracer_trace, type: v.string() }))));
@@ -12969,7 +12969,7 @@ export type resource_sharing_api_response_collection = v.InferOutput<typeof reso
 export const resource_sharing_api_response_collection = v.intersect([v.looseObject((resource_sharing_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.unknown())), result_info: resource_sharing_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type resource_sharing_api_response_common_failure = v.InferOutput<typeof resource_sharing_api_response_common_failure>;
-export const resource_sharing_api_response_common_failure = v.strictObject({ errors: resource_sharing_v4errors, result: v.nullable(v.record(v.string(), v.unknown())), success: v.boolean() });
+export const resource_sharing_api_response_common_failure = v.strictObject({ errors: resource_sharing_v4errors, result: v.null(), success: v.boolean() });
 
 export type resource_sharing_organization_id = v.InferOutput<typeof resource_sharing_organization_id>;
 export const resource_sharing_organization_id = v.pipe(v.string(), v.maxLength(32));
@@ -13098,7 +13098,7 @@ export type resource_tagging_api_response_common = v.InferOutput<typeof resource
 export const resource_tagging_api_response_common = v.strictObject({ errors: resource_tagging_messages, messages: resource_tagging_messages, success: v.literal(true) });
 
 export type resource_tagging_api_response_common_failure = v.InferOutput<typeof resource_tagging_api_response_common_failure>;
-export const resource_tagging_api_response_common_failure = v.strictObject({ errors: resource_tagging_messages, messages: resource_tagging_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const resource_tagging_api_response_common_failure = v.strictObject({ errors: resource_tagging_messages, messages: resource_tagging_messages, result: v.null(), success: v.literal(false) });
 
 export type resource_tagging_cursor_result_info = v.InferOutput<typeof resource_tagging_cursor_result_info>;
 export const resource_tagging_cursor_result_info = v.partial(v.strictObject({ count: v.pipe(v.number(), v.integer()), cursor: v.nullable(v.string()) }));
@@ -13671,7 +13671,7 @@ export type rum_messages_2 = v.InferOutput<typeof rum_messages_2>;
 export const rum_messages_2 = v.array(v.strictObject({ code: v.pipe(v.number(), v.integer(), v.minValue(1000)), documentation_url: v.optional(v.string()), message: v.string(), source: v.optional(v.partial(v.strictObject({ pointer: v.string() }))) }));
 
 export type rum_api_response_common_failure = v.InferOutput<typeof rum_api_response_common_failure>;
-export const rum_api_response_common_failure = v.strictObject({ errors: rum_messages_2, messages: rum_messages_2, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const rum_api_response_common_failure = v.strictObject({ errors: rum_messages_2, messages: rum_messages_2, result: v.null(), success: v.literal(false) });
 
 export type rum_auto_install = v.InferOutput<typeof rum_auto_install>;
 export const rum_auto_install = v.boolean();
@@ -13824,7 +13824,7 @@ export type secondary_dns_api_response_collection = v.InferOutput<typeof seconda
 export const secondary_dns_api_response_collection = v.intersect([v.looseObject((secondary_dns_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type secondary_dns_api_response_common_failure = v.InferOutput<typeof secondary_dns_api_response_common_failure>;
-export const secondary_dns_api_response_common_failure = v.strictObject({ errors: secondary_dns_messages, messages: secondary_dns_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const secondary_dns_api_response_common_failure = v.strictObject({ errors: secondary_dns_messages, messages: secondary_dns_messages, result: v.null(), success: v.literal(false) });
 
 export type secondary_dns_api_response_single = v.InferOutput<typeof secondary_dns_api_response_single>;
 export const secondary_dns_api_response_single = v.intersect([v.looseObject((secondary_dns_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -13959,7 +13959,7 @@ export type secrets_store_api_response_collection = v.InferOutput<typeof secrets
 export const secrets_store_api_response_collection = v.intersect([v.looseObject((secrets_store_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type secrets_store_api_response_common_failure = v.InferOutput<typeof secrets_store_api_response_common_failure>;
-export const secrets_store_api_response_common_failure = v.strictObject({ errors: secrets_store_messages, messages: secrets_store_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const secrets_store_api_response_common_failure = v.strictObject({ errors: secrets_store_messages, messages: secrets_store_messages, result: v.null(), success: v.literal(false) });
 
 export type secrets_store_api_response_single = v.InferOutput<typeof secrets_store_api_response_single>;
 export const secrets_store_api_response_single = v.intersect([v.looseObject((secrets_store_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -14055,7 +14055,7 @@ export type security_center_ExternalApiResponseCommon = v.InferOutput<typeof sec
 export const security_center_ExternalApiResponseCommon = security_center_api_response_common;
 
 export type security_center_api_response_common_failure = v.InferOutput<typeof security_center_api_response_common_failure>;
-export const security_center_api_response_common_failure = v.strictObject({ errors: security_center_messages, messages: security_center_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const security_center_api_response_common_failure = v.strictObject({ errors: security_center_messages, messages: security_center_messages, result: v.null(), success: v.literal(false) });
 
 export type security_center_ExternalApiResponseCommonFailure = v.InferOutput<typeof security_center_ExternalApiResponseCommonFailure>;
 export const security_center_ExternalApiResponseCommonFailure = security_center_api_response_common_failure;
@@ -14163,7 +14163,7 @@ export type smartshield_api_response_collection = v.InferOutput<typeof smartshie
 export const smartshield_api_response_collection = v.intersect([v.looseObject((smartshield_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.unknown())), result_info: smartshield_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type smartshield_api_response_common_failure = v.InferOutput<typeof smartshield_api_response_common_failure>;
-export const smartshield_api_response_common_failure = v.strictObject({ errors: smartshield_messages, messages: smartshield_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const smartshield_api_response_common_failure = v.strictObject({ errors: smartshield_messages, messages: smartshield_messages, result: v.null(), success: v.literal(false) });
 
 export type smartshield_api_response_single = v.InferOutput<typeof smartshield_api_response_single>;
 export const smartshield_api_response_single = v.intersect([v.looseObject((smartshield_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.pipe(v.union([v.record(v.string(), v.unknown()), v.string()]), v.check((data) => [v.safeParse(v.record(v.string(), v.unknown()), data).success, v.safeParse(v.string(), data).success].filter(Boolean).length === 1, "oneOf")) }))).entries), v.record(v.string(), v.unknown())]);
@@ -14313,7 +14313,7 @@ export type spectrum_analytics_api_response_common = v.InferOutput<typeof spectr
 export const spectrum_analytics_api_response_common = v.strictObject({ errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, success: v.literal(true) });
 
 export type spectrum_analytics_api_response_common_failure = v.InferOutput<typeof spectrum_analytics_api_response_common_failure>;
-export const spectrum_analytics_api_response_common_failure = v.strictObject({ errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const spectrum_analytics_api_response_common_failure = v.strictObject({ errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, result: v.null(), success: v.literal(false) });
 
 export type spectrum_analytics_api_response_single = v.InferOutput<typeof spectrum_analytics_api_response_single>;
 export const spectrum_analytics_api_response_single = v.intersect([v.looseObject((spectrum_analytics_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -14370,7 +14370,7 @@ export type spectrum_config_api_response_collection = v.InferOutput<typeof spect
 export const spectrum_config_api_response_collection = v.intersect([v.looseObject((spectrum_config_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type spectrum_config_api_response_common_failure = v.InferOutput<typeof spectrum_config_api_response_common_failure>;
-export const spectrum_config_api_response_common_failure = v.strictObject({ errors: spectrum_config_messages, messages: spectrum_config_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const spectrum_config_api_response_common_failure = v.strictObject({ errors: spectrum_config_messages, messages: spectrum_config_messages, result: v.null(), success: v.literal(false) });
 
 export type spectrum_config_api_response_single = v.InferOutput<typeof spectrum_config_api_response_single>;
 export const spectrum_config_api_response_single = v.intersect([v.looseObject((spectrum_config_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -14526,7 +14526,7 @@ export type stream_allowedOrigins = v.InferOutput<typeof stream_allowedOrigins>;
 export const stream_allowedOrigins = v.array(v.string());
 
 export type stream_api_response_common_failure = v.InferOutput<typeof stream_api_response_common_failure>;
-export const stream_api_response_common_failure = v.strictObject({ errors: stream_messages, messages: stream_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const stream_api_response_common_failure = v.strictObject({ errors: stream_messages, messages: stream_messages, result: v.null(), success: v.literal(false) });
 
 export type stream_api_response_single = v.InferOutput<typeof stream_api_response_single>;
 export const stream_api_response_single = v.intersect([v.looseObject((stream_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -15006,7 +15006,7 @@ export type teams_devices_api_response_collection_common = v.InferOutput<typeof 
 export const teams_devices_api_response_collection_common = v.intersect([v.looseObject((teams_devices_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.record(v.string(), v.unknown()))) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type teams_devices_api_response_common_failure = v.InferOutput<typeof teams_devices_api_response_common_failure>;
-export const teams_devices_api_response_common_failure = v.strictObject({ errors: teams_devices_messages, messages: teams_devices_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const teams_devices_api_response_common_failure = v.strictObject({ errors: teams_devices_messages, messages: teams_devices_messages, result: v.null(), success: v.literal(false) });
 
 export type teams_devices_api_response_single = v.InferOutput<typeof teams_devices_api_response_single>;
 export const teams_devices_api_response_single = v.intersect([v.looseObject((teams_devices_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.union([v.record(v.string(), v.unknown()), v.string()])) }))).entries), v.record(v.string(), v.unknown())]);
@@ -15663,7 +15663,7 @@ export type tls_certificates_and_hostnames_api_response_collection = v.InferOutp
 export const tls_certificates_and_hostnames_api_response_collection = v.intersect([v.looseObject((tls_certificates_and_hostnames_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type tls_certificates_and_hostnames_api_response_common_failure = v.InferOutput<typeof tls_certificates_and_hostnames_api_response_common_failure>;
-export const tls_certificates_and_hostnames_api_response_common_failure = v.strictObject({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const tls_certificates_and_hostnames_api_response_common_failure = v.strictObject({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_messages, result: v.null(), success: v.literal(false) });
 
 export type tls_certificates_and_hostnames_service = v.InferOutput<typeof tls_certificates_and_hostnames_service>;
 export const tls_certificates_and_hostnames_service = v.string();
@@ -16116,7 +16116,7 @@ export type tls_certificates_and_hostnames_custom_hostname_api_response_common =
 export const tls_certificates_and_hostnames_custom_hostname_api_response_common = v.strictObject({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, success: v.literal(true) });
 
 export type tls_certificates_and_hostnames_custom_hostname_api_response_failure = v.InferOutput<typeof tls_certificates_and_hostnames_custom_hostname_api_response_failure>;
-export const tls_certificates_and_hostnames_custom_hostname_api_response_failure = v.strictObject({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const tls_certificates_and_hostnames_custom_hostname_api_response_failure = v.strictObject({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, result: v.null(), success: v.literal(false) });
 
 export type tls_certificates_and_hostnames_custom_hostname_quota = v.InferOutput<typeof tls_certificates_and_hostnames_custom_hostname_quota>;
 export const tls_certificates_and_hostnames_custom_hostname_quota = v.strictObject({ allocated: v.pipe(v.number(), v.integer()), exceeded: v.boolean(), hard_cap: v.pipe(v.number(), v.integer()), used: v.pipe(v.number(), v.integer()) });
@@ -16350,10 +16350,10 @@ export type tunnel_api_response_common_2 = v.InferOutput<typeof tunnel_api_respo
 export const tunnel_api_response_common_2 = v.strictObject({ errors: tunnel_messages_2, messages: tunnel_messages_2, success: v.literal(true) });
 
 export type tunnel_api_response_common_failure = v.InferOutput<typeof tunnel_api_response_common_failure>;
-export const tunnel_api_response_common_failure = v.strictObject({ errors: tunnel_messages, messages: tunnel_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const tunnel_api_response_common_failure = v.strictObject({ errors: tunnel_messages, messages: tunnel_messages, result: v.null(), success: v.literal(false) });
 
 export type tunnel_api_response_common_failure_2 = v.InferOutput<typeof tunnel_api_response_common_failure_2>;
-export const tunnel_api_response_common_failure_2 = v.strictObject({ errors: tunnel_messages_2, messages: tunnel_messages_2, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const tunnel_api_response_common_failure_2 = v.strictObject({ errors: tunnel_messages_2, messages: tunnel_messages_2, result: v.null(), success: v.literal(false) });
 
 export type tunnel_api_response_single = v.InferOutput<typeof tunnel_api_response_single>;
 export const tunnel_api_response_single = tunnel_api_response_common;
@@ -16476,7 +16476,7 @@ export type tunnel_connections = v.InferOutput<typeof tunnel_connections>;
 export const tunnel_connections = v.array(tunnel_schemas_connection);
 
 export type tunnel_empty_response = v.InferOutput<typeof tunnel_empty_response>;
-export const tunnel_empty_response = v.pipe(v.intersect([v.looseObject((tunnel_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key))));
+export const tunnel_empty_response = v.pipe(v.intersect([v.looseObject((tunnel_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.null() }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key))));
 
 export type tunnel_existed_at = v.InferOutput<typeof tunnel_existed_at>;
 export const tunnel_existed_at = v.string();
@@ -16815,7 +16815,7 @@ export type vectorize_api_response_collection = v.InferOutput<typeof vectorize_a
 export const vectorize_api_response_collection = v.intersect([v.looseObject((vectorize_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.unknown())), result_info: vectorize_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type vectorize_api_response_common_failure = v.InferOutput<typeof vectorize_api_response_common_failure>;
-export const vectorize_api_response_common_failure = v.strictObject({ errors: vectorize_messages, messages: vectorize_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const vectorize_api_response_common_failure = v.strictObject({ errors: vectorize_messages, messages: vectorize_messages, result: v.null(), success: v.literal(false) });
 
 export type vectorize_api_response_single = v.InferOutput<typeof vectorize_api_response_single>;
 export const vectorize_api_response_single = v.intersect([v.looseObject((vectorize_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.union([v.record(v.string(), v.unknown()), v.string()])) }))).entries), v.record(v.string(), v.unknown())]);
@@ -16935,7 +16935,7 @@ export type vuln_scanner_api_response_collection = v.InferOutput<typeof vuln_sca
 export const vuln_scanner_api_response_collection = v.intersect([v.looseObject((vuln_scanner_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type vuln_scanner_api_response_common_failure = v.InferOutput<typeof vuln_scanner_api_response_common_failure>;
-export const vuln_scanner_api_response_common_failure = v.strictObject({ errors: vuln_scanner_messages, messages: vuln_scanner_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const vuln_scanner_api_response_common_failure = v.strictObject({ errors: vuln_scanner_messages, messages: vuln_scanner_messages, result: v.null(), success: v.literal(false) });
 
 export type vuln_scanner_bola_http_status_range = v.InferOutput<typeof vuln_scanner_bola_http_status_range>;
 export const vuln_scanner_bola_http_status_range = v.strictObject({ max: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(65535)), min: v.pipe(v.number(), v.integer(), v.minValue(0), v.maxValue(65535)) });
@@ -17133,7 +17133,7 @@ export type waf_managed_rules_api_response_collection = v.InferOutput<typeof waf
 export const waf_managed_rules_api_response_collection = v.intersect([v.looseObject((waf_managed_rules_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: waf_managed_rules_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type waf_managed_rules_api_response_common_failure = v.InferOutput<typeof waf_managed_rules_api_response_common_failure>;
-export const waf_managed_rules_api_response_common_failure = v.strictObject({ errors: waf_managed_rules_messages, messages: waf_managed_rules_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const waf_managed_rules_api_response_common_failure = v.strictObject({ errors: waf_managed_rules_messages, messages: waf_managed_rules_messages, result: v.null(), success: v.literal(false) });
 
 export type waf_managed_rules_api_response_single = v.InferOutput<typeof waf_managed_rules_api_response_single>;
 export const waf_managed_rules_api_response_single = v.intersect([v.looseObject((waf_managed_rules_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.pipe(v.union([v.nullable(v.record(v.string(), v.unknown())), v.nullable(v.string())]), v.check((data) => [v.safeParse(v.nullable(v.record(v.string(), v.unknown())), data).success, v.safeParse(v.nullable(v.string()), data).success].filter(Boolean).length === 1, "oneOf")) }))).entries), v.record(v.string(), v.unknown())]);
@@ -17196,13 +17196,13 @@ export type waf_product_api_bundle_api_response_collection_2 = v.InferOutput<typ
 export const waf_product_api_bundle_api_response_collection_2 = v.intersect([v.looseObject((waf_product_api_bundle_api_response_common_2).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.record(v.string(), v.unknown()))) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type waf_product_api_bundle_api_response_common_failure = v.InferOutput<typeof waf_product_api_bundle_api_response_common_failure>;
-export const waf_product_api_bundle_api_response_common_failure = v.strictObject({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const waf_product_api_bundle_api_response_common_failure = v.strictObject({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: v.null(), success: v.literal(false) });
 
 export type waf_product_api_bundle_api_response_common_failure_2 = v.InferOutput<typeof waf_product_api_bundle_api_response_common_failure_2>;
-export const waf_product_api_bundle_api_response_common_failure_2 = v.strictObject({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const waf_product_api_bundle_api_response_common_failure_2 = v.strictObject({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: v.null(), success: v.literal(false) });
 
 export type waf_product_api_bundle_api_response_common_failure_3 = v.InferOutput<typeof waf_product_api_bundle_api_response_common_failure_3>;
-export const waf_product_api_bundle_api_response_common_failure_3 = v.strictObject({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const waf_product_api_bundle_api_response_common_failure_3 = v.strictObject({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: v.null(), success: v.literal(false) });
 
 export type waf_product_api_bundle_api_response_single = v.InferOutput<typeof waf_product_api_bundle_api_response_single>;
 export const waf_product_api_bundle_api_response_single = v.intersect([v.looseObject((waf_product_api_bundle_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.union([v.nullable(v.record(v.string(), v.unknown())), v.nullable(v.string())]) }))).entries), v.record(v.string(), v.unknown())]);
@@ -17283,7 +17283,7 @@ export type waitingroom_api_response_common = v.InferOutput<typeof waitingroom_a
 export const waitingroom_api_response_common = v.record(v.string(), v.unknown());
 
 export type waitingroom_api_response_common_failure = v.InferOutput<typeof waitingroom_api_response_common_failure>;
-export const waitingroom_api_response_common_failure = v.strictObject({ errors: waitingroom_messages, messages: waitingroom_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const waitingroom_api_response_common_failure = v.strictObject({ errors: waitingroom_messages, messages: waitingroom_messages, result: v.null(), success: v.literal(false) });
 
 export type waitingroom_api_response_single = v.InferOutput<typeof waitingroom_api_response_single>;
 export const waitingroom_api_response_single = v.intersect([waitingroom_api_response_common, v.looseObject((v.partial(v.strictObject({ result: v.pipe(v.union([v.record(v.string(), v.unknown()), v.string()]), v.check((data) => [v.safeParse(v.record(v.string(), v.unknown()), data).success, v.safeParse(v.string(), data).success].filter(Boolean).length === 1, "oneOf")) }))).entries), v.record(v.string(), v.unknown())]);
@@ -17550,7 +17550,7 @@ export type web3_api_response_collection = v.InferOutput<typeof web3_api_respons
 export const web3_api_response_collection = v.intersect([v.looseObject((web3_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.array(v.unknown())), result_info: web3_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type web3_api_response_common_failure = v.InferOutput<typeof web3_api_response_common_failure>;
-export const web3_api_response_common_failure = v.strictObject({ errors: web3_messages, messages: web3_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const web3_api_response_common_failure = v.strictObject({ errors: web3_messages, messages: web3_messages, result: v.null(), success: v.literal(false) });
 
 export type web3_api_response_single = v.InferOutput<typeof web3_api_response_single>;
 export const web3_api_response_single = v.intersect([v.looseObject((web3_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.union([v.nullable(v.record(v.string(), v.unknown())), v.nullable(v.string())]) }))).entries), v.record(v.string(), v.unknown())]);
@@ -18003,10 +18003,10 @@ export type workers_api_response_collection = v.InferOutput<typeof workers_api_r
 export const workers_api_response_collection = v.intersect([v.looseObject((workers_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: v.partial(v.strictObject({ count: v.number(), page: v.number(), per_page: v.number(), total_count: v.number(), total_pages: v.number() })) }))).entries), v.record(v.string(), v.unknown())]);
 
 export type workers_api_response_common_failure = v.InferOutput<typeof workers_api_response_common_failure>;
-export const workers_api_response_common_failure = v.strictObject({ errors: workers_messages, messages: workers_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const workers_api_response_common_failure = v.strictObject({ errors: workers_messages, messages: workers_messages, result: v.null(), success: v.literal(false) });
 
 export type workers_api_response_null_result = v.InferOutput<typeof workers_api_response_null_result>;
-export const workers_api_response_null_result = v.pipe(v.intersect([v.looseObject((workers_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "success": 1, "result": 1 }, key))));
+export const workers_api_response_null_result = v.pipe(v.intersect([v.looseObject((workers_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.null() }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "success": 1, "result": 1 }, key))));
 
 export type workers_api_response_single = v.InferOutput<typeof workers_api_response_single>;
 export const workers_api_response_single = v.intersect([v.looseObject((workers_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -18048,7 +18048,7 @@ export type workers_exports_reconciliation_error = v.InferOutput<typeof workers_
 export const workers_exports_reconciliation_error = v.strictObject({ class: v.string(), message: v.string(), namespace_id: v.optional(v.pipe(v.string(), v.uuid())), referencing_scripts: v.optional(v.array(v.string())), scenario: workers_exports_reconciliation_scenario, suggestion: v.optional(v.string()) });
 
 export type workers_exports_reconciliation_error_response = v.InferOutput<typeof workers_exports_reconciliation_error_response>;
-export const workers_exports_reconciliation_error_response = v.strictObject({ errors: v.array(v.strictObject({ code: v.literal(100402), message: v.string(), meta: v.strictObject({ details: v.array(workers_exports_reconciliation_error) }) })), messages: v.array(v.unknown()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const workers_exports_reconciliation_error_response = v.strictObject({ errors: v.array(v.strictObject({ code: v.literal(100402), message: v.string(), meta: v.strictObject({ details: v.array(workers_exports_reconciliation_error) }) })), messages: v.array(v.unknown()), result: v.null(), success: v.literal(false) });
 
 export type workers_has_assets = v.InferOutput<typeof workers_has_assets>;
 export const workers_has_assets = v.boolean();
@@ -18249,7 +18249,7 @@ export type zaraz_api_response_common = v.InferOutput<typeof zaraz_api_response_
 export const zaraz_api_response_common = v.strictObject({ errors: zaraz_messages, messages: zaraz_messages, success: v.boolean() });
 
 export type zaraz_api_response_common_failure = v.InferOutput<typeof zaraz_api_response_common_failure>;
-export const zaraz_api_response_common_failure = v.strictObject({ errors: zaraz_messages, messages: zaraz_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const zaraz_api_response_common_failure = v.strictObject({ errors: zaraz_messages, messages: zaraz_messages, result: v.null(), success: v.literal(false) });
 
 export type zaraz_base_tool = v.InferOutput<typeof zaraz_base_tool>;
 export const zaraz_base_tool = v.strictObject({ blockingTriggers: v.array(v.string()), defaultFields: v.record(v.string(), v.union([v.string(), v.boolean()])), defaultPurpose: v.optional(v.string()), enabled: v.boolean(), name: v.string(), vendorName: v.optional(v.string()), vendorPolicyUrl: v.optional(v.string()) });
@@ -18363,7 +18363,7 @@ export type zero_trust_gateway_api_response_collection = v.InferOutput<typeof ze
 export const zero_trust_gateway_api_response_collection = v.intersect([v.looseObject((zero_trust_gateway_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result_info: zero_trust_gateway_result_info }))).entries), v.record(v.string(), v.unknown())]);
 
 export type zero_trust_gateway_api_response_common_failure = v.InferOutput<typeof zero_trust_gateway_api_response_common_failure>;
-export const zero_trust_gateway_api_response_common_failure = v.strictObject({ errors: v.intersect([zero_trust_gateway_messages, v.record(v.string(), v.unknown())]), messages: v.intersect([zero_trust_gateway_messages, v.record(v.string(), v.unknown())]), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const zero_trust_gateway_api_response_common_failure = v.strictObject({ errors: v.intersect([zero_trust_gateway_messages, v.record(v.string(), v.unknown())]), messages: v.intersect([zero_trust_gateway_messages, v.record(v.string(), v.unknown())]), result: v.null(), success: v.literal(false) });
 
 export type zero_trust_gateway_api_response_single = v.InferOutput<typeof zero_trust_gateway_api_response_single>;
 export const zero_trust_gateway_api_response_single = v.intersect([v.looseObject((zero_trust_gateway_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -18816,7 +18816,7 @@ export type zone_activation_api_response_common = v.InferOutput<typeof zone_acti
 export const zone_activation_api_response_common = v.strictObject({ errors: zone_activation_messages, messages: zone_activation_messages, success: v.literal(true) });
 
 export type zone_activation_api_response_common_failure = v.InferOutput<typeof zone_activation_api_response_common_failure>;
-export const zone_activation_api_response_common_failure = v.strictObject({ errors: zone_activation_messages, messages: zone_activation_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const zone_activation_api_response_common_failure = v.strictObject({ errors: zone_activation_messages, messages: zone_activation_messages, result: v.null(), success: v.literal(false) });
 
 export type zone_activation_api_response_single = v.InferOutput<typeof zone_activation_api_response_single>;
 export const zone_activation_api_response_single = v.intersect([v.looseObject((zone_activation_api_response_common).entries), v.record(v.string(), v.unknown())]);
@@ -18831,7 +18831,7 @@ export type zone_analytics_api_api_response_common = v.InferOutput<typeof zone_a
 export const zone_analytics_api_api_response_common = v.strictObject({ errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: v.union([v.record(v.string(), v.unknown()), v.array(v.unknown()), v.string()]), success: v.literal(true) });
 
 export type zone_analytics_api_api_response_common_failure = v.InferOutput<typeof zone_analytics_api_api_response_common_failure>;
-export const zone_analytics_api_api_response_common_failure = v.strictObject({ errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const zone_analytics_api_api_response_common_failure = v.strictObject({ errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: v.null(), success: v.literal(false) });
 
 export type zone_analytics_api_api_response_single = v.InferOutput<typeof zone_analytics_api_api_response_single>;
 export const zone_analytics_api_api_response_single = v.intersect([v.looseObject((zone_analytics_api_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.union([v.nullable(v.record(v.string(), v.unknown())), v.nullable(v.string())]) }))).entries), v.record(v.string(), v.unknown())]);
@@ -19062,7 +19062,7 @@ export type zones_api_response_common_failure = v.InferOutput<typeof zones_api_r
 export const zones_api_response_common_failure = v.strictObject({ errors: zones_messages, messages: zones_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.boolean() });
 
 export type zones_api_response_common_failure_2 = v.InferOutput<typeof zones_api_response_common_failure_2>;
-export const zones_api_response_common_failure_2 = v.strictObject({ errors: zones_messages_2, messages: zones_messages_2, result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) });
+export const zones_api_response_common_failure_2 = v.strictObject({ errors: zones_messages_2, messages: zones_messages_2, result: v.null(), success: v.literal(false) });
 
 export type zones_api_response_common_failure_3 = v.InferOutput<typeof zones_api_response_common_failure_3>;
 export const zones_api_response_common_failure_3 = v.strictObject({ errors: zones_messages, messages: zones_messages, result: v.nullable(v.record(v.string(), v.unknown())), success: v.boolean() });
@@ -26586,7 +26586,7 @@ export const delete_D1__delete__database = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ account_id: d1_account_identifier, database_id: d1_database_identifier }) },
-  responses: { 200: v.pipe(v.intersect([v.looseObject((d1_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "4XX": d1_api_response_common_failure },
+  responses: { 200: v.pipe(v.intersect([v.looseObject((d1_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.null() }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "4XX": d1_api_response_common_failure },
 };
 
 export type get_D1__get__database = typeof get_D1__get__database;
@@ -29929,7 +29929,7 @@ export const post_Email__sending__account__send__builder = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ account_id: v.string() }), body: email_sending_EmailBuilder },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: email_sending_EmailSendResponse, result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number() })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.picklist(["10001", "10200", "10201", "10202"]), message: v.picklist(["email.sending.error.invalid_request_schema", "email.sending.error.email.invalid", "email.sending.error.email.no_content_length", "email.sending.error.email.too_big"]) })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 403: v.strictObject({ errors: v.array(v.strictObject({ code: v.picklist(["10203", "10204"]), message: v.picklist(["email.sending.error.email.sending_disabled", "email.sending.error.email.sender_not_configured"]) })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 429: v.strictObject({ errors: v.array(v.strictObject({ code: v.literal(10004), message: v.literal("email.sending.error.throttled") })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 500: v.strictObject({ errors: v.array(v.strictObject({ code: v.literal(10002), message: v.literal("email.sending.error.internal_server") })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: email_sending_EmailSendResponse, result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number() })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.picklist(["10001", "10200", "10201", "10202"]), message: v.picklist(["email.sending.error.invalid_request_schema", "email.sending.error.email.invalid", "email.sending.error.email.no_content_length", "email.sending.error.email.too_big"]) })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 403: v.strictObject({ errors: v.array(v.strictObject({ code: v.picklist(["10203", "10204"]), message: v.picklist(["email.sending.error.email.sending_disabled", "email.sending.error.email.sender_not_configured"]) })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 429: v.strictObject({ errors: v.array(v.strictObject({ code: v.literal(10004), message: v.literal("email.sending.error.throttled") })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 500: v.strictObject({ errors: v.array(v.strictObject({ code: v.literal(10002), message: v.literal("email.sending.error.internal_server") })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type post_Email__sending__account__send__raw__message = typeof post_Email__sending__account__send__raw__message;
@@ -29939,7 +29939,7 @@ export const post_Email__sending__account__send__raw__message = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ account_id: v.string() }), body: email_sending_SendRawRequest },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: email_sending_EmailSendResponse, result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number() })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.picklist(["10001", "10200", "10201", "10202"]), message: v.picklist(["email.sending.error.invalid_request_schema", "email.sending.error.email.invalid", "email.sending.error.email.no_content_length", "email.sending.error.email.too_big"]) })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 403: v.strictObject({ errors: v.array(v.strictObject({ code: v.picklist(["10203", "10204"]), message: v.picklist(["email.sending.error.email.sending_disabled", "email.sending.error.email.sender_not_configured"]) })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 429: v.strictObject({ errors: v.array(v.strictObject({ code: v.literal(10004), message: v.literal("email.sending.error.throttled") })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 500: v.strictObject({ errors: v.array(v.strictObject({ code: v.literal(10002), message: v.literal("email.sending.error.internal_server") })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: email_sending_EmailSendResponse, result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number() })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.picklist(["10001", "10200", "10201", "10202"]), message: v.picklist(["email.sending.error.invalid_request_schema", "email.sending.error.email.invalid", "email.sending.error.email.no_content_length", "email.sending.error.email.too_big"]) })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 403: v.strictObject({ errors: v.array(v.strictObject({ code: v.picklist(["10203", "10204"]), message: v.picklist(["email.sending.error.email.sending_disabled", "email.sending.error.email.sender_not_configured"]) })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 429: v.strictObject({ errors: v.array(v.strictObject({ code: v.literal(10004), message: v.literal("email.sending.error.throttled") })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 500: v.strictObject({ errors: v.array(v.strictObject({ code: v.literal(10002), message: v.literal("email.sending.error.internal_server") })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type get_Get_publicListSuppressionSending = typeof get_Get_publicListSuppressionSending;
@@ -32300,7 +32300,7 @@ export const delete_Delete__accounts__account_id__logs__control__cmb__config = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ account_id: logcontrol_identifier }), body: v.unknown() },
-  responses: { 200: v.pipe(v.intersect([v.looseObject((logcontrol_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "success": 1, "result": 1 }, key)))), "4XX": logcontrol_api_response_common_failure },
+  responses: { 200: v.pipe(v.intersect([v.looseObject((logcontrol_api_response_common).entries), v.looseObject((v.partial(v.strictObject({ result: v.null() }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "success": 1, "result": 1 }, key)))), "4XX": logcontrol_api_response_common_failure },
 };
 
 export type get_Get__accounts__account_id__logs__control__cmb__config = typeof get_Get__accounts__account_id__logs__control__cmb__config;
@@ -40625,7 +40625,7 @@ export const get_Wor__list__workflows = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { query: v.optional(v.partial(v.strictObject({ per_page: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.minValue(1), v.maxValue(100))), 10), page: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.minValue(1))), 1), search: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))) }))), path: v.strictObject({ account_id: v.string() }) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.array(v.strictObject({ class_name: v.string(), created_on: v.string(), id: v.pipe(v.string(), v.uuid()), instances: v.partial(v.strictObject({ complete: v.number(), errored: v.number(), paused: v.number(), queued: v.number(), rollingBack: v.number(), running: v.number(), terminated: v.number(), waiting: v.number(), waitingForPause: v.number() })), modified_on: v.string(), name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), schedules: v.optional(v.array(v.strictObject({ cron: v.string(), next_instance: v.string() }))), script_name: v.string(), triggered_on: v.nullable(v.string()) })), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.array(v.strictObject({ class_name: v.string(), created_on: v.string(), id: v.pipe(v.string(), v.uuid()), instances: v.partial(v.strictObject({ complete: v.number(), errored: v.number(), paused: v.number(), queued: v.number(), rollingBack: v.number(), running: v.number(), terminated: v.number(), waiting: v.number(), waitingForPause: v.number() })), modified_on: v.string(), name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), schedules: v.optional(v.array(v.strictObject({ cron: v.string(), next_instance: v.string() }))), script_name: v.string(), triggered_on: v.nullable(v.string()) })), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type delete_Wor__delete__workflow = typeof delete_Wor__delete__workflow;
@@ -40635,7 +40635,7 @@ export const delete_Wor__delete__workflow = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: v.string() }) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ status: v.literal("ok"), success: v.nullable(v.boolean()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ status: v.literal("ok"), success: v.nullable(v.boolean()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type get_Wor__get__workflow__details = typeof get_Wor__get__workflow__details;
@@ -40645,7 +40645,7 @@ export const get_Wor__get__workflow__details = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: v.string() }) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ class_name: v.string(), created_on: v.string(), id: v.pipe(v.string(), v.uuid()), instances: v.partial(v.strictObject({ complete: v.number(), errored: v.number(), paused: v.number(), queued: v.number(), rollingBack: v.number(), running: v.number(), terminated: v.number(), waiting: v.number(), waitingForPause: v.number() })), modified_on: v.string(), name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), schedules: v.optional(v.array(v.strictObject({ cron: v.string(), next_instance: v.string() }))), script_name: v.string(), triggered_on: v.nullable(v.string()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ class_name: v.string(), created_on: v.string(), id: v.pipe(v.string(), v.uuid()), instances: v.partial(v.strictObject({ complete: v.number(), errored: v.number(), paused: v.number(), queued: v.number(), rollingBack: v.number(), running: v.number(), terminated: v.number(), waiting: v.number(), waitingForPause: v.number() })), modified_on: v.string(), name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), schedules: v.optional(v.array(v.strictObject({ cron: v.string(), next_instance: v.string() }))), script_name: v.string(), triggered_on: v.nullable(v.string()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type put_Wor__create__or__modify__workflow = typeof put_Wor__create__or__modify__workflow;
@@ -40655,7 +40655,7 @@ export const put_Wor__create__or__modify__workflow = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: v.string() }), body: v.strictObject({ class_name: v.pipe(v.string(), v.minLength(1), v.maxLength(255)), limits: v.optional(v.partial(v.strictObject({ steps: v.pipe(v.number(), v.integer(), v.minValue(1)) }))), schedules: v.optional(v.pipe(v.array(v.strictObject({ cron: v.pipe(v.string(), v.minLength(1), v.maxLength(256)) })), v.maxLength(200))), script_name: v.pipe(v.string(), v.minLength(1), v.maxLength(255)) }) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ class_name: v.string(), created_on: v.string(), id: v.pipe(v.string(), v.uuid()), is_deleted: v.number(), modified_on: v.string(), name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), script_name: v.string(), terminator_running: v.number(), triggered_on: v.nullable(v.string()), version_id: v.pipe(v.string(), v.uuid()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ class_name: v.string(), created_on: v.string(), id: v.pipe(v.string(), v.uuid()), is_deleted: v.number(), modified_on: v.string(), name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), script_name: v.string(), terminator_running: v.number(), triggered_on: v.nullable(v.string()), version_id: v.pipe(v.string(), v.uuid()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type get_Wor__list__workflow__instances = typeof get_Wor__list__workflow__instances;
@@ -40665,7 +40665,7 @@ export const get_Wor__list__workflow__instances = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { query: v.optional(v.partial(v.strictObject({ page: v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.minValue(1))), per_page: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.minValue(1), v.maxValue(100))), 50), cursor: v.string(), direction: v.picklist(["asc", "desc"]), status: v.picklist(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), date_start: v.string(), date_end: v.string() }))), path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: v.string() }) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.array(v.strictObject({ created_on: v.string(), ended_on: v.nullable(v.string()), id: v.pipe(v.string(), v.minLength(1), v.maxLength(100), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), modified_on: v.string(), started_on: v.nullable(v.string()), status: v.picklist(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), trigger_source: v.optional(v.picklist(["unknown", "api", "binding", "event", "cron"])), version_id: v.pipe(v.string(), v.uuid()), workflow_id: v.pipe(v.string(), v.uuid()) })), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.array(v.strictObject({ created_on: v.string(), ended_on: v.nullable(v.string()), id: v.pipe(v.string(), v.minLength(1), v.maxLength(100), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), modified_on: v.string(), started_on: v.nullable(v.string()), status: v.picklist(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), trigger_source: v.optional(v.picklist(["unknown", "api", "binding", "event", "cron"])), version_id: v.pipe(v.string(), v.uuid()), workflow_id: v.pipe(v.string(), v.uuid()) })), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type post_Wor__create__new__workflow__instance = typeof post_Wor__create__new__workflow__instance;
@@ -40675,7 +40675,7 @@ export const post_Wor__create__new__workflow__instance = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: v.string() }), body: v.optional(v.partial(v.strictObject({ instance_id: v.pipe(v.string(), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), instance_retention: v.partial(v.strictObject({ error_retention: v.pipe(v.union([v.pipe(v.number(), v.integer()), v.pipe(v.string(), v.regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$")))]), v.check((data) => [v.safeParse(v.pipe(v.number(), v.integer()), data).success, v.safeParse(v.pipe(v.string(), v.regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$"))), data).success].filter(Boolean).length === 1, "oneOf")), success_retention: v.pipe(v.union([v.pipe(v.number(), v.integer()), v.pipe(v.string(), v.regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$")))]), v.check((data) => [v.safeParse(v.pipe(v.number(), v.integer()), data).success, v.safeParse(v.pipe(v.string(), v.regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$"))), data).success].filter(Boolean).length === 1, "oneOf")) })), params: v.record(v.string(), v.unknown()) }))) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ id: v.pipe(v.string(), v.minLength(1), v.maxLength(100), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), status: v.picklist(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), trigger_source: v.optional(v.picklist(["unknown", "api", "binding", "event", "cron"])), version_id: v.pipe(v.string(), v.uuid()), workflow_id: v.pipe(v.string(), v.uuid()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ id: v.pipe(v.string(), v.minLength(1), v.maxLength(100), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), status: v.picklist(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), trigger_source: v.optional(v.picklist(["unknown", "api", "binding", "event", "cron"])), version_id: v.pipe(v.string(), v.uuid()), workflow_id: v.pipe(v.string(), v.uuid()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type post_Wor__batch__create__workflow__instance = typeof post_Wor__batch__create__workflow__instance;
@@ -40685,7 +40685,7 @@ export const post_Wor__batch__create__workflow__instance = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: v.string() }), body: v.pipe(v.array(v.partial(v.strictObject({ instance_id: v.pipe(v.string(), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), instance_retention: v.partial(v.strictObject({ error_retention: v.pipe(v.union([v.pipe(v.number(), v.integer()), v.pipe(v.string(), v.regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$")))]), v.check((data) => [v.safeParse(v.pipe(v.number(), v.integer()), data).success, v.safeParse(v.pipe(v.string(), v.regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$"))), data).success].filter(Boolean).length === 1, "oneOf")), success_retention: v.pipe(v.union([v.pipe(v.number(), v.integer()), v.pipe(v.string(), v.regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$")))]), v.check((data) => [v.safeParse(v.pipe(v.number(), v.integer()), data).success, v.safeParse(v.pipe(v.string(), v.regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$"))), data).success].filter(Boolean).length === 1, "oneOf")) })), params: v.record(v.string(), v.unknown()) }))), v.minLength(1), v.maxLength(100)) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.array(v.strictObject({ id: v.pipe(v.string(), v.minLength(1), v.maxLength(100), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), status: v.picklist(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), trigger_source: v.optional(v.picklist(["unknown", "api", "binding", "event", "cron"])), version_id: v.pipe(v.string(), v.uuid()), workflow_id: v.pipe(v.string(), v.uuid()) })), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.array(v.strictObject({ id: v.pipe(v.string(), v.minLength(1), v.maxLength(100), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), status: v.picklist(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), trigger_source: v.optional(v.picklist(["unknown", "api", "binding", "event", "cron"])), version_id: v.pipe(v.string(), v.uuid()), workflow_id: v.pipe(v.string(), v.uuid()) })), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type post_Wor__batch__terminate__workflow__instances = typeof post_Wor__batch__terminate__workflow__instances;
@@ -40695,7 +40695,7 @@ export const post_Wor__batch__terminate__workflow__instances = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: v.string() }), body: v.pipe(v.array(v.pipe(v.string(), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")))), v.minLength(1), v.maxLength(100)) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ instancesTerminated: v.number(), status: v.picklist(["ok", "already_running"]) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ instancesTerminated: v.number(), status: v.picklist(["ok", "already_running"]) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type get_Wor__status__terminate__workflow__instances = typeof get_Wor__status__terminate__workflow__instances;
@@ -40705,7 +40705,7 @@ export const get_Wor__status__terminate__workflow__instances = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: v.string() }) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ status: v.picklist(["running", "not_running"]) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ status: v.picklist(["running", "not_running"]) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type get_Wor__describe__workflow__instance = typeof get_Wor__describe__workflow__instance;
@@ -40715,7 +40715,7 @@ export const get_Wor__describe__workflow__instance = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { query: v.optional(v.partial(v.strictObject({ simple: v.optional(v.picklist(["true", "false"]), "false"), order: v.optional(v.picklist(["asc", "desc"]), "asc") }))), path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), instance_id: v.pipe(v.string(), v.minLength(1), v.maxLength(271)), account_id: v.string() }) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ end: v.nullable(v.string()), error: v.nullable(v.strictObject({ message: v.string(), name: v.string() })), output: v.union([v.string(), v.number()]), params: v.record(v.string(), v.unknown()), queued: v.string(), rollback: v.nullable(v.strictObject({ error: v.nullable(v.strictObject({ message: v.string(), name: v.string() })), outcome: v.picklist(["complete", "failed"]) })), schedule: v.optional(v.strictObject({ cron: v.string(), scheduledTime: v.number() })), start: v.nullable(v.string()), status: v.picklist(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), step_count: v.pipe(v.number(), v.integer()), steps: v.array(v.union([v.strictObject({ attempts: v.array(v.strictObject({ end: v.nullable(v.string()), error: v.nullable(v.strictObject({ message: v.string(), name: v.string() })), start: v.string(), success: v.nullable(v.boolean()) })), config: v.strictObject({ retries: v.strictObject({ backoff: v.optional(v.picklist(["constant", "linear", "exponential"])), delay: v.union([v.string(), v.number()]), limit: v.number() }), sensitive: v.optional(v.literal("output")), timeout: v.union([v.string(), v.number()]) }), end: v.nullable(v.string()), name: v.string(), output: v.nullable(v.string()), start: v.string(), success: v.nullable(v.boolean()), type: v.picklist(["step", "rollback"]) }), v.strictObject({ end: v.string(), error: v.nullable(v.strictObject({ message: v.string(), name: v.string() })), finished: v.boolean(), name: v.string(), start: v.string(), type: v.literal("sleep") }), v.strictObject({ trigger: v.strictObject({ source: v.string() }), type: v.literal("termination") }), v.strictObject({ end: v.string(), error: v.nullable(v.strictObject({ message: v.string(), name: v.string() })), finished: v.boolean(), name: v.string(), output: v.optional(v.string()), start: v.string(), type: v.literal("waitForEvent") })])), success: v.nullable(v.boolean()), trigger: v.strictObject({ source: v.picklist(["unknown", "api", "binding", "event", "cron"]) }), versionId: v.pipe(v.string(), v.uuid()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ end: v.nullable(v.string()), error: v.nullable(v.strictObject({ message: v.string(), name: v.string() })), output: v.union([v.string(), v.number()]), params: v.record(v.string(), v.unknown()), queued: v.string(), rollback: v.nullable(v.strictObject({ error: v.nullable(v.strictObject({ message: v.string(), name: v.string() })), outcome: v.picklist(["complete", "failed"]) })), schedule: v.optional(v.strictObject({ cron: v.string(), scheduledTime: v.number() })), start: v.nullable(v.string()), status: v.picklist(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), step_count: v.pipe(v.number(), v.integer()), steps: v.array(v.union([v.strictObject({ attempts: v.array(v.strictObject({ end: v.nullable(v.string()), error: v.nullable(v.strictObject({ message: v.string(), name: v.string() })), start: v.string(), success: v.nullable(v.boolean()) })), config: v.strictObject({ retries: v.strictObject({ backoff: v.optional(v.picklist(["constant", "linear", "exponential"])), delay: v.union([v.string(), v.number()]), limit: v.number() }), sensitive: v.optional(v.literal("output")), timeout: v.union([v.string(), v.number()]) }), end: v.nullable(v.string()), name: v.string(), output: v.nullable(v.string()), start: v.string(), success: v.nullable(v.boolean()), type: v.picklist(["step", "rollback"]) }), v.strictObject({ end: v.string(), error: v.nullable(v.strictObject({ message: v.string(), name: v.string() })), finished: v.boolean(), name: v.string(), start: v.string(), type: v.literal("sleep") }), v.strictObject({ trigger: v.strictObject({ source: v.string() }), type: v.literal("termination") }), v.strictObject({ end: v.string(), error: v.nullable(v.strictObject({ message: v.string(), name: v.string() })), finished: v.boolean(), name: v.string(), output: v.optional(v.string()), start: v.string(), type: v.literal("waitForEvent") })])), success: v.nullable(v.boolean()), trigger: v.strictObject({ source: v.picklist(["unknown", "api", "binding", "event", "cron"]) }), versionId: v.pipe(v.string(), v.uuid()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type post_Wor__send__event__workflow__instance = typeof post_Wor__send__event__workflow__instance;
@@ -40725,7 +40725,7 @@ export const post_Wor__send__event__workflow__instance = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), instance_id: v.pipe(v.string(), v.minLength(1), v.maxLength(271)), event_type: v.pipe(v.string(), v.minLength(1), v.maxLength(100), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: v.string() }), body: v.record(v.string(), v.unknown()) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.optional(v.record(v.string(), v.unknown())), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.optional(v.record(v.string(), v.unknown())), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type patch_Wor__change__status__workflow__instance = typeof patch_Wor__change__status__workflow__instance;
@@ -40735,7 +40735,7 @@ export const patch_Wor__change__status__workflow__instance = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), instance_id: v.pipe(v.string(), v.minLength(1), v.maxLength(271)), account_id: v.string() }), body: v.pipe(v.union([v.strictObject({ status: v.literal("pause") }), v.strictObject({ status: v.literal("resume") }), v.strictObject({ rollback: v.optional(v.boolean()), status: v.literal("terminate") }), v.strictObject({ from: v.optional(v.strictObject({ count: v.optional(v.pipe(v.number(), v.integer(), v.gtValue(0))), name: v.pipe(v.string(), v.minLength(1), v.maxLength(256)), type: v.optional(v.picklist(["do", "sleep", "waitForEvent"])) })), status: v.literal("restart") })]), v.check((data) => [v.safeParse(v.strictObject({ status: v.literal("pause") }), data).success, v.safeParse(v.strictObject({ status: v.literal("resume") }), data).success, v.safeParse(v.strictObject({ rollback: v.optional(v.boolean()), status: v.literal("terminate") }), data).success, v.safeParse(v.strictObject({ from: v.optional(v.strictObject({ count: v.optional(v.pipe(v.number(), v.integer(), v.gtValue(0))), name: v.pipe(v.string(), v.minLength(1), v.maxLength(256)), type: v.optional(v.picklist(["do", "sleep", "waitForEvent"])) })), status: v.literal("restart") }), data).success].filter(Boolean).length === 1, "oneOf")) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ status: v.picklist(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), timestamp: v.string() }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 409: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ status: v.picklist(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), timestamp: v.string() }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 409: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type get_Wor__get__workflow__instance__step = typeof get_Wor__get__workflow__instance__step;
@@ -40745,7 +40745,7 @@ export const get_Wor__get__workflow__instance__step = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { query: v.strictObject({ name: v.pipe(v.string(), v.minLength(1)), type: v.picklist(["step", "waitForEvent"]), attempt: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.integer(), v.gtValue(0)))) }), path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), instance_id: v.pipe(v.string(), v.minLength(1), v.maxLength(271)), account_id: v.string() }) },
-  responses: { 200: v.union([v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ error: v.nullable(v.strictObject({ message: v.string(), name: v.string() })), output: v.optional(v.record(v.string(), v.unknown())), status: v.picklist(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), v.custom<Blob>((v) => typeof Blob !== "undefined" && v instanceof Blob)]), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 429: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 500: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.union([v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ error: v.nullable(v.strictObject({ message: v.string(), name: v.string() })), output: v.optional(v.record(v.string(), v.unknown())), status: v.picklist(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), v.custom<Blob>((v) => typeof Blob !== "undefined" && v instanceof Blob)]), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 429: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 500: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type get_Wor__list__workflow__versions = typeof get_Wor__list__workflow__versions;
@@ -40755,7 +40755,7 @@ export const get_Wor__list__workflow__versions = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { query: v.optional(v.partial(v.strictObject({ per_page: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.minValue(1), v.maxValue(100))), 50), page: v.optional(v.pipe(v.union([v.string(), v.number()]), v.transform((x) => Number(x)), v.pipe(v.number(), v.minValue(1))), 1) }))), path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: v.string() }) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.array(v.strictObject({ class_name: v.string(), created_on: v.string(), has_dag: v.boolean(), id: v.pipe(v.string(), v.uuid()), language: v.picklist(["javascript", "python"]), limits: v.optional(v.partial(v.strictObject({ steps: v.pipe(v.number(), v.integer(), v.minValue(1)) }))), modified_on: v.string(), workflow_id: v.pipe(v.string(), v.uuid()) })), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.array(v.strictObject({ class_name: v.string(), created_on: v.string(), has_dag: v.boolean(), id: v.pipe(v.string(), v.uuid()), language: v.picklist(["javascript", "python"]), limits: v.optional(v.partial(v.strictObject({ steps: v.pipe(v.number(), v.integer(), v.minValue(1)) }))), modified_on: v.string(), workflow_id: v.pipe(v.string(), v.uuid()) })), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type get_Wor__describe__workflow__versions = typeof get_Wor__describe__workflow__versions;
@@ -40765,7 +40765,7 @@ export const get_Wor__describe__workflow__versions = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), version_id: v.pipe(v.string(), v.uuid()), account_id: v.string() }) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ class_name: v.string(), created_on: v.string(), has_dag: v.boolean(), id: v.pipe(v.string(), v.uuid()), language: v.picklist(["javascript", "python"]), limits: v.optional(v.partial(v.strictObject({ steps: v.pipe(v.number(), v.integer(), v.minValue(1)) }))), modified_on: v.string(), workflow_id: v.pipe(v.string(), v.uuid()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ class_name: v.string(), created_on: v.string(), has_dag: v.boolean(), id: v.pipe(v.string(), v.uuid()), language: v.picklist(["javascript", "python"]), limits: v.optional(v.partial(v.strictObject({ steps: v.pipe(v.number(), v.integer(), v.minValue(1)) }))), modified_on: v.string(), workflow_id: v.pipe(v.string(), v.uuid()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 400: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type get_Wor__describe__workflow__versions__dag = typeof get_Wor__describe__workflow__versions__dag;
@@ -40775,7 +40775,7 @@ export const get_Wor__describe__workflow__versions__dag = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), version_id: v.pipe(v.string(), v.uuid()), account_id: v.string() }) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ class_name: v.string(), created_on: v.string(), dag: v.nullable(v.record(v.string(), v.unknown())), id: v.pipe(v.string(), v.uuid()), modified_on: v.string(), workflow_id: v.pipe(v.string(), v.uuid()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ class_name: v.string(), created_on: v.string(), dag: v.nullable(v.record(v.string(), v.unknown())), id: v.pipe(v.string(), v.uuid()), modified_on: v.string(), workflow_id: v.pipe(v.string(), v.uuid()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type get_Wor__describe__workflow__versions__graph = typeof get_Wor__describe__workflow__versions__graph;
@@ -40785,7 +40785,7 @@ export const get_Wor__describe__workflow__versions__graph = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ workflow_name: v.pipe(v.string(), v.minLength(1), v.maxLength(64), v.regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), version_id: v.pipe(v.string(), v.uuid()), account_id: v.string() }) },
-  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ class_name: v.string(), created_on: v.string(), graph: v.nullable(v.strictObject({ version: v.number(), workflow: v.strictObject({ class_name: v.string(), functions: v.record(v.string(), v.strictObject({ name: v.string(), nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("function_def") })), nodes: v.array(v.pipe(v.union([v.strictObject({ duration: v.union([v.number(), v.string()]), name: v.string(), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("step_sleep") }), v.strictObject({ config: v.strictObject({ retries: v.strictObject({ backoff: v.picklist(["constant", "linear", "exponential"]), delay: v.union([v.number(), v.string()]), limit: v.number() }), timeout: v.union([v.number(), v.string()]) }), name: v.string(), nodes: v.array(v.record(v.string(), v.unknown())), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("step_do") }), v.strictObject({ name: v.string(), options: v.nullable(v.strictObject({ event_type: v.string(), timeout: v.union([v.number(), v.string()]) })), payload: v.optional(v.union([v.strictObject({ type: v.literal("unknown") }), v.strictObject({ fields: v.record(v.string(), v.record(v.string(), v.unknown())), type: v.literal("object") })])), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("step_wait_for_event") }), v.strictObject({ name: v.string(), resolves: v.optional(v.number()), starts: v.optional(v.number()), timestamp: v.string(), type: v.literal("step_sleep_until") }), v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("loop") }), v.strictObject({ kind: v.picklist(["all", "any", "all_settled", "race"]), nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("parallel") }), v.strictObject({ catch_block: v.nullable(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") })), finally_block: v.nullable(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") })), try_block: v.nullable(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") })), type: v.literal("try") }), v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") }), v.strictObject({ branches: v.array(v.strictObject({ condition: v.nullable(v.string()), nodes: v.array(v.record(v.string(), v.unknown())) })), type: v.literal("if") }), v.strictObject({ branches: v.array(v.strictObject({ condition: v.nullable(v.string()), nodes: v.array(v.record(v.string(), v.unknown())) })), discriminant: v.string(), type: v.literal("switch") }), v.strictObject({ class_name: v.string(), functions: v.record(v.string(), v.strictObject({ name: v.string(), nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("function_def") })), nodes: v.array(v.record(v.string(), v.unknown())), payload: v.optional(v.union([v.strictObject({ type: v.literal("unknown") }), v.strictObject({ fields: v.record(v.string(), v.record(v.string(), v.unknown())), type: v.literal("object") })])), type: v.literal("start") }), v.strictObject({ name: v.string(), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("function_call") }), v.strictObject({ name: v.string(), nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("function_def") }), v.strictObject({ kind: v.picklist(["break", "return"]), type: v.literal("break") })]), v.check((data) => [v.safeParse(v.strictObject({ duration: v.union([v.number(), v.string()]), name: v.string(), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("step_sleep") }), data).success, v.safeParse(v.strictObject({ config: v.strictObject({ retries: v.strictObject({ backoff: v.picklist(["constant", "linear", "exponential"]), delay: v.union([v.number(), v.string()]), limit: v.number() }), timeout: v.union([v.number(), v.string()]) }), name: v.string(), nodes: v.array(v.record(v.string(), v.unknown())), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("step_do") }), data).success, v.safeParse(v.strictObject({ name: v.string(), options: v.nullable(v.strictObject({ event_type: v.string(), timeout: v.union([v.number(), v.string()]) })), payload: v.optional(v.union([v.strictObject({ type: v.literal("unknown") }), v.strictObject({ fields: v.record(v.string(), v.record(v.string(), v.unknown())), type: v.literal("object") })])), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("step_wait_for_event") }), data).success, v.safeParse(v.strictObject({ name: v.string(), resolves: v.optional(v.number()), starts: v.optional(v.number()), timestamp: v.string(), type: v.literal("step_sleep_until") }), data).success, v.safeParse(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("loop") }), data).success, v.safeParse(v.strictObject({ kind: v.picklist(["all", "any", "all_settled", "race"]), nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("parallel") }), data).success, v.safeParse(v.strictObject({ catch_block: v.nullable(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") })), finally_block: v.nullable(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") })), try_block: v.nullable(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") })), type: v.literal("try") }), data).success, v.safeParse(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") }), data).success, v.safeParse(v.strictObject({ branches: v.array(v.strictObject({ condition: v.nullable(v.string()), nodes: v.array(v.record(v.string(), v.unknown())) })), type: v.literal("if") }), data).success, v.safeParse(v.strictObject({ branches: v.array(v.strictObject({ condition: v.nullable(v.string()), nodes: v.array(v.record(v.string(), v.unknown())) })), discriminant: v.string(), type: v.literal("switch") }), data).success, v.safeParse(v.strictObject({ class_name: v.string(), functions: v.record(v.string(), v.strictObject({ name: v.string(), nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("function_def") })), nodes: v.array(v.record(v.string(), v.unknown())), payload: v.optional(v.union([v.strictObject({ type: v.literal("unknown") }), v.strictObject({ fields: v.record(v.string(), v.record(v.string(), v.unknown())), type: v.literal("object") })])), type: v.literal("start") }), data).success, v.safeParse(v.strictObject({ name: v.string(), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("function_call") }), data).success, v.safeParse(v.strictObject({ name: v.string(), nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("function_def") }), data).success, v.safeParse(v.strictObject({ kind: v.picklist(["break", "return"]), type: v.literal("break") }), data).success].filter(Boolean).length === 1, "oneOf"))), payload: v.optional(v.union([v.strictObject({ type: v.literal("unknown") }), v.strictObject({ fields: v.record(v.string(), v.record(v.string(), v.unknown())), type: v.literal("object") })])) }) })), id: v.pipe(v.string(), v.uuid()), modified_on: v.string(), workflow_id: v.pipe(v.string(), v.uuid()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }) },
+  responses: { 200: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.strictObject({ code: v.number(), message: v.string() })), result: v.strictObject({ class_name: v.string(), created_on: v.string(), graph: v.nullable(v.strictObject({ version: v.number(), workflow: v.strictObject({ class_name: v.string(), functions: v.record(v.string(), v.strictObject({ name: v.string(), nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("function_def") })), nodes: v.array(v.pipe(v.union([v.strictObject({ duration: v.union([v.number(), v.string()]), name: v.string(), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("step_sleep") }), v.strictObject({ config: v.strictObject({ retries: v.strictObject({ backoff: v.picklist(["constant", "linear", "exponential"]), delay: v.union([v.number(), v.string()]), limit: v.number() }), timeout: v.union([v.number(), v.string()]) }), name: v.string(), nodes: v.array(v.record(v.string(), v.unknown())), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("step_do") }), v.strictObject({ name: v.string(), options: v.nullable(v.strictObject({ event_type: v.string(), timeout: v.union([v.number(), v.string()]) })), payload: v.optional(v.union([v.strictObject({ type: v.literal("unknown") }), v.strictObject({ fields: v.record(v.string(), v.record(v.string(), v.unknown())), type: v.literal("object") })])), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("step_wait_for_event") }), v.strictObject({ name: v.string(), resolves: v.optional(v.number()), starts: v.optional(v.number()), timestamp: v.string(), type: v.literal("step_sleep_until") }), v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("loop") }), v.strictObject({ kind: v.picklist(["all", "any", "all_settled", "race"]), nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("parallel") }), v.strictObject({ catch_block: v.nullable(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") })), finally_block: v.nullable(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") })), try_block: v.nullable(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") })), type: v.literal("try") }), v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") }), v.strictObject({ branches: v.array(v.strictObject({ condition: v.nullable(v.string()), nodes: v.array(v.record(v.string(), v.unknown())) })), type: v.literal("if") }), v.strictObject({ branches: v.array(v.strictObject({ condition: v.nullable(v.string()), nodes: v.array(v.record(v.string(), v.unknown())) })), discriminant: v.string(), type: v.literal("switch") }), v.strictObject({ class_name: v.string(), functions: v.record(v.string(), v.strictObject({ name: v.string(), nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("function_def") })), nodes: v.array(v.record(v.string(), v.unknown())), payload: v.optional(v.union([v.strictObject({ type: v.literal("unknown") }), v.strictObject({ fields: v.record(v.string(), v.record(v.string(), v.unknown())), type: v.literal("object") })])), type: v.literal("start") }), v.strictObject({ name: v.string(), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("function_call") }), v.strictObject({ name: v.string(), nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("function_def") }), v.strictObject({ kind: v.picklist(["break", "return"]), type: v.literal("break") })]), v.check((data) => [v.safeParse(v.strictObject({ duration: v.union([v.number(), v.string()]), name: v.string(), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("step_sleep") }), data).success, v.safeParse(v.strictObject({ config: v.strictObject({ retries: v.strictObject({ backoff: v.picklist(["constant", "linear", "exponential"]), delay: v.union([v.number(), v.string()]), limit: v.number() }), timeout: v.union([v.number(), v.string()]) }), name: v.string(), nodes: v.array(v.record(v.string(), v.unknown())), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("step_do") }), data).success, v.safeParse(v.strictObject({ name: v.string(), options: v.nullable(v.strictObject({ event_type: v.string(), timeout: v.union([v.number(), v.string()]) })), payload: v.optional(v.union([v.strictObject({ type: v.literal("unknown") }), v.strictObject({ fields: v.record(v.string(), v.record(v.string(), v.unknown())), type: v.literal("object") })])), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("step_wait_for_event") }), data).success, v.safeParse(v.strictObject({ name: v.string(), resolves: v.optional(v.number()), starts: v.optional(v.number()), timestamp: v.string(), type: v.literal("step_sleep_until") }), data).success, v.safeParse(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("loop") }), data).success, v.safeParse(v.strictObject({ kind: v.picklist(["all", "any", "all_settled", "race"]), nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("parallel") }), data).success, v.safeParse(v.strictObject({ catch_block: v.nullable(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") })), finally_block: v.nullable(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") })), try_block: v.nullable(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") })), type: v.literal("try") }), data).success, v.safeParse(v.strictObject({ nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("block") }), data).success, v.safeParse(v.strictObject({ branches: v.array(v.strictObject({ condition: v.nullable(v.string()), nodes: v.array(v.record(v.string(), v.unknown())) })), type: v.literal("if") }), data).success, v.safeParse(v.strictObject({ branches: v.array(v.strictObject({ condition: v.nullable(v.string()), nodes: v.array(v.record(v.string(), v.unknown())) })), discriminant: v.string(), type: v.literal("switch") }), data).success, v.safeParse(v.strictObject({ class_name: v.string(), functions: v.record(v.string(), v.strictObject({ name: v.string(), nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("function_def") })), nodes: v.array(v.record(v.string(), v.unknown())), payload: v.optional(v.union([v.strictObject({ type: v.literal("unknown") }), v.strictObject({ fields: v.record(v.string(), v.record(v.string(), v.unknown())), type: v.literal("object") })])), type: v.literal("start") }), data).success, v.safeParse(v.strictObject({ name: v.string(), resolves: v.optional(v.number()), starts: v.optional(v.number()), type: v.literal("function_call") }), data).success, v.safeParse(v.strictObject({ name: v.string(), nodes: v.array(v.record(v.string(), v.unknown())), type: v.literal("function_def") }), data).success, v.safeParse(v.strictObject({ kind: v.picklist(["break", "return"]), type: v.literal("break") }), data).success].filter(Boolean).length === 1, "oneOf"))), payload: v.optional(v.union([v.strictObject({ type: v.literal("unknown") }), v.strictObject({ fields: v.record(v.string(), v.record(v.string(), v.unknown())), type: v.literal("object") })])) }) })), id: v.pipe(v.string(), v.uuid()), modified_on: v.string(), workflow_id: v.pipe(v.string(), v.uuid()) }), result_info: v.optional(v.strictObject({ count: v.number(), cursor: v.optional(v.string()), page: v.optional(v.number()), per_page: v.number(), total_count: v.number(), total_pages: v.optional(v.number()) })), success: v.literal(true) }), 404: v.strictObject({ errors: v.array(v.strictObject({ code: v.number(), message: v.string() })), messages: v.array(v.string()), result: v.null(), success: v.literal(false) }) },
 };
 
 export type get_Zero__trust__accounts__get__connectivity__settings = typeof get_Zero__trust__accounts__get__connectivity__settings;
@@ -48237,7 +48237,7 @@ export const get_ListZoneSnippets = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { query: v.optional(v.partial(v.strictObject({ page: snippets_Page, per_page: snippets_PerPage }))), path: v.strictObject({ zone_id: snippets_ZoneId }) },
-  responses: { 200: v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.array(v.record(v.string(), v.unknown())), result: v.array(snippets_Snippet_schemas), result_info: snippets_ResultInfo, success: v.literal(true) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1, "result_info": 1 }, key)))), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
+  responses: { 200: v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.tuple([]), result: v.array(snippets_Snippet_schemas), result_info: snippets_ResultInfo, success: v.literal(true) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1, "result_info": 1 }, key)))), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
 };
 
 export type delete_DeleteZoneSnippetRules = typeof delete_DeleteZoneSnippetRules;
@@ -48247,7 +48247,7 @@ export const delete_DeleteZoneSnippetRules = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ zone_id: snippets_ZoneId }) },
-  responses: { 200: v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.array(v.record(v.string(), v.unknown())), result: snippets_SnippetRules_schemas, success: v.literal(true) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
+  responses: { 200: v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.tuple([]), result: snippets_SnippetRules_schemas, success: v.literal(true) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
 };
 
 export type get_ListZoneSnippetRules = typeof get_ListZoneSnippetRules;
@@ -48257,7 +48257,7 @@ export const get_ListZoneSnippetRules = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ zone_id: snippets_ZoneId }) },
-  responses: { 200: v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.array(v.record(v.string(), v.unknown())), result: snippets_SnippetRules_schemas, success: v.literal(true) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
+  responses: { 200: v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.tuple([]), result: snippets_SnippetRules_schemas, success: v.literal(true) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
 };
 
 export type put_UpdateZoneSnippetRules = typeof put_UpdateZoneSnippetRules;
@@ -48267,7 +48267,7 @@ export const put_UpdateZoneSnippetRules = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ zone_id: snippets_ZoneId }), body: v.strictObject({ rules: snippets_SnippetRules_schemas }) },
-  responses: { 200: v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.array(v.record(v.string(), v.unknown())), result: snippets_SnippetRules_schemas, success: v.literal(true) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
+  responses: { 200: v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.tuple([]), result: snippets_SnippetRules_schemas, success: v.literal(true) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
 };
 
 export type delete_DeleteZoneSnippet = typeof delete_DeleteZoneSnippet;
@@ -48277,7 +48277,7 @@ export const delete_DeleteZoneSnippet = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }) },
-  responses: { 200: v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.array(v.record(v.string(), v.unknown())), result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(true) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
+  responses: { 200: v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.tuple([]), result: v.null(), success: v.literal(true) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
 };
 
 export type get_GetZoneSnippet = typeof get_GetZoneSnippet;
@@ -48287,7 +48287,7 @@ export const get_GetZoneSnippet = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }) },
-  responses: { 200: v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.array(v.record(v.string(), v.unknown())), result: snippets_Snippet_schemas, success: v.literal(true) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
+  responses: { 200: v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.tuple([]), result: snippets_Snippet_schemas, success: v.literal(true) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
 };
 
 export type put_UpdateZoneSnippet = typeof put_UpdateZoneSnippet;
@@ -48297,7 +48297,7 @@ export const put_UpdateZoneSnippet = {
   requestFormat: v.literal("form-data"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }), body: v.objectWithRest({ metadata: v.strictObject({ main_module: snippets_SnippetMainModule }) }, snippets_SnippetFiles) },
-  responses: { 200: v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.array(v.record(v.string(), v.unknown())), result: snippets_Snippet_schemas, success: v.literal(true) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
+  responses: { 200: v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ errors: v.tuple([]), result: snippets_Snippet_schemas, success: v.literal(true) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
 };
 
 export type get_GetZoneSnippetContent = typeof get_GetZoneSnippetContent;
@@ -48307,7 +48307,7 @@ export const get_GetZoneSnippetContent = {
   requestFormat: v.literal("json"),
   responseFormat: v.literal("json"),
   parameters: { path: v.strictObject({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }) },
-  responses: { 200: v.unknown(), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.nullable(v.record(v.string(), v.unknown())), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
+  responses: { 200: v.unknown(), "4XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))), "5XX": v.pipe(v.intersect([v.looseObject((snippets_Response).entries), v.looseObject((v.partial(v.strictObject({ result: v.null(), success: v.literal(false) }))).entries)]), v.check((data) => data == null || Object.keys(data).every((key) => Object.prototype.hasOwnProperty.call({ "errors": 1, "messages": 1, "result": 1, "success": 1 }, key)))) },
   responseHeaders: { 200: v.strictObject({ "cf-entrypoint": snippets_SnippetMainModule }) },
 };
 

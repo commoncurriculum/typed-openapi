@@ -221,7 +221,7 @@ const __schemas = Type.Module({
   access_allowed_origins: Type.Array(Type.String()),
   access_allowed_origins_2: Type.Array(Type.Unknown()),
   access_any_valid_service_token_rule: Type.Object({ any_valid_service_token: Type.Record(Type.String(), Type.Unknown()) }, { additionalProperties: false }),
-  access_api_response_common_failure: Type.Object({ errors: Type.Ref("access_messages"), messages: Type.Ref("access_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  access_api_response_common_failure: Type.Object({ errors: Type.Ref("access_messages"), messages: Type.Ref("access_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   access_app_count: Type.Integer(),
   access_app_count_2: Type.Integer(),
   access_identifier: Type.String({ maxLength: 32 }),
@@ -685,7 +685,7 @@ const __schemas = Type.Module({
   addressing_modified_at_nullable: Type.Union([Type.String({ format: "date-time" }), Type.Null()]),
   addressing_advertised_response: Type.Intersect([Type.Ref("addressing_api_response_single"), Type.Partial(Type.Object({ result: Type.Partial(Type.Object({ advertised: Type.Ref("addressing_components_schemas_advertised"), advertised_modified_at: Type.Ref("addressing_modified_at_nullable") }, { additionalProperties: false })) }, { additionalProperties: false }))]),
   addressing_api_response_collection: Type.Intersect([Type.Ref("addressing_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  addressing_api_response_common_failure: Type.Object({ errors: Type.Ref("addressing_messages"), messages: Type.Ref("addressing_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  addressing_api_response_common_failure: Type.Object({ errors: Type.Ref("addressing_messages"), messages: Type.Ref("addressing_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   addressing_approved: Type.String(),
   addressing_asn: Type.Integer(),
   addressing_asn_prepend_count: Type.Integer({ minimum: 0, maximum: 3 }),
@@ -787,7 +787,7 @@ const __schemas = Type.Module({
   alexandria_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   alexandria_api_response_common: Type.Object({ errors: Type.Ref("alexandria_messages"), messages: Type.Ref("alexandria_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   alexandria_api_response_collection: Type.Intersect([Type.Ref("alexandria_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  alexandria_api_response_common_failure: Type.Object({ errors: Type.Ref("alexandria_messages"), messages: Type.Ref("alexandria_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  alexandria_api_response_common_failure: Type.Object({ errors: Type.Ref("alexandria_messages"), messages: Type.Ref("alexandria_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   alexandria_application_confidence_score: Type.Number(),
   alexandria_application_score_composition: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]),
   alexandria_application_source: Type.String(),
@@ -852,7 +852,7 @@ const __schemas = Type.Module({
   api_shield_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   api_shield_api_response_common: Type.Object({ errors: Type.Ref("api_shield_messages"), messages: Type.Ref("api_shield_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   api_shield_api_response_collection: Type.Intersect([Type.Ref("api_shield_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  api_shield_api_response_common_failure: Type.Object({ errors: Type.Ref("api_shield_messages"), messages: Type.Ref("api_shield_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  api_shield_api_response_common_failure: Type.Object({ errors: Type.Ref("api_shield_messages"), messages: Type.Ref("api_shield_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   api_shield_api_response_single: Type.Intersect([Type.Ref("api_shield_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   api_shield_api_response_single_obj: Type.Composite([Type.Ref("api_shield_api_response_common"), Type.Partial(Type.Object({ result: Type.Record(Type.String(), Type.Unknown()) }, { additionalProperties: false }))], { additionalProperties: false }),
   api_shield_api_discovery_origin: Type.Union([Type.Literal("ML"), Type.Literal("SessionIdentifier"), Type.Literal("LabelDiscovery")]),
@@ -970,12 +970,12 @@ const __schemas = Type.Module({
   api_shield_single_operation_response: Type.Composite([Type.Ref("api_shield_api_response_common"), Type.Object({ result: Type.Intersect([Type.Ref("api_shield_operation"), Type.Partial(Type.Object({ schemas: Type.Ref("api_shield_operation_schemas") }, { additionalProperties: false }))]) }, { additionalProperties: false })], { additionalProperties: false }),
   argo_analytics_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), message: Type.String() }, { additionalProperties: false })),
   argo_analytics_api_response_common: Type.Object({ errors: Type.Ref("argo_analytics_messages"), messages: Type.Ref("argo_analytics_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Unknown()), Type.String()]), success: Type.Literal(true) }, { additionalProperties: false }),
-  argo_analytics_api_response_common_failure: Type.Object({ errors: Type.Ref("argo_analytics_messages"), messages: Type.Ref("argo_analytics_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  argo_analytics_api_response_common_failure: Type.Object({ errors: Type.Ref("argo_analytics_messages"), messages: Type.Ref("argo_analytics_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   argo_analytics_api_response_single: Type.Intersect([Type.Ref("argo_analytics_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), Type.Union([Type.String(), Type.Null()])]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   argo_analytics_identifier: Type.String({ maxLength: 32 }),
   argo_analytics_response_single: Type.Intersect([Type.Ref("argo_analytics_api_response_single"), Type.Partial(Type.Object({ result: Type.Record(Type.String(), Type.Unknown()) }, { additionalProperties: false }))]),
   argo_config_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), message: Type.String() }, { additionalProperties: false })),
-  argo_config_api_response_common_failure: Type.Object({ errors: Type.Ref("argo_config_messages"), messages: Type.Ref("argo_config_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  argo_config_api_response_common_failure: Type.Object({ errors: Type.Ref("argo_config_messages"), messages: Type.Ref("argo_config_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   argo_config_editable: Type.Boolean(),
   argo_config_setting_id: Type.String(),
   argo_config_modified_on: Type.String({ format: "date-time" }),
@@ -1028,7 +1028,7 @@ const __schemas = Type.Module({
   bill_subs_api_account_subscription_response_single: Type.Intersect([Type.Ref("bill_subs_api_api_response_single"), Type.Partial(Type.Object({ result: Type.Ref("bill_subs_api_subscription") }, { additionalProperties: false }))]),
   bill_subs_api_action: Type.String({ maxLength: 30 }),
   bill_subs_api_amount: Type.Number(),
-  bill_subs_api_api_response_common_failure: Type.Object({ errors: Type.Ref("bill_subs_api_messages"), messages: Type.Ref("bill_subs_api_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  bill_subs_api_api_response_common_failure: Type.Object({ errors: Type.Ref("bill_subs_api_messages"), messages: Type.Ref("bill_subs_api_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   bill_subs_api_can_subscribe: Type.Boolean(),
   bill_subs_api_externally_managed: Type.Boolean(),
   bill_subs_api_schemas_frequency: Type.Union([Type.Literal("weekly"), Type.Literal("monthly"), Type.Literal("quarterly"), Type.Literal("yearly")]),
@@ -1075,7 +1075,7 @@ const __schemas = Type.Module({
   bot_management_ai_bots_protection: Type.Union([Type.Literal("block"), Type.Literal("disabled"), Type.Literal("only_on_ad_pages")]),
   bot_management_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   bot_management_api_response_common: Type.Object({ errors: Type.Ref("bot_management_messages"), messages: Type.Ref("bot_management_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  bot_management_api_response_common_failure: Type.Object({ errors: Type.Ref("bot_management_messages"), messages: Type.Ref("bot_management_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  bot_management_api_response_common_failure: Type.Object({ errors: Type.Ref("bot_management_messages"), messages: Type.Ref("bot_management_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   bot_management_api_response_single: Type.Intersect([Type.Ref("bot_management_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   bot_management_auto_update_model: Type.Boolean(),
   bot_management_cf_robots_variant: Type.Union([Type.Literal("off"), Type.Literal("policy_only")]),
@@ -1223,7 +1223,7 @@ const __schemas = Type.Module({
   cache_rules_aegis_response_value: Type.Partial(Type.Object({ result: Type.Ref("cache_rules_aegis") }, { additionalProperties: false })),
   cache_rules_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), message: Type.String() }, { additionalProperties: false })),
   cache_rules_api_response_common: Type.Object({ errors: Type.Ref("cache_rules_messages"), messages: Type.Ref("cache_rules_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  cache_rules_api_response_common_failure: Type.Object({ errors: Type.Intersect([Type.Ref("cache_rules_messages"), Type.Array(Type.Record(Type.String(), Type.Unknown()))]), messages: Type.Intersect([Type.Ref("cache_rules_messages"), Type.Array(Type.Record(Type.String(), Type.Unknown()))]), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  cache_rules_api_response_common_failure: Type.Object({ errors: Type.Intersect([Type.Ref("cache_rules_messages"), Type.Array(Type.Record(Type.String(), Type.Unknown()))]), messages: Type.Intersect([Type.Ref("cache_rules_messages"), Type.Array(Type.Record(Type.String(), Type.Unknown()))]), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   cache_rules_cache_reserve: Type.Intersect([Type.Ref("cache_rules_base"), Type.Partial(Type.Object({ id: Type.Literal("cache_reserve") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   cache_rules_cache_reserve_clear: Type.Intersect([Type.Ref("cache_rules_base"), Type.Partial(Type.Object({ id: Type.Literal("cache_reserve_clear") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   cache_rules_cache_reserve_clear_end_ts: Type.String({ format: "date-time" }),
@@ -1297,7 +1297,7 @@ const __schemas = Type.Module({
   calls_account_identifier: Type.String({ maxLength: 32 }),
   calls_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   calls_api_response_common: Type.Object({ errors: Type.Ref("calls_messages"), messages: Type.Ref("calls_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  calls_api_response_common_failure: Type.Object({ errors: Type.Ref("calls_messages"), messages: Type.Ref("calls_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  calls_api_response_common_failure: Type.Object({ errors: Type.Ref("calls_messages"), messages: Type.Ref("calls_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   calls_api_response_single: Type.Intersect([Type.Ref("calls_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   calls_created: Type.String({ format: "date-time" }),
   calls_modified: Type.String({ format: "date-time" }),
@@ -1405,13 +1405,13 @@ const __schemas = Type.Module({
   cc_ListContainerInstances: Type.Object({ instances: Type.Array(Type.Ref("cc_ContainerInstance")) }, { additionalProperties: false }),
   cc_Messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   cc_ModifyApplicationRequestBody: Type.Partial(Type.Object({ configuration: Type.Ref("cc_ModifyUserDeploymentConfiguration"), constraints: Type.Ref("cc_ApplicationConstraints"), instances: Type.Integer(), max_instances: Type.Integer(), name: Type.String(), observability: Type.Ref("cc_ApplicationObservability"), rollout_active_grace_period: Type.Ref("cc_ApplicationRolloutActiveGracePeriod"), scheduling_policy: Type.Ref("cc_SchedulingPolicy") }, { additionalProperties: false })),
-  cc_V4BaseErrorResponse: Type.Object({ errors: Type.Ref("cc_Messages"), messages: Type.Ref("cc_Messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Boolean() }, { additionalProperties: false }),
+  cc_V4BaseErrorResponse: Type.Object({ errors: Type.Ref("cc_Messages"), messages: Type.Ref("cc_Messages"), result: Type.Null(), success: Type.Boolean() }, { additionalProperties: false }),
   cc_V4BaseResponse: Type.Object({ errors: Type.Ref("cc_Messages"), messages: Type.Ref("cc_Messages"), success: Type.Boolean() }, { additionalProperties: false }),
   cc_V4BasePaginatedResponse: Type.Intersect([Type.Ref("cc_V4BaseResponse"), Type.Object({ result_info: Type.Partial(Type.Object({ next_page_token: Type.String(), page_token: Type.String(), per_page: Type.Integer() }, { additionalProperties: false })) }, { additionalProperties: false }), Type.Record(Type.String(), Type.Unknown())]),
   cc_WranglerSSHResponse: Type.Object({ token: Type.String(), url: Type.String() }, { additionalProperties: false }),
   cloud_connector_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   cloud_connector_api_response_common: Type.Object({ errors: Type.Ref("cloud_connector_messages"), messages: Type.Ref("cloud_connector_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  cloud_connector_api_response_common_failure: Type.Object({ errors: Type.Ref("cloud_connector_messages"), messages: Type.Ref("cloud_connector_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  cloud_connector_api_response_common_failure: Type.Object({ errors: Type.Ref("cloud_connector_messages"), messages: Type.Ref("cloud_connector_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   cloud_connector_identifier: Type.String({ maxLength: 32 }),
   cloud_connector_provider: Type.Union([Type.Literal("aws_s3"), Type.Literal("cloudflare_r2"), Type.Literal("gcp_storage"), Type.Literal("azure_storage")]),
   cloud_connector_rule: Type.Partial(Type.Object({ description: Type.String(), enabled: Type.Boolean(), expression: Type.String(), id: Type.String(), parameters: Type.Partial(Type.Object({ host: Type.String() }, { additionalProperties: false })), provider: Type.Ref("cloud_connector_provider") }, { additionalProperties: false })),
@@ -1488,7 +1488,7 @@ const __schemas = Type.Module({
   cloudforce_one_whois_schemas_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   cloudforce_one_whois_api_response_common: Type.Object({ errors: Type.Ref("cloudforce_one_whois_schemas_messages"), messages: Type.Ref("cloudforce_one_whois_schemas_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   cloudforce_one_whois_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), message: Type.String() }, { additionalProperties: false })),
-  cloudforce_one_whois_api_response_common_failure: Type.Object({ errors: Type.Ref("cloudforce_one_whois_messages"), messages: Type.Ref("cloudforce_one_whois_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  cloudforce_one_whois_api_response_common_failure: Type.Object({ errors: Type.Ref("cloudforce_one_whois_messages"), messages: Type.Ref("cloudforce_one_whois_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   cloudforce_one_whois_api_response_single: Type.Intersect([Type.Ref("cloudforce_one_whois_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   cloudforce_one_whois_domain_name: Type.String(),
   cloudforce_one_whois_identifier: Type.String({ maxLength: 32 }),
@@ -1529,7 +1529,7 @@ const __schemas = Type.Module({
   custom_indicator_feeds_api_response_common: Type.Object({ errors: Type.Ref("custom_indicator_feeds_messages_2"), messages: Type.Ref("custom_indicator_feeds_messages_2"), success: Type.Literal(true) }, { additionalProperties: false }),
   custom_indicator_feeds_api_response_single: Type.Intersect([Type.Ref("custom_indicator_feeds_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   custom_indicator_feeds_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), message: Type.String() }, { additionalProperties: false })),
-  custom_indicator_feeds_api_response_common_failure: Type.Object({ errors: Type.Ref("custom_indicator_feeds_messages"), messages: Type.Ref("custom_indicator_feeds_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  custom_indicator_feeds_api_response_common_failure: Type.Object({ errors: Type.Ref("custom_indicator_feeds_messages"), messages: Type.Ref("custom_indicator_feeds_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   custom_indicator_feeds_description: Type.String(),
   custom_indicator_feeds_name: Type.String(),
   custom_indicator_feeds_create_feed: Type.Partial(Type.Object({ description: Type.Ref("custom_indicator_feeds_description"), name: Type.Ref("custom_indicator_feeds_name") }, { additionalProperties: false })),
@@ -1563,7 +1563,7 @@ const __schemas = Type.Module({
   custom_pages_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   custom_pages_api_response_common: Type.Object({ errors: Type.Ref("custom_pages_messages"), messages: Type.Ref("custom_pages_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   custom_pages_api_response_collection: Type.Intersect([Type.Ref("custom_pages_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  custom_pages_api_response_common_failure: Type.Object({ errors: Type.Ref("custom_pages_messages"), messages: Type.Ref("custom_pages_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  custom_pages_api_response_common_failure: Type.Object({ errors: Type.Ref("custom_pages_messages"), messages: Type.Ref("custom_pages_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   custom_pages_api_response_single: Type.Intersect([Type.Ref("custom_pages_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   custom_pages_asset_description: Type.String(),
   custom_pages_asset_name: Type.String({ minLength: 1, pattern: "^[A-Za-z0-9_]+$" }),
@@ -1585,7 +1585,7 @@ const __schemas = Type.Module({
   d1_account_identifier: Type.String({ maxLength: 32 }),
   d1_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), message: Type.String() }, { additionalProperties: false })),
   d1_api_response_common: Type.Object({ errors: Type.Ref("d1_messages"), messages: Type.Ref("d1_messages"), result: Type.Record(Type.String(), Type.Unknown()), success: Type.Literal(true) }, { additionalProperties: false }),
-  d1_api_response_common_failure: Type.Object({ errors: Type.Ref("d1_messages"), messages: Type.Ref("d1_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  d1_api_response_common_failure: Type.Object({ errors: Type.Ref("d1_messages"), messages: Type.Ref("d1_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   d1_params: Type.Array(Type.String()),
   d1_sql: Type.String(),
   d1_single_query: Type.Object({ params: Type.Optional(Type.Ref("d1_params")), sql: Type.Ref("d1_sql") }, { additionalProperties: false }),
@@ -1621,7 +1621,7 @@ const __schemas = Type.Module({
   digital_experience_monitoring_api_response_common: Type.Object({ errors: Type.Ref("digital_experience_monitoring_messages"), messages: Type.Ref("digital_experience_monitoring_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   digital_experience_monitoring_api_response_collection: Type.Intersect([Type.Ref("digital_experience_monitoring_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   digital_experience_monitoring_api_response_collection_common: Type.Intersect([Type.Ref("digital_experience_monitoring_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Unknown()), Type.Null()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  digital_experience_monitoring_api_response_common_failure: Type.Object({ errors: Type.Ref("digital_experience_monitoring_messages"), messages: Type.Ref("digital_experience_monitoring_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  digital_experience_monitoring_api_response_common_failure: Type.Object({ errors: Type.Ref("digital_experience_monitoring_messages"), messages: Type.Ref("digital_experience_monitoring_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   digital_experience_monitoring_api_response_single: Type.Intersect([Type.Ref("digital_experience_monitoring_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   digital_experience_monitoring_colo: Type.String(),
   digital_experience_monitoring_colos_response: Type.Array(Type.Object({ airportCode: Type.String(), city: Type.String(), countryCode: Type.String() }, { additionalProperties: false })),
@@ -1840,7 +1840,7 @@ const __schemas = Type.Module({
   dlp_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   dlp_api_response_common: Type.Object({ errors: Type.Ref("dlp_messages"), messages: Type.Ref("dlp_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   dlp_api_response_collection: Type.Intersect([Type.Ref("dlp_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  dlp_api_response_common_failure: Type.Object({ errors: Type.Ref("dlp_messages"), messages: Type.Ref("dlp_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  dlp_api_response_common_failure: Type.Object({ errors: Type.Ref("dlp_messages"), messages: Type.Ref("dlp_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   dlp_api_response_single: Type.Intersect([Type.Ref("dlp_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   dls_CreatePrefixBindingInput: Type.Object({ cidr: Type.String(), prefix_id: Type.String({ maxLength: 64 }), region_key: Type.String({ minLength: 1, maxLength: 128, pattern: "^[a-z0-9_-]+$" }) }, { additionalProperties: false }),
   dls_coded_message: Type.Object({ code: Type.Integer({ minimum: 1000 }), error_chain: Type.Optional(Type.Array(Type.Ref("dls_coded_message"))), message: Type.String() }, { additionalProperties: false }),
@@ -1857,7 +1857,7 @@ const __schemas = Type.Module({
   dls_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   dls_api_response_common: Type.Object({ errors: Type.Ref("dls_messages"), messages: Type.Ref("dls_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   dls_api_response_collection: Type.Intersect([Type.Ref("dls_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  dls_api_response_common_failure: Type.Object({ errors: Type.Ref("dls_messages"), messages: Type.Ref("dls_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  dls_api_response_common_failure: Type.Object({ errors: Type.Ref("dls_messages"), messages: Type.Ref("dls_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   dls_none: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]),
   dls_bad_response: Type.Composite([Type.Ref("dls_response"), Type.Object({ errors: Type.Array(Type.Ref("dls_coded_message")), result: Type.Optional(Type.Ref("dls_none")) }, { additionalProperties: false })], { additionalProperties: false }),
   dls_hostname_schemas: Type.String(),
@@ -1868,7 +1868,7 @@ const __schemas = Type.Module({
   dls_regional_hostname_response: Type.Object({ created_on: Type.Ref("dls_timestamp"), hostname: Type.Ref("dls_hostname_schemas"), region_key: Type.Ref("dls_region_key"), routing: Type.Ref("dls_routing") }, { additionalProperties: false }),
   dns_analytics_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   dns_analytics_api_response_common: Type.Object({ errors: Type.Ref("dns_analytics_messages"), messages: Type.Ref("dns_analytics_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  dns_analytics_api_response_common_failure: Type.Object({ errors: Type.Ref("dns_analytics_messages"), messages: Type.Ref("dns_analytics_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  dns_analytics_api_response_common_failure: Type.Object({ errors: Type.Ref("dns_analytics_messages"), messages: Type.Ref("dns_analytics_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   dns_analytics_api_response_single: Type.Intersect([Type.Ref("dns_analytics_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   dns_analytics_data: Type.Array(Type.Object({ dimensions: Type.Array(Type.String()) }, { additionalProperties: false })),
   dns_analytics_dimensions: Type.String(),
@@ -1896,7 +1896,7 @@ const __schemas = Type.Module({
   dns_custom_nameservers_acns_response_collection: Type.Intersect([Type.Ref("dns_custom_nameservers_api_response_collection"), Type.Partial(Type.Object({ result: Type.Array(Type.Ref("dns_custom_nameservers_CustomNS")) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   dns_custom_nameservers_api_response_single: Type.Intersect([Type.Ref("dns_custom_nameservers_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   dns_custom_nameservers_acns_response_single: Type.Intersect([Type.Ref("dns_custom_nameservers_api_response_single"), Type.Partial(Type.Object({ result: Type.Ref("dns_custom_nameservers_CustomNS") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  dns_custom_nameservers_api_response_common_failure: Type.Object({ errors: Type.Ref("dns_custom_nameservers_messages"), messages: Type.Ref("dns_custom_nameservers_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  dns_custom_nameservers_api_response_common_failure: Type.Object({ errors: Type.Ref("dns_custom_nameservers_messages"), messages: Type.Ref("dns_custom_nameservers_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   dns_custom_nameservers_empty_response: Type.Intersect([Type.Ref("dns_custom_nameservers_api_response_collection"), Type.Partial(Type.Object({ result: Type.Array(Type.String(), { maxItems: 0 }) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   dns_custom_nameservers_empty_response_2: Type.Intersect([Type.Ref("dns_custom_nameservers_api_response_collection"), Type.Partial(Type.Object({ result: Type.Array(Type.String(), { maxItems: 0 }) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   dns_custom_nameservers_zone_metadata: Type.Partial(Type.Object({ enabled: Type.Boolean(), ns_set: Type.Number({ minimum: 1, maximum: 5 }) }, { additionalProperties: false })),
@@ -1908,7 +1908,7 @@ const __schemas = Type.Module({
   dns_firewall_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   dns_firewall_api_response_common: Type.Object({ errors: Type.Ref("dns_firewall_messages"), messages: Type.Ref("dns_firewall_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   dns_firewall_api_response_collection: Type.Intersect([Type.Ref("dns_firewall_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  dns_firewall_api_response_common_failure: Type.Object({ errors: Type.Ref("dns_firewall_messages"), messages: Type.Ref("dns_firewall_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  dns_firewall_api_response_common_failure: Type.Object({ errors: Type.Ref("dns_firewall_messages"), messages: Type.Ref("dns_firewall_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   dns_firewall_api_response_single: Type.Intersect([Type.Ref("dns_firewall_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   dns_firewall_attack_mitigation: Type.Union([Type.Partial(Type.Object({ enabled: Type.Boolean(), only_when_upstream_unhealthy: Type.Boolean() }, { additionalProperties: false })), Type.Null()]),
   dns_firewall_deprecate_any_requests: Type.Boolean(),
@@ -1966,7 +1966,7 @@ const __schemas = Type.Module({
   dns_records_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   dns_records_api_response_common: Type.Object({ errors: Type.Ref("dns_records_messages"), messages: Type.Ref("dns_records_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   dns_records_api_response_collection: Type.Intersect([Type.Ref("dns_records_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  dns_records_api_response_common_failure: Type.Object({ errors: Type.Ref("dns_records_messages"), messages: Type.Ref("dns_records_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  dns_records_api_response_common_failure: Type.Object({ errors: Type.Ref("dns_records_messages"), messages: Type.Ref("dns_records_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   dns_records_api_response_single: Type.Intersect([Type.Ref("dns_records_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   dns_records_direction: Type.Union([Type.Literal("asc"), Type.Literal("desc")]),
   dns_records_identifier: Type.String({ maxLength: 32 }),
@@ -2021,7 +2021,7 @@ const __schemas = Type.Module({
   dns_settings_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   dns_settings_api_response_common: Type.Object({ errors: Type.Ref("dns_settings_messages"), messages: Type.Ref("dns_settings_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   dns_settings_api_response_collection: Type.Intersect([Type.Ref("dns_settings_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  dns_settings_api_response_common_failure: Type.Object({ errors: Type.Ref("dns_settings_messages"), messages: Type.Ref("dns_settings_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  dns_settings_api_response_common_failure: Type.Object({ errors: Type.Ref("dns_settings_messages"), messages: Type.Ref("dns_settings_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   dns_settings_api_response_single: Type.Intersect([Type.Ref("dns_settings_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   dns_settings_created_time: Type.String({ format: "date-time" }),
   dns_settings_direction: Type.Union([Type.Literal("asc"), Type.Literal("desc")]),
@@ -2046,7 +2046,7 @@ const __schemas = Type.Module({
   dnssec_algorithm: Type.Union([Type.String(), Type.Null()]),
   dnssec_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   dnssec_api_response_common: Type.Object({ errors: Type.Ref("dnssec_messages"), messages: Type.Ref("dnssec_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  dnssec_api_response_common_failure: Type.Object({ errors: Type.Ref("dnssec_messages"), messages: Type.Ref("dnssec_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  dnssec_api_response_common_failure: Type.Object({ errors: Type.Ref("dnssec_messages"), messages: Type.Ref("dnssec_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   dnssec_api_response_single: Type.Intersect([Type.Ref("dnssec_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   dnssec_delete_dnssec_response_single: Type.Intersect([Type.Ref("dnssec_api_response_single"), Type.Partial(Type.Object({ result: Type.String() }, { additionalProperties: false }))]),
   dnssec_digest: Type.Union([Type.String(), Type.Null()]),
@@ -2095,7 +2095,7 @@ const __schemas = Type.Module({
   dos_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   dos_api_response_common: Type.Object({ errors: Type.Ref("dos_messages"), messages: Type.Ref("dos_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   dos_api_response_collection: Type.Intersect([Type.Ref("dos_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  dos_api_response_common_failure: Type.Object({ errors: Type.Ref("dos_messages"), messages: Type.Ref("dos_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  dos_api_response_common_failure: Type.Object({ errors: Type.Ref("dos_messages"), messages: Type.Ref("dos_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   dos_api_response_common_paginated: Type.Ref("dos_api_response_collection"),
   dos_asn: Type.Integer(),
   dos_asn_country: Type.String(),
@@ -2129,7 +2129,7 @@ const __schemas = Type.Module({
   email_auth_SpfComponent: Type.Object({ lookup_count: Type.Integer(), nested: Type.Optional(Type.Ref("email_auth_SpfTree")), result: Type.Ref("email_auth_SpfResult"), type: Type.Union([Type.Literal("ALL"), Type.Literal("A"), Type.Literal("MX"), Type.Literal("IP4"), Type.Literal("IP6"), Type.Literal("EXISTS"), Type.Literal("INCLUDE"), Type.Literal("PTR"), Type.Literal("REDIRECT")]), value: Type.String() }, { additionalProperties: false }),
   email_auth_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   email_auth_api_response_common: Type.Object({ errors: Type.Ref("email_auth_messages"), messages: Type.Ref("email_auth_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  email_auth_api_response_common_failure: Type.Object({ errors: Type.Ref("email_auth_messages"), messages: Type.Ref("email_auth_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  email_auth_api_response_common_failure: Type.Object({ errors: Type.Ref("email_auth_messages"), messages: Type.Ref("email_auth_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   email_auth_api_response_single: Type.Intersect([Type.Ref("email_auth_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   email_auth_identifier: Type.String({ maxLength: 32 }),
   email_security_ActionEntryProperties: Type.Partial(Type.Object({ folder: Type.Union([Type.String(), Type.Null()]), requested_by: Type.Union([Type.String(), Type.Null()]), requested_disposition: Type.Union([Type.String(), Type.Null()]), service: Type.Union([Type.String(), Type.Null()]), submission_id: Type.Union([Type.String(), Type.Null()]), submission_type: Type.Union([Type.String(), Type.Null()]) }, { additionalProperties: false })),
@@ -2226,7 +2226,7 @@ const __schemas = Type.Module({
   email_security_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   email_security_api_response_common: Type.Object({ errors: Type.Ref("email_security_messages"), messages: Type.Ref("email_security_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   email_security_api_response_collection: Type.Intersect([Type.Ref("email_security_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  email_security_api_response_common_failure: Type.Object({ errors: Type.Ref("email_security_messages"), messages: Type.Ref("email_security_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  email_security_api_response_common_failure: Type.Object({ errors: Type.Ref("email_security_messages"), messages: Type.Ref("email_security_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   email_security_api_response_single: Type.Intersect([Type.Ref("email_security_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   email_security_identifier: Type.String({ maxLength: 32 }),
   email_sending_EmailAddressObject: Type.Object({ address: Type.String({ pattern: "^[\\x20-\\x7E]+$" }), name: Type.Optional(Type.Union([Type.String(), Type.Null()])) }, { additionalProperties: false }),
@@ -2346,7 +2346,7 @@ const __schemas = Type.Module({
   firewall_api_response_common: Type.Object({ errors: Type.Ref("firewall_messages"), messages: Type.Ref("firewall_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Record(Type.String(), Type.Unknown())), Type.String()]), success: Type.Literal(true) }, { additionalProperties: false }),
   firewall_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   firewall_api_response_collection: Type.Intersect([Type.Ref("firewall_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Record(Type.String(), Type.Unknown())), Type.Null()]), result_info: Type.Ref("firewall_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  firewall_api_response_common_failure: Type.Object({ errors: Type.Ref("firewall_messages"), messages: Type.Ref("firewall_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  firewall_api_response_common_failure: Type.Object({ errors: Type.Ref("firewall_messages"), messages: Type.Ref("firewall_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   firewall_api_response_single: Type.Intersect([Type.Ref("firewall_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), Type.Union([Type.String(), Type.Null()])]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   firewall_api_response_single_id: Type.Intersect([Type.Ref("firewall_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Object({ id: Type.Ref("firewall_identifier") }, { additionalProperties: false }), Type.Null()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   firewall_asn_configuration: Type.Partial(Type.Object({ target: Type.Literal("asn"), value: Type.String() }, { additionalProperties: false })),
@@ -2471,13 +2471,13 @@ const __schemas = Type.Module({
   flagship_ChangelogPage: Type.Array(Type.Ref("flagship_ChangelogEntry")),
   flagship_DeleteAppResult: Type.Object({ id: Type.String() }, { additionalProperties: false }),
   flagship_DeleteFlagResult: Type.Object({ key: Type.String() }, { additionalProperties: false }),
-  flagship_Error: Type.Object({ errors: Type.Array(Type.Ref("flagship_ApiMessage")), messages: Type.Array(Type.Ref("flagship_ApiMessage")), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Boolean() }, { additionalProperties: false }),
+  flagship_Error: Type.Object({ errors: Type.Array(Type.Ref("flagship_ApiMessage")), messages: Type.Array(Type.Ref("flagship_ApiMessage")), result: Type.Null(), success: Type.Boolean() }, { additionalProperties: false }),
   flagship_EvaluationResult: Type.Object({ flagKey: Type.String(), reason: Type.Union([Type.Literal("TARGETING_MATCH"), Type.Literal("DEFAULT"), Type.Literal("DISABLED"), Type.Literal("SPLIT")]), value: Type.Optional(Type.Ref("flagship_JsonValue")), variant: Type.String() }, { additionalProperties: false }),
   flagship_FlagsPage: Type.Array(Type.Ref("flagship_Flag")),
   flagship_ResultInfo: Type.Object({ count: Type.Integer({ minimum: 0 }), cursor: Type.Union([Type.String(), Type.Null()]) }, { additionalProperties: false }),
   fraud_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   fraud_api_response_common: Type.Object({ errors: Type.Ref("fraud_messages"), messages: Type.Ref("fraud_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  fraud_api_response_common_failure: Type.Object({ errors: Type.Ref("fraud_messages"), messages: Type.Ref("fraud_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  fraud_api_response_common_failure: Type.Object({ errors: Type.Ref("fraud_messages"), messages: Type.Ref("fraud_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   fraud_api_response_single: Type.Intersect([Type.Ref("fraud_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   fraud_auth_criteria: Type.Object({ kind: Type.Literal("status_code"), status_codes: Type.Optional(Type.Array(Type.Integer({ minimum: 100, maximum: 599 }), { maxItems: 10 })) }, { additionalProperties: false }),
   fraud_authentication_settings: Type.Partial(Type.Object({ failure_criteria: Type.Ref("fraud_auth_criteria"), success_criteria: Type.Ref("fraud_auth_criteria") }, { additionalProperties: false })),
@@ -2488,7 +2488,7 @@ const __schemas = Type.Module({
   fraud_identifier: Type.String({ maxLength: 32 }),
   google_tag_gateway_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   google_tag_gateway_api_response_common: Type.Object({ errors: Type.Ref("google_tag_gateway_messages"), messages: Type.Ref("google_tag_gateway_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  google_tag_gateway_api_response_common_failure: Type.Object({ errors: Type.Ref("google_tag_gateway_messages"), messages: Type.Ref("google_tag_gateway_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  google_tag_gateway_api_response_common_failure: Type.Object({ errors: Type.Ref("google_tag_gateway_messages"), messages: Type.Ref("google_tag_gateway_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   google_tag_gateway_google_tag_gateway_config: Type.Object({ enabled: Type.Boolean(), endpoint: Type.String(), hideOriginalIp: Type.Boolean(), measurementId: Type.String(), setUpTag: Type.Optional(Type.Union([Type.Boolean(), Type.Null()])) }, { additionalProperties: false }),
   google_tag_gateway_identifier: Type.String({ maxLength: 32 }),
   google_tag_gateway_zone_identifier: Type.Ref("google_tag_gateway_identifier"),
@@ -2497,7 +2497,7 @@ const __schemas = Type.Module({
   healthchecks_api_response_common: Type.Object({ errors: Type.Ref("healthchecks_messages"), messages: Type.Ref("healthchecks_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Unknown()), Type.String()]), success: Type.Literal(true) }, { additionalProperties: false }),
   healthchecks_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   healthchecks_api_response_collection: Type.Intersect([Type.Ref("healthchecks_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Unknown()), Type.Null()]), result_info: Type.Ref("healthchecks_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  healthchecks_api_response_common_failure: Type.Object({ errors: Type.Ref("healthchecks_messages"), messages: Type.Ref("healthchecks_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  healthchecks_api_response_common_failure: Type.Object({ errors: Type.Ref("healthchecks_messages"), messages: Type.Ref("healthchecks_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   healthchecks_api_response_single: Type.Intersect([Type.Ref("healthchecks_api_response_common"), Type.Partial(Type.Object({ result: __typedOpenapiOneOf([Type.Record(Type.String(), Type.Unknown()), Type.String()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   healthchecks_check_regions: Type.Union([Type.Array(Type.Union([Type.Literal("WNAM"), Type.Literal("ENAM"), Type.Literal("WEU"), Type.Literal("EEU"), Type.Literal("NSAM"), Type.Literal("SSAM"), Type.Literal("OC"), Type.Literal("ME"), Type.Literal("NAF"), Type.Literal("SAF"), Type.Literal("IN"), Type.Literal("SEAS"), Type.Literal("NEAS"), Type.Literal("ALL_REGIONS")])), Type.Null()]),
   healthchecks_consecutive_fails: Type.Integer(),
@@ -2524,7 +2524,7 @@ const __schemas = Type.Module({
   hyperdrive_api_response_common: Type.Object({ errors: Type.Ref("hyperdrive_messages"), messages: Type.Ref("hyperdrive_messages"), result: Type.Record(Type.String(), Type.Unknown()), success: Type.Literal(true) }, { additionalProperties: false }),
   hyperdrive_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   hyperdrive_api_response_collection: Type.Intersect([Type.Ref("hyperdrive_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Ref("hyperdrive_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  hyperdrive_api_response_common_failure: Type.Object({ errors: Type.Ref("hyperdrive_messages"), messages: Type.Ref("hyperdrive_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  hyperdrive_api_response_common_failure: Type.Object({ errors: Type.Ref("hyperdrive_messages"), messages: Type.Ref("hyperdrive_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   hyperdrive_api_response_single: Type.Intersect([Type.Ref("hyperdrive_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   hyperdrive_hyperdrive_caching_common: Type.Partial(Type.Object({ disabled: Type.Boolean() }, { additionalProperties: false })),
   hyperdrive_hyperdrive_caching_disabled: Type.Intersect([Type.Ref("hyperdrive_hyperdrive_caching_common"), Type.Record(Type.String(), Type.Unknown())]),
@@ -2553,7 +2553,7 @@ const __schemas = Type.Module({
   iam_api_response_common: Type.Object({ errors: Type.Ref("iam_messages_2"), messages: Type.Ref("iam_messages_2"), success: Type.Literal(true) }, { additionalProperties: false }),
   iam_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   iam_api_response_collection: Type.Intersect([Type.Ref("iam_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Ref("iam_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  iam_api_response_common_failure: Type.Object({ errors: Type.Ref("iam_messages_2"), messages: Type.Ref("iam_messages_2"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  iam_api_response_common_failure: Type.Object({ errors: Type.Ref("iam_messages_2"), messages: Type.Ref("iam_messages_2"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   iam_api_response_single: Type.Intersect([Type.Ref("iam_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   iam_api_response_single_id: Type.Intersect([Type.Ref("iam_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Object({ id: Type.Ref("iam_common_components_schemas_identifier") }, { additionalProperties: false }), Type.Null()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   iam_api_access_enabled: Type.Union([Type.Boolean(), Type.Null()]),
@@ -2739,7 +2739,7 @@ const __schemas = Type.Module({
   images_api_response_common: Type.Object({ errors: Type.Ref("images_messages"), messages: Type.Ref("images_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Unknown()), Type.String()]), success: Type.Literal(true) }, { additionalProperties: false }),
   images_images_list_continuation_token: Type.Union([Type.String({ maxLength: 32 }), Type.Null()]),
   images_api_response_collection_v2: Type.Intersect([Type.Ref("images_api_response_common"), Type.Partial(Type.Object({ result: Type.Partial(Type.Object({ continuation_token: Type.Ref("images_images_list_continuation_token") }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  images_api_response_common_failure: Type.Object({ errors: Type.Ref("images_messages"), messages: Type.Ref("images_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  images_api_response_common_failure: Type.Object({ errors: Type.Ref("images_messages"), messages: Type.Ref("images_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   images_api_response_single: Type.Intersect([Type.Ref("images_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.String()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   images_deleted_response: Type.Intersect([Type.Ref("images_api_response_single"), Type.Partial(Type.Object({ result: Type.Record(Type.String(), Type.Unknown()) }, { additionalProperties: false }))]),
   images_image_creator: Type.Union([Type.String({ maxLength: 1024 }), Type.Null()]),
@@ -2835,11 +2835,11 @@ const __schemas = Type.Module({
   infra_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   infra_api_response_common: Type.Object({ errors: Type.Ref("infra_messages"), messages: Type.Ref("infra_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   infra_api_response_collection: Type.Intersect([Type.Ref("infra_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  infra_api_response_common_failure: Type.Object({ errors: Type.Ref("infra_messages"), messages: Type.Ref("infra_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  infra_api_response_common_failure: Type.Object({ errors: Type.Ref("infra_messages"), messages: Type.Ref("infra_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   infra_api_response_single: Type.Intersect([Type.Ref("infra_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   intel_sinkholes_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   intel_sinkholes_api_response_common: Type.Object({ errors: Type.Ref("intel_sinkholes_messages"), messages: Type.Ref("intel_sinkholes_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  intel_sinkholes_api_response_common_failure: Type.Object({ errors: Type.Ref("intel_sinkholes_messages"), messages: Type.Ref("intel_sinkholes_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  intel_sinkholes_api_response_common_failure: Type.Object({ errors: Type.Ref("intel_sinkholes_messages"), messages: Type.Ref("intel_sinkholes_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   intel_sinkholes_api_response_common_failure_schemas: Type.Ref("intel_sinkholes_api_response_common_failure"),
   intel_sinkholes_api_response_single_empty: Type.Composite([Type.Ref("intel_sinkholes_api_response_common"), Type.Partial(Type.Object({ result: Type.Record(Type.String(), Type.Unknown()) }, { additionalProperties: false }))], { additionalProperties: false }),
   intel_sinkholes_identifier: Type.String({ maxLength: 32 }),
@@ -2856,7 +2856,7 @@ const __schemas = Type.Module({
   intel_api_response_common: Type.Object({ errors: Type.Ref("intel_messages"), messages: Type.Ref("intel_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(__typedOpenapiOneOf([Type.String(), Type.Record(Type.String(), Type.Unknown())])), Type.String()]), success: Type.Literal(true) }, { additionalProperties: false }),
   intel_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   intel_api_response_collection: Type.Intersect([Type.Ref("intel_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(__typedOpenapiOneOf([Type.String(), Type.Record(Type.String(), Type.Unknown())])), Type.Null()]), result_info: Type.Ref("intel_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  intel_api_response_common_failure: Type.Object({ errors: Type.Ref("intel_messages"), messages: Type.Ref("intel_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Boolean() }, { additionalProperties: false }),
+  intel_api_response_common_failure: Type.Object({ errors: Type.Ref("intel_messages"), messages: Type.Ref("intel_messages"), result: Type.Null(), success: Type.Boolean() }, { additionalProperties: false }),
   intel_schemas_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   intel_schemas_api_response_common: Type.Object({ errors: Type.Ref("intel_schemas_messages"), messages: Type.Ref("intel_schemas_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   intel_api_response_single: Type.Intersect([Type.Ref("intel_schemas_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
@@ -2939,7 +2939,7 @@ const __schemas = Type.Module({
   lists_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), message: Type.String() }, { additionalProperties: false })),
   lists_api_response_common: Type.Object({ errors: Type.Ref("lists_messages"), messages: Type.Ref("lists_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Record(Type.String(), Type.Unknown()))]), success: Type.Literal(true) }, { additionalProperties: false }),
   lists_api_response_collection: Type.Intersect([Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Record(Type.String(), Type.Unknown())), Type.Null()]) }, { additionalProperties: false })), Type.Ref("lists_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
-  lists_api_response_common_failure: Type.Object({ errors: Type.Ref("lists_messages"), messages: Type.Ref("lists_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  lists_api_response_common_failure: Type.Object({ errors: Type.Ref("lists_messages"), messages: Type.Ref("lists_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   lists_operation_id: Type.String(),
   lists_bulk_operation_pending_or_running: Type.Object({ id: Type.Ref("lists_operation_id"), status: Type.Union([Type.Literal("pending"), Type.Literal("running")]) }, { additionalProperties: false }),
   lists_completed: Type.String(),
@@ -3001,7 +3001,7 @@ const __schemas = Type.Module({
   load_balancing_api_response_common: Type.Object({ errors: Type.Ref("load_balancing_messages"), messages: Type.Ref("load_balancing_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   load_balancing_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })),
   load_balancing_api_paginated_response_collection: Type.Intersect([Type.Ref("load_balancing_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Ref("load_balancing_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  load_balancing_api_response_common_failure: Type.Object({ errors: Type.Ref("load_balancing_messages"), messages: Type.Ref("load_balancing_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  load_balancing_api_response_common_failure: Type.Object({ errors: Type.Ref("load_balancing_messages"), messages: Type.Ref("load_balancing_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   load_balancing_api_response_single: Type.Intersect([Type.Ref("load_balancing_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), Type.Union([Type.String(), Type.Null()])]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   load_balancing_check_regions: Type.Union([Type.Array(Type.Union([Type.Literal("WNAM"), Type.Literal("ENAM"), Type.Literal("WEU"), Type.Literal("EEU"), Type.Literal("NSAM"), Type.Literal("SSAM"), Type.Literal("OC"), Type.Literal("ME"), Type.Literal("NAF"), Type.Literal("SAF"), Type.Literal("SAS"), Type.Literal("SEAS"), Type.Literal("NEAS"), Type.Literal("ALL_REGIONS")])), Type.Null()]),
   load_balancing_components_schemas_description: Type.String(),
@@ -3122,7 +3122,7 @@ const __schemas = Type.Module({
   logcontrol_allow_out_of_region_access: Type.Boolean(),
   logcontrol_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   logcontrol_api_response_common: Type.Object({ errors: Type.Ref("logcontrol_messages"), messages: Type.Ref("logcontrol_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  logcontrol_api_response_common_failure: Type.Object({ errors: Type.Ref("logcontrol_messages"), messages: Type.Ref("logcontrol_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  logcontrol_api_response_common_failure: Type.Object({ errors: Type.Ref("logcontrol_messages"), messages: Type.Ref("logcontrol_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   logcontrol_api_response_single: Type.Intersect([Type.Ref("logcontrol_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   logcontrol_regions: Type.String({ maxLength: 256, pattern: "^[a-z]*$" }),
   logcontrol_cmb_config: Type.Union([Type.Partial(Type.Object({ allow_out_of_region_access: Type.Ref("logcontrol_allow_out_of_region_access"), regions: Type.Ref("logcontrol_regions") }, { additionalProperties: false })), Type.Null()]),
@@ -3140,7 +3140,7 @@ const __schemas = Type.Module({
   logpull_TimestampRFC3339: Type.String({ format: "date-time" }),
   logpush_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   logpush_api_response_common: Type.Object({ errors: Type.Ref("logpush_messages"), messages: Type.Ref("logpush_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  logpush_api_response_common_failure: Type.Object({ errors: Type.Ref("logpush_messages"), messages: Type.Ref("logpush_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  logpush_api_response_common_failure: Type.Object({ errors: Type.Ref("logpush_messages"), messages: Type.Ref("logpush_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   logpush_api_response_single: Type.Intersect([Type.Ref("logpush_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   logpush_dataset: Type.Union([Type.Union([Type.Literal("access_requests"), Type.Literal("audit_logs"), Type.Literal("audit_logs_v2"), Type.Literal("biso_user_actions"), Type.Literal("casb_findings"), Type.Literal("device_posture_results"), Type.Literal("dex_application_tests"), Type.Literal("dex_device_state_events"), Type.Literal("dlp_forensic_copies"), Type.Literal("dns_firewall_logs"), Type.Literal("dns_logs"), Type.Literal("email_security_alerts"), Type.Literal("email_security_post_delivery_events"), Type.Literal("firewall_events"), Type.Literal("gateway_dns"), Type.Literal("gateway_http"), Type.Literal("gateway_network"), Type.Literal("http_requests"), Type.Literal("ipsec_logs"), Type.Literal("magic_ids_detections"), Type.Literal("mcp_portal_logs"), Type.Literal("mnm_flow_logs"), Type.Literal("nel_reports"), Type.Literal("network_analytics_logs"), Type.Literal("page_shield_events"), Type.Literal("sinkhole_http_logs"), Type.Literal("spectrum_events"), Type.Literal("ssh_logs"), Type.Literal("turnstile_events"), Type.Literal("warp_config_changes"), Type.Literal("warp_toggle_changes"), Type.Literal("websocket_analytics"), Type.Literal("workers_trace_events"), Type.Literal("zaraz_events"), Type.Literal("zero_trust_network_sessions")]), Type.Null()]),
   logpush_destination_conf: Type.String({ format: "uri", maxLength: 4096 }),
@@ -3177,7 +3177,7 @@ const __schemas = Type.Module({
   logpush_validate_ownership_response: Type.Composite([Type.Ref("logpush_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Partial(Type.Object({ valid: Type.Boolean() }, { additionalProperties: false })), Type.Null()]) }, { additionalProperties: false }))], { additionalProperties: false }),
   logpush_validate_response: Type.Composite([Type.Ref("logpush_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Partial(Type.Object({ message: Type.String(), valid: Type.Boolean() }, { additionalProperties: false })), Type.Null()]) }, { additionalProperties: false }))], { additionalProperties: false }),
   logshare_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
-  logshare_api_response_common_failure: Type.Object({ errors: Type.Ref("logshare_messages"), messages: Type.Ref("logshare_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  logshare_api_response_common_failure: Type.Object({ errors: Type.Ref("logshare_messages"), messages: Type.Ref("logshare_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   logshare_count: Type.Integer({ minimum: 1 }),
   logshare_end: Type.Union([Type.String(), Type.Integer()]),
   logshare_fields: Type.String(),
@@ -3191,7 +3191,7 @@ const __schemas = Type.Module({
   logshare_zone_identifier: Type.Ref("logshare_identifier"),
   magic_transit_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   magic_transit_api_response_common: Type.Object({ errors: Type.Ref("magic_transit_messages"), messages: Type.Ref("magic_transit_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  magic_transit_api_response_common_failure: Type.Object({ errors: Type.Ref("magic_transit_messages"), messages: Type.Ref("magic_transit_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  magic_transit_api_response_common_failure: Type.Object({ errors: Type.Ref("magic_transit_messages"), messages: Type.Ref("magic_transit_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   magic_transit_asn: Type.String(),
   magic_transit_check_type: Type.Literal("icmp"),
   magic_transit_colo_city: Type.String(),
@@ -3236,7 +3236,7 @@ const __schemas = Type.Module({
   magic_visibility_mnm_api_response_common: Type.Object({ errors: Type.Ref("magic_visibility_mnm_messages"), messages: Type.Ref("magic_visibility_mnm_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Unknown()), Type.String()]), success: Type.Literal(true) }, { additionalProperties: false }),
   magic_visibility_mnm_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   magic_visibility_mnm_api_response_collection: Type.Intersect([Type.Ref("magic_visibility_mnm_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Unknown()), Type.Null()]), result_info: Type.Ref("magic_visibility_mnm_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  magic_visibility_mnm_api_response_common_failure: Type.Object({ errors: Type.Ref("magic_visibility_mnm_messages"), messages: Type.Ref("magic_visibility_mnm_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  magic_visibility_mnm_api_response_common_failure: Type.Object({ errors: Type.Ref("magic_visibility_mnm_messages"), messages: Type.Ref("magic_visibility_mnm_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   magic_visibility_mnm_api_response_single: Type.Intersect([Type.Ref("magic_visibility_mnm_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), Type.Union([Type.String(), Type.Null()])]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   magic_visibility_mnm_mnm_config_default_sampling: Type.Number({ minimum: 1 }),
   magic_visibility_mnm_mnm_config_name: Type.String(),
@@ -3270,7 +3270,7 @@ const __schemas = Type.Module({
   magic_visibility_pcaps_api_response_common: Type.Object({ errors: Type.Ref("magic_visibility_pcaps_messages"), messages: Type.Ref("magic_visibility_pcaps_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Unknown()), Type.String()]), success: Type.Literal(true) }, { additionalProperties: false }),
   magic_visibility_pcaps_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   magic_visibility_pcaps_api_response_collection: Type.Intersect([Type.Ref("magic_visibility_pcaps_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Unknown()), Type.Null()]), result_info: Type.Ref("magic_visibility_pcaps_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  magic_visibility_pcaps_api_response_common_failure: Type.Object({ errors: Type.Ref("magic_visibility_pcaps_messages"), messages: Type.Ref("magic_visibility_pcaps_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  magic_visibility_pcaps_api_response_common_failure: Type.Object({ errors: Type.Ref("magic_visibility_pcaps_messages"), messages: Type.Ref("magic_visibility_pcaps_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   magic_visibility_pcaps_api_response_single: Type.Intersect([Type.Ref("magic_visibility_pcaps_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.String()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   magic_visibility_pcaps_identifier: Type.String({ maxLength: 32 }),
   magic_visibility_pcaps_pcaps_byte_limit: Type.Number({ minimum: 1, maximum: 1000000000 }),
@@ -3329,7 +3329,7 @@ const __schemas = Type.Module({
   magic_acls_add_single_request: Type.Object({ description: Type.Optional(Type.String()), forward_locally: Type.Optional(Type.Ref("magic_forward_locally")), lan_1: Type.Ref("magic_lan_acl_configuration"), lan_2: Type.Ref("magic_lan_acl_configuration"), name: Type.String(), protocols: Type.Optional(Type.Array(Type.Union([Type.Literal("tcp"), Type.Literal("udp"), Type.Literal("icmp")]))), unidirectional: Type.Optional(Type.Ref("magic_unidirectional")) }, { additionalProperties: false }),
   magic_acls_collection_response: Type.Intersect([Type.Ref("magic_api_response_single"), Type.Partial(Type.Object({ result: Type.Array(Type.Ref("magic_acl")) }, { additionalProperties: false }))]),
   magic_allow_null_cipher: Type.Boolean(),
-  magic_api_response_common_failure: Type.Object({ errors: Type.Ref("magic_messages"), messages: Type.Ref("magic_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  magic_api_response_common_failure: Type.Object({ errors: Type.Ref("magic_messages"), messages: Type.Ref("magic_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   magic_managed_app_id: Type.String(),
   magic_managed_app: Type.Object({ hostnames: Type.Optional(Type.Ref("magic_app_hostnames")), ip_subnets: Type.Optional(Type.Ref("magic_app_subnets")), managed_app_id: Type.Ref("magic_managed_app_id"), name: Type.Optional(Type.Ref("magic_app_name")), source_subnets: Type.Optional(Type.Ref("magic_app_source_subnets")), type: Type.Optional(Type.Ref("magic_app_type")) }, { additionalProperties: false }),
   magic_app: __typedOpenapiOneOf([Type.Ref("magic_account_app"), Type.Ref("magic_managed_app")]),
@@ -3511,7 +3511,7 @@ const __schemas = Type.Module({
   mcn_error_source: Type.Partial(Type.Object({ parameter: Type.String(), parameter_value_index: Type.Integer(), pointer: Type.String() }, { additionalProperties: false })),
   mcn_error: Type.Object({ code: Type.Union([Type.Literal(1001), Type.Literal(1002), Type.Literal(1003), Type.Literal(1004), Type.Literal(1005), Type.Literal(1006), Type.Literal(1007), Type.Literal(1008), Type.Literal(1009), Type.Literal(1010), Type.Literal(1011), Type.Literal(1012), Type.Literal(1013), Type.Literal(1014), Type.Literal(1015), Type.Literal(1016), Type.Literal(1017), Type.Literal(1018), Type.Literal(2001), Type.Literal(2002), Type.Literal(2003), Type.Literal(2004), Type.Literal(2005), Type.Literal(2006), Type.Literal(2007), Type.Literal(2008), Type.Literal(2009), Type.Literal(2010), Type.Literal(2011), Type.Literal(2012), Type.Literal(2013), Type.Literal(2014), Type.Literal(2015), Type.Literal(2016), Type.Literal(2017), Type.Literal(2018), Type.Literal(2019), Type.Literal(2020), Type.Literal(2021), Type.Literal(2022), Type.Literal(3001), Type.Literal(3002), Type.Literal(3003), Type.Literal(3004), Type.Literal(3005), Type.Literal(3006), Type.Literal(3007), Type.Literal(4001), Type.Literal(4002), Type.Literal(4003), Type.Literal(4004), Type.Literal(4005), Type.Literal(4006), Type.Literal(4007), Type.Literal(4008), Type.Literal(4009), Type.Literal(4010), Type.Literal(4011), Type.Literal(4012), Type.Literal(4013), Type.Literal(4014), Type.Literal(4015), Type.Literal(4016), Type.Literal(4017), Type.Literal(4018), Type.Literal(4019), Type.Literal(4020), Type.Literal(4021), Type.Literal(4022), Type.Literal(4023), Type.Literal(5001), Type.Literal(5002), Type.Literal(5003), Type.Literal(5004), Type.Literal(102000), Type.Literal(102001), Type.Literal(102002), Type.Literal(102003), Type.Literal(102004), Type.Literal(102005), Type.Literal(102006), Type.Literal(102007), Type.Literal(102008), Type.Literal(102009), Type.Literal(102010), Type.Literal(102011), Type.Literal(102012), Type.Literal(102013), Type.Literal(102014), Type.Literal(102015), Type.Literal(102016), Type.Literal(102017), Type.Literal(102018), Type.Literal(102019), Type.Literal(102020), Type.Literal(102021), Type.Literal(102022), Type.Literal(102023), Type.Literal(102024), Type.Literal(102025), Type.Literal(102026), Type.Literal(102027), Type.Literal(102028), Type.Literal(102029), Type.Literal(102030), Type.Literal(102031), Type.Literal(102032), Type.Literal(102033), Type.Literal(102034), Type.Literal(102035), Type.Literal(102036), Type.Literal(102037), Type.Literal(102038), Type.Literal(102039), Type.Literal(102040), Type.Literal(102041), Type.Literal(102042), Type.Literal(102043), Type.Literal(102044), Type.Literal(102045), Type.Literal(102046), Type.Literal(102047), Type.Literal(102048), Type.Literal(102049), Type.Literal(102050), Type.Literal(102051), Type.Literal(102052), Type.Literal(102053), Type.Literal(102054), Type.Literal(102055), Type.Literal(102056), Type.Literal(102057), Type.Literal(102058), Type.Literal(102059), Type.Literal(102060), Type.Literal(102061), Type.Literal(102062), Type.Literal(102063), Type.Literal(102064), Type.Literal(102065), Type.Literal(102066), Type.Literal(102067), Type.Literal(102068), Type.Literal(102069), Type.Literal(102070), Type.Literal(102071), Type.Literal(102072), Type.Literal(103001), Type.Literal(103002), Type.Literal(103003), Type.Literal(103004), Type.Literal(103005), Type.Literal(103006), Type.Literal(103007), Type.Literal(103008)]), documentation_url: Type.Optional(Type.String()), message: Type.String(), meta: Type.Optional(Type.Ref("mcn_error_meta")), source: Type.Optional(Type.Ref("mcn_error_source")) }, { additionalProperties: false }),
   mcn_response: Type.Object({ messages: Type.Array(Type.Ref("mcn_error")), success: Type.Boolean() }, { additionalProperties: false }),
-  mcn_bad_response: Type.Intersect([Type.Ref("mcn_response"), Type.Partial(Type.Object({ errors: Type.Array(Type.Ref("mcn_error")), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
+  mcn_bad_response: Type.Intersect([Type.Ref("mcn_response"), Type.Partial(Type.Object({ errors: Type.Array(Type.Ref("mcn_error")), result: Type.Null() }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   mcn_catalog_sync_destination_id: Type.String({ format: "uuid" }),
   mcn_catalog_sync_destination_type: Type.Union([Type.Literal("NONE"), Type.Literal("ZERO_TRUST_LIST")]),
   mcn_catalog_sync_id: Type.String({ format: "uuid" }),
@@ -3750,7 +3750,7 @@ const __schemas = Type.Module({
   observatory_api_response_common: Type.Object({ errors: Type.Ref("observatory_messages"), messages: Type.Ref("observatory_messages"), success: Type.Boolean() }, { additionalProperties: false }),
   observatory_api_response_collection: Type.Intersect([Type.Ref("observatory_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   observatory_messages_2: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
-  observatory_api_response_common_failure: Type.Object({ errors: Type.Ref("observatory_messages_2"), messages: Type.Ref("observatory_messages_2"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  observatory_api_response_common_failure: Type.Object({ errors: Type.Ref("observatory_messages_2"), messages: Type.Ref("observatory_messages_2"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   observatory_api_response_single: Type.Intersect([Type.Ref("observatory_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   observatory_plan_properties_info: Type.Partial(Type.Object({ business: Type.Integer(), enterprise: Type.Integer(), free: Type.Integer(), pro: Type.Integer() }, { additionalProperties: false })),
   observatory_region: Type.Union([Type.Literal("asia-east1"), Type.Literal("asia-northeast1"), Type.Literal("asia-northeast2"), Type.Literal("asia-south1"), Type.Literal("asia-southeast1"), Type.Literal("australia-southeast1"), Type.Literal("europe-north1"), Type.Literal("europe-southwest1"), Type.Literal("europe-west1"), Type.Literal("europe-west2"), Type.Literal("europe-west3"), Type.Literal("europe-west4"), Type.Literal("europe-west8"), Type.Literal("europe-west9"), Type.Literal("me-west1"), Type.Literal("southamerica-east1"), Type.Literal("us-central1"), Type.Literal("us-east1"), Type.Literal("us-east4"), Type.Literal("us-south1"), Type.Literal("us-west1")]),
@@ -3828,7 +3828,7 @@ const __schemas = Type.Module({
   page_shield_api_get_response_collection: Type.Intersect([Type.Ref("page_shield_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   page_shield_result_info: Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false }),
   page_shield_api_list_response_collection: Type.Intersect([Type.Ref("page_shield_api_response_common"), Type.Object({ result_info: Type.Ref("page_shield_result_info") }, { additionalProperties: false }), Type.Record(Type.String(), Type.Unknown())]),
-  page_shield_api_response_common_failure: Type.Object({ errors: Type.Ref("page_shield_messages"), messages: Type.Optional(Type.Ref("page_shield_messages")), result: Type.Optional(Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()])), success: Type.Literal(false) }, { additionalProperties: false }),
+  page_shield_api_response_common_failure: Type.Object({ errors: Type.Ref("page_shield_messages"), messages: Type.Optional(Type.Ref("page_shield_messages")), result: Type.Optional(Type.Null()), success: Type.Literal(false) }, { additionalProperties: false }),
   page_shield_api_response_single: Type.Intersect([Type.Ref("page_shield_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Unknown()), Type.String()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   page_shield_id: Type.String({ maxLength: 32 }),
   page_shield_connection: Type.Object({ added_at: Type.String({ format: "date-time" }), domain_reported_malicious: Type.Optional(Type.Boolean()), first_page_url: Type.Optional(Type.String()), first_seen_at: Type.String({ format: "date-time" }), host: Type.String(), id: Type.Ref("page_shield_id"), last_seen_at: Type.String({ format: "date-time" }), malicious_domain_categories: Type.Optional(Type.Array(Type.String())), malicious_url_categories: Type.Optional(Type.Array(Type.String())), page_urls: Type.Optional(Type.Array(Type.String())), url: Type.String(), url_contains_cdn_cgi_path: Type.Boolean(), url_reported_malicious: Type.Optional(Type.Boolean()) }, { additionalProperties: false }),
@@ -3868,7 +3868,7 @@ const __schemas = Type.Module({
   pages_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   pages_api_response_common: Type.Object({ errors: Type.Ref("pages_messages"), messages: Type.Ref("pages_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   pages_api_response_collection: Type.Intersect([Type.Ref("pages_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  pages_api_response_common_failure: Type.Object({ errors: Type.Ref("pages_messages"), messages: Type.Ref("pages_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  pages_api_response_common_failure: Type.Object({ errors: Type.Ref("pages_messages"), messages: Type.Ref("pages_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   pages_build_config: Type.Object({ build_caching: Type.Optional(Type.Union([Type.Boolean(), Type.Null()])), build_command: Type.Optional(Type.Union([Type.String(), Type.Null()])), destination_dir: Type.Optional(Type.Union([Type.String(), Type.Null()])), root_dir: Type.Optional(Type.Union([Type.String(), Type.Null()])), web_analytics_tag: Type.Union([Type.String(), Type.Null()]), web_analytics_token: Type.Union([Type.String(), Type.Null()]) }, { additionalProperties: false }),
   pages_plain_text_env_var: Type.Union([Type.Object({ type: Type.Literal("plain_text"), value: Type.String() }, { additionalProperties: false }), Type.Null()]),
   pages_secret_text_env_var: Type.Union([Type.Object({ type: Type.Literal("secret_text"), value: Type.String() }, { additionalProperties: false }), Type.Null()]),
@@ -3998,7 +3998,7 @@ const __schemas = Type.Module({
   posture_api_webhook_response: Type.Intersect([Type.Ref("posture_api_api_response_common"), Type.Partial(Type.Object({ result: Type.Ref("posture_api_Webhook") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   precursor_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   precursor_api_response_common: Type.Object({ errors: Type.Ref("precursor_messages"), messages: Type.Ref("precursor_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  precursor_api_response_common_failure: Type.Object({ errors: Type.Ref("precursor_messages"), messages: Type.Ref("precursor_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  precursor_api_response_common_failure: Type.Object({ errors: Type.Ref("precursor_messages"), messages: Type.Ref("precursor_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   precursor_api_response_single: Type.Intersect([Type.Ref("precursor_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   precursor_default_mode: Type.Union([Type.Literal("off"), Type.Literal("min-friction"), Type.Literal("max-security")]),
   precursor_enforcement_rule_mode: Type.Union([Type.Literal("min-friction"), Type.Literal("max-security")]),
@@ -4009,7 +4009,7 @@ const __schemas = Type.Module({
   precursor_precursor_config_response_body: Type.Intersect([Type.Ref("precursor_api_response_single"), Type.Partial(Type.Object({ result: Type.Ref("precursor_precursor_config") }, { additionalProperties: false }))]),
   public_ip_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   public_ip_api_response_common: Type.Object({ errors: Type.Ref("public_ip_messages"), messages: Type.Ref("public_ip_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  public_ip_api_response_common_failure: Type.Object({ errors: Type.Ref("public_ip_messages"), messages: Type.Ref("public_ip_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  public_ip_api_response_common_failure: Type.Object({ errors: Type.Ref("public_ip_messages"), messages: Type.Ref("public_ip_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   public_ip_api_response_single: Type.Intersect([Type.Ref("public_ip_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   public_ip_etag: Type.String(),
   public_ip_ipv4_cidrs: Type.Array(Type.String()),
@@ -4123,7 +4123,7 @@ const __schemas = Type.Module({
   r2_temp_access_creds_request: Type.Object({ bucket: Type.String(), objects: Type.Optional(Type.Array(Type.String())), parentAccessKeyId: Type.String(), permission: Type.Union([Type.Literal("admin-read-write"), Type.Literal("admin-read-only"), Type.Literal("object-read-write"), Type.Literal("object-read-only")]), prefixes: Type.Optional(Type.Array(Type.String())), ttlSeconds: Type.Number({ maximum: 604800 }) }, { additionalProperties: false }),
   r2_temp_access_creds_response: Type.Partial(Type.Object({ accessKeyId: Type.String(), secretAccessKey: Type.String(), sessionToken: Type.String() }, { additionalProperties: false })),
   r2_v4_response: Type.Object({ errors: Type.Ref("r2_errors"), messages: Type.Ref("r2_messages"), result: Type.Record(Type.String(), Type.Unknown()), success: Type.Literal(true) }, { additionalProperties: false }),
-  r2_v4_response_failure: Type.Object({ errors: Type.Ref("r2_errors"), messages: Type.Ref("r2_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  r2_v4_response_failure: Type.Object({ errors: Type.Ref("r2_errors"), messages: Type.Ref("r2_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   r2_v4_response_list: Type.Composite([Type.Ref("r2_v4_response"), Type.Partial(Type.Object({ result_info: Type.Ref("r2_result_info") }, { additionalProperties: false }))], { additionalProperties: false }),
   realtimekit_SummarizationConfig: Type.Partial(Type.Object({ summary_type: Type.Union([Type.Literal("general"), Type.Literal("team_meeting"), Type.Literal("sales_call"), Type.Literal("client_check_in"), Type.Literal("interview"), Type.Literal("daily_standup"), Type.Literal("one_on_one_meeting"), Type.Literal("lecture"), Type.Literal("code_review")]), text_format: Type.Union([Type.Literal("plain_text"), Type.Literal("markdown")]), word_limit: Type.Integer({ minimum: 150, maximum: 1000 }) }, { additionalProperties: false })),
   realtimekit_TranscriptionConfig: Type.Partial(Type.Object({ keywords: Type.Array(Type.String()), language: Type.Union([Type.Literal("en-US"), Type.Literal("en-IN"), Type.Literal("de"), Type.Literal("hi"), Type.Literal("sv"), Type.Literal("ru"), Type.Literal("pl"), Type.Literal("el"), Type.Literal("fr"), Type.Literal("nl")]), profanity_filter: Type.Boolean() }, { additionalProperties: false })),
@@ -4200,7 +4200,7 @@ const __schemas = Type.Module({
   registrar_api_sandbox_api_response_common: Type.Object({ errors: Type.Ref("registrar_api_sandbox_messages"), messages: Type.Ref("registrar_api_sandbox_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Record(Type.String(), Type.Unknown())), Type.String()]), success: Type.Literal(true) }, { additionalProperties: false }),
   registrar_api_sandbox_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   registrar_api_sandbox_api_response_collection: Type.Intersect([Type.Ref("registrar_api_sandbox_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Unknown()), Type.Null()]), result_info: Type.Ref("registrar_api_sandbox_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  registrar_api_sandbox_api_response_common_failure: Type.Object({ errors: Type.Ref("registrar_api_sandbox_messages"), messages: Type.Ref("registrar_api_sandbox_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  registrar_api_sandbox_api_response_common_failure: Type.Object({ errors: Type.Ref("registrar_api_sandbox_messages"), messages: Type.Ref("registrar_api_sandbox_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   registrar_api_sandbox_api_response_single: Type.Intersect([Type.Ref("registrar_api_sandbox_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   registrar_api_sandbox_auto_renew: Type.Boolean(),
   registrar_api_sandbox_available: Type.Boolean(),
@@ -4265,7 +4265,7 @@ const __schemas = Type.Module({
   registrar_api_api_response_common: Type.Object({ errors: Type.Ref("registrar_api_messages"), messages: Type.Ref("registrar_api_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Record(Type.String(), Type.Unknown())), Type.String()]), success: Type.Literal(true) }, { additionalProperties: false }),
   registrar_api_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   registrar_api_api_response_collection: Type.Intersect([Type.Ref("registrar_api_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Unknown()), Type.Null()]), result_info: Type.Ref("registrar_api_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  registrar_api_api_response_common_failure: Type.Object({ errors: Type.Ref("registrar_api_messages"), messages: Type.Ref("registrar_api_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  registrar_api_api_response_common_failure: Type.Object({ errors: Type.Ref("registrar_api_messages"), messages: Type.Ref("registrar_api_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   registrar_api_api_response_single: Type.Intersect([Type.Ref("registrar_api_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   registrar_api_auto_renew: Type.Boolean(),
   registrar_api_available: Type.Boolean(),
@@ -4328,7 +4328,7 @@ const __schemas = Type.Module({
   request_tracer_account_identifier: Type.Ref("request_tracer_identifier"),
   request_tracer_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   request_tracer_api_response_common: Type.Object({ errors: Type.Ref("request_tracer_messages"), messages: Type.Ref("request_tracer_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  request_tracer_api_response_common_failure: Type.Object({ errors: Type.Ref("request_tracer_messages"), messages: Type.Ref("request_tracer_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  request_tracer_api_response_common_failure: Type.Object({ errors: Type.Ref("request_tracer_messages"), messages: Type.Ref("request_tracer_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   request_tracer_trace: Type.Array(Type.Partial(Type.Object({ action: Type.String({ pattern: "^[a-z_]+$" }), action_parameters: Type.Record(Type.String(), Type.Unknown()), description: Type.String(), expression: Type.String(), kind: Type.String(), matched: Type.Boolean(), name: Type.String(), step_name: Type.String(), trace: Type.Ref("request_tracer_trace"), type: Type.String() }, { additionalProperties: false }))),
   resource_sharing_account_id: Type.String({ maxLength: 32 }),
   resource_sharing_account_name: Type.String(),
@@ -4337,7 +4337,7 @@ const __schemas = Type.Module({
   resource_sharing_api_response_common: Type.Object({ errors: Type.Ref("resource_sharing_v4errors"), result: Type.Optional(Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Unknown()), Type.String()])), success: Type.Boolean() }, { additionalProperties: false }),
   resource_sharing_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })),
   resource_sharing_api_response_collection: Type.Intersect([Type.Ref("resource_sharing_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Unknown()), Type.Null()]), result_info: Type.Ref("resource_sharing_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  resource_sharing_api_response_common_failure: Type.Object({ errors: Type.Ref("resource_sharing_v4errors"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Boolean() }, { additionalProperties: false }),
+  resource_sharing_api_response_common_failure: Type.Object({ errors: Type.Ref("resource_sharing_v4errors"), result: Type.Null(), success: Type.Boolean() }, { additionalProperties: false }),
   resource_sharing_organization_id: Type.String({ maxLength: 32 }),
   resource_sharing_create_share_recipient_request: Type.Partial(Type.Object({ account_id: Type.Ref("resource_sharing_account_id"), organization_id: Type.Ref("resource_sharing_organization_id"), recipient_account_id: Type.Ref("resource_sharing_account_id") }, { additionalProperties: false })),
   resource_sharing_share_name: Type.String(),
@@ -4380,7 +4380,7 @@ const __schemas = Type.Module({
   resource_tagging_account_resource_type_worker_version_enum: Type.Literal("worker_version"),
   resource_tagging_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   resource_tagging_api_response_common: Type.Object({ errors: Type.Ref("resource_tagging_messages"), messages: Type.Ref("resource_tagging_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  resource_tagging_api_response_common_failure: Type.Object({ errors: Type.Ref("resource_tagging_messages"), messages: Type.Ref("resource_tagging_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  resource_tagging_api_response_common_failure: Type.Object({ errors: Type.Ref("resource_tagging_messages"), messages: Type.Ref("resource_tagging_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   resource_tagging_cursor_result_info: Type.Partial(Type.Object({ count: Type.Integer(), cursor: Type.Union([Type.String(), Type.Null()]) }, { additionalProperties: false })),
   resource_tagging_resource_id: Type.String(),
   resource_tagging_delete_tags_request_account_level_base: Type.Object({ resource_id: Type.Ref("resource_tagging_resource_id"), resource_type: Type.Ref("resource_tagging_account_resource_type_base_enum") }, { additionalProperties: false }),
@@ -4571,7 +4571,7 @@ const __schemas = Type.Module({
   rum_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), message: Type.String() }, { additionalProperties: false })),
   rum_api_response_common: Type.Object({ errors: Type.Ref("rum_messages"), messages: Type.Ref("rum_messages"), success: Type.Boolean() }, { additionalProperties: false }),
   rum_messages_2: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
-  rum_api_response_common_failure: Type.Object({ errors: Type.Ref("rum_messages_2"), messages: Type.Ref("rum_messages_2"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  rum_api_response_common_failure: Type.Object({ errors: Type.Ref("rum_messages_2"), messages: Type.Ref("rum_messages_2"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   rum_auto_install: Type.Boolean(),
   rum_create_rule_request: Type.Partial(Type.Object({ host: Type.String(), inclusive: Type.Boolean(), is_paused: Type.Boolean(), paths: Type.Array(Type.String()) }, { additionalProperties: false })),
   rum_host: Type.String(),
@@ -4622,7 +4622,7 @@ const __schemas = Type.Module({
   secondary_dns_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   secondary_dns_api_response_common: Type.Object({ errors: Type.Ref("secondary_dns_messages"), messages: Type.Ref("secondary_dns_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   secondary_dns_api_response_collection: Type.Intersect([Type.Ref("secondary_dns_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  secondary_dns_api_response_common_failure: Type.Object({ errors: Type.Ref("secondary_dns_messages"), messages: Type.Ref("secondary_dns_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  secondary_dns_api_response_common_failure: Type.Object({ errors: Type.Ref("secondary_dns_messages"), messages: Type.Ref("secondary_dns_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   secondary_dns_api_response_single: Type.Intersect([Type.Ref("secondary_dns_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   secondary_dns_auto_refresh_seconds: Type.Number({ minimum: 300 }),
   secondary_dns_disable_transfer_result: Type.String(),
@@ -4667,7 +4667,7 @@ const __schemas = Type.Module({
   secrets_store_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   secrets_store_api_response_common: Type.Object({ errors: Type.Ref("secrets_store_messages"), messages: Type.Ref("secrets_store_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   secrets_store_api_response_collection: Type.Intersect([Type.Ref("secrets_store_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  secrets_store_api_response_common_failure: Type.Object({ errors: Type.Ref("secrets_store_messages"), messages: Type.Ref("secrets_store_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  secrets_store_api_response_common_failure: Type.Object({ errors: Type.Ref("secrets_store_messages"), messages: Type.Ref("secrets_store_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   secrets_store_api_response_single: Type.Intersect([Type.Ref("secrets_store_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   secrets_store_comment: Type.String(),
   secrets_store_secret_name: Type.String(),
@@ -4699,7 +4699,7 @@ const __schemas = Type.Module({
   security_center_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   security_center_api_response_common: Type.Object({ errors: Type.Ref("security_center_messages"), messages: Type.Ref("security_center_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   security_center_ExternalApiResponseCommon: Type.Ref("security_center_api_response_common"),
-  security_center_api_response_common_failure: Type.Object({ errors: Type.Ref("security_center_messages"), messages: Type.Ref("security_center_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  security_center_api_response_common_failure: Type.Object({ errors: Type.Ref("security_center_messages"), messages: Type.Ref("security_center_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   security_center_ExternalApiResponseCommonFailure: Type.Ref("security_center_api_response_common_failure"),
   security_center_api_response_single: Type.Intersect([Type.Ref("security_center_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   security_center_ExternalApiResponseSingle: Type.Ref("security_center_api_response_single"),
@@ -4735,7 +4735,7 @@ const __schemas = Type.Module({
   smartshield_api_response_common: Type.Object({ errors: Type.Ref("smartshield_messages"), messages: Type.Ref("smartshield_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Unknown()), Type.String()]), success: Type.Literal(true) }, { additionalProperties: false }),
   smartshield_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   smartshield_api_response_collection: Type.Intersect([Type.Ref("smartshield_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Unknown()), Type.Null()]), result_info: Type.Ref("smartshield_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  smartshield_api_response_common_failure: Type.Object({ errors: Type.Ref("smartshield_messages"), messages: Type.Ref("smartshield_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  smartshield_api_response_common_failure: Type.Object({ errors: Type.Ref("smartshield_messages"), messages: Type.Ref("smartshield_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   smartshield_api_response_single: Type.Intersect([Type.Ref("smartshield_api_response_common"), Type.Partial(Type.Object({ result: __typedOpenapiOneOf([Type.Record(Type.String(), Type.Unknown()), Type.String()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   smartshield_base: Type.Object({ id: Type.String(), modified_on: Type.Optional(Type.Union([Type.String({ format: "date-time" }), Type.Null()])) }, { additionalProperties: false }),
   smartshield_cache_reserve_clear: Type.Intersect([Type.Ref("smartshield_base"), Type.Partial(Type.Object({ id: Type.Literal("cache_reserve_clear") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
@@ -4785,7 +4785,7 @@ const __schemas = Type.Module({
   snippets_ZoneId: Type.String({ pattern: "^[0-9a-f]{32}$" }),
   spectrum_analytics_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   spectrum_analytics_api_response_common: Type.Object({ errors: Type.Ref("spectrum_analytics_messages"), messages: Type.Ref("spectrum_analytics_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  spectrum_analytics_api_response_common_failure: Type.Object({ errors: Type.Ref("spectrum_analytics_messages"), messages: Type.Ref("spectrum_analytics_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  spectrum_analytics_api_response_common_failure: Type.Object({ errors: Type.Ref("spectrum_analytics_messages"), messages: Type.Ref("spectrum_analytics_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   spectrum_analytics_api_response_single: Type.Intersect([Type.Ref("spectrum_analytics_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   spectrum_analytics_app_id_param: Type.String(),
   spectrum_analytics_column: Type.Partial(Type.Object({ dimensions: Type.Array(Type.String()), metrics: __typedOpenapiOneOf([Type.Array(Type.Number()), Type.Array(Type.Array(Type.Number()))]) }, { additionalProperties: false })),
@@ -4804,7 +4804,7 @@ const __schemas = Type.Module({
   spectrum_config_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   spectrum_config_api_response_common: Type.Object({ errors: Type.Ref("spectrum_config_messages"), messages: Type.Ref("spectrum_config_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   spectrum_config_api_response_collection: Type.Intersect([Type.Ref("spectrum_config_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  spectrum_config_api_response_common_failure: Type.Object({ errors: Type.Ref("spectrum_config_messages"), messages: Type.Ref("spectrum_config_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  spectrum_config_api_response_common_failure: Type.Object({ errors: Type.Ref("spectrum_config_messages"), messages: Type.Ref("spectrum_config_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   spectrum_config_api_response_single: Type.Intersect([Type.Ref("spectrum_config_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   spectrum_config_identifier: Type.String({ maxLength: 32 }),
   spectrum_config_api_response_single_id: Type.Intersect([Type.Ref("spectrum_config_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Object({ id: Type.Ref("spectrum_config_identifier") }, { additionalProperties: false }), Type.Null()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
@@ -4856,7 +4856,7 @@ const __schemas = Type.Module({
   stream_additionalAudio: Type.Partial(Type.Object({ default: Type.Ref("stream_audio_default"), label: Type.Ref("stream_audio_label"), status: Type.Ref("stream_audio_state"), uid: Type.Ref("stream_identifier") }, { additionalProperties: false })),
   stream_addAudioTrackResponse: Type.Composite([Type.Ref("stream_api_response_common"), Type.Partial(Type.Object({ result: Type.Ref("stream_additionalAudio") }, { additionalProperties: false }))], { additionalProperties: false }),
   stream_allowedOrigins: Type.Array(Type.String()),
-  stream_api_response_common_failure: Type.Object({ errors: Type.Ref("stream_messages"), messages: Type.Ref("stream_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  stream_api_response_common_failure: Type.Object({ errors: Type.Ref("stream_messages"), messages: Type.Ref("stream_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   stream_api_response_single: Type.Intersect([Type.Ref("stream_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   stream_asc: Type.Boolean(),
   stream_audio_identifier: Type.String({ maxLength: 32 }),
@@ -5016,7 +5016,7 @@ const __schemas = Type.Module({
   teams_devices_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   teams_devices_api_response_collection: Type.Intersect([Type.Ref("teams_devices_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Record(Type.String(), Type.Unknown())), Type.Null()]), result_info: Type.Ref("teams_devices_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   teams_devices_api_response_collection_common: Type.Intersect([Type.Ref("teams_devices_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Record(Type.String(), Type.Unknown())), Type.Null()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  teams_devices_api_response_common_failure: Type.Object({ errors: Type.Ref("teams_devices_messages"), messages: Type.Ref("teams_devices_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  teams_devices_api_response_common_failure: Type.Object({ errors: Type.Ref("teams_devices_messages"), messages: Type.Ref("teams_devices_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   teams_devices_api_response_single: Type.Intersect([Type.Ref("teams_devices_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.String()]), Type.Null()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   teams_devices_application_input_request: Type.Object({ operating_system: Type.Union([Type.Literal("windows"), Type.Literal("linux"), Type.Literal("mac")]), path: Type.String(), sha256: Type.Optional(Type.String()), thumbprint: Type.Optional(Type.String()) }, { additionalProperties: false }),
   teams_devices_auto_connect: Type.Number(),
@@ -5235,7 +5235,7 @@ const __schemas = Type.Module({
   tls_certificates_and_hostnames_advanced_certificate_pack_response_single: Type.Intersect([Type.Ref("tls_certificates_and_hostnames_api_response_single"), Type.Partial(Type.Object({ result: Type.Ref("tls_certificates_and_hostnames_certificate_pack") }, { additionalProperties: false }))]),
   tls_certificates_and_hostnames_advanced_type: Type.Literal("advanced"),
   tls_certificates_and_hostnames_api_response_collection: Type.Intersect([Type.Ref("tls_certificates_and_hostnames_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  tls_certificates_and_hostnames_api_response_common_failure: Type.Object({ errors: Type.Ref("tls_certificates_and_hostnames_messages"), messages: Type.Ref("tls_certificates_and_hostnames_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  tls_certificates_and_hostnames_api_response_common_failure: Type.Object({ errors: Type.Ref("tls_certificates_and_hostnames_messages"), messages: Type.Ref("tls_certificates_and_hostnames_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   tls_certificates_and_hostnames_service: Type.String(),
   tls_certificates_and_hostnames_status_10: Type.String(),
   tls_certificates_and_hostnames_associationObject: Type.Partial(Type.Object({ service: Type.Ref("tls_certificates_and_hostnames_service"), status: Type.Ref("tls_certificates_and_hostnames_status_10") }, { additionalProperties: false })),
@@ -5386,7 +5386,7 @@ const __schemas = Type.Module({
   tls_certificates_and_hostnames_custom_csr_response_single_2: Type.Intersect([Type.Ref("tls_certificates_and_hostnames_api_response_single"), Type.Partial(Type.Object({ result: Type.Ref("tls_certificates_and_hostnames_custom_csr_2") }, { additionalProperties: false }))]),
   tls_certificates_and_hostnames_custom_hostname_response_messages: Type.Array(Type.String()),
   tls_certificates_and_hostnames_custom_hostname_api_response_common: Type.Object({ errors: Type.Ref("tls_certificates_and_hostnames_messages"), messages: Type.Ref("tls_certificates_and_hostnames_custom_hostname_response_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  tls_certificates_and_hostnames_custom_hostname_api_response_failure: Type.Object({ errors: Type.Ref("tls_certificates_and_hostnames_messages"), messages: Type.Ref("tls_certificates_and_hostnames_custom_hostname_response_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  tls_certificates_and_hostnames_custom_hostname_api_response_failure: Type.Object({ errors: Type.Ref("tls_certificates_and_hostnames_messages"), messages: Type.Ref("tls_certificates_and_hostnames_custom_hostname_response_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   tls_certificates_and_hostnames_custom_hostname_quota: Type.Object({ allocated: Type.Integer(), exceeded: Type.Boolean(), hard_cap: Type.Integer(), used: Type.Integer() }, { additionalProperties: false }),
   tls_certificates_and_hostnames_custom_hostname_quota_response: Type.Composite([Type.Ref("tls_certificates_and_hostnames_custom_hostname_api_response_common"), Type.Partial(Type.Object({ result: Type.Ref("tls_certificates_and_hostnames_custom_hostname_quota") }, { additionalProperties: false }))], { additionalProperties: false }),
   tls_certificates_and_hostnames_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })),
@@ -5464,8 +5464,8 @@ const __schemas = Type.Module({
   tunnel_api_response_collection: Type.Intersect([Type.Ref("tunnel_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Unknown()), Type.Null()]), result_info: Type.Ref("tunnel_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   tunnel_messages_2: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   tunnel_api_response_common_2: Type.Object({ errors: Type.Ref("tunnel_messages_2"), messages: Type.Ref("tunnel_messages_2"), success: Type.Literal(true) }, { additionalProperties: false }),
-  tunnel_api_response_common_failure: Type.Object({ errors: Type.Ref("tunnel_messages"), messages: Type.Ref("tunnel_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
-  tunnel_api_response_common_failure_2: Type.Object({ errors: Type.Ref("tunnel_messages_2"), messages: Type.Ref("tunnel_messages_2"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  tunnel_api_response_common_failure: Type.Object({ errors: Type.Ref("tunnel_messages"), messages: Type.Ref("tunnel_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
+  tunnel_api_response_common_failure_2: Type.Object({ errors: Type.Ref("tunnel_messages_2"), messages: Type.Ref("tunnel_messages_2"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   tunnel_api_response_single: Type.Ref("tunnel_api_response_common"),
   tunnel_api_response_single_2: Type.Intersect([Type.Ref("tunnel_api_response_common_2"), Type.Record(Type.String(), Type.Unknown())]),
   tunnel_arch: Type.String(),
@@ -5506,7 +5506,7 @@ const __schemas = Type.Module({
   tunnel_configuration: Type.Partial(Type.Object({ account_id: Type.Ref("tunnel_identifier"), config: Type.Ref("tunnel_config"), created_at: Type.Ref("tunnel_timestamp"), source: Type.Ref("tunnel_config_src_2"), tunnel_id: Type.Ref("tunnel_tunnel_id_2"), version: Type.Ref("tunnel_config_version_2") }, { additionalProperties: false })),
   tunnel_configuration_response: Type.Intersect([Type.Ref("tunnel_api_response_single_2"), Type.Partial(Type.Object({ result: Type.Ref("tunnel_configuration") }, { additionalProperties: false }))]),
   tunnel_connections: Type.Array(Type.Ref("tunnel_schemas_connection")),
-  tunnel_empty_response: Type.Composite([Type.Ref("tunnel_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]) }, { additionalProperties: false }))], { additionalProperties: false }),
+  tunnel_empty_response: Type.Composite([Type.Ref("tunnel_api_response_common"), Type.Partial(Type.Object({ result: Type.Null() }, { additionalProperties: false }))], { additionalProperties: false }),
   tunnel_existed_at: Type.String({ format: "url-encoded-date-time" }),
   tunnel_features: Type.Array(Type.String()),
   tunnel_ha_status: Type.Union([Type.Literal("offline"), Type.Literal("passive"), Type.Literal("active")]),
@@ -5619,7 +5619,7 @@ const __schemas = Type.Module({
   vectorize_api_response_common: Type.Object({ errors: Type.Ref("vectorize_messages"), messages: Type.Ref("vectorize_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Unknown()), Type.String()]), success: Type.Literal(true) }, { additionalProperties: false }),
   vectorize_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   vectorize_api_response_collection: Type.Intersect([Type.Ref("vectorize_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Unknown()), Type.Null()]), result_info: Type.Ref("vectorize_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  vectorize_api_response_common_failure: Type.Object({ errors: Type.Ref("vectorize_messages"), messages: Type.Ref("vectorize_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  vectorize_api_response_common_failure: Type.Object({ errors: Type.Ref("vectorize_messages"), messages: Type.Ref("vectorize_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   vectorize_api_response_single: Type.Intersect([Type.Ref("vectorize_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.String()]), Type.Null()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   vectorize_index_dimensions: Type.Integer({ minimum: 1, maximum: 1536 }),
   vectorize_index_metric: Type.Union([Type.Literal("cosine"), Type.Literal("euclidean"), Type.Literal("dot-product")]),
@@ -5659,7 +5659,7 @@ const __schemas = Type.Module({
   vuln_scanner_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   vuln_scanner_api_response_common: Type.Object({ errors: Type.Ref("vuln_scanner_messages"), messages: Type.Ref("vuln_scanner_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   vuln_scanner_api_response_collection: Type.Intersect([Type.Ref("vuln_scanner_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  vuln_scanner_api_response_common_failure: Type.Object({ errors: Type.Ref("vuln_scanner_messages"), messages: Type.Ref("vuln_scanner_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  vuln_scanner_api_response_common_failure: Type.Object({ errors: Type.Ref("vuln_scanner_messages"), messages: Type.Ref("vuln_scanner_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   vuln_scanner_bola_http_status_range: Type.Object({ max: Type.Integer({ minimum: 0, maximum: 65535 }), min: Type.Integer({ minimum: 0, maximum: 65535 }) }, { additionalProperties: false }),
   vuln_scanner_bola_assertion_kind: Type.Object({ parameters: Type.Ref("vuln_scanner_bola_http_status_range"), type: Type.Literal("http_status_within_range") }, { additionalProperties: false }),
   vuln_scanner_bola_body_response_not_found: Type.Object({ kind: Type.Literal("not_found") }, { additionalProperties: false }),
@@ -5725,7 +5725,7 @@ const __schemas = Type.Module({
   waf_managed_rules_api_response_common: Type.Object({ errors: Type.Ref("waf_managed_rules_messages"), messages: Type.Ref("waf_managed_rules_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   waf_managed_rules_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   waf_managed_rules_api_response_collection: Type.Intersect([Type.Ref("waf_managed_rules_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Ref("waf_managed_rules_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  waf_managed_rules_api_response_common_failure: Type.Object({ errors: Type.Ref("waf_managed_rules_messages"), messages: Type.Ref("waf_managed_rules_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  waf_managed_rules_api_response_common_failure: Type.Object({ errors: Type.Ref("waf_managed_rules_messages"), messages: Type.Ref("waf_managed_rules_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   waf_managed_rules_api_response_single: Type.Intersect([Type.Ref("waf_managed_rules_api_response_common"), Type.Partial(Type.Object({ result: __typedOpenapiOneOf([Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), Type.Union([Type.String(), Type.Null()])]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   waf_managed_rules_default_mode: Type.Union([Type.Literal("disable"), Type.Literal("simulate"), Type.Literal("block"), Type.Literal("challenge")]),
   waf_managed_rules_description: Type.Union([Type.String(), Type.Null()]),
@@ -5746,9 +5746,9 @@ const __schemas = Type.Module({
   waf_product_api_bundle_api_response_collection: Type.Intersect([Type.Ref("waf_product_api_bundle_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Record(Type.String(), Type.Unknown())), Type.Null()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   waf_product_api_bundle_api_response_common_2: Type.Object({ errors: Type.Ref("waf_product_api_bundle_messages"), messages: Type.Ref("waf_product_api_bundle_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Record(Type.String(), Type.Unknown())), Type.Union([Type.String(), Type.Null()])]), success: Type.Literal(true) }, { additionalProperties: false }),
   waf_product_api_bundle_api_response_collection_2: Type.Intersect([Type.Ref("waf_product_api_bundle_api_response_common_2"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Record(Type.String(), Type.Unknown())), Type.Null()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  waf_product_api_bundle_api_response_common_failure: Type.Object({ errors: Type.Ref("waf_product_api_bundle_messages"), messages: Type.Ref("waf_product_api_bundle_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
-  waf_product_api_bundle_api_response_common_failure_2: Type.Object({ errors: Type.Ref("waf_product_api_bundle_messages"), messages: Type.Ref("waf_product_api_bundle_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
-  waf_product_api_bundle_api_response_common_failure_3: Type.Object({ errors: Type.Ref("waf_product_api_bundle_messages"), messages: Type.Ref("waf_product_api_bundle_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  waf_product_api_bundle_api_response_common_failure: Type.Object({ errors: Type.Ref("waf_product_api_bundle_messages"), messages: Type.Ref("waf_product_api_bundle_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
+  waf_product_api_bundle_api_response_common_failure_2: Type.Object({ errors: Type.Ref("waf_product_api_bundle_messages"), messages: Type.Ref("waf_product_api_bundle_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
+  waf_product_api_bundle_api_response_common_failure_3: Type.Object({ errors: Type.Ref("waf_product_api_bundle_messages"), messages: Type.Ref("waf_product_api_bundle_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   waf_product_api_bundle_api_response_single: Type.Intersect([Type.Ref("waf_product_api_bundle_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), Type.Union([Type.String(), Type.Null()])]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   waf_product_api_bundle_api_response_single_2: Type.Intersect([Type.Ref("waf_product_api_bundle_api_response_common_2"), Type.Partial(Type.Object({ result: Type.Union([Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), Type.Union([Type.String(), Type.Null()])]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   waf_product_api_bundle_identifier: Type.String({ maxLength: 32 }),
@@ -5775,7 +5775,7 @@ const __schemas = Type.Module({
   waitingroom_schemas_api_response_common: Type.Object({ errors: Type.Ref("waitingroom_messages"), messages: Type.Ref("waitingroom_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   waitingroom_api_response_collection: Type.Intersect([Type.Ref("waitingroom_schemas_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   waitingroom_api_response_common: Type.Record(Type.String(), Type.Unknown()),
-  waitingroom_api_response_common_failure: Type.Object({ errors: Type.Ref("waitingroom_messages"), messages: Type.Ref("waitingroom_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  waitingroom_api_response_common_failure: Type.Object({ errors: Type.Ref("waitingroom_messages"), messages: Type.Ref("waitingroom_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   waitingroom_api_response_single: Type.Intersect([Type.Ref("waitingroom_api_response_common"), Type.Partial(Type.Object({ result: __typedOpenapiOneOf([Type.Record(Type.String(), Type.Unknown()), Type.String()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   waitingroom_cookie_attributes: Type.Partial(Type.Object({ samesite: Type.Union([Type.Literal("auto"), Type.Literal("lax"), Type.Literal("none"), Type.Literal("strict")]), secure: Type.Union([Type.Literal("auto"), Type.Literal("always"), Type.Literal("never")]) }, { additionalProperties: false })),
   waitingroom_cookie_suffix: Type.String(),
@@ -5864,7 +5864,7 @@ const __schemas = Type.Module({
   web3_api_response_common: Type.Object({ errors: Type.Ref("web3_messages"), messages: Type.Ref("web3_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Unknown()), Type.String()]), success: Type.Literal(true) }, { additionalProperties: false }),
   web3_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   web3_api_response_collection: Type.Intersect([Type.Ref("web3_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Array(Type.Unknown()), Type.Null()]), result_info: Type.Ref("web3_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  web3_api_response_common_failure: Type.Object({ errors: Type.Ref("web3_messages"), messages: Type.Ref("web3_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  web3_api_response_common_failure: Type.Object({ errors: Type.Ref("web3_messages"), messages: Type.Ref("web3_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   web3_api_response_single: Type.Intersect([Type.Ref("web3_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Union([Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), Type.Union([Type.String(), Type.Null()])]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   web3_identifier: Type.String({ maxLength: 32 }),
   web3_api_response_single_id: Type.Intersect([Type.Ref("web3_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Object({ id: Type.Ref("web3_identifier") }, { additionalProperties: false }), Type.Null()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
@@ -6015,8 +6015,8 @@ const __schemas = Type.Module({
   workers_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   workers_api_response_common: Type.Object({ errors: Type.Ref("workers_messages"), messages: Type.Ref("workers_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   workers_api_response_collection: Type.Intersect([Type.Ref("workers_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Number() }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  workers_api_response_common_failure: Type.Object({ errors: Type.Ref("workers_messages"), messages: Type.Ref("workers_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
-  workers_api_response_null_result: Type.Composite([Type.Ref("workers_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]) }, { additionalProperties: false }))], { additionalProperties: false }),
+  workers_api_response_common_failure: Type.Object({ errors: Type.Ref("workers_messages"), messages: Type.Ref("workers_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
+  workers_api_response_null_result: Type.Composite([Type.Ref("workers_api_response_common"), Type.Partial(Type.Object({ result: Type.Null() }, { additionalProperties: false }))], { additionalProperties: false }),
   workers_api_response_single: Type.Intersect([Type.Ref("workers_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   workers_assets: Type.Partial(Type.Object({ config: Type.Partial(Type.Object({ _headers: Type.String(), _redirects: Type.String(), html_handling: Type.Union([Type.Literal("auto-trailing-slash"), Type.Literal("force-trailing-slash"), Type.Literal("drop-trailing-slash"), Type.Literal("none")]), not_found_handling: Type.Union([Type.Literal("none"), Type.Literal("404-page"), Type.Literal("single-page-application")]), run_worker_first: __typedOpenapiOneOf([Type.Array(Type.String()), Type.Boolean()]), serve_directly: Type.Boolean() }, { additionalProperties: false })), jwt: Type.String() }, { additionalProperties: false })),
   workers_completed_upload_assets_response: Type.Composite([Type.Ref("workers_api_response_common"), Type.Partial(Type.Object({ result: Type.Partial(Type.Object({ jwt: Type.String() }, { additionalProperties: false })) }, { additionalProperties: false }))], { additionalProperties: false }),
@@ -6030,7 +6030,7 @@ const __schemas = Type.Module({
   workers_environment: Type.String(),
   workers_etag: Type.String(),
   workers_exports_reconciliation_error: Type.Object({ class: Type.String(), message: Type.String(), namespace_id: Type.Optional(Type.String({ format: "uuid" })), referencing_scripts: Type.Optional(Type.Array(Type.String())), scenario: Type.Ref("workers_exports_reconciliation_scenario"), suggestion: Type.Optional(Type.String()) }, { additionalProperties: false }),
-  workers_exports_reconciliation_error_response: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Literal(100402), message: Type.String(), meta: Type.Object({ details: Type.Array(Type.Ref("workers_exports_reconciliation_error")) }, { additionalProperties: false }) }, { additionalProperties: false })), messages: Type.Array(Type.Unknown()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  workers_exports_reconciliation_error_response: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Literal(100402), message: Type.String(), meta: Type.Object({ details: Type.Array(Type.Ref("workers_exports_reconciliation_error")) }, { additionalProperties: false }) }, { additionalProperties: false })), messages: Type.Array(Type.Unknown()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   workers_has_assets: Type.Boolean(),
   workers_has_modules: Type.Boolean(),
   workers_identifier: Type.String({ maxLength: 32 }),
@@ -6097,7 +6097,7 @@ const __schemas = Type.Module({
   workers_versions_upload_response: Type.Composite([Type.Ref("workers_api_response_common"), Type.Object({ result: Type.Ref("workers_version_item_uploaded") }, { additionalProperties: false })], { additionalProperties: false }),
   zaraz_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   zaraz_api_response_common: Type.Object({ errors: Type.Ref("zaraz_messages"), messages: Type.Ref("zaraz_messages"), success: Type.Boolean() }, { additionalProperties: false }),
-  zaraz_api_response_common_failure: Type.Object({ errors: Type.Ref("zaraz_messages"), messages: Type.Ref("zaraz_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  zaraz_api_response_common_failure: Type.Object({ errors: Type.Ref("zaraz_messages"), messages: Type.Ref("zaraz_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   zaraz_base_tool: Type.Object({ blockingTriggers: Type.Array(Type.String()), defaultFields: Type.Record(Type.String(), Type.Union([Type.String(), Type.Boolean()])), defaultPurpose: Type.Optional(Type.String()), enabled: Type.Boolean(), name: Type.String(), vendorName: Type.Optional(Type.String()), vendorPolicyUrl: Type.Optional(Type.String()) }, { additionalProperties: false }),
   zaraz_base_mc: Type.Composite([Type.Ref("zaraz_base_tool"), Type.Object({ actions: Type.Optional(Type.Record(Type.String(), Type.Object({ actionType: Type.String(), blockingTriggers: Type.Array(Type.String()), data: Type.Record(Type.String(), Type.Unknown()), firingTriggers: Type.Array(Type.String(), { minItems: 1 }) }, { additionalProperties: false }))), component: Type.String(), neoEvents: Type.Optional(Type.Array(Type.Object({ actionType: Type.String(), blockingTriggers: Type.Array(Type.String()), data: Type.Record(Type.String(), Type.Unknown()), firingTriggers: Type.Array(Type.String(), { minItems: 1 }) }, { additionalProperties: false }))), permissions: Type.Array(Type.String()), settings: Type.Record(Type.String(), Type.Union([Type.String(), Type.Boolean()])) }, { additionalProperties: false })], { additionalProperties: false }),
   zaraz_click_listener_rule: Type.Object({ action: Type.Literal("clickListener"), id: Type.String(), settings: Type.Object({ selector: Type.String(), type: Type.Union([Type.Literal("xpath"), Type.Literal("css")]), waitForTags: Type.Integer({ minimum: 0 }) }, { additionalProperties: false }) }, { additionalProperties: false }),
@@ -6135,7 +6135,7 @@ const __schemas = Type.Module({
   zero_trust_gateway_api_response_common: Type.Object({ errors: Type.Ref("zero_trust_gateway_messages"), messages: Type.Ref("zero_trust_gateway_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
   zero_trust_gateway_result_info: Type.Partial(Type.Object({ count: Type.Number(), page: Type.Number(), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })),
   zero_trust_gateway_api_response_collection: Type.Intersect([Type.Ref("zero_trust_gateway_api_response_common"), Type.Partial(Type.Object({ result_info: Type.Ref("zero_trust_gateway_result_info") }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
-  zero_trust_gateway_api_response_common_failure: Type.Object({ errors: Type.Intersect([Type.Ref("zero_trust_gateway_messages"), Type.Record(Type.String(), Type.Unknown())]), messages: Type.Intersect([Type.Ref("zero_trust_gateway_messages"), Type.Record(Type.String(), Type.Unknown())]), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  zero_trust_gateway_api_response_common_failure: Type.Object({ errors: Type.Intersect([Type.Ref("zero_trust_gateway_messages"), Type.Record(Type.String(), Type.Unknown())]), messages: Type.Intersect([Type.Ref("zero_trust_gateway_messages"), Type.Record(Type.String(), Type.Unknown())]), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   zero_trust_gateway_api_response_single: Type.Intersect([Type.Ref("zero_trust_gateway_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   zero_trust_gateway_app_type_id: Type.Integer(),
   zero_trust_gateway_timestamp: Type.String({ format: "date-time" }),
@@ -6286,12 +6286,12 @@ const __schemas = Type.Module({
   zero_trust_gateway_single_response_with_list_items: Type.Intersect([Type.Ref("zero_trust_gateway_api_response_single"), Type.Partial(Type.Object({ result: Type.Partial(Type.Object({ created_at: Type.Ref("zero_trust_gateway_read_only_timestamp"), description: Type.Ref("zero_trust_gateway_description"), id: Type.Ref("zero_trust_gateway_uuid_2"), items: Type.Ref("zero_trust_gateway_items"), name: Type.Ref("zero_trust_gateway_name"), type: Type.Ref("zero_trust_gateway_type_2"), updated_at: Type.Ref("zero_trust_gateway_read_only_timestamp") }, { additionalProperties: false })) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   zone_activation_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), documentation_url: Type.Optional(Type.String()), message: Type.String(), source: Type.Optional(Type.Partial(Type.Object({ pointer: Type.String() }, { additionalProperties: false }))) }, { additionalProperties: false })),
   zone_activation_api_response_common: Type.Object({ errors: Type.Ref("zone_activation_messages"), messages: Type.Ref("zone_activation_messages"), success: Type.Literal(true) }, { additionalProperties: false }),
-  zone_activation_api_response_common_failure: Type.Object({ errors: Type.Ref("zone_activation_messages"), messages: Type.Ref("zone_activation_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  zone_activation_api_response_common_failure: Type.Object({ errors: Type.Ref("zone_activation_messages"), messages: Type.Ref("zone_activation_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   zone_activation_api_response_single: Type.Intersect([Type.Ref("zone_activation_api_response_common"), Type.Record(Type.String(), Type.Unknown())]),
   zone_activation_identifier: Type.String({ maxLength: 32 }),
   zone_analytics_api_messages: Type.Array(Type.Object({ code: Type.Integer({ minimum: 1000 }), message: Type.String() }, { additionalProperties: false })),
   zone_analytics_api_api_response_common: Type.Object({ errors: Type.Ref("zone_analytics_api_messages"), messages: Type.Ref("zone_analytics_api_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Unknown()), Type.String()]), success: Type.Literal(true) }, { additionalProperties: false }),
-  zone_analytics_api_api_response_common_failure: Type.Object({ errors: Type.Ref("zone_analytics_api_messages"), messages: Type.Ref("zone_analytics_api_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  zone_analytics_api_api_response_common_failure: Type.Object({ errors: Type.Ref("zone_analytics_api_messages"), messages: Type.Ref("zone_analytics_api_messages"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   zone_analytics_api_api_response_single: Type.Intersect([Type.Ref("zone_analytics_api_api_response_common"), Type.Partial(Type.Object({ result: Type.Union([Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), Type.Union([Type.String(), Type.Null()])]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
   zone_analytics_api_bandwidth: Type.Partial(Type.Object({ all: Type.Integer(), cached: Type.Integer(), content_type: Type.Record(Type.String(), Type.Unknown()), country: Type.Record(Type.String(), Type.Unknown()), ssl: Type.Partial(Type.Object({ encrypted: Type.Integer(), unencrypted: Type.Integer() }, { additionalProperties: false })), ssl_protocols: Type.Partial(Type.Object({ TLSv1: Type.Integer(), "TLSv1.1": Type.Integer(), "TLSv1.2": Type.Integer(), "TLSv1.3": Type.Integer(), none: Type.Integer() }, { additionalProperties: false })), uncached: Type.Integer() }, { additionalProperties: false })),
   zone_analytics_api_bandwidth_by_colo: Type.Partial(Type.Object({ all: Type.Integer(), cached: Type.Integer(), uncached: Type.Integer() }, { additionalProperties: false })),
@@ -6368,7 +6368,7 @@ const __schemas = Type.Module({
   zones_api_response_common_3: Type.Object({ errors: Type.Ref("zones_messages"), messages: Type.Ref("zones_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Array(Type.Unknown()), Type.String()]), success: Type.Literal(true) }, { additionalProperties: false }),
   zones_api_response_common_4: Type.Object({ errors: Type.Ref("zones_messages"), messages: Type.Ref("zones_messages"), success: Type.Boolean() }, { additionalProperties: false }),
   zones_api_response_common_failure: Type.Object({ errors: Type.Ref("zones_messages"), messages: Type.Ref("zones_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Boolean() }, { additionalProperties: false }),
-  zones_api_response_common_failure_2: Type.Object({ errors: Type.Ref("zones_messages_2"), messages: Type.Ref("zones_messages_2"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }),
+  zones_api_response_common_failure_2: Type.Object({ errors: Type.Ref("zones_messages_2"), messages: Type.Ref("zones_messages_2"), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }),
   zones_api_response_common_failure_3: Type.Object({ errors: Type.Ref("zones_messages"), messages: Type.Ref("zones_messages"), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Boolean() }, { additionalProperties: false }),
   zones_api_response_single: Type.Intersect([Type.Ref("zones_api_response_common_2"), Type.Record(Type.String(), Type.Unknown())]),
   zones_api_response_single_2: Type.Intersect([Type.Ref("zones_api_response_common_3"), Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.String()]) }, { additionalProperties: false })), Type.Record(Type.String(), Type.Unknown())]),
@@ -7140,7 +7140,7 @@ export const access_allowed_origins_2 = __schemas.Import("access_allowed_origins
 export interface access_any_valid_service_token_rule { any_valid_service_token: Record<string, unknown> }
 export const access_any_valid_service_token_rule = __schemas.Import("access_any_valid_service_token_rule");
 
-export interface access_api_response_common_failure { errors: access_messages, messages: access_messages, result: (Record<string, unknown> | null), success: false }
+export interface access_api_response_common_failure { errors: access_messages, messages: access_messages, result: null, success: false }
 export const access_api_response_common_failure = __schemas.Import("access_api_response_common_failure");
 
 export type access_app_count = number
@@ -8532,7 +8532,7 @@ export const addressing_advertised_response = __schemas.Import("addressing_adver
 export type addressing_api_response_collection = (addressing_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const addressing_api_response_collection = __schemas.Import("addressing_api_response_collection");
 
-export interface addressing_api_response_common_failure { errors: addressing_messages, messages: addressing_messages, result: (Record<string, unknown> | null), success: false }
+export interface addressing_api_response_common_failure { errors: addressing_messages, messages: addressing_messages, result: null, success: false }
 export const addressing_api_response_common_failure = __schemas.Import("addressing_api_response_common_failure");
 
 export type addressing_approved = string
@@ -8838,7 +8838,7 @@ export const alexandria_api_response_common = __schemas.Import("alexandria_api_r
 export type alexandria_api_response_collection = (alexandria_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number }> }> & Record<string, unknown>)
 export const alexandria_api_response_collection = __schemas.Import("alexandria_api_response_collection");
 
-export interface alexandria_api_response_common_failure { errors: alexandria_messages, messages: alexandria_messages, result: (Record<string, unknown> | null), success: false }
+export interface alexandria_api_response_common_failure { errors: alexandria_messages, messages: alexandria_messages, result: null, success: false }
 export const alexandria_api_response_common_failure = __schemas.Import("alexandria_api_response_common_failure");
 
 export type alexandria_application_confidence_score = number
@@ -9033,7 +9033,7 @@ export const api_shield_api_response_common = __schemas.Import("api_shield_api_r
 export type api_shield_api_response_collection = (api_shield_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const api_shield_api_response_collection = __schemas.Import("api_shield_api_response_collection");
 
-export interface api_shield_api_response_common_failure { errors: api_shield_messages, messages: api_shield_messages, result: (Record<string, unknown> | null), success: false }
+export interface api_shield_api_response_common_failure { errors: api_shield_messages, messages: api_shield_messages, result: null, success: false }
 export const api_shield_api_response_common_failure = __schemas.Import("api_shield_api_response_common_failure");
 
 export type api_shield_api_response_single = (api_shield_api_response_common & Record<string, unknown>)
@@ -9387,7 +9387,7 @@ export const argo_analytics_messages = __schemas.Import("argo_analytics_messages
 export interface argo_analytics_api_response_common { errors: argo_analytics_messages, messages: argo_analytics_messages, result: (Record<string, unknown> | Array<unknown> | string), success: true }
 export const argo_analytics_api_response_common = __schemas.Import("argo_analytics_api_response_common");
 
-export interface argo_analytics_api_response_common_failure { errors: argo_analytics_messages, messages: argo_analytics_messages, result: (Record<string, unknown> | null), success: false }
+export interface argo_analytics_api_response_common_failure { errors: argo_analytics_messages, messages: argo_analytics_messages, result: null, success: false }
 export const argo_analytics_api_response_common_failure = __schemas.Import("argo_analytics_api_response_common_failure");
 
 export type argo_analytics_api_response_single = (argo_analytics_api_response_common & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
@@ -9402,7 +9402,7 @@ export const argo_analytics_response_single = __schemas.Import("argo_analytics_r
 export type argo_config_messages = Array<{ code: number, message: string }>
 export const argo_config_messages = __schemas.Import("argo_config_messages");
 
-export interface argo_config_api_response_common_failure { errors: argo_config_messages, messages: argo_config_messages, result: (Record<string, unknown> | null), success: false }
+export interface argo_config_api_response_common_failure { errors: argo_config_messages, messages: argo_config_messages, result: null, success: false }
 export const argo_config_api_response_common_failure = __schemas.Import("argo_config_api_response_common_failure");
 
 export type argo_config_editable = boolean
@@ -9561,7 +9561,7 @@ export const bill_subs_api_action = __schemas.Import("bill_subs_api_action");
 export type bill_subs_api_amount = number
 export const bill_subs_api_amount = __schemas.Import("bill_subs_api_amount");
 
-export interface bill_subs_api_api_response_common_failure { errors: bill_subs_api_messages, messages: bill_subs_api_messages, result: (Record<string, unknown> | null), success: false }
+export interface bill_subs_api_api_response_common_failure { errors: bill_subs_api_messages, messages: bill_subs_api_messages, result: null, success: false }
 export const bill_subs_api_api_response_common_failure = __schemas.Import("bill_subs_api_api_response_common_failure");
 
 export type bill_subs_api_can_subscribe = boolean
@@ -9702,7 +9702,7 @@ export const bot_management_messages = __schemas.Import("bot_management_messages
 export interface bot_management_api_response_common { errors: bot_management_messages, messages: bot_management_messages, success: true }
 export const bot_management_api_response_common = __schemas.Import("bot_management_api_response_common");
 
-export interface bot_management_api_response_common_failure { errors: bot_management_messages, messages: bot_management_messages, result: (Record<string, unknown> | null), success: false }
+export interface bot_management_api_response_common_failure { errors: bot_management_messages, messages: bot_management_messages, result: null, success: false }
 export const bot_management_api_response_common_failure = __schemas.Import("bot_management_api_response_common_failure");
 
 export type bot_management_api_response_single = (bot_management_api_response_common & Record<string, unknown>)
@@ -10146,7 +10146,7 @@ export const cache_rules_messages = __schemas.Import("cache_rules_messages");
 export interface cache_rules_api_response_common { errors: cache_rules_messages, messages: cache_rules_messages, success: true }
 export const cache_rules_api_response_common = __schemas.Import("cache_rules_api_response_common");
 
-export interface cache_rules_api_response_common_failure { errors: (cache_rules_messages & Array<Record<string, unknown>>), messages: (cache_rules_messages & Array<Record<string, unknown>>), result: (Record<string, unknown> | null), success: false }
+export interface cache_rules_api_response_common_failure { errors: (cache_rules_messages & Array<Record<string, unknown>>), messages: (cache_rules_messages & Array<Record<string, unknown>>), result: null, success: false }
 export const cache_rules_api_response_common_failure = __schemas.Import("cache_rules_api_response_common_failure");
 
 export type cache_rules_cache_reserve = (cache_rules_base & Partial<{ id: "cache_reserve" }> & Record<string, unknown>)
@@ -10368,7 +10368,7 @@ export const calls_messages = __schemas.Import("calls_messages");
 export interface calls_api_response_common { errors: calls_messages, messages: calls_messages, success: true }
 export const calls_api_response_common = __schemas.Import("calls_api_response_common");
 
-export interface calls_api_response_common_failure { errors: calls_messages, messages: calls_messages, result: (Record<string, unknown> | null), success: false }
+export interface calls_api_response_common_failure { errors: calls_messages, messages: calls_messages, result: null, success: false }
 export const calls_api_response_common_failure = __schemas.Import("calls_api_response_common_failure");
 
 export type calls_api_response_single = (calls_api_response_common & Record<string, unknown>)
@@ -10692,7 +10692,7 @@ export const cc_Messages = __schemas.Import("cc_Messages");
 export type cc_ModifyApplicationRequestBody = Partial<{ configuration: cc_ModifyUserDeploymentConfiguration, constraints: cc_ApplicationConstraints, instances: number, max_instances: number, name: string, observability: cc_ApplicationObservability, rollout_active_grace_period: cc_ApplicationRolloutActiveGracePeriod, scheduling_policy: cc_SchedulingPolicy }>
 export const cc_ModifyApplicationRequestBody = __schemas.Import("cc_ModifyApplicationRequestBody");
 
-export interface cc_V4BaseErrorResponse { errors: cc_Messages, messages: cc_Messages, result: (Record<string, unknown> | null), success: boolean }
+export interface cc_V4BaseErrorResponse { errors: cc_Messages, messages: cc_Messages, result: null, success: boolean }
 export const cc_V4BaseErrorResponse = __schemas.Import("cc_V4BaseErrorResponse");
 
 export interface cc_V4BaseResponse { errors: cc_Messages, messages: cc_Messages, success: boolean }
@@ -10710,7 +10710,7 @@ export const cloud_connector_messages = __schemas.Import("cloud_connector_messag
 export interface cloud_connector_api_response_common { errors: cloud_connector_messages, messages: cloud_connector_messages, success: true }
 export const cloud_connector_api_response_common = __schemas.Import("cloud_connector_api_response_common");
 
-export interface cloud_connector_api_response_common_failure { errors: cloud_connector_messages, messages: cloud_connector_messages, result: (Record<string, unknown> | null), success: false }
+export interface cloud_connector_api_response_common_failure { errors: cloud_connector_messages, messages: cloud_connector_messages, result: null, success: false }
 export const cloud_connector_api_response_common_failure = __schemas.Import("cloud_connector_api_response_common_failure");
 
 export type cloud_connector_identifier = string
@@ -10941,7 +10941,7 @@ export const cloudforce_one_whois_api_response_common = __schemas.Import("cloudf
 export type cloudforce_one_whois_messages = Array<{ code: number, message: string }>
 export const cloudforce_one_whois_messages = __schemas.Import("cloudforce_one_whois_messages");
 
-export interface cloudforce_one_whois_api_response_common_failure { errors: cloudforce_one_whois_messages, messages: cloudforce_one_whois_messages, result: (Record<string, unknown> | null), success: false }
+export interface cloudforce_one_whois_api_response_common_failure { errors: cloudforce_one_whois_messages, messages: cloudforce_one_whois_messages, result: null, success: false }
 export const cloudforce_one_whois_api_response_common_failure = __schemas.Import("cloudforce_one_whois_api_response_common_failure");
 
 export type cloudforce_one_whois_api_response_single = (cloudforce_one_whois_api_response_common & Record<string, unknown>)
@@ -11064,7 +11064,7 @@ export const custom_indicator_feeds_api_response_single = __schemas.Import("cust
 export type custom_indicator_feeds_messages = Array<{ code: number, message: string }>
 export const custom_indicator_feeds_messages = __schemas.Import("custom_indicator_feeds_messages");
 
-export interface custom_indicator_feeds_api_response_common_failure { errors: custom_indicator_feeds_messages, messages: custom_indicator_feeds_messages, result: (Record<string, unknown> | null), success: false }
+export interface custom_indicator_feeds_api_response_common_failure { errors: custom_indicator_feeds_messages, messages: custom_indicator_feeds_messages, result: null, success: false }
 export const custom_indicator_feeds_api_response_common_failure = __schemas.Import("custom_indicator_feeds_api_response_common_failure");
 
 export type custom_indicator_feeds_description = string
@@ -11166,7 +11166,7 @@ export const custom_pages_api_response_common = __schemas.Import("custom_pages_a
 export type custom_pages_api_response_collection = (custom_pages_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const custom_pages_api_response_collection = __schemas.Import("custom_pages_api_response_collection");
 
-export interface custom_pages_api_response_common_failure { errors: custom_pages_messages, messages: custom_pages_messages, result: (Record<string, unknown> | null), success: false }
+export interface custom_pages_api_response_common_failure { errors: custom_pages_messages, messages: custom_pages_messages, result: null, success: false }
 export const custom_pages_api_response_common_failure = __schemas.Import("custom_pages_api_response_common_failure");
 
 export type custom_pages_api_response_single = (custom_pages_api_response_common & Record<string, unknown>)
@@ -11232,7 +11232,7 @@ export const d1_messages = __schemas.Import("d1_messages");
 export interface d1_api_response_common { errors: d1_messages, messages: d1_messages, result: Record<string, unknown>, success: true }
 export const d1_api_response_common = __schemas.Import("d1_api_response_common");
 
-export interface d1_api_response_common_failure { errors: d1_messages, messages: d1_messages, result: (Record<string, unknown> | null), success: false }
+export interface d1_api_response_common_failure { errors: d1_messages, messages: d1_messages, result: null, success: false }
 export const d1_api_response_common_failure = __schemas.Import("d1_api_response_common_failure");
 
 export type d1_params = Array<string>
@@ -11340,7 +11340,7 @@ export const digital_experience_monitoring_api_response_collection = __schemas.I
 export type digital_experience_monitoring_api_response_collection_common = (digital_experience_monitoring_api_response_common & Partial<{ result: (Array<unknown> | null) }> & Record<string, unknown>)
 export const digital_experience_monitoring_api_response_collection_common = __schemas.Import("digital_experience_monitoring_api_response_collection_common");
 
-export interface digital_experience_monitoring_api_response_common_failure { errors: digital_experience_monitoring_messages, messages: digital_experience_monitoring_messages, result: (Record<string, unknown> | null), success: false }
+export interface digital_experience_monitoring_api_response_common_failure { errors: digital_experience_monitoring_messages, messages: digital_experience_monitoring_messages, result: null, success: false }
 export const digital_experience_monitoring_api_response_common_failure = __schemas.Import("digital_experience_monitoring_api_response_common_failure");
 
 export type digital_experience_monitoring_api_response_single = (digital_experience_monitoring_api_response_common & Record<string, unknown>)
@@ -11997,7 +11997,7 @@ export const dlp_api_response_common = __schemas.Import("dlp_api_response_common
 export type dlp_api_response_collection = (dlp_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const dlp_api_response_collection = __schemas.Import("dlp_api_response_collection");
 
-export interface dlp_api_response_common_failure { errors: dlp_messages, messages: dlp_messages, result: (Record<string, unknown> | null), success: false }
+export interface dlp_api_response_common_failure { errors: dlp_messages, messages: dlp_messages, result: null, success: false }
 export const dlp_api_response_common_failure = __schemas.Import("dlp_api_response_common_failure");
 
 export type dlp_api_response_single = (dlp_api_response_common & Record<string, unknown>)
@@ -12048,7 +12048,7 @@ export const dls_api_response_common = __schemas.Import("dls_api_response_common
 export type dls_api_response_collection = (dls_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const dls_api_response_collection = __schemas.Import("dls_api_response_collection");
 
-export interface dls_api_response_common_failure { errors: dls_messages, messages: dls_messages, result: (Record<string, unknown> | null), success: false }
+export interface dls_api_response_common_failure { errors: dls_messages, messages: dls_messages, result: null, success: false }
 export const dls_api_response_common_failure = __schemas.Import("dls_api_response_common_failure");
 
 export type dls_none = (Record<string, unknown> | null)
@@ -12081,7 +12081,7 @@ export const dns_analytics_messages = __schemas.Import("dns_analytics_messages")
 export interface dns_analytics_api_response_common { errors: dns_analytics_messages, messages: dns_analytics_messages, success: true }
 export const dns_analytics_api_response_common = __schemas.Import("dns_analytics_api_response_common");
 
-export interface dns_analytics_api_response_common_failure { errors: dns_analytics_messages, messages: dns_analytics_messages, result: (Record<string, unknown> | null), success: false }
+export interface dns_analytics_api_response_common_failure { errors: dns_analytics_messages, messages: dns_analytics_messages, result: null, success: false }
 export const dns_analytics_api_response_common_failure = __schemas.Import("dns_analytics_api_response_common_failure");
 
 export type dns_analytics_api_response_single = (dns_analytics_api_response_common & Record<string, unknown>)
@@ -12165,7 +12165,7 @@ export const dns_custom_nameservers_api_response_single = __schemas.Import("dns_
 export type dns_custom_nameservers_acns_response_single = (dns_custom_nameservers_api_response_single & Partial<{ result: dns_custom_nameservers_CustomNS }> & Record<string, unknown>)
 export const dns_custom_nameservers_acns_response_single = __schemas.Import("dns_custom_nameservers_acns_response_single");
 
-export interface dns_custom_nameservers_api_response_common_failure { errors: dns_custom_nameservers_messages, messages: dns_custom_nameservers_messages, result: (Record<string, unknown> | null), success: false }
+export interface dns_custom_nameservers_api_response_common_failure { errors: dns_custom_nameservers_messages, messages: dns_custom_nameservers_messages, result: null, success: false }
 export const dns_custom_nameservers_api_response_common_failure = __schemas.Import("dns_custom_nameservers_api_response_common_failure");
 
 export type dns_custom_nameservers_empty_response = (dns_custom_nameservers_api_response_collection & Partial<{ result: Array<string> }> & Record<string, unknown>)
@@ -12201,7 +12201,7 @@ export const dns_firewall_api_response_common = __schemas.Import("dns_firewall_a
 export type dns_firewall_api_response_collection = (dns_firewall_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const dns_firewall_api_response_collection = __schemas.Import("dns_firewall_api_response_collection");
 
-export interface dns_firewall_api_response_common_failure { errors: dns_firewall_messages, messages: dns_firewall_messages, result: (Record<string, unknown> | null), success: false }
+export interface dns_firewall_api_response_common_failure { errors: dns_firewall_messages, messages: dns_firewall_messages, result: null, success: false }
 export const dns_firewall_api_response_common_failure = __schemas.Import("dns_firewall_api_response_common_failure");
 
 export type dns_firewall_api_response_single = (dns_firewall_api_response_common & Record<string, unknown>)
@@ -12375,7 +12375,7 @@ export const dns_records_api_response_common = __schemas.Import("dns_records_api
 export type dns_records_api_response_collection = (dns_records_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const dns_records_api_response_collection = __schemas.Import("dns_records_api_response_collection");
 
-export interface dns_records_api_response_common_failure { errors: dns_records_messages, messages: dns_records_messages, result: (Record<string, unknown> | null), success: false }
+export interface dns_records_api_response_common_failure { errors: dns_records_messages, messages: dns_records_messages, result: null, success: false }
 export const dns_records_api_response_common_failure = __schemas.Import("dns_records_api_response_common_failure");
 
 export type dns_records_api_response_single = (dns_records_api_response_common & Record<string, unknown>)
@@ -12540,7 +12540,7 @@ export const dns_settings_api_response_common = __schemas.Import("dns_settings_a
 export type dns_settings_api_response_collection = (dns_settings_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const dns_settings_api_response_collection = __schemas.Import("dns_settings_api_response_collection");
 
-export interface dns_settings_api_response_common_failure { errors: dns_settings_messages, messages: dns_settings_messages, result: (Record<string, unknown> | null), success: false }
+export interface dns_settings_api_response_common_failure { errors: dns_settings_messages, messages: dns_settings_messages, result: null, success: false }
 export const dns_settings_api_response_common_failure = __schemas.Import("dns_settings_api_response_common_failure");
 
 export type dns_settings_api_response_single = (dns_settings_api_response_common & Record<string, unknown>)
@@ -12615,7 +12615,7 @@ export const dnssec_messages = __schemas.Import("dnssec_messages");
 export interface dnssec_api_response_common { errors: dnssec_messages, messages: dnssec_messages, success: true }
 export const dnssec_api_response_common = __schemas.Import("dnssec_api_response_common");
 
-export interface dnssec_api_response_common_failure { errors: dnssec_messages, messages: dnssec_messages, result: (Record<string, unknown> | null), success: false }
+export interface dnssec_api_response_common_failure { errors: dnssec_messages, messages: dnssec_messages, result: null, success: false }
 export const dnssec_api_response_common_failure = __schemas.Import("dnssec_api_response_common_failure");
 
 export type dnssec_api_response_single = (dnssec_api_response_common & Record<string, unknown>)
@@ -12762,7 +12762,7 @@ export const dos_api_response_common = __schemas.Import("dos_api_response_common
 export type dos_api_response_collection = (dos_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const dos_api_response_collection = __schemas.Import("dos_api_response_collection");
 
-export interface dos_api_response_common_failure { errors: dos_messages, messages: dos_messages, result: (Record<string, unknown> | null), success: false }
+export interface dos_api_response_common_failure { errors: dos_messages, messages: dos_messages, result: null, success: false }
 export const dos_api_response_common_failure = __schemas.Import("dos_api_response_common_failure");
 
 export type dos_api_response_common_paginated = dos_api_response_collection
@@ -12864,7 +12864,7 @@ export const email_auth_messages = __schemas.Import("email_auth_messages");
 export interface email_auth_api_response_common { errors: email_auth_messages, messages: email_auth_messages, success: true }
 export const email_auth_api_response_common = __schemas.Import("email_auth_api_response_common");
 
-export interface email_auth_api_response_common_failure { errors: email_auth_messages, messages: email_auth_messages, result: (Record<string, unknown> | null), success: false }
+export interface email_auth_api_response_common_failure { errors: email_auth_messages, messages: email_auth_messages, result: null, success: false }
 export const email_auth_api_response_common_failure = __schemas.Import("email_auth_api_response_common_failure");
 
 export type email_auth_api_response_single = (email_auth_api_response_common & Record<string, unknown>)
@@ -13155,7 +13155,7 @@ export const email_security_api_response_common = __schemas.Import("email_securi
 export type email_security_api_response_collection = (email_security_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number }> }> & Record<string, unknown>)
 export const email_security_api_response_collection = __schemas.Import("email_security_api_response_collection");
 
-export interface email_security_api_response_common_failure { errors: email_security_messages, messages: email_security_messages, result: (Record<string, unknown> | null), success: false }
+export interface email_security_api_response_common_failure { errors: email_security_messages, messages: email_security_messages, result: null, success: false }
 export const email_security_api_response_common_failure = __schemas.Import("email_security_api_response_common_failure");
 
 export type email_security_api_response_single = (email_security_api_response_common & Record<string, unknown>)
@@ -13515,7 +13515,7 @@ export const firewall_result_info = __schemas.Import("firewall_result_info");
 export type firewall_api_response_collection = (firewall_api_response_common & Partial<{ result: (Array<Record<string, unknown>> | null), result_info: firewall_result_info }> & Record<string, unknown>)
 export const firewall_api_response_collection = __schemas.Import("firewall_api_response_collection");
 
-export interface firewall_api_response_common_failure { errors: firewall_messages, messages: firewall_messages, result: (Record<string, unknown> | null), success: false }
+export interface firewall_api_response_common_failure { errors: firewall_messages, messages: firewall_messages, result: null, success: false }
 export const firewall_api_response_common_failure = __schemas.Import("firewall_api_response_common_failure");
 
 export type firewall_api_response_single = (firewall_api_response_common & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
@@ -13890,7 +13890,7 @@ export const flagship_DeleteAppResult = __schemas.Import("flagship_DeleteAppResu
 export interface flagship_DeleteFlagResult { key: string }
 export const flagship_DeleteFlagResult = __schemas.Import("flagship_DeleteFlagResult");
 
-export interface flagship_Error { errors: Array<flagship_ApiMessage>, messages: Array<flagship_ApiMessage>, result: (Record<string, unknown> | null), success: boolean }
+export interface flagship_Error { errors: Array<flagship_ApiMessage>, messages: Array<flagship_ApiMessage>, result: null, success: boolean }
 export const flagship_Error = __schemas.Import("flagship_Error");
 
 export interface flagship_EvaluationResult { flagKey: string, reason: ("TARGETING_MATCH" | "DEFAULT" | "DISABLED" | "SPLIT"), value?: flagship_JsonValue, variant: string }
@@ -13908,7 +13908,7 @@ export const fraud_messages = __schemas.Import("fraud_messages");
 export interface fraud_api_response_common { errors: fraud_messages, messages: fraud_messages, success: true }
 export const fraud_api_response_common = __schemas.Import("fraud_api_response_common");
 
-export interface fraud_api_response_common_failure { errors: fraud_messages, messages: fraud_messages, result: (Record<string, unknown> | null), success: false }
+export interface fraud_api_response_common_failure { errors: fraud_messages, messages: fraud_messages, result: null, success: false }
 export const fraud_api_response_common_failure = __schemas.Import("fraud_api_response_common_failure");
 
 export type fraud_api_response_single = (fraud_api_response_common & Record<string, unknown>)
@@ -13941,7 +13941,7 @@ export const google_tag_gateway_messages = __schemas.Import("google_tag_gateway_
 export interface google_tag_gateway_api_response_common { errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, success: true }
 export const google_tag_gateway_api_response_common = __schemas.Import("google_tag_gateway_api_response_common");
 
-export interface google_tag_gateway_api_response_common_failure { errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, result: (Record<string, unknown> | null), success: false }
+export interface google_tag_gateway_api_response_common_failure { errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, result: null, success: false }
 export const google_tag_gateway_api_response_common_failure = __schemas.Import("google_tag_gateway_api_response_common_failure");
 
 export interface google_tag_gateway_google_tag_gateway_config { enabled: boolean, endpoint: string, hideOriginalIp: boolean, measurementId: string, setUpTag?: (boolean | null) }
@@ -13968,7 +13968,7 @@ export const healthchecks_result_info = __schemas.Import("healthchecks_result_in
 export type healthchecks_api_response_collection = (healthchecks_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: healthchecks_result_info }> & Record<string, unknown>)
 export const healthchecks_api_response_collection = __schemas.Import("healthchecks_api_response_collection");
 
-export interface healthchecks_api_response_common_failure { errors: healthchecks_messages, messages: healthchecks_messages, result: (Record<string, unknown> | null), success: false }
+export interface healthchecks_api_response_common_failure { errors: healthchecks_messages, messages: healthchecks_messages, result: null, success: false }
 export const healthchecks_api_response_common_failure = __schemas.Import("healthchecks_api_response_common_failure");
 
 export type healthchecks_api_response_single = (healthchecks_api_response_common & Partial<{ result: (Record<string, unknown> | string) }> & Record<string, unknown>)
@@ -14049,7 +14049,7 @@ export const hyperdrive_result_info = __schemas.Import("hyperdrive_result_info")
 export type hyperdrive_api_response_collection = (hyperdrive_api_response_common & Partial<{ result_info: hyperdrive_result_info }> & Record<string, unknown>)
 export const hyperdrive_api_response_collection = __schemas.Import("hyperdrive_api_response_collection");
 
-export interface hyperdrive_api_response_common_failure { errors: hyperdrive_messages, messages: hyperdrive_messages, result: (Record<string, unknown> | null), success: false }
+export interface hyperdrive_api_response_common_failure { errors: hyperdrive_messages, messages: hyperdrive_messages, result: null, success: false }
 export const hyperdrive_api_response_common_failure = __schemas.Import("hyperdrive_api_response_common_failure");
 
 export type hyperdrive_api_response_single = (hyperdrive_api_response_common & Record<string, unknown>)
@@ -14136,7 +14136,7 @@ export const iam_result_info = __schemas.Import("iam_result_info");
 export type iam_api_response_collection = (iam_api_response_common & Partial<{ result_info: iam_result_info }> & Record<string, unknown>)
 export const iam_api_response_collection = __schemas.Import("iam_api_response_collection");
 
-export interface iam_api_response_common_failure { errors: iam_messages_2, messages: iam_messages_2, result: (Record<string, unknown> | null), success: false }
+export interface iam_api_response_common_failure { errors: iam_messages_2, messages: iam_messages_2, result: null, success: false }
 export const iam_api_response_common_failure = __schemas.Import("iam_api_response_common_failure");
 
 export type iam_api_response_single = (iam_api_response_common & Record<string, unknown>)
@@ -14694,7 +14694,7 @@ export const images_images_list_continuation_token = __schemas.Import("images_im
 export type images_api_response_collection_v2 = (images_api_response_common & Partial<{ result: Partial<{ continuation_token: images_images_list_continuation_token }> }> & Record<string, unknown>)
 export const images_api_response_collection_v2 = __schemas.Import("images_api_response_collection_v2");
 
-export interface images_api_response_common_failure { errors: images_messages, messages: images_messages, result: (Record<string, unknown> | null), success: false }
+export interface images_api_response_common_failure { errors: images_messages, messages: images_messages, result: null, success: false }
 export const images_api_response_common_failure = __schemas.Import("images_api_response_common_failure");
 
 export type images_api_response_single = (images_api_response_common & Partial<{ result: (Record<string, unknown> | string) }> & Record<string, unknown>)
@@ -14982,7 +14982,7 @@ export const infra_api_response_common = __schemas.Import("infra_api_response_co
 export type infra_api_response_collection = (infra_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const infra_api_response_collection = __schemas.Import("infra_api_response_collection");
 
-export interface infra_api_response_common_failure { errors: infra_messages, messages: infra_messages, result: (Record<string, unknown> | null), success: false }
+export interface infra_api_response_common_failure { errors: infra_messages, messages: infra_messages, result: null, success: false }
 export const infra_api_response_common_failure = __schemas.Import("infra_api_response_common_failure");
 
 export type infra_api_response_single = (infra_api_response_common & Record<string, unknown>)
@@ -14994,7 +14994,7 @@ export const intel_sinkholes_messages = __schemas.Import("intel_sinkholes_messag
 export interface intel_sinkholes_api_response_common { errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, success: true }
 export const intel_sinkholes_api_response_common = __schemas.Import("intel_sinkholes_api_response_common");
 
-export interface intel_sinkholes_api_response_common_failure { errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, result: (Record<string, unknown> | null), success: false }
+export interface intel_sinkholes_api_response_common_failure { errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, result: null, success: false }
 export const intel_sinkholes_api_response_common_failure = __schemas.Import("intel_sinkholes_api_response_common_failure");
 
 export type intel_sinkholes_api_response_common_failure_schemas = intel_sinkholes_api_response_common_failure
@@ -15045,7 +15045,7 @@ export const intel_result_info = __schemas.Import("intel_result_info");
 export type intel_api_response_collection = (intel_api_response_common & Partial<{ result: (Array<(string | Record<string, unknown>)> | null), result_info: intel_result_info }> & Record<string, unknown>)
 export const intel_api_response_collection = __schemas.Import("intel_api_response_collection");
 
-export interface intel_api_response_common_failure { errors: intel_messages, messages: intel_messages, result: (Record<string, unknown> | null), success: boolean }
+export interface intel_api_response_common_failure { errors: intel_messages, messages: intel_messages, result: null, success: boolean }
 export const intel_api_response_common_failure = __schemas.Import("intel_api_response_common_failure");
 
 export type intel_schemas_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
@@ -15294,7 +15294,7 @@ export const lists_api_response_common = __schemas.Import("lists_api_response_co
 export type lists_api_response_collection = (Partial<{ result: (Array<Record<string, unknown>> | null) }> & lists_api_response_common & Record<string, unknown>)
 export const lists_api_response_collection = __schemas.Import("lists_api_response_collection");
 
-export interface lists_api_response_common_failure { errors: lists_messages, messages: lists_messages, result: (Record<string, unknown> | null), success: false }
+export interface lists_api_response_common_failure { errors: lists_messages, messages: lists_messages, result: null, success: false }
 export const lists_api_response_common_failure = __schemas.Import("lists_api_response_common_failure");
 
 export type lists_operation_id = string
@@ -15480,7 +15480,7 @@ export const load_balancing_result_info = __schemas.Import("load_balancing_resul
 export type load_balancing_api_paginated_response_collection = (load_balancing_api_response_common & Partial<{ result_info: load_balancing_result_info }> & Record<string, unknown>)
 export const load_balancing_api_paginated_response_collection = __schemas.Import("load_balancing_api_paginated_response_collection");
 
-export interface load_balancing_api_response_common_failure { errors: load_balancing_messages, messages: load_balancing_messages, result: (Record<string, unknown> | null), success: false }
+export interface load_balancing_api_response_common_failure { errors: load_balancing_messages, messages: load_balancing_messages, result: null, success: false }
 export const load_balancing_api_response_common_failure = __schemas.Import("load_balancing_api_response_common_failure");
 
 export type load_balancing_api_response_single = (load_balancing_api_response_common & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
@@ -15843,7 +15843,7 @@ export const logcontrol_messages = __schemas.Import("logcontrol_messages");
 export interface logcontrol_api_response_common { errors: logcontrol_messages, messages: logcontrol_messages, success: true }
 export const logcontrol_api_response_common = __schemas.Import("logcontrol_api_response_common");
 
-export interface logcontrol_api_response_common_failure { errors: logcontrol_messages, messages: logcontrol_messages, result: (Record<string, unknown> | null), success: false }
+export interface logcontrol_api_response_common_failure { errors: logcontrol_messages, messages: logcontrol_messages, result: null, success: false }
 export const logcontrol_api_response_common_failure = __schemas.Import("logcontrol_api_response_common_failure");
 
 export type logcontrol_api_response_single = (logcontrol_api_response_common & Record<string, unknown>)
@@ -15897,7 +15897,7 @@ export const logpush_messages = __schemas.Import("logpush_messages");
 export interface logpush_api_response_common { errors: logpush_messages, messages: logpush_messages, success: true }
 export const logpush_api_response_common = __schemas.Import("logpush_api_response_common");
 
-export interface logpush_api_response_common_failure { errors: logpush_messages, messages: logpush_messages, result: (Record<string, unknown> | null), success: false }
+export interface logpush_api_response_common_failure { errors: logpush_messages, messages: logpush_messages, result: null, success: false }
 export const logpush_api_response_common_failure = __schemas.Import("logpush_api_response_common_failure");
 
 export type logpush_api_response_single = (logpush_api_response_common & Record<string, unknown>)
@@ -16008,7 +16008,7 @@ export const logpush_validate_response = __schemas.Import("logpush_validate_resp
 export type logshare_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export const logshare_messages = __schemas.Import("logshare_messages");
 
-export interface logshare_api_response_common_failure { errors: logshare_messages, messages: logshare_messages, result: (Record<string, unknown> | null), success: false }
+export interface logshare_api_response_common_failure { errors: logshare_messages, messages: logshare_messages, result: null, success: false }
 export const logshare_api_response_common_failure = __schemas.Import("logshare_api_response_common_failure");
 
 export type logshare_count = number
@@ -16050,7 +16050,7 @@ export const magic_transit_messages = __schemas.Import("magic_transit_messages")
 export interface magic_transit_api_response_common { errors: magic_transit_messages, messages: magic_transit_messages, success: true }
 export const magic_transit_api_response_common = __schemas.Import("magic_transit_api_response_common");
 
-export interface magic_transit_api_response_common_failure { errors: magic_transit_messages, messages: magic_transit_messages, result: (Record<string, unknown> | null), success: false }
+export interface magic_transit_api_response_common_failure { errors: magic_transit_messages, messages: magic_transit_messages, result: null, success: false }
 export const magic_transit_api_response_common_failure = __schemas.Import("magic_transit_api_response_common_failure");
 
 export type magic_transit_asn = string
@@ -16185,7 +16185,7 @@ export const magic_visibility_mnm_result_info = __schemas.Import("magic_visibili
 export type magic_visibility_mnm_api_response_collection = (magic_visibility_mnm_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: magic_visibility_mnm_result_info }> & Record<string, unknown>)
 export const magic_visibility_mnm_api_response_collection = __schemas.Import("magic_visibility_mnm_api_response_collection");
 
-export interface magic_visibility_mnm_api_response_common_failure { errors: magic_visibility_mnm_messages, messages: magic_visibility_mnm_messages, result: (Record<string, unknown> | null), success: false }
+export interface magic_visibility_mnm_api_response_common_failure { errors: magic_visibility_mnm_messages, messages: magic_visibility_mnm_messages, result: null, success: false }
 export const magic_visibility_mnm_api_response_common_failure = __schemas.Import("magic_visibility_mnm_api_response_common_failure");
 
 export type magic_visibility_mnm_api_response_single = (magic_visibility_mnm_api_response_common & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
@@ -16287,7 +16287,7 @@ export const magic_visibility_pcaps_result_info = __schemas.Import("magic_visibi
 export type magic_visibility_pcaps_api_response_collection = (magic_visibility_pcaps_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: magic_visibility_pcaps_result_info }> & Record<string, unknown>)
 export const magic_visibility_pcaps_api_response_collection = __schemas.Import("magic_visibility_pcaps_api_response_collection");
 
-export interface magic_visibility_pcaps_api_response_common_failure { errors: magic_visibility_pcaps_messages, messages: magic_visibility_pcaps_messages, result: (Record<string, unknown> | null), success: false }
+export interface magic_visibility_pcaps_api_response_common_failure { errors: magic_visibility_pcaps_messages, messages: magic_visibility_pcaps_messages, result: null, success: false }
 export const magic_visibility_pcaps_api_response_common_failure = __schemas.Import("magic_visibility_pcaps_api_response_common_failure");
 
 export type magic_visibility_pcaps_api_response_single = (magic_visibility_pcaps_api_response_common & Partial<{ result: (Record<string, unknown> | string) }> & Record<string, unknown>)
@@ -16464,7 +16464,7 @@ export const magic_acls_collection_response = __schemas.Import("magic_acls_colle
 export type magic_allow_null_cipher = boolean
 export const magic_allow_null_cipher = __schemas.Import("magic_allow_null_cipher");
 
-export interface magic_api_response_common_failure { errors: magic_messages, messages: magic_messages, result: (Record<string, unknown> | null), success: false }
+export interface magic_api_response_common_failure { errors: magic_messages, messages: magic_messages, result: null, success: false }
 export const magic_api_response_common_failure = __schemas.Import("magic_api_response_common_failure");
 
 export type magic_managed_app_id = string
@@ -17010,7 +17010,7 @@ export const mcn_error = __schemas.Import("mcn_error");
 export interface mcn_response { messages: Array<mcn_error>, success: boolean }
 export const mcn_response = __schemas.Import("mcn_response");
 
-export type mcn_bad_response = (mcn_response & Partial<{ errors: Array<mcn_error>, result: (Record<string, unknown> | null) }> & Record<string, unknown>)
+export type mcn_bad_response = (mcn_response & Partial<{ errors: Array<mcn_error>, result: null }> & Record<string, unknown>)
 export const mcn_bad_response = __schemas.Import("mcn_bad_response");
 
 export type mcn_catalog_sync_destination_id = string
@@ -17727,7 +17727,7 @@ export const observatory_api_response_collection = __schemas.Import("observatory
 export type observatory_messages_2 = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export const observatory_messages_2 = __schemas.Import("observatory_messages_2");
 
-export interface observatory_api_response_common_failure { errors: observatory_messages_2, messages: observatory_messages_2, result: (Record<string, unknown> | null), success: false }
+export interface observatory_api_response_common_failure { errors: observatory_messages_2, messages: observatory_messages_2, result: null, success: false }
 export const observatory_api_response_common_failure = __schemas.Import("observatory_api_response_common_failure");
 
 export type observatory_api_response_single = (observatory_api_response_common & Record<string, unknown>)
@@ -17961,7 +17961,7 @@ export const page_shield_result_info = __schemas.Import("page_shield_result_info
 export type page_shield_api_list_response_collection = (page_shield_api_response_common & { result_info: page_shield_result_info } & Record<string, unknown>)
 export const page_shield_api_list_response_collection = __schemas.Import("page_shield_api_list_response_collection");
 
-export interface page_shield_api_response_common_failure { errors: page_shield_messages, messages?: page_shield_messages, result?: (Record<string, unknown> | null), success: false }
+export interface page_shield_api_response_common_failure { errors: page_shield_messages, messages?: page_shield_messages, result?: null, success: false }
 export const page_shield_api_response_common_failure = __schemas.Import("page_shield_api_response_common_failure");
 
 export type page_shield_api_response_single = (page_shield_api_response_common & Partial<{ result: (Record<string, unknown> | Array<unknown> | string) }> & Record<string, unknown>)
@@ -18081,7 +18081,7 @@ export const pages_api_response_common = __schemas.Import("pages_api_response_co
 export type pages_api_response_collection = (pages_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const pages_api_response_collection = __schemas.Import("pages_api_response_collection");
 
-export interface pages_api_response_common_failure { errors: pages_messages, messages: pages_messages, result: (Record<string, unknown> | null), success: false }
+export interface pages_api_response_common_failure { errors: pages_messages, messages: pages_messages, result: null, success: false }
 export const pages_api_response_common_failure = __schemas.Import("pages_api_response_common_failure");
 
 export interface pages_build_config { build_caching?: (boolean | null), build_command?: (string | null), destination_dir?: (string | null), root_dir?: (string | null), web_analytics_tag: (string | null), web_analytics_token: (string | null) }
@@ -18471,7 +18471,7 @@ export const precursor_messages = __schemas.Import("precursor_messages");
 export interface precursor_api_response_common { errors: precursor_messages, messages: precursor_messages, success: true }
 export const precursor_api_response_common = __schemas.Import("precursor_api_response_common");
 
-export interface precursor_api_response_common_failure { errors: precursor_messages, messages: precursor_messages, result: (Record<string, unknown> | null), success: false }
+export interface precursor_api_response_common_failure { errors: precursor_messages, messages: precursor_messages, result: null, success: false }
 export const precursor_api_response_common_failure = __schemas.Import("precursor_api_response_common_failure");
 
 export type precursor_api_response_single = (precursor_api_response_common & Record<string, unknown>)
@@ -18504,7 +18504,7 @@ export const public_ip_messages = __schemas.Import("public_ip_messages");
 export interface public_ip_api_response_common { errors: public_ip_messages, messages: public_ip_messages, success: true }
 export const public_ip_api_response_common = __schemas.Import("public_ip_api_response_common");
 
-export interface public_ip_api_response_common_failure { errors: public_ip_messages, messages: public_ip_messages, result: (Record<string, unknown> | null), success: false }
+export interface public_ip_api_response_common_failure { errors: public_ip_messages, messages: public_ip_messages, result: null, success: false }
 export const public_ip_api_response_common_failure = __schemas.Import("public_ip_api_response_common_failure");
 
 export type public_ip_api_response_single = (public_ip_api_response_common & Record<string, unknown>)
@@ -18846,7 +18846,7 @@ export const r2_temp_access_creds_response = __schemas.Import("r2_temp_access_cr
 export interface r2_v4_response { errors: r2_errors, messages: r2_messages, result: Record<string, unknown>, success: true }
 export const r2_v4_response = __schemas.Import("r2_v4_response");
 
-export interface r2_v4_response_failure { errors: r2_errors, messages: r2_messages, result: (Record<string, unknown> | null), success: false }
+export interface r2_v4_response_failure { errors: r2_errors, messages: r2_messages, result: null, success: false }
 export const r2_v4_response_failure = __schemas.Import("r2_v4_response_failure");
 
 export type r2_v4_response_list = (r2_v4_response & Partial<{ result_info: r2_result_info }>)
@@ -19077,7 +19077,7 @@ export const registrar_api_sandbox_result_info = __schemas.Import("registrar_api
 export type registrar_api_sandbox_api_response_collection = (registrar_api_sandbox_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: registrar_api_sandbox_result_info }> & Record<string, unknown>)
 export const registrar_api_sandbox_api_response_collection = __schemas.Import("registrar_api_sandbox_api_response_collection");
 
-export interface registrar_api_sandbox_api_response_common_failure { errors: registrar_api_sandbox_messages, messages: registrar_api_sandbox_messages, result: (Record<string, unknown> | null), success: false }
+export interface registrar_api_sandbox_api_response_common_failure { errors: registrar_api_sandbox_messages, messages: registrar_api_sandbox_messages, result: null, success: false }
 export const registrar_api_sandbox_api_response_common_failure = __schemas.Import("registrar_api_sandbox_api_response_common_failure");
 
 export type registrar_api_sandbox_api_response_single = (registrar_api_sandbox_api_response_common & Partial<{ result: (Record<string, unknown> | null) }> & Record<string, unknown>)
@@ -19272,7 +19272,7 @@ export const registrar_api_result_info = __schemas.Import("registrar_api_result_
 export type registrar_api_api_response_collection = (registrar_api_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: registrar_api_result_info }> & Record<string, unknown>)
 export const registrar_api_api_response_collection = __schemas.Import("registrar_api_api_response_collection");
 
-export interface registrar_api_api_response_common_failure { errors: registrar_api_messages, messages: registrar_api_messages, result: (Record<string, unknown> | null), success: false }
+export interface registrar_api_api_response_common_failure { errors: registrar_api_messages, messages: registrar_api_messages, result: null, success: false }
 export const registrar_api_api_response_common_failure = __schemas.Import("registrar_api_api_response_common_failure");
 
 export type registrar_api_api_response_single = (registrar_api_api_response_common & Partial<{ result: (Record<string, unknown> | null) }> & Record<string, unknown>)
@@ -19461,7 +19461,7 @@ export const request_tracer_messages = __schemas.Import("request_tracer_messages
 export interface request_tracer_api_response_common { errors: request_tracer_messages, messages: request_tracer_messages, success: true }
 export const request_tracer_api_response_common = __schemas.Import("request_tracer_api_response_common");
 
-export interface request_tracer_api_response_common_failure { errors: request_tracer_messages, messages: request_tracer_messages, result: (Record<string, unknown> | null), success: false }
+export interface request_tracer_api_response_common_failure { errors: request_tracer_messages, messages: request_tracer_messages, result: null, success: false }
 export const request_tracer_api_response_common_failure = __schemas.Import("request_tracer_api_response_common_failure");
 
 export type request_tracer_trace = Array<Partial<{ action: string, action_parameters: Record<string, unknown>, description: string, expression: string, kind: string, matched: boolean, name: string, step_name: string, trace: request_tracer_trace, type: string }>>
@@ -19488,7 +19488,7 @@ export const resource_sharing_result_info = __schemas.Import("resource_sharing_r
 export type resource_sharing_api_response_collection = (resource_sharing_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: resource_sharing_result_info }> & Record<string, unknown>)
 export const resource_sharing_api_response_collection = __schemas.Import("resource_sharing_api_response_collection");
 
-export interface resource_sharing_api_response_common_failure { errors: resource_sharing_v4errors, result: (Record<string, unknown> | null), success: boolean }
+export interface resource_sharing_api_response_common_failure { errors: resource_sharing_v4errors, result: null, success: boolean }
 export const resource_sharing_api_response_common_failure = __schemas.Import("resource_sharing_api_response_common_failure");
 
 export type resource_sharing_organization_id = string
@@ -19617,7 +19617,7 @@ export const resource_tagging_messages = __schemas.Import("resource_tagging_mess
 export interface resource_tagging_api_response_common { errors: resource_tagging_messages, messages: resource_tagging_messages, success: true }
 export const resource_tagging_api_response_common = __schemas.Import("resource_tagging_api_response_common");
 
-export interface resource_tagging_api_response_common_failure { errors: resource_tagging_messages, messages: resource_tagging_messages, result: (Record<string, unknown> | null), success: false }
+export interface resource_tagging_api_response_common_failure { errors: resource_tagging_messages, messages: resource_tagging_messages, result: null, success: false }
 export const resource_tagging_api_response_common_failure = __schemas.Import("resource_tagging_api_response_common_failure");
 
 export type resource_tagging_cursor_result_info = Partial<{ count: number, cursor: (string | null) }>
@@ -20190,7 +20190,7 @@ export const rum_api_response_common = __schemas.Import("rum_api_response_common
 export type rum_messages_2 = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export const rum_messages_2 = __schemas.Import("rum_messages_2");
 
-export interface rum_api_response_common_failure { errors: rum_messages_2, messages: rum_messages_2, result: (Record<string, unknown> | null), success: false }
+export interface rum_api_response_common_failure { errors: rum_messages_2, messages: rum_messages_2, result: null, success: false }
 export const rum_api_response_common_failure = __schemas.Import("rum_api_response_common_failure");
 
 export type rum_auto_install = boolean
@@ -20343,7 +20343,7 @@ export const secondary_dns_api_response_common = __schemas.Import("secondary_dns
 export type secondary_dns_api_response_collection = (secondary_dns_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const secondary_dns_api_response_collection = __schemas.Import("secondary_dns_api_response_collection");
 
-export interface secondary_dns_api_response_common_failure { errors: secondary_dns_messages, messages: secondary_dns_messages, result: (Record<string, unknown> | null), success: false }
+export interface secondary_dns_api_response_common_failure { errors: secondary_dns_messages, messages: secondary_dns_messages, result: null, success: false }
 export const secondary_dns_api_response_common_failure = __schemas.Import("secondary_dns_api_response_common_failure");
 
 export type secondary_dns_api_response_single = (secondary_dns_api_response_common & Record<string, unknown>)
@@ -20478,7 +20478,7 @@ export const secrets_store_api_response_common = __schemas.Import("secrets_store
 export type secrets_store_api_response_collection = (secrets_store_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const secrets_store_api_response_collection = __schemas.Import("secrets_store_api_response_collection");
 
-export interface secrets_store_api_response_common_failure { errors: secrets_store_messages, messages: secrets_store_messages, result: (Record<string, unknown> | null), success: false }
+export interface secrets_store_api_response_common_failure { errors: secrets_store_messages, messages: secrets_store_messages, result: null, success: false }
 export const secrets_store_api_response_common_failure = __schemas.Import("secrets_store_api_response_common_failure");
 
 export type secrets_store_api_response_single = (secrets_store_api_response_common & Record<string, unknown>)
@@ -20574,7 +20574,7 @@ export const security_center_api_response_common = __schemas.Import("security_ce
 export type security_center_ExternalApiResponseCommon = security_center_api_response_common
 export const security_center_ExternalApiResponseCommon = __schemas.Import("security_center_ExternalApiResponseCommon");
 
-export interface security_center_api_response_common_failure { errors: security_center_messages, messages: security_center_messages, result: (Record<string, unknown> | null), success: false }
+export interface security_center_api_response_common_failure { errors: security_center_messages, messages: security_center_messages, result: null, success: false }
 export const security_center_api_response_common_failure = __schemas.Import("security_center_api_response_common_failure");
 
 export type security_center_ExternalApiResponseCommonFailure = security_center_api_response_common_failure
@@ -20682,7 +20682,7 @@ export const smartshield_result_info = __schemas.Import("smartshield_result_info
 export type smartshield_api_response_collection = (smartshield_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: smartshield_result_info }> & Record<string, unknown>)
 export const smartshield_api_response_collection = __schemas.Import("smartshield_api_response_collection");
 
-export interface smartshield_api_response_common_failure { errors: smartshield_messages, messages: smartshield_messages, result: (Record<string, unknown> | null), success: false }
+export interface smartshield_api_response_common_failure { errors: smartshield_messages, messages: smartshield_messages, result: null, success: false }
 export const smartshield_api_response_common_failure = __schemas.Import("smartshield_api_response_common_failure");
 
 export type smartshield_api_response_single = (smartshield_api_response_common & Partial<{ result: (Record<string, unknown> | string) }> & Record<string, unknown>)
@@ -20832,7 +20832,7 @@ export const spectrum_analytics_messages = __schemas.Import("spectrum_analytics_
 export interface spectrum_analytics_api_response_common { errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, success: true }
 export const spectrum_analytics_api_response_common = __schemas.Import("spectrum_analytics_api_response_common");
 
-export interface spectrum_analytics_api_response_common_failure { errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, result: (Record<string, unknown> | null), success: false }
+export interface spectrum_analytics_api_response_common_failure { errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, result: null, success: false }
 export const spectrum_analytics_api_response_common_failure = __schemas.Import("spectrum_analytics_api_response_common_failure");
 
 export type spectrum_analytics_api_response_single = (spectrum_analytics_api_response_common & Record<string, unknown>)
@@ -20889,7 +20889,7 @@ export const spectrum_config_api_response_common = __schemas.Import("spectrum_co
 export type spectrum_config_api_response_collection = (spectrum_config_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const spectrum_config_api_response_collection = __schemas.Import("spectrum_config_api_response_collection");
 
-export interface spectrum_config_api_response_common_failure { errors: spectrum_config_messages, messages: spectrum_config_messages, result: (Record<string, unknown> | null), success: false }
+export interface spectrum_config_api_response_common_failure { errors: spectrum_config_messages, messages: spectrum_config_messages, result: null, success: false }
 export const spectrum_config_api_response_common_failure = __schemas.Import("spectrum_config_api_response_common_failure");
 
 export type spectrum_config_api_response_single = (spectrum_config_api_response_common & Record<string, unknown>)
@@ -21045,7 +21045,7 @@ export const stream_addAudioTrackResponse = __schemas.Import("stream_addAudioTra
 export type stream_allowedOrigins = Array<string>
 export const stream_allowedOrigins = __schemas.Import("stream_allowedOrigins");
 
-export interface stream_api_response_common_failure { errors: stream_messages, messages: stream_messages, result: (Record<string, unknown> | null), success: false }
+export interface stream_api_response_common_failure { errors: stream_messages, messages: stream_messages, result: null, success: false }
 export const stream_api_response_common_failure = __schemas.Import("stream_api_response_common_failure");
 
 export type stream_api_response_single = (stream_api_response_common & Record<string, unknown>)
@@ -21525,7 +21525,7 @@ export const teams_devices_api_response_collection = __schemas.Import("teams_dev
 export type teams_devices_api_response_collection_common = (teams_devices_api_response_common & Partial<{ result: (Array<Record<string, unknown>> | null) }> & Record<string, unknown>)
 export const teams_devices_api_response_collection_common = __schemas.Import("teams_devices_api_response_collection_common");
 
-export interface teams_devices_api_response_common_failure { errors: teams_devices_messages, messages: teams_devices_messages, result: (Record<string, unknown> | null), success: false }
+export interface teams_devices_api_response_common_failure { errors: teams_devices_messages, messages: teams_devices_messages, result: null, success: false }
 export const teams_devices_api_response_common_failure = __schemas.Import("teams_devices_api_response_common_failure");
 
 export type teams_devices_api_response_single = (teams_devices_api_response_common & Partial<{ result: ((Record<string, unknown> | string) | null) }> & Record<string, unknown>)
@@ -22182,7 +22182,7 @@ export const tls_certificates_and_hostnames_advanced_type = __schemas.Import("tl
 export type tls_certificates_and_hostnames_api_response_collection = (tls_certificates_and_hostnames_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const tls_certificates_and_hostnames_api_response_collection = __schemas.Import("tls_certificates_and_hostnames_api_response_collection");
 
-export interface tls_certificates_and_hostnames_api_response_common_failure { errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_messages, result: (Record<string, unknown> | null), success: false }
+export interface tls_certificates_and_hostnames_api_response_common_failure { errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_messages, result: null, success: false }
 export const tls_certificates_and_hostnames_api_response_common_failure = __schemas.Import("tls_certificates_and_hostnames_api_response_common_failure");
 
 export type tls_certificates_and_hostnames_service = string
@@ -22635,7 +22635,7 @@ export const tls_certificates_and_hostnames_custom_hostname_response_messages = 
 export interface tls_certificates_and_hostnames_custom_hostname_api_response_common { errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, success: true }
 export const tls_certificates_and_hostnames_custom_hostname_api_response_common = __schemas.Import("tls_certificates_and_hostnames_custom_hostname_api_response_common");
 
-export interface tls_certificates_and_hostnames_custom_hostname_api_response_failure { errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, result: (Record<string, unknown> | null), success: false }
+export interface tls_certificates_and_hostnames_custom_hostname_api_response_failure { errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, result: null, success: false }
 export const tls_certificates_and_hostnames_custom_hostname_api_response_failure = __schemas.Import("tls_certificates_and_hostnames_custom_hostname_api_response_failure");
 
 export interface tls_certificates_and_hostnames_custom_hostname_quota { allocated: number, exceeded: boolean, hard_cap: number, used: number }
@@ -22869,10 +22869,10 @@ export const tunnel_messages_2 = __schemas.Import("tunnel_messages_2");
 export interface tunnel_api_response_common_2 { errors: tunnel_messages_2, messages: tunnel_messages_2, success: true }
 export const tunnel_api_response_common_2 = __schemas.Import("tunnel_api_response_common_2");
 
-export interface tunnel_api_response_common_failure { errors: tunnel_messages, messages: tunnel_messages, result: (Record<string, unknown> | null), success: false }
+export interface tunnel_api_response_common_failure { errors: tunnel_messages, messages: tunnel_messages, result: null, success: false }
 export const tunnel_api_response_common_failure = __schemas.Import("tunnel_api_response_common_failure");
 
-export interface tunnel_api_response_common_failure_2 { errors: tunnel_messages_2, messages: tunnel_messages_2, result: (Record<string, unknown> | null), success: false }
+export interface tunnel_api_response_common_failure_2 { errors: tunnel_messages_2, messages: tunnel_messages_2, result: null, success: false }
 export const tunnel_api_response_common_failure_2 = __schemas.Import("tunnel_api_response_common_failure_2");
 
 export type tunnel_api_response_single = tunnel_api_response_common
@@ -22995,7 +22995,7 @@ export const tunnel_configuration_response = __schemas.Import("tunnel_configurat
 export type tunnel_connections = Array<tunnel_schemas_connection>
 export const tunnel_connections = __schemas.Import("tunnel_connections");
 
-export type tunnel_empty_response = (tunnel_api_response_common & Partial<{ result: (Record<string, unknown> | null) }>)
+export type tunnel_empty_response = (tunnel_api_response_common & Partial<{ result: null }>)
 export const tunnel_empty_response = __schemas.Import("tunnel_empty_response");
 
 export type tunnel_existed_at = string
@@ -23334,7 +23334,7 @@ export const vectorize_result_info = __schemas.Import("vectorize_result_info");
 export type vectorize_api_response_collection = (vectorize_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: vectorize_result_info }> & Record<string, unknown>)
 export const vectorize_api_response_collection = __schemas.Import("vectorize_api_response_collection");
 
-export interface vectorize_api_response_common_failure { errors: vectorize_messages, messages: vectorize_messages, result: (Record<string, unknown> | null), success: false }
+export interface vectorize_api_response_common_failure { errors: vectorize_messages, messages: vectorize_messages, result: null, success: false }
 export const vectorize_api_response_common_failure = __schemas.Import("vectorize_api_response_common_failure");
 
 export type vectorize_api_response_single = (vectorize_api_response_common & Partial<{ result: ((Record<string, unknown> | string) | null) }> & Record<string, unknown>)
@@ -23454,7 +23454,7 @@ export const vuln_scanner_api_response_common = __schemas.Import("vuln_scanner_a
 export type vuln_scanner_api_response_collection = (vuln_scanner_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const vuln_scanner_api_response_collection = __schemas.Import("vuln_scanner_api_response_collection");
 
-export interface vuln_scanner_api_response_common_failure { errors: vuln_scanner_messages, messages: vuln_scanner_messages, result: (Record<string, unknown> | null), success: false }
+export interface vuln_scanner_api_response_common_failure { errors: vuln_scanner_messages, messages: vuln_scanner_messages, result: null, success: false }
 export const vuln_scanner_api_response_common_failure = __schemas.Import("vuln_scanner_api_response_common_failure");
 
 export interface vuln_scanner_bola_http_status_range { max: number, min: number }
@@ -23652,7 +23652,7 @@ export const waf_managed_rules_result_info = __schemas.Import("waf_managed_rules
 export type waf_managed_rules_api_response_collection = (waf_managed_rules_api_response_common & Partial<{ result_info: waf_managed_rules_result_info }> & Record<string, unknown>)
 export const waf_managed_rules_api_response_collection = __schemas.Import("waf_managed_rules_api_response_collection");
 
-export interface waf_managed_rules_api_response_common_failure { errors: waf_managed_rules_messages, messages: waf_managed_rules_messages, result: (Record<string, unknown> | null), success: false }
+export interface waf_managed_rules_api_response_common_failure { errors: waf_managed_rules_messages, messages: waf_managed_rules_messages, result: null, success: false }
 export const waf_managed_rules_api_response_common_failure = __schemas.Import("waf_managed_rules_api_response_common_failure");
 
 export type waf_managed_rules_api_response_single = (waf_managed_rules_api_response_common & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
@@ -23715,13 +23715,13 @@ export const waf_product_api_bundle_api_response_common_2 = __schemas.Import("wa
 export type waf_product_api_bundle_api_response_collection_2 = (waf_product_api_bundle_api_response_common_2 & Partial<{ result: (Array<Record<string, unknown>> | null) }> & Record<string, unknown>)
 export const waf_product_api_bundle_api_response_collection_2 = __schemas.Import("waf_product_api_bundle_api_response_collection_2");
 
-export interface waf_product_api_bundle_api_response_common_failure { errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: (Record<string, unknown> | null), success: false }
+export interface waf_product_api_bundle_api_response_common_failure { errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: null, success: false }
 export const waf_product_api_bundle_api_response_common_failure = __schemas.Import("waf_product_api_bundle_api_response_common_failure");
 
-export interface waf_product_api_bundle_api_response_common_failure_2 { errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: (Record<string, unknown> | null), success: false }
+export interface waf_product_api_bundle_api_response_common_failure_2 { errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: null, success: false }
 export const waf_product_api_bundle_api_response_common_failure_2 = __schemas.Import("waf_product_api_bundle_api_response_common_failure_2");
 
-export interface waf_product_api_bundle_api_response_common_failure_3 { errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: (Record<string, unknown> | null), success: false }
+export interface waf_product_api_bundle_api_response_common_failure_3 { errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: null, success: false }
 export const waf_product_api_bundle_api_response_common_failure_3 = __schemas.Import("waf_product_api_bundle_api_response_common_failure_3");
 
 export type waf_product_api_bundle_api_response_single = (waf_product_api_bundle_api_response_common & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
@@ -23802,7 +23802,7 @@ export const waitingroom_api_response_collection = __schemas.Import("waitingroom
 export interface waitingroom_api_response_common { [key: string]: unknown }
 export const waitingroom_api_response_common = __schemas.Import("waitingroom_api_response_common");
 
-export interface waitingroom_api_response_common_failure { errors: waitingroom_messages, messages: waitingroom_messages, result: (Record<string, unknown> | null), success: false }
+export interface waitingroom_api_response_common_failure { errors: waitingroom_messages, messages: waitingroom_messages, result: null, success: false }
 export const waitingroom_api_response_common_failure = __schemas.Import("waitingroom_api_response_common_failure");
 
 export type waitingroom_api_response_single = (waitingroom_api_response_common & Partial<{ result: (Record<string, unknown> | string) }> & Record<string, unknown>)
@@ -24069,7 +24069,7 @@ export const web3_result_info = __schemas.Import("web3_result_info");
 export type web3_api_response_collection = (web3_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: web3_result_info }> & Record<string, unknown>)
 export const web3_api_response_collection = __schemas.Import("web3_api_response_collection");
 
-export interface web3_api_response_common_failure { errors: web3_messages, messages: web3_messages, result: (Record<string, unknown> | null), success: false }
+export interface web3_api_response_common_failure { errors: web3_messages, messages: web3_messages, result: null, success: false }
 export const web3_api_response_common_failure = __schemas.Import("web3_api_response_common_failure");
 
 export type web3_api_response_single = (web3_api_response_common & Partial<{ result_info: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
@@ -24522,10 +24522,10 @@ export const workers_api_response_common = __schemas.Import("workers_api_respons
 export type workers_api_response_collection = (workers_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export const workers_api_response_collection = __schemas.Import("workers_api_response_collection");
 
-export interface workers_api_response_common_failure { errors: workers_messages, messages: workers_messages, result: (Record<string, unknown> | null), success: false }
+export interface workers_api_response_common_failure { errors: workers_messages, messages: workers_messages, result: null, success: false }
 export const workers_api_response_common_failure = __schemas.Import("workers_api_response_common_failure");
 
-export type workers_api_response_null_result = (workers_api_response_common & Partial<{ result: (Record<string, unknown> | null) }>)
+export type workers_api_response_null_result = (workers_api_response_common & Partial<{ result: null }>)
 export const workers_api_response_null_result = __schemas.Import("workers_api_response_null_result");
 
 export type workers_api_response_single = (workers_api_response_common & Record<string, unknown>)
@@ -24567,7 +24567,7 @@ export const workers_etag = __schemas.Import("workers_etag");
 export interface workers_exports_reconciliation_error { class: string, message: string, namespace_id?: string, referencing_scripts?: Array<string>, scenario: workers_exports_reconciliation_scenario, suggestion?: string }
 export const workers_exports_reconciliation_error = __schemas.Import("workers_exports_reconciliation_error");
 
-export interface workers_exports_reconciliation_error_response { errors: Array<{ code: 100402, message: string, meta: { details: Array<workers_exports_reconciliation_error> } }>, messages: Array<unknown>, result: (Record<string, unknown> | null), success: false }
+export interface workers_exports_reconciliation_error_response { errors: Array<{ code: 100402, message: string, meta: { details: Array<workers_exports_reconciliation_error> } }>, messages: Array<unknown>, result: null, success: false }
 export const workers_exports_reconciliation_error_response = __schemas.Import("workers_exports_reconciliation_error_response");
 
 export type workers_has_assets = boolean
@@ -24768,7 +24768,7 @@ export const zaraz_messages = __schemas.Import("zaraz_messages");
 export interface zaraz_api_response_common { errors: zaraz_messages, messages: zaraz_messages, success: boolean }
 export const zaraz_api_response_common = __schemas.Import("zaraz_api_response_common");
 
-export interface zaraz_api_response_common_failure { errors: zaraz_messages, messages: zaraz_messages, result: (Record<string, unknown> | null), success: false }
+export interface zaraz_api_response_common_failure { errors: zaraz_messages, messages: zaraz_messages, result: null, success: false }
 export const zaraz_api_response_common_failure = __schemas.Import("zaraz_api_response_common_failure");
 
 export interface zaraz_base_tool { blockingTriggers: Array<string>, defaultFields: Record<string, (string | boolean)>, defaultPurpose?: string, enabled: boolean, name: string, vendorName?: string, vendorPolicyUrl?: string }
@@ -24882,7 +24882,7 @@ export const zero_trust_gateway_result_info = __schemas.Import("zero_trust_gatew
 export type zero_trust_gateway_api_response_collection = (zero_trust_gateway_api_response_common & Partial<{ result_info: zero_trust_gateway_result_info }> & Record<string, unknown>)
 export const zero_trust_gateway_api_response_collection = __schemas.Import("zero_trust_gateway_api_response_collection");
 
-export interface zero_trust_gateway_api_response_common_failure { errors: (zero_trust_gateway_messages & Record<string, unknown>), messages: (zero_trust_gateway_messages & Record<string, unknown>), result: (Record<string, unknown> | null), success: false }
+export interface zero_trust_gateway_api_response_common_failure { errors: (zero_trust_gateway_messages & Record<string, unknown>), messages: (zero_trust_gateway_messages & Record<string, unknown>), result: null, success: false }
 export const zero_trust_gateway_api_response_common_failure = __schemas.Import("zero_trust_gateway_api_response_common_failure");
 
 export type zero_trust_gateway_api_response_single = (zero_trust_gateway_api_response_common & Record<string, unknown>)
@@ -25335,7 +25335,7 @@ export const zone_activation_messages = __schemas.Import("zone_activation_messag
 export interface zone_activation_api_response_common { errors: zone_activation_messages, messages: zone_activation_messages, success: true }
 export const zone_activation_api_response_common = __schemas.Import("zone_activation_api_response_common");
 
-export interface zone_activation_api_response_common_failure { errors: zone_activation_messages, messages: zone_activation_messages, result: (Record<string, unknown> | null), success: false }
+export interface zone_activation_api_response_common_failure { errors: zone_activation_messages, messages: zone_activation_messages, result: null, success: false }
 export const zone_activation_api_response_common_failure = __schemas.Import("zone_activation_api_response_common_failure");
 
 export type zone_activation_api_response_single = (zone_activation_api_response_common & Record<string, unknown>)
@@ -25350,7 +25350,7 @@ export const zone_analytics_api_messages = __schemas.Import("zone_analytics_api_
 export interface zone_analytics_api_api_response_common { errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: (Record<string, unknown> | Array<unknown> | string), success: true }
 export const zone_analytics_api_api_response_common = __schemas.Import("zone_analytics_api_api_response_common");
 
-export interface zone_analytics_api_api_response_common_failure { errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: (Record<string, unknown> | null), success: false }
+export interface zone_analytics_api_api_response_common_failure { errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: null, success: false }
 export const zone_analytics_api_api_response_common_failure = __schemas.Import("zone_analytics_api_api_response_common_failure");
 
 export type zone_analytics_api_api_response_single = (zone_analytics_api_api_response_common & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
@@ -25581,7 +25581,7 @@ export const zones_api_response_common_4 = __schemas.Import("zones_api_response_
 export interface zones_api_response_common_failure { errors: zones_messages, messages: zones_messages, result: (Record<string, unknown> | null), success: boolean }
 export const zones_api_response_common_failure = __schemas.Import("zones_api_response_common_failure");
 
-export interface zones_api_response_common_failure_2 { errors: zones_messages_2, messages: zones_messages_2, result: (Record<string, unknown> | null), success: false }
+export interface zones_api_response_common_failure_2 { errors: zones_messages_2, messages: zones_messages_2, result: null, success: false }
 export const zones_api_response_common_failure_2 = __schemas.Import("zones_api_response_common_failure_2");
 
 export interface zones_api_response_common_failure_3 { errors: zones_messages, messages: zones_messages, result: (Record<string, unknown> | null), success: boolean }
@@ -33105,7 +33105,7 @@ export const delete_D1__delete__database = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ account_id: d1_account_identifier, database_id: d1_database_identifier }, { additionalProperties: false }) },
-  responses: { 200: Type.Composite([d1_api_response_common, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": d1_api_response_common_failure },
+  responses: { 200: Type.Composite([d1_api_response_common, Type.Partial(Type.Object({ result: Type.Null() }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": d1_api_response_common_failure },
 };
 
 export type get_D1__get__database = typeof get_D1__get__database;
@@ -36448,7 +36448,7 @@ export const post_Email__sending__account__send__builder = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ account_id: Type.String() }, { additionalProperties: false }), body: email_sending_EmailBuilder },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: email_sending_EmailSendResponse, result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Union([Type.Literal("10001"), Type.Literal("10200"), Type.Literal("10201"), Type.Literal("10202")]), message: Type.Union([Type.Literal("email.sending.error.invalid_request_schema"), Type.Literal("email.sending.error.email.invalid"), Type.Literal("email.sending.error.email.no_content_length"), Type.Literal("email.sending.error.email.too_big")]) }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 403: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Union([Type.Literal("10203"), Type.Literal("10204")]), message: Type.Union([Type.Literal("email.sending.error.email.sending_disabled"), Type.Literal("email.sending.error.email.sender_not_configured")]) }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 429: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Literal(10004), message: Type.Literal("email.sending.error.throttled") }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 500: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Literal(10002), message: Type.Literal("email.sending.error.internal_server") }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: email_sending_EmailSendResponse, result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Union([Type.Literal("10001"), Type.Literal("10200"), Type.Literal("10201"), Type.Literal("10202")]), message: Type.Union([Type.Literal("email.sending.error.invalid_request_schema"), Type.Literal("email.sending.error.email.invalid"), Type.Literal("email.sending.error.email.no_content_length"), Type.Literal("email.sending.error.email.too_big")]) }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 403: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Union([Type.Literal("10203"), Type.Literal("10204")]), message: Type.Union([Type.Literal("email.sending.error.email.sending_disabled"), Type.Literal("email.sending.error.email.sender_not_configured")]) }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 429: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Literal(10004), message: Type.Literal("email.sending.error.throttled") }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 500: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Literal(10002), message: Type.Literal("email.sending.error.internal_server") }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type post_Email__sending__account__send__raw__message = typeof post_Email__sending__account__send__raw__message;
@@ -36458,7 +36458,7 @@ export const post_Email__sending__account__send__raw__message = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ account_id: Type.String() }, { additionalProperties: false }), body: email_sending_SendRawRequest },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: email_sending_EmailSendResponse, result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Union([Type.Literal("10001"), Type.Literal("10200"), Type.Literal("10201"), Type.Literal("10202")]), message: Type.Union([Type.Literal("email.sending.error.invalid_request_schema"), Type.Literal("email.sending.error.email.invalid"), Type.Literal("email.sending.error.email.no_content_length"), Type.Literal("email.sending.error.email.too_big")]) }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 403: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Union([Type.Literal("10203"), Type.Literal("10204")]), message: Type.Union([Type.Literal("email.sending.error.email.sending_disabled"), Type.Literal("email.sending.error.email.sender_not_configured")]) }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 429: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Literal(10004), message: Type.Literal("email.sending.error.throttled") }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 500: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Literal(10002), message: Type.Literal("email.sending.error.internal_server") }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: email_sending_EmailSendResponse, result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number() }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Union([Type.Literal("10001"), Type.Literal("10200"), Type.Literal("10201"), Type.Literal("10202")]), message: Type.Union([Type.Literal("email.sending.error.invalid_request_schema"), Type.Literal("email.sending.error.email.invalid"), Type.Literal("email.sending.error.email.no_content_length"), Type.Literal("email.sending.error.email.too_big")]) }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 403: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Union([Type.Literal("10203"), Type.Literal("10204")]), message: Type.Union([Type.Literal("email.sending.error.email.sending_disabled"), Type.Literal("email.sending.error.email.sender_not_configured")]) }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 429: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Literal(10004), message: Type.Literal("email.sending.error.throttled") }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 500: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Literal(10002), message: Type.Literal("email.sending.error.internal_server") }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type get_Get_publicListSuppressionSending = typeof get_Get_publicListSuppressionSending;
@@ -38819,7 +38819,7 @@ export const delete_Delete__accounts__account_id__logs__control__cmb__config = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ account_id: logcontrol_identifier }, { additionalProperties: false }), body: Type.Unknown() },
-  responses: { 200: Type.Composite([logcontrol_api_response_common, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": logcontrol_api_response_common_failure },
+  responses: { 200: Type.Composite([logcontrol_api_response_common, Type.Partial(Type.Object({ result: Type.Null() }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": logcontrol_api_response_common_failure },
 };
 
 export type get_Get__accounts__account_id__logs__control__cmb__config = typeof get_Get__accounts__account_id__logs__control__cmb__config;
@@ -47144,7 +47144,7 @@ export const get_Wor__list__workflows = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { query: Type.Optional(Type.Partial(Type.Object({ per_page: Type.Number({ minimum: 1, maximum: 100 }), page: Type.Number({ minimum: 1 }), search: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }) }, { additionalProperties: false }))), path: Type.Object({ account_id: Type.String() }, { additionalProperties: false }) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Array(Type.Object({ class_name: Type.String(), created_on: Type.String({ format: "date-time" }), id: Type.String({ format: "uuid" }), instances: Type.Partial(Type.Object({ complete: Type.Number(), errored: Type.Number(), paused: Type.Number(), queued: Type.Number(), rollingBack: Type.Number(), running: Type.Number(), terminated: Type.Number(), waiting: Type.Number(), waitingForPause: Type.Number() }, { additionalProperties: false })), modified_on: Type.String({ format: "date-time" }), name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), schedules: Type.Optional(Type.Array(Type.Object({ cron: Type.String(), next_instance: Type.String() }, { additionalProperties: false }))), script_name: Type.String(), triggered_on: Type.Union([Type.String({ format: "date-time" }), Type.Null()]) }, { additionalProperties: false })), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Array(Type.Object({ class_name: Type.String(), created_on: Type.String({ format: "date-time" }), id: Type.String({ format: "uuid" }), instances: Type.Partial(Type.Object({ complete: Type.Number(), errored: Type.Number(), paused: Type.Number(), queued: Type.Number(), rollingBack: Type.Number(), running: Type.Number(), terminated: Type.Number(), waiting: Type.Number(), waitingForPause: Type.Number() }, { additionalProperties: false })), modified_on: Type.String({ format: "date-time" }), name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), schedules: Type.Optional(Type.Array(Type.Object({ cron: Type.String(), next_instance: Type.String() }, { additionalProperties: false }))), script_name: Type.String(), triggered_on: Type.Union([Type.String({ format: "date-time" }), Type.Null()]) }, { additionalProperties: false })), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type delete_Wor__delete__workflow = typeof delete_Wor__delete__workflow;
@@ -47154,7 +47154,7 @@ export const delete_Wor__delete__workflow = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), account_id: Type.String() }, { additionalProperties: false }) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ status: Type.Literal("ok"), success: Type.Union([Type.Boolean(), Type.Null()]) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ status: Type.Literal("ok"), success: Type.Union([Type.Boolean(), Type.Null()]) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type get_Wor__get__workflow__details = typeof get_Wor__get__workflow__details;
@@ -47164,7 +47164,7 @@ export const get_Wor__get__workflow__details = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), account_id: Type.String() }, { additionalProperties: false }) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ class_name: Type.String(), created_on: Type.String({ format: "date-time" }), id: Type.String({ format: "uuid" }), instances: Type.Partial(Type.Object({ complete: Type.Number(), errored: Type.Number(), paused: Type.Number(), queued: Type.Number(), rollingBack: Type.Number(), running: Type.Number(), terminated: Type.Number(), waiting: Type.Number(), waitingForPause: Type.Number() }, { additionalProperties: false })), modified_on: Type.String({ format: "date-time" }), name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), schedules: Type.Optional(Type.Array(Type.Object({ cron: Type.String(), next_instance: Type.String() }, { additionalProperties: false }))), script_name: Type.String(), triggered_on: Type.Union([Type.String({ format: "date-time" }), Type.Null()]) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ class_name: Type.String(), created_on: Type.String({ format: "date-time" }), id: Type.String({ format: "uuid" }), instances: Type.Partial(Type.Object({ complete: Type.Number(), errored: Type.Number(), paused: Type.Number(), queued: Type.Number(), rollingBack: Type.Number(), running: Type.Number(), terminated: Type.Number(), waiting: Type.Number(), waitingForPause: Type.Number() }, { additionalProperties: false })), modified_on: Type.String({ format: "date-time" }), name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), schedules: Type.Optional(Type.Array(Type.Object({ cron: Type.String(), next_instance: Type.String() }, { additionalProperties: false }))), script_name: Type.String(), triggered_on: Type.Union([Type.String({ format: "date-time" }), Type.Null()]) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type put_Wor__create__or__modify__workflow = typeof put_Wor__create__or__modify__workflow;
@@ -47174,7 +47174,7 @@ export const put_Wor__create__or__modify__workflow = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), account_id: Type.String() }, { additionalProperties: false }), body: Type.Object({ class_name: Type.String({ minLength: 1, maxLength: 255 }), limits: Type.Optional(Type.Partial(Type.Object({ steps: Type.Integer({ minimum: 1 }) }, { additionalProperties: false }))), schedules: Type.Optional(Type.Array(Type.Object({ cron: Type.String({ minLength: 1, maxLength: 256 }) }, { additionalProperties: false }), { maxItems: 200 })), script_name: Type.String({ minLength: 1, maxLength: 255 }) }, { additionalProperties: false }) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ class_name: Type.String(), created_on: Type.String({ format: "date-time" }), id: Type.String({ format: "uuid" }), is_deleted: Type.Number(), modified_on: Type.String({ format: "date-time" }), name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), script_name: Type.String(), terminator_running: Type.Number(), triggered_on: Type.Union([Type.String({ format: "date-time" }), Type.Null()]), version_id: Type.String({ format: "uuid" }) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ class_name: Type.String(), created_on: Type.String({ format: "date-time" }), id: Type.String({ format: "uuid" }), is_deleted: Type.Number(), modified_on: Type.String({ format: "date-time" }), name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), script_name: Type.String(), terminator_running: Type.Number(), triggered_on: Type.Union([Type.String({ format: "date-time" }), Type.Null()]), version_id: Type.String({ format: "uuid" }) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type get_Wor__list__workflow__instances = typeof get_Wor__list__workflow__instances;
@@ -47184,7 +47184,7 @@ export const get_Wor__list__workflow__instances = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { query: Type.Optional(Type.Partial(Type.Object({ page: Type.Number({ minimum: 1 }), per_page: Type.Number({ minimum: 1, maximum: 100 }), cursor: Type.String(), direction: Type.Union([Type.Literal("asc"), Type.Literal("desc")]), status: Type.Union([Type.Literal("queued"), Type.Literal("running"), Type.Literal("paused"), Type.Literal("errored"), Type.Literal("terminated"), Type.Literal("complete"), Type.Literal("waitingForPause"), Type.Literal("waiting"), Type.Literal("rollingBack")]), date_start: Type.String({ format: "date-time" }), date_end: Type.String({ format: "date-time" }) }, { additionalProperties: false }))), path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), account_id: Type.String() }, { additionalProperties: false }) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Array(Type.Object({ created_on: Type.String({ format: "date-time" }), ended_on: Type.Union([Type.String({ format: "date-time" }), Type.Null()]), id: Type.String({ minLength: 1, maxLength: 100, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), modified_on: Type.String({ format: "date-time" }), started_on: Type.Union([Type.String({ format: "date-time" }), Type.Null()]), status: Type.Union([Type.Literal("queued"), Type.Literal("running"), Type.Literal("paused"), Type.Literal("errored"), Type.Literal("terminated"), Type.Literal("complete"), Type.Literal("waitingForPause"), Type.Literal("waiting"), Type.Literal("rollingBack")]), trigger_source: Type.Optional(Type.Union([Type.Literal("unknown"), Type.Literal("api"), Type.Literal("binding"), Type.Literal("event"), Type.Literal("cron")])), version_id: Type.String({ format: "uuid" }), workflow_id: Type.String({ format: "uuid" }) }, { additionalProperties: false })), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Array(Type.Object({ created_on: Type.String({ format: "date-time" }), ended_on: Type.Union([Type.String({ format: "date-time" }), Type.Null()]), id: Type.String({ minLength: 1, maxLength: 100, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), modified_on: Type.String({ format: "date-time" }), started_on: Type.Union([Type.String({ format: "date-time" }), Type.Null()]), status: Type.Union([Type.Literal("queued"), Type.Literal("running"), Type.Literal("paused"), Type.Literal("errored"), Type.Literal("terminated"), Type.Literal("complete"), Type.Literal("waitingForPause"), Type.Literal("waiting"), Type.Literal("rollingBack")]), trigger_source: Type.Optional(Type.Union([Type.Literal("unknown"), Type.Literal("api"), Type.Literal("binding"), Type.Literal("event"), Type.Literal("cron")])), version_id: Type.String({ format: "uuid" }), workflow_id: Type.String({ format: "uuid" }) }, { additionalProperties: false })), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type post_Wor__create__new__workflow__instance = typeof post_Wor__create__new__workflow__instance;
@@ -47194,7 +47194,7 @@ export const post_Wor__create__new__workflow__instance = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), account_id: Type.String() }, { additionalProperties: false }), body: Type.Optional(Type.Partial(Type.Object({ instance_id: Type.String({ pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), instance_retention: Type.Partial(Type.Object({ error_retention: __typedOpenapiOneOf([Type.Integer(), Type.String({ pattern: "^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$" })]), success_retention: __typedOpenapiOneOf([Type.Integer(), Type.String({ pattern: "^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$" })]) }, { additionalProperties: false })), params: Type.Record(Type.String(), Type.Unknown()) }, { additionalProperties: false }))) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ id: Type.String({ minLength: 1, maxLength: 100, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), status: Type.Union([Type.Literal("queued"), Type.Literal("running"), Type.Literal("paused"), Type.Literal("errored"), Type.Literal("terminated"), Type.Literal("complete"), Type.Literal("waitingForPause"), Type.Literal("waiting"), Type.Literal("rollingBack")]), trigger_source: Type.Optional(Type.Union([Type.Literal("unknown"), Type.Literal("api"), Type.Literal("binding"), Type.Literal("event"), Type.Literal("cron")])), version_id: Type.String({ format: "uuid" }), workflow_id: Type.String({ format: "uuid" }) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ id: Type.String({ minLength: 1, maxLength: 100, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), status: Type.Union([Type.Literal("queued"), Type.Literal("running"), Type.Literal("paused"), Type.Literal("errored"), Type.Literal("terminated"), Type.Literal("complete"), Type.Literal("waitingForPause"), Type.Literal("waiting"), Type.Literal("rollingBack")]), trigger_source: Type.Optional(Type.Union([Type.Literal("unknown"), Type.Literal("api"), Type.Literal("binding"), Type.Literal("event"), Type.Literal("cron")])), version_id: Type.String({ format: "uuid" }), workflow_id: Type.String({ format: "uuid" }) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type post_Wor__batch__create__workflow__instance = typeof post_Wor__batch__create__workflow__instance;
@@ -47204,7 +47204,7 @@ export const post_Wor__batch__create__workflow__instance = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), account_id: Type.String() }, { additionalProperties: false }), body: Type.Array(Type.Partial(Type.Object({ instance_id: Type.String({ pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), instance_retention: Type.Partial(Type.Object({ error_retention: __typedOpenapiOneOf([Type.Integer(), Type.String({ pattern: "^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$" })]), success_retention: __typedOpenapiOneOf([Type.Integer(), Type.String({ pattern: "^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$" })]) }, { additionalProperties: false })), params: Type.Record(Type.String(), Type.Unknown()) }, { additionalProperties: false })), { minItems: 1, maxItems: 100 }) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Array(Type.Object({ id: Type.String({ minLength: 1, maxLength: 100, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), status: Type.Union([Type.Literal("queued"), Type.Literal("running"), Type.Literal("paused"), Type.Literal("errored"), Type.Literal("terminated"), Type.Literal("complete"), Type.Literal("waitingForPause"), Type.Literal("waiting"), Type.Literal("rollingBack")]), trigger_source: Type.Optional(Type.Union([Type.Literal("unknown"), Type.Literal("api"), Type.Literal("binding"), Type.Literal("event"), Type.Literal("cron")])), version_id: Type.String({ format: "uuid" }), workflow_id: Type.String({ format: "uuid" }) }, { additionalProperties: false })), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Array(Type.Object({ id: Type.String({ minLength: 1, maxLength: 100, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), status: Type.Union([Type.Literal("queued"), Type.Literal("running"), Type.Literal("paused"), Type.Literal("errored"), Type.Literal("terminated"), Type.Literal("complete"), Type.Literal("waitingForPause"), Type.Literal("waiting"), Type.Literal("rollingBack")]), trigger_source: Type.Optional(Type.Union([Type.Literal("unknown"), Type.Literal("api"), Type.Literal("binding"), Type.Literal("event"), Type.Literal("cron")])), version_id: Type.String({ format: "uuid" }), workflow_id: Type.String({ format: "uuid" }) }, { additionalProperties: false })), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type post_Wor__batch__terminate__workflow__instances = typeof post_Wor__batch__terminate__workflow__instances;
@@ -47214,7 +47214,7 @@ export const post_Wor__batch__terminate__workflow__instances = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), account_id: Type.String() }, { additionalProperties: false }), body: Type.Array(Type.String({ pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), { minItems: 1, maxItems: 100 }) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ instancesTerminated: Type.Number(), status: Type.Union([Type.Literal("ok"), Type.Literal("already_running")]) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ instancesTerminated: Type.Number(), status: Type.Union([Type.Literal("ok"), Type.Literal("already_running")]) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type get_Wor__status__terminate__workflow__instances = typeof get_Wor__status__terminate__workflow__instances;
@@ -47224,7 +47224,7 @@ export const get_Wor__status__terminate__workflow__instances = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), account_id: Type.String() }, { additionalProperties: false }) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ status: Type.Union([Type.Literal("running"), Type.Literal("not_running")]) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ status: Type.Union([Type.Literal("running"), Type.Literal("not_running")]) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type get_Wor__describe__workflow__instance = typeof get_Wor__describe__workflow__instance;
@@ -47234,7 +47234,7 @@ export const get_Wor__describe__workflow__instance = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { query: Type.Optional(Type.Partial(Type.Object({ simple: Type.Union([Type.Literal("true"), Type.Literal("false")]), order: Type.Union([Type.Literal("asc"), Type.Literal("desc")]) }, { additionalProperties: false }))), path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), instance_id: Type.String({ minLength: 1, maxLength: 271 }), account_id: Type.String() }, { additionalProperties: false }) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ end: Type.Union([Type.String({ format: "date-time" }), Type.Null()]), error: Type.Union([Type.Object({ message: Type.String(), name: Type.String() }, { additionalProperties: false }), Type.Null()]), output: Type.Union([Type.String(), Type.Number()]), params: Type.Record(Type.String(), Type.Unknown()), queued: Type.String({ format: "date-time" }), rollback: Type.Union([Type.Object({ error: Type.Union([Type.Object({ message: Type.String(), name: Type.String() }, { additionalProperties: false }), Type.Null()]), outcome: Type.Union([Type.Literal("complete"), Type.Literal("failed")]) }, { additionalProperties: false }), Type.Null()]), schedule: Type.Optional(Type.Object({ cron: Type.String(), scheduledTime: Type.Number() }, { additionalProperties: false })), start: Type.Union([Type.String({ format: "date-time" }), Type.Null()]), status: Type.Union([Type.Literal("queued"), Type.Literal("running"), Type.Literal("paused"), Type.Literal("errored"), Type.Literal("terminated"), Type.Literal("complete"), Type.Literal("waitingForPause"), Type.Literal("waiting"), Type.Literal("rollingBack")]), step_count: Type.Integer(), steps: Type.Array(Type.Union([Type.Object({ attempts: Type.Array(Type.Object({ end: Type.Union([Type.String({ format: "date-time" }), Type.Null()]), error: Type.Union([Type.Object({ message: Type.String(), name: Type.String() }, { additionalProperties: false }), Type.Null()]), start: Type.String({ format: "date-time" }), success: Type.Union([Type.Boolean(), Type.Null()]) }, { additionalProperties: false })), config: Type.Object({ retries: Type.Object({ backoff: Type.Optional(Type.Union([Type.Literal("constant"), Type.Literal("linear"), Type.Literal("exponential")])), delay: Type.Union([Type.String(), Type.Number()]), limit: Type.Number() }, { additionalProperties: false }), sensitive: Type.Optional(Type.Literal("output")), timeout: Type.Union([Type.String(), Type.Number()]) }, { additionalProperties: false }), end: Type.Union([Type.String({ format: "date-time" }), Type.Null()]), name: Type.String(), output: Type.Union([Type.String(), Type.Null()]), start: Type.String({ format: "date-time" }), success: Type.Union([Type.Boolean(), Type.Null()]), type: Type.Union([Type.Literal("step"), Type.Literal("rollback")]) }, { additionalProperties: false }), Type.Object({ end: Type.String({ format: "date-time" }), error: Type.Union([Type.Object({ message: Type.String(), name: Type.String() }, { additionalProperties: false }), Type.Null()]), finished: Type.Boolean(), name: Type.String(), start: Type.String({ format: "date-time" }), type: Type.Literal("sleep") }, { additionalProperties: false }), Type.Object({ trigger: Type.Object({ source: Type.String() }, { additionalProperties: false }), type: Type.Literal("termination") }, { additionalProperties: false }), Type.Object({ end: Type.String({ format: "date-time" }), error: Type.Union([Type.Object({ message: Type.String(), name: Type.String() }, { additionalProperties: false }), Type.Null()]), finished: Type.Boolean(), name: Type.String(), output: Type.Optional(Type.String()), start: Type.String({ format: "date-time" }), type: Type.Literal("waitForEvent") }, { additionalProperties: false })])), success: Type.Union([Type.Boolean(), Type.Null()]), trigger: Type.Object({ source: Type.Union([Type.Literal("unknown"), Type.Literal("api"), Type.Literal("binding"), Type.Literal("event"), Type.Literal("cron")]) }, { additionalProperties: false }), versionId: Type.String({ format: "uuid" }) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ end: Type.Union([Type.String({ format: "date-time" }), Type.Null()]), error: Type.Union([Type.Object({ message: Type.String(), name: Type.String() }, { additionalProperties: false }), Type.Null()]), output: Type.Union([Type.String(), Type.Number()]), params: Type.Record(Type.String(), Type.Unknown()), queued: Type.String({ format: "date-time" }), rollback: Type.Union([Type.Object({ error: Type.Union([Type.Object({ message: Type.String(), name: Type.String() }, { additionalProperties: false }), Type.Null()]), outcome: Type.Union([Type.Literal("complete"), Type.Literal("failed")]) }, { additionalProperties: false }), Type.Null()]), schedule: Type.Optional(Type.Object({ cron: Type.String(), scheduledTime: Type.Number() }, { additionalProperties: false })), start: Type.Union([Type.String({ format: "date-time" }), Type.Null()]), status: Type.Union([Type.Literal("queued"), Type.Literal("running"), Type.Literal("paused"), Type.Literal("errored"), Type.Literal("terminated"), Type.Literal("complete"), Type.Literal("waitingForPause"), Type.Literal("waiting"), Type.Literal("rollingBack")]), step_count: Type.Integer(), steps: Type.Array(Type.Union([Type.Object({ attempts: Type.Array(Type.Object({ end: Type.Union([Type.String({ format: "date-time" }), Type.Null()]), error: Type.Union([Type.Object({ message: Type.String(), name: Type.String() }, { additionalProperties: false }), Type.Null()]), start: Type.String({ format: "date-time" }), success: Type.Union([Type.Boolean(), Type.Null()]) }, { additionalProperties: false })), config: Type.Object({ retries: Type.Object({ backoff: Type.Optional(Type.Union([Type.Literal("constant"), Type.Literal("linear"), Type.Literal("exponential")])), delay: Type.Union([Type.String(), Type.Number()]), limit: Type.Number() }, { additionalProperties: false }), sensitive: Type.Optional(Type.Literal("output")), timeout: Type.Union([Type.String(), Type.Number()]) }, { additionalProperties: false }), end: Type.Union([Type.String({ format: "date-time" }), Type.Null()]), name: Type.String(), output: Type.Union([Type.String(), Type.Null()]), start: Type.String({ format: "date-time" }), success: Type.Union([Type.Boolean(), Type.Null()]), type: Type.Union([Type.Literal("step"), Type.Literal("rollback")]) }, { additionalProperties: false }), Type.Object({ end: Type.String({ format: "date-time" }), error: Type.Union([Type.Object({ message: Type.String(), name: Type.String() }, { additionalProperties: false }), Type.Null()]), finished: Type.Boolean(), name: Type.String(), start: Type.String({ format: "date-time" }), type: Type.Literal("sleep") }, { additionalProperties: false }), Type.Object({ trigger: Type.Object({ source: Type.String() }, { additionalProperties: false }), type: Type.Literal("termination") }, { additionalProperties: false }), Type.Object({ end: Type.String({ format: "date-time" }), error: Type.Union([Type.Object({ message: Type.String(), name: Type.String() }, { additionalProperties: false }), Type.Null()]), finished: Type.Boolean(), name: Type.String(), output: Type.Optional(Type.String()), start: Type.String({ format: "date-time" }), type: Type.Literal("waitForEvent") }, { additionalProperties: false })])), success: Type.Union([Type.Boolean(), Type.Null()]), trigger: Type.Object({ source: Type.Union([Type.Literal("unknown"), Type.Literal("api"), Type.Literal("binding"), Type.Literal("event"), Type.Literal("cron")]) }, { additionalProperties: false }), versionId: Type.String({ format: "uuid" }) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type post_Wor__send__event__workflow__instance = typeof post_Wor__send__event__workflow__instance;
@@ -47244,7 +47244,7 @@ export const post_Wor__send__event__workflow__instance = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), instance_id: Type.String({ minLength: 1, maxLength: 271 }), event_type: Type.String({ minLength: 1, maxLength: 100, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), account_id: Type.String() }, { additionalProperties: false }), body: Type.Record(Type.String(), Type.Unknown()) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Optional(Type.Record(Type.String(), Type.Unknown())), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Optional(Type.Record(Type.String(), Type.Unknown())), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type patch_Wor__change__status__workflow__instance = typeof patch_Wor__change__status__workflow__instance;
@@ -47254,7 +47254,7 @@ export const patch_Wor__change__status__workflow__instance = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), instance_id: Type.String({ minLength: 1, maxLength: 271 }), account_id: Type.String() }, { additionalProperties: false }), body: __typedOpenapiOneOf([Type.Object({ status: Type.Literal("pause") }, { additionalProperties: false }), Type.Object({ status: Type.Literal("resume") }, { additionalProperties: false }), Type.Object({ rollback: Type.Optional(Type.Boolean()), status: Type.Literal("terminate") }, { additionalProperties: false }), Type.Object({ from: Type.Optional(Type.Object({ count: Type.Optional(Type.Integer({ exclusiveMinimum: 0 })), name: Type.String({ minLength: 1, maxLength: 256 }), type: Type.Optional(Type.Union([Type.Literal("do"), Type.Literal("sleep"), Type.Literal("waitForEvent")])) }, { additionalProperties: false })), status: Type.Literal("restart") }, { additionalProperties: false })]) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ status: Type.Union([Type.Literal("queued"), Type.Literal("running"), Type.Literal("paused"), Type.Literal("errored"), Type.Literal("terminated"), Type.Literal("complete"), Type.Literal("waitingForPause"), Type.Literal("waiting"), Type.Literal("rollingBack")]), timestamp: Type.String({ format: "date-time" }) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 409: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ status: Type.Union([Type.Literal("queued"), Type.Literal("running"), Type.Literal("paused"), Type.Literal("errored"), Type.Literal("terminated"), Type.Literal("complete"), Type.Literal("waitingForPause"), Type.Literal("waiting"), Type.Literal("rollingBack")]), timestamp: Type.String({ format: "date-time" }) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 409: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type get_Wor__get__workflow__instance__step = typeof get_Wor__get__workflow__instance__step;
@@ -47264,7 +47264,7 @@ export const get_Wor__get__workflow__instance__step = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { query: Type.Object({ name: Type.String({ minLength: 1 }), type: Type.Union([Type.Literal("step"), Type.Literal("waitForEvent")]), attempt: Type.Optional(Type.Integer({ exclusiveMinimum: 0 })) }, { additionalProperties: false }), path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), instance_id: Type.String({ minLength: 1, maxLength: 271 }), account_id: Type.String() }, { additionalProperties: false }) },
-  responses: { 200: Type.Union([Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ error: Type.Union([Type.Object({ message: Type.String(), name: Type.String() }, { additionalProperties: false }), Type.Null()]), output: Type.Optional(Type.Record(Type.String(), Type.Unknown())), status: Type.Union([Type.Literal("queued"), Type.Literal("running"), Type.Literal("paused"), Type.Literal("errored"), Type.Literal("terminated"), Type.Literal("complete"), Type.Literal("waitingForPause"), Type.Literal("waiting"), Type.Literal("rollingBack")]) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), Type.Unsafe<Blob>({ type: "string", format: "binary" })]), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 429: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 500: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Union([Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ error: Type.Union([Type.Object({ message: Type.String(), name: Type.String() }, { additionalProperties: false }), Type.Null()]), output: Type.Optional(Type.Record(Type.String(), Type.Unknown())), status: Type.Union([Type.Literal("queued"), Type.Literal("running"), Type.Literal("paused"), Type.Literal("errored"), Type.Literal("terminated"), Type.Literal("complete"), Type.Literal("waitingForPause"), Type.Literal("waiting"), Type.Literal("rollingBack")]) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), Type.Unsafe<Blob>({ type: "string", format: "binary" })]), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 429: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 500: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type get_Wor__list__workflow__versions = typeof get_Wor__list__workflow__versions;
@@ -47274,7 +47274,7 @@ export const get_Wor__list__workflow__versions = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { query: Type.Optional(Type.Partial(Type.Object({ per_page: Type.Number({ minimum: 1, maximum: 100 }), page: Type.Number({ minimum: 1 }) }, { additionalProperties: false }))), path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), account_id: Type.String() }, { additionalProperties: false }) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Array(Type.Object({ class_name: Type.String(), created_on: Type.String({ format: "date-time" }), has_dag: Type.Boolean(), id: Type.String({ format: "uuid" }), language: Type.Union([Type.Literal("javascript"), Type.Literal("python")]), limits: Type.Optional(Type.Partial(Type.Object({ steps: Type.Integer({ minimum: 1 }) }, { additionalProperties: false }))), modified_on: Type.String({ format: "date-time" }), workflow_id: Type.String({ format: "uuid" }) }, { additionalProperties: false })), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Array(Type.Object({ class_name: Type.String(), created_on: Type.String({ format: "date-time" }), has_dag: Type.Boolean(), id: Type.String({ format: "uuid" }), language: Type.Union([Type.Literal("javascript"), Type.Literal("python")]), limits: Type.Optional(Type.Partial(Type.Object({ steps: Type.Integer({ minimum: 1 }) }, { additionalProperties: false }))), modified_on: Type.String({ format: "date-time" }), workflow_id: Type.String({ format: "uuid" }) }, { additionalProperties: false })), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type get_Wor__describe__workflow__versions = typeof get_Wor__describe__workflow__versions;
@@ -47284,7 +47284,7 @@ export const get_Wor__describe__workflow__versions = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), version_id: Type.String({ format: "uuid" }), account_id: Type.String() }, { additionalProperties: false }) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ class_name: Type.String(), created_on: Type.String({ format: "date-time" }), has_dag: Type.Boolean(), id: Type.String({ format: "uuid" }), language: Type.Union([Type.Literal("javascript"), Type.Literal("python")]), limits: Type.Optional(Type.Partial(Type.Object({ steps: Type.Integer({ minimum: 1 }) }, { additionalProperties: false }))), modified_on: Type.String({ format: "date-time" }), workflow_id: Type.String({ format: "uuid" }) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ class_name: Type.String(), created_on: Type.String({ format: "date-time" }), has_dag: Type.Boolean(), id: Type.String({ format: "uuid" }), language: Type.Union([Type.Literal("javascript"), Type.Literal("python")]), limits: Type.Optional(Type.Partial(Type.Object({ steps: Type.Integer({ minimum: 1 }) }, { additionalProperties: false }))), modified_on: Type.String({ format: "date-time" }), workflow_id: Type.String({ format: "uuid" }) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 400: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type get_Wor__describe__workflow__versions__dag = typeof get_Wor__describe__workflow__versions__dag;
@@ -47294,7 +47294,7 @@ export const get_Wor__describe__workflow__versions__dag = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), version_id: Type.String({ format: "uuid" }), account_id: Type.String() }, { additionalProperties: false }) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ class_name: Type.String(), created_on: Type.String({ format: "date-time" }), dag: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), id: Type.String({ format: "uuid" }), modified_on: Type.String({ format: "date-time" }), workflow_id: Type.String({ format: "uuid" }) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ class_name: Type.String(), created_on: Type.String({ format: "date-time" }), dag: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), id: Type.String({ format: "uuid" }), modified_on: Type.String({ format: "date-time" }), workflow_id: Type.String({ format: "uuid" }) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type get_Wor__describe__workflow__versions__graph = typeof get_Wor__describe__workflow__versions__graph;
@@ -47304,7 +47304,7 @@ export const get_Wor__describe__workflow__versions__graph = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ workflow_name: Type.String({ minLength: 1, maxLength: 64, pattern: "^[a-zA-Z0-9_][a-zA-Z0-9-_]*$" }), version_id: Type.String({ format: "uuid" }), account_id: Type.String() }, { additionalProperties: false }) },
-  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ class_name: Type.String(), created_on: Type.String({ format: "date-time" }), graph: Type.Union([Type.Object({ version: Type.Number(), workflow: Type.Object({ class_name: Type.String(), functions: Type.Record(Type.String(), Type.Object({ name: Type.String(), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("function_def") }, { additionalProperties: false })), nodes: Type.Array(__typedOpenapiOneOf([Type.Object({ duration: Type.Union([Type.Number(), Type.String()]), name: Type.String(), resolves: Type.Optional(Type.Number()), starts: Type.Optional(Type.Number()), type: Type.Literal("step_sleep") }, { additionalProperties: false }), Type.Object({ config: Type.Object({ retries: Type.Object({ backoff: Type.Union([Type.Literal("constant"), Type.Literal("linear"), Type.Literal("exponential")]), delay: Type.Union([Type.Number(), Type.String()]), limit: Type.Number() }, { additionalProperties: false }), timeout: Type.Union([Type.Number(), Type.String()]) }, { additionalProperties: false }), name: Type.String(), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), resolves: Type.Optional(Type.Number()), starts: Type.Optional(Type.Number()), type: Type.Literal("step_do") }, { additionalProperties: false }), Type.Object({ name: Type.String(), options: Type.Union([Type.Object({ event_type: Type.String(), timeout: Type.Union([Type.Number(), Type.String()]) }, { additionalProperties: false }), Type.Null()]), payload: Type.Optional(Type.Union([Type.Object({ type: Type.Literal("unknown") }, { additionalProperties: false }), Type.Object({ fields: Type.Record(Type.String(), Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("object") }, { additionalProperties: false })])), resolves: Type.Optional(Type.Number()), starts: Type.Optional(Type.Number()), type: Type.Literal("step_wait_for_event") }, { additionalProperties: false }), Type.Object({ name: Type.String(), resolves: Type.Optional(Type.Number()), starts: Type.Optional(Type.Number()), timestamp: Type.String(), type: Type.Literal("step_sleep_until") }, { additionalProperties: false }), Type.Object({ nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("loop") }, { additionalProperties: false }), Type.Object({ kind: Type.Union([Type.Literal("all"), Type.Literal("any"), Type.Literal("all_settled"), Type.Literal("race")]), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("parallel") }, { additionalProperties: false }), Type.Object({ catch_block: Type.Union([Type.Object({ nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("block") }, { additionalProperties: false }), Type.Null()]), finally_block: Type.Union([Type.Object({ nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("block") }, { additionalProperties: false }), Type.Null()]), try_block: Type.Union([Type.Object({ nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("block") }, { additionalProperties: false }), Type.Null()]), type: Type.Literal("try") }, { additionalProperties: false }), Type.Object({ nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("block") }, { additionalProperties: false }), Type.Object({ branches: Type.Array(Type.Object({ condition: Type.Union([Type.String(), Type.Null()]), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())) }, { additionalProperties: false })), type: Type.Literal("if") }, { additionalProperties: false }), Type.Object({ branches: Type.Array(Type.Object({ condition: Type.Union([Type.String(), Type.Null()]), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())) }, { additionalProperties: false })), discriminant: Type.String(), type: Type.Literal("switch") }, { additionalProperties: false }), Type.Object({ class_name: Type.String(), functions: Type.Record(Type.String(), Type.Object({ name: Type.String(), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("function_def") }, { additionalProperties: false })), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), payload: Type.Optional(Type.Union([Type.Object({ type: Type.Literal("unknown") }, { additionalProperties: false }), Type.Object({ fields: Type.Record(Type.String(), Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("object") }, { additionalProperties: false })])), type: Type.Literal("start") }, { additionalProperties: false }), Type.Object({ name: Type.String(), resolves: Type.Optional(Type.Number()), starts: Type.Optional(Type.Number()), type: Type.Literal("function_call") }, { additionalProperties: false }), Type.Object({ name: Type.String(), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("function_def") }, { additionalProperties: false }), Type.Object({ kind: Type.Union([Type.Literal("break"), Type.Literal("return")]), type: Type.Literal("break") }, { additionalProperties: false })])), payload: Type.Optional(Type.Union([Type.Object({ type: Type.Literal("unknown") }, { additionalProperties: false }), Type.Object({ fields: Type.Record(Type.String(), Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("object") }, { additionalProperties: false })])) }, { additionalProperties: false }) }, { additionalProperties: false }), Type.Null()]), id: Type.String({ format: "uuid" }), modified_on: Type.String({ format: "date-time" }), workflow_id: Type.String({ format: "uuid" }) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }) },
+  responses: { 200: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), result: Type.Object({ class_name: Type.String(), created_on: Type.String({ format: "date-time" }), graph: Type.Union([Type.Object({ version: Type.Number(), workflow: Type.Object({ class_name: Type.String(), functions: Type.Record(Type.String(), Type.Object({ name: Type.String(), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("function_def") }, { additionalProperties: false })), nodes: Type.Array(__typedOpenapiOneOf([Type.Object({ duration: Type.Union([Type.Number(), Type.String()]), name: Type.String(), resolves: Type.Optional(Type.Number()), starts: Type.Optional(Type.Number()), type: Type.Literal("step_sleep") }, { additionalProperties: false }), Type.Object({ config: Type.Object({ retries: Type.Object({ backoff: Type.Union([Type.Literal("constant"), Type.Literal("linear"), Type.Literal("exponential")]), delay: Type.Union([Type.Number(), Type.String()]), limit: Type.Number() }, { additionalProperties: false }), timeout: Type.Union([Type.Number(), Type.String()]) }, { additionalProperties: false }), name: Type.String(), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), resolves: Type.Optional(Type.Number()), starts: Type.Optional(Type.Number()), type: Type.Literal("step_do") }, { additionalProperties: false }), Type.Object({ name: Type.String(), options: Type.Union([Type.Object({ event_type: Type.String(), timeout: Type.Union([Type.Number(), Type.String()]) }, { additionalProperties: false }), Type.Null()]), payload: Type.Optional(Type.Union([Type.Object({ type: Type.Literal("unknown") }, { additionalProperties: false }), Type.Object({ fields: Type.Record(Type.String(), Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("object") }, { additionalProperties: false })])), resolves: Type.Optional(Type.Number()), starts: Type.Optional(Type.Number()), type: Type.Literal("step_wait_for_event") }, { additionalProperties: false }), Type.Object({ name: Type.String(), resolves: Type.Optional(Type.Number()), starts: Type.Optional(Type.Number()), timestamp: Type.String(), type: Type.Literal("step_sleep_until") }, { additionalProperties: false }), Type.Object({ nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("loop") }, { additionalProperties: false }), Type.Object({ kind: Type.Union([Type.Literal("all"), Type.Literal("any"), Type.Literal("all_settled"), Type.Literal("race")]), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("parallel") }, { additionalProperties: false }), Type.Object({ catch_block: Type.Union([Type.Object({ nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("block") }, { additionalProperties: false }), Type.Null()]), finally_block: Type.Union([Type.Object({ nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("block") }, { additionalProperties: false }), Type.Null()]), try_block: Type.Union([Type.Object({ nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("block") }, { additionalProperties: false }), Type.Null()]), type: Type.Literal("try") }, { additionalProperties: false }), Type.Object({ nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("block") }, { additionalProperties: false }), Type.Object({ branches: Type.Array(Type.Object({ condition: Type.Union([Type.String(), Type.Null()]), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())) }, { additionalProperties: false })), type: Type.Literal("if") }, { additionalProperties: false }), Type.Object({ branches: Type.Array(Type.Object({ condition: Type.Union([Type.String(), Type.Null()]), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())) }, { additionalProperties: false })), discriminant: Type.String(), type: Type.Literal("switch") }, { additionalProperties: false }), Type.Object({ class_name: Type.String(), functions: Type.Record(Type.String(), Type.Object({ name: Type.String(), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("function_def") }, { additionalProperties: false })), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), payload: Type.Optional(Type.Union([Type.Object({ type: Type.Literal("unknown") }, { additionalProperties: false }), Type.Object({ fields: Type.Record(Type.String(), Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("object") }, { additionalProperties: false })])), type: Type.Literal("start") }, { additionalProperties: false }), Type.Object({ name: Type.String(), resolves: Type.Optional(Type.Number()), starts: Type.Optional(Type.Number()), type: Type.Literal("function_call") }, { additionalProperties: false }), Type.Object({ name: Type.String(), nodes: Type.Array(Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("function_def") }, { additionalProperties: false }), Type.Object({ kind: Type.Union([Type.Literal("break"), Type.Literal("return")]), type: Type.Literal("break") }, { additionalProperties: false })])), payload: Type.Optional(Type.Union([Type.Object({ type: Type.Literal("unknown") }, { additionalProperties: false }), Type.Object({ fields: Type.Record(Type.String(), Type.Record(Type.String(), Type.Unknown())), type: Type.Literal("object") }, { additionalProperties: false })])) }, { additionalProperties: false }) }, { additionalProperties: false }), Type.Null()]), id: Type.String({ format: "uuid" }), modified_on: Type.String({ format: "date-time" }), workflow_id: Type.String({ format: "uuid" }) }, { additionalProperties: false }), result_info: Type.Optional(Type.Object({ count: Type.Number(), cursor: Type.Optional(Type.String()), page: Type.Optional(Type.Number()), per_page: Type.Number(), total_count: Type.Number(), total_pages: Type.Optional(Type.Number()) }, { additionalProperties: false })), success: Type.Literal(true) }, { additionalProperties: false }), 404: Type.Object({ errors: Type.Array(Type.Object({ code: Type.Number(), message: Type.String() }, { additionalProperties: false })), messages: Type.Array(Type.String()), result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }) },
 };
 
 export type get_Zero__trust__accounts__get__connectivity__settings = typeof get_Zero__trust__accounts__get__connectivity__settings;
@@ -54756,7 +54756,7 @@ export const get_ListZoneSnippets = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { query: Type.Optional(Type.Partial(Type.Object({ page: snippets_Page, per_page: snippets_PerPage }, { additionalProperties: false }))), path: Type.Object({ zone_id: snippets_ZoneId }, { additionalProperties: false }) },
-  responses: { 200: Type.Composite([snippets_Response, Type.Partial(Type.Object({ errors: Type.Array(Type.Record(Type.String(), Type.Unknown())), result: Type.Array(snippets_Snippet_schemas), result_info: snippets_ResultInfo, success: Type.Literal(true) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
+  responses: { 200: Type.Composite([snippets_Response, Type.Partial(Type.Object({ errors: Type.Tuple([]), result: Type.Array(snippets_Snippet_schemas), result_info: snippets_ResultInfo, success: Type.Literal(true) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
 };
 
 export type delete_DeleteZoneSnippetRules = typeof delete_DeleteZoneSnippetRules;
@@ -54766,7 +54766,7 @@ export const delete_DeleteZoneSnippetRules = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ zone_id: snippets_ZoneId }, { additionalProperties: false }) },
-  responses: { 200: Type.Composite([snippets_Response, Type.Partial(Type.Object({ errors: Type.Array(Type.Record(Type.String(), Type.Unknown())), result: snippets_SnippetRules_schemas, success: Type.Literal(true) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
+  responses: { 200: Type.Composite([snippets_Response, Type.Partial(Type.Object({ errors: Type.Tuple([]), result: snippets_SnippetRules_schemas, success: Type.Literal(true) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
 };
 
 export type get_ListZoneSnippetRules = typeof get_ListZoneSnippetRules;
@@ -54776,7 +54776,7 @@ export const get_ListZoneSnippetRules = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ zone_id: snippets_ZoneId }, { additionalProperties: false }) },
-  responses: { 200: Type.Composite([snippets_Response, Type.Partial(Type.Object({ errors: Type.Array(Type.Record(Type.String(), Type.Unknown())), result: snippets_SnippetRules_schemas, success: Type.Literal(true) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
+  responses: { 200: Type.Composite([snippets_Response, Type.Partial(Type.Object({ errors: Type.Tuple([]), result: snippets_SnippetRules_schemas, success: Type.Literal(true) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
 };
 
 export type put_UpdateZoneSnippetRules = typeof put_UpdateZoneSnippetRules;
@@ -54786,7 +54786,7 @@ export const put_UpdateZoneSnippetRules = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ zone_id: snippets_ZoneId }, { additionalProperties: false }), body: Type.Object({ rules: snippets_SnippetRules_schemas }, { additionalProperties: false }) },
-  responses: { 200: Type.Composite([snippets_Response, Type.Partial(Type.Object({ errors: Type.Array(Type.Record(Type.String(), Type.Unknown())), result: snippets_SnippetRules_schemas, success: Type.Literal(true) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
+  responses: { 200: Type.Composite([snippets_Response, Type.Partial(Type.Object({ errors: Type.Tuple([]), result: snippets_SnippetRules_schemas, success: Type.Literal(true) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
 };
 
 export type delete_DeleteZoneSnippet = typeof delete_DeleteZoneSnippet;
@@ -54796,7 +54796,7 @@ export const delete_DeleteZoneSnippet = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }, { additionalProperties: false }) },
-  responses: { 200: Type.Composite([snippets_Response, Type.Partial(Type.Object({ errors: Type.Array(Type.Record(Type.String(), Type.Unknown())), result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(true) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
+  responses: { 200: Type.Composite([snippets_Response, Type.Partial(Type.Object({ errors: Type.Tuple([]), result: Type.Null(), success: Type.Literal(true) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
 };
 
 export type get_GetZoneSnippet = typeof get_GetZoneSnippet;
@@ -54806,7 +54806,7 @@ export const get_GetZoneSnippet = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }, { additionalProperties: false }) },
-  responses: { 200: Type.Composite([snippets_Response, Type.Partial(Type.Object({ errors: Type.Array(Type.Record(Type.String(), Type.Unknown())), result: snippets_Snippet_schemas, success: Type.Literal(true) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
+  responses: { 200: Type.Composite([snippets_Response, Type.Partial(Type.Object({ errors: Type.Tuple([]), result: snippets_Snippet_schemas, success: Type.Literal(true) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
 };
 
 export type put_UpdateZoneSnippet = typeof put_UpdateZoneSnippet;
@@ -54816,7 +54816,7 @@ export const put_UpdateZoneSnippet = {
   requestFormat: Type.Literal("form-data"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }, { additionalProperties: false }), body: Type.Object({ metadata: Type.Object({ main_module: snippets_SnippetMainModule }, { additionalProperties: false }) }, { additionalProperties: snippets_SnippetFiles }) },
-  responses: { 200: Type.Composite([snippets_Response, Type.Partial(Type.Object({ errors: Type.Array(Type.Record(Type.String(), Type.Unknown())), result: snippets_Snippet_schemas, success: Type.Literal(true) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
+  responses: { 200: Type.Composite([snippets_Response, Type.Partial(Type.Object({ errors: Type.Tuple([]), result: snippets_Snippet_schemas, success: Type.Literal(true) }, { additionalProperties: false }))], { additionalProperties: false }), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
 };
 
 export type get_GetZoneSnippetContent = typeof get_GetZoneSnippetContent;
@@ -54826,7 +54826,7 @@ export const get_GetZoneSnippetContent = {
   requestFormat: Type.Literal("json"),
   responseFormat: Type.Literal("json"),
   parameters: { path: Type.Object({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }, { additionalProperties: false }) },
-  responses: { 200: Type.Unknown(), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Union([Type.Record(Type.String(), Type.Unknown()), Type.Null()]), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
+  responses: { 200: Type.Unknown(), "4XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }), "5XX": Type.Composite([snippets_Response, Type.Partial(Type.Object({ result: Type.Null(), success: Type.Literal(false) }, { additionalProperties: false }))], { additionalProperties: false }) },
   responseHeaders: { 200: Type.Object({ "cf-entrypoint": snippets_SnippetMainModule }, { additionalProperties: false }) },
 };
 

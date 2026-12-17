@@ -621,7 +621,7 @@ export type access_any_valid_service_token_rule = z.infer<typeof access_any_vali
 export const access_any_valid_service_token_rule = z.strictObject({ any_valid_service_token: z.record(z.string(), z.unknown()) });
 
 export type access_api_response_common_failure = z.infer<typeof access_api_response_common_failure>;
-export const access_api_response_common_failure = z.strictObject({ errors: access_messages, messages: access_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const access_api_response_common_failure = z.strictObject({ errors: access_messages, messages: access_messages, result: z.null(), success: z.literal(false) });
 
 export type access_app_count = z.infer<typeof access_app_count>;
 export const access_app_count = z.number().int();
@@ -2013,7 +2013,7 @@ export type addressing_api_response_collection = z.infer<typeof addressing_api_r
 export const addressing_api_response_collection = addressing_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type addressing_api_response_common_failure = z.infer<typeof addressing_api_response_common_failure>;
-export const addressing_api_response_common_failure = z.strictObject({ errors: addressing_messages, messages: addressing_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const addressing_api_response_common_failure = z.strictObject({ errors: addressing_messages, messages: addressing_messages, result: z.null(), success: z.literal(false) });
 
 export type addressing_approved = z.infer<typeof addressing_approved>;
 export const addressing_approved = z.string();
@@ -2319,7 +2319,7 @@ export type alexandria_api_response_collection = z.infer<typeof alexandria_api_r
 export const alexandria_api_response_collection = alexandria_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type alexandria_api_response_common_failure = z.infer<typeof alexandria_api_response_common_failure>;
-export const alexandria_api_response_common_failure = z.strictObject({ errors: alexandria_messages, messages: alexandria_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const alexandria_api_response_common_failure = z.strictObject({ errors: alexandria_messages, messages: alexandria_messages, result: z.null(), success: z.literal(false) });
 
 export type alexandria_application_confidence_score = z.infer<typeof alexandria_application_confidence_score>;
 export const alexandria_application_confidence_score = z.number();
@@ -2514,7 +2514,7 @@ export type api_shield_api_response_collection = z.infer<typeof api_shield_api_r
 export const api_shield_api_response_collection = api_shield_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type api_shield_api_response_common_failure = z.infer<typeof api_shield_api_response_common_failure>;
-export const api_shield_api_response_common_failure = z.strictObject({ errors: api_shield_messages, messages: api_shield_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const api_shield_api_response_common_failure = z.strictObject({ errors: api_shield_messages, messages: api_shield_messages, result: z.null(), success: z.literal(false) });
 
 export type api_shield_api_response_single = z.infer<typeof api_shield_api_response_single>;
 export const api_shield_api_response_single = api_shield_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -2868,7 +2868,7 @@ export type argo_analytics_api_response_common = z.infer<typeof argo_analytics_a
 export const argo_analytics_api_response_common = z.strictObject({ errors: argo_analytics_messages, messages: argo_analytics_messages, result: z.union([z.record(z.string(), z.unknown()), z.array(z.unknown()), z.string()]), success: z.literal(true) });
 
 export type argo_analytics_api_response_common_failure = z.infer<typeof argo_analytics_api_response_common_failure>;
-export const argo_analytics_api_response_common_failure = z.strictObject({ errors: argo_analytics_messages, messages: argo_analytics_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const argo_analytics_api_response_common_failure = z.strictObject({ errors: argo_analytics_messages, messages: argo_analytics_messages, result: z.null(), success: z.literal(false) });
 
 export type argo_analytics_api_response_single = z.infer<typeof argo_analytics_api_response_single>;
 export const argo_analytics_api_response_single = argo_analytics_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()).nullable(), z.string().nullable()]) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -2883,7 +2883,7 @@ export type argo_config_messages = z.infer<typeof argo_config_messages>;
 export const argo_config_messages = z.array(z.strictObject({ code: z.number().int().min(1000), message: z.string() }));
 
 export type argo_config_api_response_common_failure = z.infer<typeof argo_config_api_response_common_failure>;
-export const argo_config_api_response_common_failure = z.strictObject({ errors: argo_config_messages, messages: argo_config_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const argo_config_api_response_common_failure = z.strictObject({ errors: argo_config_messages, messages: argo_config_messages, result: z.null(), success: z.literal(false) });
 
 export type argo_config_editable = z.infer<typeof argo_config_editable>;
 export const argo_config_editable = z.boolean();
@@ -3042,7 +3042,7 @@ export type bill_subs_api_amount = z.infer<typeof bill_subs_api_amount>;
 export const bill_subs_api_amount = z.number();
 
 export type bill_subs_api_api_response_common_failure = z.infer<typeof bill_subs_api_api_response_common_failure>;
-export const bill_subs_api_api_response_common_failure = z.strictObject({ errors: bill_subs_api_messages, messages: bill_subs_api_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const bill_subs_api_api_response_common_failure = z.strictObject({ errors: bill_subs_api_messages, messages: bill_subs_api_messages, result: z.null(), success: z.literal(false) });
 
 export type bill_subs_api_can_subscribe = z.infer<typeof bill_subs_api_can_subscribe>;
 export const bill_subs_api_can_subscribe = z.boolean().default(false);
@@ -3183,7 +3183,7 @@ export type bot_management_api_response_common = z.infer<typeof bot_management_a
 export const bot_management_api_response_common = z.strictObject({ errors: bot_management_messages, messages: bot_management_messages, success: z.literal(true) });
 
 export type bot_management_api_response_common_failure = z.infer<typeof bot_management_api_response_common_failure>;
-export const bot_management_api_response_common_failure = z.strictObject({ errors: bot_management_messages, messages: bot_management_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const bot_management_api_response_common_failure = z.strictObject({ errors: bot_management_messages, messages: bot_management_messages, result: z.null(), success: z.literal(false) });
 
 export type bot_management_api_response_single = z.infer<typeof bot_management_api_response_single>;
 export const bot_management_api_response_single = bot_management_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -3627,7 +3627,7 @@ export type cache_rules_api_response_common = z.infer<typeof cache_rules_api_res
 export const cache_rules_api_response_common = z.strictObject({ errors: cache_rules_messages, messages: cache_rules_messages, success: z.literal(true) });
 
 export type cache_rules_api_response_common_failure = z.infer<typeof cache_rules_api_response_common_failure>;
-export const cache_rules_api_response_common_failure = z.strictObject({ errors: cache_rules_messages.and(z.array(z.record(z.string(), z.unknown()))), messages: cache_rules_messages.and(z.array(z.record(z.string(), z.unknown()))), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const cache_rules_api_response_common_failure = z.strictObject({ errors: cache_rules_messages.and(z.array(z.record(z.string(), z.unknown()))), messages: cache_rules_messages.and(z.array(z.record(z.string(), z.unknown()))), result: z.null(), success: z.literal(false) });
 
 export type cache_rules_cache_reserve = z.infer<typeof cache_rules_cache_reserve>;
 export const cache_rules_cache_reserve = cache_rules_base.and(z.strictObject({ id: z.literal("cache_reserve") }).partial()).and(z.record(z.string(), z.unknown()));
@@ -3849,7 +3849,7 @@ export type calls_api_response_common = z.infer<typeof calls_api_response_common
 export const calls_api_response_common = z.strictObject({ errors: calls_messages, messages: calls_messages, success: z.literal(true) });
 
 export type calls_api_response_common_failure = z.infer<typeof calls_api_response_common_failure>;
-export const calls_api_response_common_failure = z.strictObject({ errors: calls_messages, messages: calls_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const calls_api_response_common_failure = z.strictObject({ errors: calls_messages, messages: calls_messages, result: z.null(), success: z.literal(false) });
 
 export type calls_api_response_single = z.infer<typeof calls_api_response_single>;
 export const calls_api_response_single = calls_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -4173,7 +4173,7 @@ export type cc_ModifyApplicationRequestBody = z.infer<typeof cc_ModifyApplicatio
 export const cc_ModifyApplicationRequestBody = z.strictObject({ configuration: cc_ModifyUserDeploymentConfiguration, constraints: cc_ApplicationConstraints, instances: z.number().int(), max_instances: z.number().int(), name: z.string(), observability: cc_ApplicationObservability, rollout_active_grace_period: cc_ApplicationRolloutActiveGracePeriod, scheduling_policy: cc_SchedulingPolicy }).partial();
 
 export type cc_V4BaseErrorResponse = z.infer<typeof cc_V4BaseErrorResponse>;
-export const cc_V4BaseErrorResponse = z.strictObject({ errors: cc_Messages, messages: cc_Messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.boolean() });
+export const cc_V4BaseErrorResponse = z.strictObject({ errors: cc_Messages, messages: cc_Messages, result: z.null(), success: z.boolean() });
 
 export type cc_V4BaseResponse = z.infer<typeof cc_V4BaseResponse>;
 export const cc_V4BaseResponse = z.strictObject({ errors: cc_Messages, messages: cc_Messages, success: z.boolean() });
@@ -4191,7 +4191,7 @@ export type cloud_connector_api_response_common = z.infer<typeof cloud_connector
 export const cloud_connector_api_response_common = z.strictObject({ errors: cloud_connector_messages, messages: cloud_connector_messages, success: z.literal(true) });
 
 export type cloud_connector_api_response_common_failure = z.infer<typeof cloud_connector_api_response_common_failure>;
-export const cloud_connector_api_response_common_failure = z.strictObject({ errors: cloud_connector_messages, messages: cloud_connector_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const cloud_connector_api_response_common_failure = z.strictObject({ errors: cloud_connector_messages, messages: cloud_connector_messages, result: z.null(), success: z.literal(false) });
 
 export type cloud_connector_identifier = z.infer<typeof cloud_connector_identifier>;
 export const cloud_connector_identifier = z.string().max(32);
@@ -4422,7 +4422,7 @@ export type cloudforce_one_whois_messages = z.infer<typeof cloudforce_one_whois_
 export const cloudforce_one_whois_messages = z.array(z.strictObject({ code: z.number().int().min(1000), message: z.string() }));
 
 export type cloudforce_one_whois_api_response_common_failure = z.infer<typeof cloudforce_one_whois_api_response_common_failure>;
-export const cloudforce_one_whois_api_response_common_failure = z.strictObject({ errors: cloudforce_one_whois_messages, messages: cloudforce_one_whois_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const cloudforce_one_whois_api_response_common_failure = z.strictObject({ errors: cloudforce_one_whois_messages, messages: cloudforce_one_whois_messages, result: z.null(), success: z.literal(false) });
 
 export type cloudforce_one_whois_api_response_single = z.infer<typeof cloudforce_one_whois_api_response_single>;
 export const cloudforce_one_whois_api_response_single = cloudforce_one_whois_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -4545,7 +4545,7 @@ export type custom_indicator_feeds_messages = z.infer<typeof custom_indicator_fe
 export const custom_indicator_feeds_messages = z.array(z.strictObject({ code: z.number().int().min(1000), message: z.string() }));
 
 export type custom_indicator_feeds_api_response_common_failure = z.infer<typeof custom_indicator_feeds_api_response_common_failure>;
-export const custom_indicator_feeds_api_response_common_failure = z.strictObject({ errors: custom_indicator_feeds_messages, messages: custom_indicator_feeds_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const custom_indicator_feeds_api_response_common_failure = z.strictObject({ errors: custom_indicator_feeds_messages, messages: custom_indicator_feeds_messages, result: z.null(), success: z.literal(false) });
 
 export type custom_indicator_feeds_description = z.infer<typeof custom_indicator_feeds_description>;
 export const custom_indicator_feeds_description = z.string();
@@ -4647,7 +4647,7 @@ export type custom_pages_api_response_collection = z.infer<typeof custom_pages_a
 export const custom_pages_api_response_collection = custom_pages_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type custom_pages_api_response_common_failure = z.infer<typeof custom_pages_api_response_common_failure>;
-export const custom_pages_api_response_common_failure = z.strictObject({ errors: custom_pages_messages, messages: custom_pages_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const custom_pages_api_response_common_failure = z.strictObject({ errors: custom_pages_messages, messages: custom_pages_messages, result: z.null(), success: z.literal(false) });
 
 export type custom_pages_api_response_single = z.infer<typeof custom_pages_api_response_single>;
 export const custom_pages_api_response_single = custom_pages_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -4713,7 +4713,7 @@ export type d1_api_response_common = z.infer<typeof d1_api_response_common>;
 export const d1_api_response_common = z.strictObject({ errors: d1_messages, messages: d1_messages, result: z.record(z.string(), z.unknown()), success: z.literal(true) });
 
 export type d1_api_response_common_failure = z.infer<typeof d1_api_response_common_failure>;
-export const d1_api_response_common_failure = z.strictObject({ errors: d1_messages, messages: d1_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const d1_api_response_common_failure = z.strictObject({ errors: d1_messages, messages: d1_messages, result: z.null(), success: z.literal(false) });
 
 export type d1_params = z.infer<typeof d1_params>;
 export const d1_params = z.array(z.string());
@@ -4821,7 +4821,7 @@ export type digital_experience_monitoring_api_response_collection_common = z.inf
 export const digital_experience_monitoring_api_response_collection_common = digital_experience_monitoring_api_response_common.and(z.strictObject({ result: z.array(z.unknown()).nullable() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type digital_experience_monitoring_api_response_common_failure = z.infer<typeof digital_experience_monitoring_api_response_common_failure>;
-export const digital_experience_monitoring_api_response_common_failure = z.strictObject({ errors: digital_experience_monitoring_messages, messages: digital_experience_monitoring_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const digital_experience_monitoring_api_response_common_failure = z.strictObject({ errors: digital_experience_monitoring_messages, messages: digital_experience_monitoring_messages, result: z.null(), success: z.literal(false) });
 
 export type digital_experience_monitoring_api_response_single = z.infer<typeof digital_experience_monitoring_api_response_single>;
 export const digital_experience_monitoring_api_response_single = digital_experience_monitoring_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -5478,7 +5478,7 @@ export type dlp_api_response_collection = z.infer<typeof dlp_api_response_collec
 export const dlp_api_response_collection = dlp_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type dlp_api_response_common_failure = z.infer<typeof dlp_api_response_common_failure>;
-export const dlp_api_response_common_failure = z.strictObject({ errors: dlp_messages, messages: dlp_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const dlp_api_response_common_failure = z.strictObject({ errors: dlp_messages, messages: dlp_messages, result: z.null(), success: z.literal(false) });
 
 export type dlp_api_response_single = z.infer<typeof dlp_api_response_single>;
 export const dlp_api_response_single = dlp_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -5529,7 +5529,7 @@ export type dls_api_response_collection = z.infer<typeof dls_api_response_collec
 export const dls_api_response_collection = dls_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type dls_api_response_common_failure = z.infer<typeof dls_api_response_common_failure>;
-export const dls_api_response_common_failure = z.strictObject({ errors: dls_messages, messages: dls_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const dls_api_response_common_failure = z.strictObject({ errors: dls_messages, messages: dls_messages, result: z.null(), success: z.literal(false) });
 
 export type dls_none = z.infer<typeof dls_none>;
 export const dls_none = z.record(z.string(), z.unknown()).nullable();
@@ -5562,7 +5562,7 @@ export type dns_analytics_api_response_common = z.infer<typeof dns_analytics_api
 export const dns_analytics_api_response_common = z.strictObject({ errors: dns_analytics_messages, messages: dns_analytics_messages, success: z.literal(true) });
 
 export type dns_analytics_api_response_common_failure = z.infer<typeof dns_analytics_api_response_common_failure>;
-export const dns_analytics_api_response_common_failure = z.strictObject({ errors: dns_analytics_messages, messages: dns_analytics_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const dns_analytics_api_response_common_failure = z.strictObject({ errors: dns_analytics_messages, messages: dns_analytics_messages, result: z.null(), success: z.literal(false) });
 
 export type dns_analytics_api_response_single = z.infer<typeof dns_analytics_api_response_single>;
 export const dns_analytics_api_response_single = dns_analytics_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -5646,7 +5646,7 @@ export type dns_custom_nameservers_acns_response_single = z.infer<typeof dns_cus
 export const dns_custom_nameservers_acns_response_single = dns_custom_nameservers_api_response_single.and(z.strictObject({ result: dns_custom_nameservers_CustomNS }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type dns_custom_nameservers_api_response_common_failure = z.infer<typeof dns_custom_nameservers_api_response_common_failure>;
-export const dns_custom_nameservers_api_response_common_failure = z.strictObject({ errors: dns_custom_nameservers_messages, messages: dns_custom_nameservers_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const dns_custom_nameservers_api_response_common_failure = z.strictObject({ errors: dns_custom_nameservers_messages, messages: dns_custom_nameservers_messages, result: z.null(), success: z.literal(false) });
 
 export type dns_custom_nameservers_empty_response = z.infer<typeof dns_custom_nameservers_empty_response>;
 export const dns_custom_nameservers_empty_response = dns_custom_nameservers_api_response_collection.and(z.strictObject({ result: z.array(z.string()).max(0) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -5682,7 +5682,7 @@ export type dns_firewall_api_response_collection = z.infer<typeof dns_firewall_a
 export const dns_firewall_api_response_collection = dns_firewall_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type dns_firewall_api_response_common_failure = z.infer<typeof dns_firewall_api_response_common_failure>;
-export const dns_firewall_api_response_common_failure = z.strictObject({ errors: dns_firewall_messages, messages: dns_firewall_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const dns_firewall_api_response_common_failure = z.strictObject({ errors: dns_firewall_messages, messages: dns_firewall_messages, result: z.null(), success: z.literal(false) });
 
 export type dns_firewall_api_response_single = z.infer<typeof dns_firewall_api_response_single>;
 export const dns_firewall_api_response_single = dns_firewall_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -5856,7 +5856,7 @@ export type dns_records_api_response_collection = z.infer<typeof dns_records_api
 export const dns_records_api_response_collection = dns_records_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type dns_records_api_response_common_failure = z.infer<typeof dns_records_api_response_common_failure>;
-export const dns_records_api_response_common_failure = z.strictObject({ errors: dns_records_messages, messages: dns_records_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const dns_records_api_response_common_failure = z.strictObject({ errors: dns_records_messages, messages: dns_records_messages, result: z.null(), success: z.literal(false) });
 
 export type dns_records_api_response_single = z.infer<typeof dns_records_api_response_single>;
 export const dns_records_api_response_single = dns_records_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -6021,7 +6021,7 @@ export type dns_settings_api_response_collection = z.infer<typeof dns_settings_a
 export const dns_settings_api_response_collection = dns_settings_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type dns_settings_api_response_common_failure = z.infer<typeof dns_settings_api_response_common_failure>;
-export const dns_settings_api_response_common_failure = z.strictObject({ errors: dns_settings_messages, messages: dns_settings_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const dns_settings_api_response_common_failure = z.strictObject({ errors: dns_settings_messages, messages: dns_settings_messages, result: z.null(), success: z.literal(false) });
 
 export type dns_settings_api_response_single = z.infer<typeof dns_settings_api_response_single>;
 export const dns_settings_api_response_single = dns_settings_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -6096,7 +6096,7 @@ export type dnssec_api_response_common = z.infer<typeof dnssec_api_response_comm
 export const dnssec_api_response_common = z.strictObject({ errors: dnssec_messages, messages: dnssec_messages, success: z.literal(true) });
 
 export type dnssec_api_response_common_failure = z.infer<typeof dnssec_api_response_common_failure>;
-export const dnssec_api_response_common_failure = z.strictObject({ errors: dnssec_messages, messages: dnssec_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const dnssec_api_response_common_failure = z.strictObject({ errors: dnssec_messages, messages: dnssec_messages, result: z.null(), success: z.literal(false) });
 
 export type dnssec_api_response_single = z.infer<typeof dnssec_api_response_single>;
 export const dnssec_api_response_single = dnssec_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -6243,7 +6243,7 @@ export type dos_api_response_collection = z.infer<typeof dos_api_response_collec
 export const dos_api_response_collection = dos_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type dos_api_response_common_failure = z.infer<typeof dos_api_response_common_failure>;
-export const dos_api_response_common_failure = z.strictObject({ errors: dos_messages, messages: dos_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const dos_api_response_common_failure = z.strictObject({ errors: dos_messages, messages: dos_messages, result: z.null(), success: z.literal(false) });
 
 export type dos_api_response_common_paginated = z.infer<typeof dos_api_response_common_paginated>;
 export const dos_api_response_common_paginated = dos_api_response_collection;
@@ -6345,7 +6345,7 @@ export type email_auth_api_response_common = z.infer<typeof email_auth_api_respo
 export const email_auth_api_response_common = z.strictObject({ errors: email_auth_messages, messages: email_auth_messages, success: z.literal(true) });
 
 export type email_auth_api_response_common_failure = z.infer<typeof email_auth_api_response_common_failure>;
-export const email_auth_api_response_common_failure = z.strictObject({ errors: email_auth_messages, messages: email_auth_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const email_auth_api_response_common_failure = z.strictObject({ errors: email_auth_messages, messages: email_auth_messages, result: z.null(), success: z.literal(false) });
 
 export type email_auth_api_response_single = z.infer<typeof email_auth_api_response_single>;
 export const email_auth_api_response_single = email_auth_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -6636,7 +6636,7 @@ export type email_security_api_response_collection = z.infer<typeof email_securi
 export const email_security_api_response_collection = email_security_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type email_security_api_response_common_failure = z.infer<typeof email_security_api_response_common_failure>;
-export const email_security_api_response_common_failure = z.strictObject({ errors: email_security_messages, messages: email_security_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const email_security_api_response_common_failure = z.strictObject({ errors: email_security_messages, messages: email_security_messages, result: z.null(), success: z.literal(false) });
 
 export type email_security_api_response_single = z.infer<typeof email_security_api_response_single>;
 export const email_security_api_response_single = email_security_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -6996,7 +6996,7 @@ export type firewall_api_response_collection = z.infer<typeof firewall_api_respo
 export const firewall_api_response_collection = firewall_api_response_common.and(z.strictObject({ result: z.array(z.record(z.string(), z.unknown())).nullable(), result_info: firewall_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type firewall_api_response_common_failure = z.infer<typeof firewall_api_response_common_failure>;
-export const firewall_api_response_common_failure = z.strictObject({ errors: firewall_messages, messages: firewall_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const firewall_api_response_common_failure = z.strictObject({ errors: firewall_messages, messages: firewall_messages, result: z.null(), success: z.literal(false) });
 
 export type firewall_api_response_single = z.infer<typeof firewall_api_response_single>;
 export const firewall_api_response_single = firewall_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()).nullable(), z.string().nullable()]) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -7371,7 +7371,7 @@ export type flagship_DeleteFlagResult = z.infer<typeof flagship_DeleteFlagResult
 export const flagship_DeleteFlagResult = z.strictObject({ key: z.string() });
 
 export type flagship_Error = z.infer<typeof flagship_Error>;
-export const flagship_Error = z.strictObject({ errors: z.array(flagship_ApiMessage), messages: z.array(flagship_ApiMessage), result: z.record(z.string(), z.unknown()).nullable(), success: z.boolean() });
+export const flagship_Error = z.strictObject({ errors: z.array(flagship_ApiMessage), messages: z.array(flagship_ApiMessage), result: z.null(), success: z.boolean() });
 
 export type flagship_EvaluationResult = z.infer<typeof flagship_EvaluationResult>;
 export const flagship_EvaluationResult = z.strictObject({ flagKey: z.string(), reason: z.enum(["TARGETING_MATCH", "DEFAULT", "DISABLED", "SPLIT"]), value: flagship_JsonValue.optional(), variant: z.string() });
@@ -7389,7 +7389,7 @@ export type fraud_api_response_common = z.infer<typeof fraud_api_response_common
 export const fraud_api_response_common = z.strictObject({ errors: fraud_messages, messages: fraud_messages, success: z.literal(true) });
 
 export type fraud_api_response_common_failure = z.infer<typeof fraud_api_response_common_failure>;
-export const fraud_api_response_common_failure = z.strictObject({ errors: fraud_messages, messages: fraud_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const fraud_api_response_common_failure = z.strictObject({ errors: fraud_messages, messages: fraud_messages, result: z.null(), success: z.literal(false) });
 
 export type fraud_api_response_single = z.infer<typeof fraud_api_response_single>;
 export const fraud_api_response_single = fraud_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -7422,7 +7422,7 @@ export type google_tag_gateway_api_response_common = z.infer<typeof google_tag_g
 export const google_tag_gateway_api_response_common = z.strictObject({ errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, success: z.literal(true) });
 
 export type google_tag_gateway_api_response_common_failure = z.infer<typeof google_tag_gateway_api_response_common_failure>;
-export const google_tag_gateway_api_response_common_failure = z.strictObject({ errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const google_tag_gateway_api_response_common_failure = z.strictObject({ errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, result: z.null(), success: z.literal(false) });
 
 export type google_tag_gateway_google_tag_gateway_config = z.infer<typeof google_tag_gateway_google_tag_gateway_config>;
 export const google_tag_gateway_google_tag_gateway_config = z.strictObject({ enabled: z.boolean(), endpoint: z.string(), hideOriginalIp: z.boolean(), measurementId: z.string(), setUpTag: z.boolean().nullable().optional() });
@@ -7449,7 +7449,7 @@ export type healthchecks_api_response_collection = z.infer<typeof healthchecks_a
 export const healthchecks_api_response_collection = healthchecks_api_response_common.and(z.strictObject({ result: z.array(z.unknown()).nullable(), result_info: healthchecks_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type healthchecks_api_response_common_failure = z.infer<typeof healthchecks_api_response_common_failure>;
-export const healthchecks_api_response_common_failure = z.strictObject({ errors: healthchecks_messages, messages: healthchecks_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const healthchecks_api_response_common_failure = z.strictObject({ errors: healthchecks_messages, messages: healthchecks_messages, result: z.null(), success: z.literal(false) });
 
 export type healthchecks_api_response_single = z.infer<typeof healthchecks_api_response_single>;
 export const healthchecks_api_response_single = healthchecks_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()), z.string()]).refine((data) => [z.record(z.string(), z.unknown()).safeParse(data).success, z.string().safeParse(data).success].filter(Boolean).length === 1, { message: "oneOf" }) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -7530,7 +7530,7 @@ export type hyperdrive_api_response_collection = z.infer<typeof hyperdrive_api_r
 export const hyperdrive_api_response_collection = hyperdrive_api_response_common.and(z.strictObject({ result_info: hyperdrive_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type hyperdrive_api_response_common_failure = z.infer<typeof hyperdrive_api_response_common_failure>;
-export const hyperdrive_api_response_common_failure = z.strictObject({ errors: hyperdrive_messages, messages: hyperdrive_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const hyperdrive_api_response_common_failure = z.strictObject({ errors: hyperdrive_messages, messages: hyperdrive_messages, result: z.null(), success: z.literal(false) });
 
 export type hyperdrive_api_response_single = z.infer<typeof hyperdrive_api_response_single>;
 export const hyperdrive_api_response_single = hyperdrive_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -7617,7 +7617,7 @@ export type iam_api_response_collection = z.infer<typeof iam_api_response_collec
 export const iam_api_response_collection = iam_api_response_common.and(z.strictObject({ result_info: iam_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type iam_api_response_common_failure = z.infer<typeof iam_api_response_common_failure>;
-export const iam_api_response_common_failure = z.strictObject({ errors: iam_messages_2, messages: iam_messages_2, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const iam_api_response_common_failure = z.strictObject({ errors: iam_messages_2, messages: iam_messages_2, result: z.null(), success: z.literal(false) });
 
 export type iam_api_response_single = z.infer<typeof iam_api_response_single>;
 export const iam_api_response_single = iam_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -8175,7 +8175,7 @@ export type images_api_response_collection_v2 = z.infer<typeof images_api_respon
 export const images_api_response_collection_v2 = images_api_response_common.and(z.strictObject({ result: z.strictObject({ continuation_token: images_images_list_continuation_token }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type images_api_response_common_failure = z.infer<typeof images_api_response_common_failure>;
-export const images_api_response_common_failure = z.strictObject({ errors: images_messages, messages: images_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const images_api_response_common_failure = z.strictObject({ errors: images_messages, messages: images_messages, result: z.null(), success: z.literal(false) });
 
 export type images_api_response_single = z.infer<typeof images_api_response_single>;
 export const images_api_response_single = images_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()), z.string()]) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -8463,7 +8463,7 @@ export type infra_api_response_collection = z.infer<typeof infra_api_response_co
 export const infra_api_response_collection = infra_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type infra_api_response_common_failure = z.infer<typeof infra_api_response_common_failure>;
-export const infra_api_response_common_failure = z.strictObject({ errors: infra_messages, messages: infra_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const infra_api_response_common_failure = z.strictObject({ errors: infra_messages, messages: infra_messages, result: z.null(), success: z.literal(false) });
 
 export type infra_api_response_single = z.infer<typeof infra_api_response_single>;
 export const infra_api_response_single = infra_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -8475,7 +8475,7 @@ export type intel_sinkholes_api_response_common = z.infer<typeof intel_sinkholes
 export const intel_sinkholes_api_response_common = z.strictObject({ errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, success: z.literal(true) });
 
 export type intel_sinkholes_api_response_common_failure = z.infer<typeof intel_sinkholes_api_response_common_failure>;
-export const intel_sinkholes_api_response_common_failure = z.strictObject({ errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const intel_sinkholes_api_response_common_failure = z.strictObject({ errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, result: z.null(), success: z.literal(false) });
 
 export type intel_sinkholes_api_response_common_failure_schemas = z.infer<typeof intel_sinkholes_api_response_common_failure_schemas>;
 export const intel_sinkholes_api_response_common_failure_schemas = intel_sinkholes_api_response_common_failure;
@@ -8526,7 +8526,7 @@ export type intel_api_response_collection = z.infer<typeof intel_api_response_co
 export const intel_api_response_collection = intel_api_response_common.and(z.strictObject({ result: z.array(z.union([z.string(), z.record(z.string(), z.unknown())]).refine((data) => [z.string().safeParse(data).success, z.record(z.string(), z.unknown()).safeParse(data).success].filter(Boolean).length === 1, { message: "oneOf" })).nullable(), result_info: intel_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type intel_api_response_common_failure = z.infer<typeof intel_api_response_common_failure>;
-export const intel_api_response_common_failure = z.strictObject({ errors: intel_messages, messages: intel_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.boolean() });
+export const intel_api_response_common_failure = z.strictObject({ errors: intel_messages, messages: intel_messages, result: z.null(), success: z.boolean() });
 
 export type intel_schemas_messages = z.infer<typeof intel_schemas_messages>;
 export const intel_schemas_messages = z.array(z.strictObject({ code: z.number().int().min(1000), documentation_url: z.string().optional(), message: z.string(), source: z.strictObject({ pointer: z.string() }).partial().optional() }));
@@ -8775,7 +8775,7 @@ export type lists_api_response_collection = z.infer<typeof lists_api_response_co
 export const lists_api_response_collection = z.strictObject({ result: z.array(z.record(z.string(), z.unknown())).nullable() }).partial().and(lists_api_response_common).and(z.record(z.string(), z.unknown()));
 
 export type lists_api_response_common_failure = z.infer<typeof lists_api_response_common_failure>;
-export const lists_api_response_common_failure = z.strictObject({ errors: lists_messages, messages: lists_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const lists_api_response_common_failure = z.strictObject({ errors: lists_messages, messages: lists_messages, result: z.null(), success: z.literal(false) });
 
 export type lists_operation_id = z.infer<typeof lists_operation_id>;
 export const lists_operation_id = z.string();
@@ -8961,7 +8961,7 @@ export type load_balancing_api_paginated_response_collection = z.infer<typeof lo
 export const load_balancing_api_paginated_response_collection = load_balancing_api_response_common.and(z.strictObject({ result_info: load_balancing_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type load_balancing_api_response_common_failure = z.infer<typeof load_balancing_api_response_common_failure>;
-export const load_balancing_api_response_common_failure = z.strictObject({ errors: load_balancing_messages, messages: load_balancing_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const load_balancing_api_response_common_failure = z.strictObject({ errors: load_balancing_messages, messages: load_balancing_messages, result: z.null(), success: z.literal(false) });
 
 export type load_balancing_api_response_single = z.infer<typeof load_balancing_api_response_single>;
 export const load_balancing_api_response_single = load_balancing_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()).nullable(), z.string().nullable()]) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -9324,7 +9324,7 @@ export type logcontrol_api_response_common = z.infer<typeof logcontrol_api_respo
 export const logcontrol_api_response_common = z.strictObject({ errors: logcontrol_messages, messages: logcontrol_messages, success: z.literal(true) });
 
 export type logcontrol_api_response_common_failure = z.infer<typeof logcontrol_api_response_common_failure>;
-export const logcontrol_api_response_common_failure = z.strictObject({ errors: logcontrol_messages, messages: logcontrol_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const logcontrol_api_response_common_failure = z.strictObject({ errors: logcontrol_messages, messages: logcontrol_messages, result: z.null(), success: z.literal(false) });
 
 export type logcontrol_api_response_single = z.infer<typeof logcontrol_api_response_single>;
 export const logcontrol_api_response_single = logcontrol_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -9378,7 +9378,7 @@ export type logpush_api_response_common = z.infer<typeof logpush_api_response_co
 export const logpush_api_response_common = z.strictObject({ errors: logpush_messages, messages: logpush_messages, success: z.literal(true) });
 
 export type logpush_api_response_common_failure = z.infer<typeof logpush_api_response_common_failure>;
-export const logpush_api_response_common_failure = z.strictObject({ errors: logpush_messages, messages: logpush_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const logpush_api_response_common_failure = z.strictObject({ errors: logpush_messages, messages: logpush_messages, result: z.null(), success: z.literal(false) });
 
 export type logpush_api_response_single = z.infer<typeof logpush_api_response_single>;
 export const logpush_api_response_single = logpush_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -9489,7 +9489,7 @@ export type logshare_messages = z.infer<typeof logshare_messages>;
 export const logshare_messages = z.array(z.strictObject({ code: z.number().int().min(1000), documentation_url: z.string().optional(), message: z.string(), source: z.strictObject({ pointer: z.string() }).partial().optional() }));
 
 export type logshare_api_response_common_failure = z.infer<typeof logshare_api_response_common_failure>;
-export const logshare_api_response_common_failure = z.strictObject({ errors: logshare_messages, messages: logshare_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const logshare_api_response_common_failure = z.strictObject({ errors: logshare_messages, messages: logshare_messages, result: z.null(), success: z.literal(false) });
 
 export type logshare_count = z.infer<typeof logshare_count>;
 export const logshare_count = z.number().int().min(1);
@@ -9531,7 +9531,7 @@ export type magic_transit_api_response_common = z.infer<typeof magic_transit_api
 export const magic_transit_api_response_common = z.strictObject({ errors: magic_transit_messages, messages: magic_transit_messages, success: z.literal(true) });
 
 export type magic_transit_api_response_common_failure = z.infer<typeof magic_transit_api_response_common_failure>;
-export const magic_transit_api_response_common_failure = z.strictObject({ errors: magic_transit_messages, messages: magic_transit_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const magic_transit_api_response_common_failure = z.strictObject({ errors: magic_transit_messages, messages: magic_transit_messages, result: z.null(), success: z.literal(false) });
 
 export type magic_transit_asn = z.infer<typeof magic_transit_asn>;
 export const magic_transit_asn = z.string();
@@ -9666,7 +9666,7 @@ export type magic_visibility_mnm_api_response_collection = z.infer<typeof magic_
 export const magic_visibility_mnm_api_response_collection = magic_visibility_mnm_api_response_common.and(z.strictObject({ result: z.array(z.unknown()).nullable(), result_info: magic_visibility_mnm_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type magic_visibility_mnm_api_response_common_failure = z.infer<typeof magic_visibility_mnm_api_response_common_failure>;
-export const magic_visibility_mnm_api_response_common_failure = z.strictObject({ errors: magic_visibility_mnm_messages, messages: magic_visibility_mnm_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const magic_visibility_mnm_api_response_common_failure = z.strictObject({ errors: magic_visibility_mnm_messages, messages: magic_visibility_mnm_messages, result: z.null(), success: z.literal(false) });
 
 export type magic_visibility_mnm_api_response_single = z.infer<typeof magic_visibility_mnm_api_response_single>;
 export const magic_visibility_mnm_api_response_single = magic_visibility_mnm_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()).nullable(), z.string().nullable()]) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -9768,7 +9768,7 @@ export type magic_visibility_pcaps_api_response_collection = z.infer<typeof magi
 export const magic_visibility_pcaps_api_response_collection = magic_visibility_pcaps_api_response_common.and(z.strictObject({ result: z.array(z.unknown()).nullable(), result_info: magic_visibility_pcaps_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type magic_visibility_pcaps_api_response_common_failure = z.infer<typeof magic_visibility_pcaps_api_response_common_failure>;
-export const magic_visibility_pcaps_api_response_common_failure = z.strictObject({ errors: magic_visibility_pcaps_messages, messages: magic_visibility_pcaps_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const magic_visibility_pcaps_api_response_common_failure = z.strictObject({ errors: magic_visibility_pcaps_messages, messages: magic_visibility_pcaps_messages, result: z.null(), success: z.literal(false) });
 
 export type magic_visibility_pcaps_api_response_single = z.infer<typeof magic_visibility_pcaps_api_response_single>;
 export const magic_visibility_pcaps_api_response_single = magic_visibility_pcaps_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()), z.string()]) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -9945,7 +9945,7 @@ export type magic_allow_null_cipher = z.infer<typeof magic_allow_null_cipher>;
 export const magic_allow_null_cipher = z.boolean();
 
 export type magic_api_response_common_failure = z.infer<typeof magic_api_response_common_failure>;
-export const magic_api_response_common_failure = z.strictObject({ errors: magic_messages, messages: magic_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const magic_api_response_common_failure = z.strictObject({ errors: magic_messages, messages: magic_messages, result: z.null(), success: z.literal(false) });
 
 export type magic_managed_app_id = z.infer<typeof magic_managed_app_id>;
 export const magic_managed_app_id = z.string();
@@ -10491,7 +10491,7 @@ export type mcn_response = z.infer<typeof mcn_response>;
 export const mcn_response = z.strictObject({ messages: z.array(mcn_error), success: z.boolean() });
 
 export type mcn_bad_response = z.infer<typeof mcn_bad_response>;
-export const mcn_bad_response = mcn_response.and(z.strictObject({ errors: z.array(mcn_error), result: z.record(z.string(), z.unknown()).nullable() }).partial()).and(z.record(z.string(), z.unknown()));
+export const mcn_bad_response = mcn_response.and(z.strictObject({ errors: z.array(mcn_error), result: z.null() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type mcn_catalog_sync_destination_id = z.infer<typeof mcn_catalog_sync_destination_id>;
 export const mcn_catalog_sync_destination_id = z.uuid();
@@ -11208,7 +11208,7 @@ export type observatory_messages_2 = z.infer<typeof observatory_messages_2>;
 export const observatory_messages_2 = z.array(z.strictObject({ code: z.number().int().min(1000), documentation_url: z.string().optional(), message: z.string(), source: z.strictObject({ pointer: z.string() }).partial().optional() }));
 
 export type observatory_api_response_common_failure = z.infer<typeof observatory_api_response_common_failure>;
-export const observatory_api_response_common_failure = z.strictObject({ errors: observatory_messages_2, messages: observatory_messages_2, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const observatory_api_response_common_failure = z.strictObject({ errors: observatory_messages_2, messages: observatory_messages_2, result: z.null(), success: z.literal(false) });
 
 export type observatory_api_response_single = z.infer<typeof observatory_api_response_single>;
 export const observatory_api_response_single = observatory_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -11442,7 +11442,7 @@ export type page_shield_api_list_response_collection = z.infer<typeof page_shiel
 export const page_shield_api_list_response_collection = page_shield_api_response_common.and(z.strictObject({ result_info: page_shield_result_info })).and(z.record(z.string(), z.unknown()));
 
 export type page_shield_api_response_common_failure = z.infer<typeof page_shield_api_response_common_failure>;
-export const page_shield_api_response_common_failure = z.strictObject({ errors: page_shield_messages, messages: page_shield_messages.optional(), result: z.record(z.string(), z.unknown()).nullable().optional(), success: z.literal(false) });
+export const page_shield_api_response_common_failure = z.strictObject({ errors: page_shield_messages, messages: page_shield_messages.optional(), result: z.null().optional(), success: z.literal(false) });
 
 export type page_shield_api_response_single = z.infer<typeof page_shield_api_response_single>;
 export const page_shield_api_response_single = page_shield_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()), z.array(z.unknown()), z.string()]) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -11562,7 +11562,7 @@ export type pages_api_response_collection = z.infer<typeof pages_api_response_co
 export const pages_api_response_collection = pages_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type pages_api_response_common_failure = z.infer<typeof pages_api_response_common_failure>;
-export const pages_api_response_common_failure = z.strictObject({ errors: pages_messages, messages: pages_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const pages_api_response_common_failure = z.strictObject({ errors: pages_messages, messages: pages_messages, result: z.null(), success: z.literal(false) });
 
 export type pages_build_config = z.infer<typeof pages_build_config>;
 export const pages_build_config = z.strictObject({ build_caching: z.boolean().nullable().optional(), build_command: z.string().nullable().optional(), destination_dir: z.string().nullable().optional(), root_dir: z.string().nullable().optional(), web_analytics_tag: z.string().nullable(), web_analytics_token: z.string().nullable() });
@@ -11952,7 +11952,7 @@ export type precursor_api_response_common = z.infer<typeof precursor_api_respons
 export const precursor_api_response_common = z.strictObject({ errors: precursor_messages, messages: precursor_messages, success: z.literal(true) });
 
 export type precursor_api_response_common_failure = z.infer<typeof precursor_api_response_common_failure>;
-export const precursor_api_response_common_failure = z.strictObject({ errors: precursor_messages, messages: precursor_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const precursor_api_response_common_failure = z.strictObject({ errors: precursor_messages, messages: precursor_messages, result: z.null(), success: z.literal(false) });
 
 export type precursor_api_response_single = z.infer<typeof precursor_api_response_single>;
 export const precursor_api_response_single = precursor_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -11985,7 +11985,7 @@ export type public_ip_api_response_common = z.infer<typeof public_ip_api_respons
 export const public_ip_api_response_common = z.strictObject({ errors: public_ip_messages, messages: public_ip_messages, success: z.literal(true) });
 
 export type public_ip_api_response_common_failure = z.infer<typeof public_ip_api_response_common_failure>;
-export const public_ip_api_response_common_failure = z.strictObject({ errors: public_ip_messages, messages: public_ip_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const public_ip_api_response_common_failure = z.strictObject({ errors: public_ip_messages, messages: public_ip_messages, result: z.null(), success: z.literal(false) });
 
 export type public_ip_api_response_single = z.infer<typeof public_ip_api_response_single>;
 export const public_ip_api_response_single = public_ip_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -12327,7 +12327,7 @@ export type r2_v4_response = z.infer<typeof r2_v4_response>;
 export const r2_v4_response = z.strictObject({ errors: r2_errors, messages: r2_messages, result: z.record(z.string(), z.unknown()), success: z.literal(true) });
 
 export type r2_v4_response_failure = z.infer<typeof r2_v4_response_failure>;
-export const r2_v4_response_failure = z.strictObject({ errors: r2_errors, messages: r2_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const r2_v4_response_failure = z.strictObject({ errors: r2_errors, messages: r2_messages, result: z.null(), success: z.literal(false) });
 
 export type r2_v4_response_list = z.infer<typeof r2_v4_response_list>;
 export const r2_v4_response_list = r2_v4_response.and(z.strictObject({ result_info: r2_result_info }).partial());
@@ -12558,7 +12558,7 @@ export type registrar_api_sandbox_api_response_collection = z.infer<typeof regis
 export const registrar_api_sandbox_api_response_collection = registrar_api_sandbox_api_response_common.and(z.strictObject({ result: z.array(z.unknown()).nullable(), result_info: registrar_api_sandbox_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type registrar_api_sandbox_api_response_common_failure = z.infer<typeof registrar_api_sandbox_api_response_common_failure>;
-export const registrar_api_sandbox_api_response_common_failure = z.strictObject({ errors: registrar_api_sandbox_messages, messages: registrar_api_sandbox_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const registrar_api_sandbox_api_response_common_failure = z.strictObject({ errors: registrar_api_sandbox_messages, messages: registrar_api_sandbox_messages, result: z.null(), success: z.literal(false) });
 
 export type registrar_api_sandbox_api_response_single = z.infer<typeof registrar_api_sandbox_api_response_single>;
 export const registrar_api_sandbox_api_response_single = registrar_api_sandbox_api_response_common.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable() }).partial()).and(z.record(z.string(), z.unknown()));
@@ -12753,7 +12753,7 @@ export type registrar_api_api_response_collection = z.infer<typeof registrar_api
 export const registrar_api_api_response_collection = registrar_api_api_response_common.and(z.strictObject({ result: z.array(z.unknown()).nullable(), result_info: registrar_api_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type registrar_api_api_response_common_failure = z.infer<typeof registrar_api_api_response_common_failure>;
-export const registrar_api_api_response_common_failure = z.strictObject({ errors: registrar_api_messages, messages: registrar_api_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const registrar_api_api_response_common_failure = z.strictObject({ errors: registrar_api_messages, messages: registrar_api_messages, result: z.null(), success: z.literal(false) });
 
 export type registrar_api_api_response_single = z.infer<typeof registrar_api_api_response_single>;
 export const registrar_api_api_response_single = registrar_api_api_response_common.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable() }).partial()).and(z.record(z.string(), z.unknown()));
@@ -12942,7 +12942,7 @@ export type request_tracer_api_response_common = z.infer<typeof request_tracer_a
 export const request_tracer_api_response_common = z.strictObject({ errors: request_tracer_messages, messages: request_tracer_messages, success: z.literal(true) });
 
 export type request_tracer_api_response_common_failure = z.infer<typeof request_tracer_api_response_common_failure>;
-export const request_tracer_api_response_common_failure = z.strictObject({ errors: request_tracer_messages, messages: request_tracer_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const request_tracer_api_response_common_failure = z.strictObject({ errors: request_tracer_messages, messages: request_tracer_messages, result: z.null(), success: z.literal(false) });
 
 export type request_tracer_trace = Array<Partial<{ action: string, action_parameters: Record<string, unknown>, description: string, expression: string, kind: string, matched: boolean, name: string, step_name: string, trace: request_tracer_trace, type: string }>>
 export const request_tracer_trace: z.ZodType<request_tracer_trace> = z.lazy(() => z.array(z.strictObject({ action: z.string().regex(new RegExp("^[a-z_]+$")), action_parameters: z.record(z.string(), z.unknown()), description: z.string(), expression: z.string(), kind: z.string(), matched: z.boolean(), name: z.string(), step_name: z.string(), trace: request_tracer_trace, type: z.string() }).partial()));
@@ -12969,7 +12969,7 @@ export type resource_sharing_api_response_collection = z.infer<typeof resource_s
 export const resource_sharing_api_response_collection = resource_sharing_api_response_common.and(z.strictObject({ result: z.array(z.unknown()).nullable(), result_info: resource_sharing_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type resource_sharing_api_response_common_failure = z.infer<typeof resource_sharing_api_response_common_failure>;
-export const resource_sharing_api_response_common_failure = z.strictObject({ errors: resource_sharing_v4errors, result: z.record(z.string(), z.unknown()).nullable(), success: z.boolean() });
+export const resource_sharing_api_response_common_failure = z.strictObject({ errors: resource_sharing_v4errors, result: z.null(), success: z.boolean() });
 
 export type resource_sharing_organization_id = z.infer<typeof resource_sharing_organization_id>;
 export const resource_sharing_organization_id = z.string().max(32);
@@ -13098,7 +13098,7 @@ export type resource_tagging_api_response_common = z.infer<typeof resource_taggi
 export const resource_tagging_api_response_common = z.strictObject({ errors: resource_tagging_messages, messages: resource_tagging_messages, success: z.literal(true) });
 
 export type resource_tagging_api_response_common_failure = z.infer<typeof resource_tagging_api_response_common_failure>;
-export const resource_tagging_api_response_common_failure = z.strictObject({ errors: resource_tagging_messages, messages: resource_tagging_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const resource_tagging_api_response_common_failure = z.strictObject({ errors: resource_tagging_messages, messages: resource_tagging_messages, result: z.null(), success: z.literal(false) });
 
 export type resource_tagging_cursor_result_info = z.infer<typeof resource_tagging_cursor_result_info>;
 export const resource_tagging_cursor_result_info = z.strictObject({ count: z.number().int(), cursor: z.string().nullable() }).partial();
@@ -13671,7 +13671,7 @@ export type rum_messages_2 = z.infer<typeof rum_messages_2>;
 export const rum_messages_2 = z.array(z.strictObject({ code: z.number().int().min(1000), documentation_url: z.string().optional(), message: z.string(), source: z.strictObject({ pointer: z.string() }).partial().optional() }));
 
 export type rum_api_response_common_failure = z.infer<typeof rum_api_response_common_failure>;
-export const rum_api_response_common_failure = z.strictObject({ errors: rum_messages_2, messages: rum_messages_2, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const rum_api_response_common_failure = z.strictObject({ errors: rum_messages_2, messages: rum_messages_2, result: z.null(), success: z.literal(false) });
 
 export type rum_auto_install = z.infer<typeof rum_auto_install>;
 export const rum_auto_install = z.boolean();
@@ -13824,7 +13824,7 @@ export type secondary_dns_api_response_collection = z.infer<typeof secondary_dns
 export const secondary_dns_api_response_collection = secondary_dns_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type secondary_dns_api_response_common_failure = z.infer<typeof secondary_dns_api_response_common_failure>;
-export const secondary_dns_api_response_common_failure = z.strictObject({ errors: secondary_dns_messages, messages: secondary_dns_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const secondary_dns_api_response_common_failure = z.strictObject({ errors: secondary_dns_messages, messages: secondary_dns_messages, result: z.null(), success: z.literal(false) });
 
 export type secondary_dns_api_response_single = z.infer<typeof secondary_dns_api_response_single>;
 export const secondary_dns_api_response_single = secondary_dns_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -13959,7 +13959,7 @@ export type secrets_store_api_response_collection = z.infer<typeof secrets_store
 export const secrets_store_api_response_collection = secrets_store_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type secrets_store_api_response_common_failure = z.infer<typeof secrets_store_api_response_common_failure>;
-export const secrets_store_api_response_common_failure = z.strictObject({ errors: secrets_store_messages, messages: secrets_store_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const secrets_store_api_response_common_failure = z.strictObject({ errors: secrets_store_messages, messages: secrets_store_messages, result: z.null(), success: z.literal(false) });
 
 export type secrets_store_api_response_single = z.infer<typeof secrets_store_api_response_single>;
 export const secrets_store_api_response_single = secrets_store_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -14055,7 +14055,7 @@ export type security_center_ExternalApiResponseCommon = z.infer<typeof security_
 export const security_center_ExternalApiResponseCommon = security_center_api_response_common;
 
 export type security_center_api_response_common_failure = z.infer<typeof security_center_api_response_common_failure>;
-export const security_center_api_response_common_failure = z.strictObject({ errors: security_center_messages, messages: security_center_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const security_center_api_response_common_failure = z.strictObject({ errors: security_center_messages, messages: security_center_messages, result: z.null(), success: z.literal(false) });
 
 export type security_center_ExternalApiResponseCommonFailure = z.infer<typeof security_center_ExternalApiResponseCommonFailure>;
 export const security_center_ExternalApiResponseCommonFailure = security_center_api_response_common_failure;
@@ -14163,7 +14163,7 @@ export type smartshield_api_response_collection = z.infer<typeof smartshield_api
 export const smartshield_api_response_collection = smartshield_api_response_common.and(z.strictObject({ result: z.array(z.unknown()).nullable(), result_info: smartshield_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type smartshield_api_response_common_failure = z.infer<typeof smartshield_api_response_common_failure>;
-export const smartshield_api_response_common_failure = z.strictObject({ errors: smartshield_messages, messages: smartshield_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const smartshield_api_response_common_failure = z.strictObject({ errors: smartshield_messages, messages: smartshield_messages, result: z.null(), success: z.literal(false) });
 
 export type smartshield_api_response_single = z.infer<typeof smartshield_api_response_single>;
 export const smartshield_api_response_single = smartshield_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()), z.string()]).refine((data) => [z.record(z.string(), z.unknown()).safeParse(data).success, z.string().safeParse(data).success].filter(Boolean).length === 1, { message: "oneOf" }) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -14313,7 +14313,7 @@ export type spectrum_analytics_api_response_common = z.infer<typeof spectrum_ana
 export const spectrum_analytics_api_response_common = z.strictObject({ errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, success: z.literal(true) });
 
 export type spectrum_analytics_api_response_common_failure = z.infer<typeof spectrum_analytics_api_response_common_failure>;
-export const spectrum_analytics_api_response_common_failure = z.strictObject({ errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const spectrum_analytics_api_response_common_failure = z.strictObject({ errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, result: z.null(), success: z.literal(false) });
 
 export type spectrum_analytics_api_response_single = z.infer<typeof spectrum_analytics_api_response_single>;
 export const spectrum_analytics_api_response_single = spectrum_analytics_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -14370,7 +14370,7 @@ export type spectrum_config_api_response_collection = z.infer<typeof spectrum_co
 export const spectrum_config_api_response_collection = spectrum_config_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type spectrum_config_api_response_common_failure = z.infer<typeof spectrum_config_api_response_common_failure>;
-export const spectrum_config_api_response_common_failure = z.strictObject({ errors: spectrum_config_messages, messages: spectrum_config_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const spectrum_config_api_response_common_failure = z.strictObject({ errors: spectrum_config_messages, messages: spectrum_config_messages, result: z.null(), success: z.literal(false) });
 
 export type spectrum_config_api_response_single = z.infer<typeof spectrum_config_api_response_single>;
 export const spectrum_config_api_response_single = spectrum_config_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -14526,7 +14526,7 @@ export type stream_allowedOrigins = z.infer<typeof stream_allowedOrigins>;
 export const stream_allowedOrigins = z.array(z.string());
 
 export type stream_api_response_common_failure = z.infer<typeof stream_api_response_common_failure>;
-export const stream_api_response_common_failure = z.strictObject({ errors: stream_messages, messages: stream_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const stream_api_response_common_failure = z.strictObject({ errors: stream_messages, messages: stream_messages, result: z.null(), success: z.literal(false) });
 
 export type stream_api_response_single = z.infer<typeof stream_api_response_single>;
 export const stream_api_response_single = stream_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -15006,7 +15006,7 @@ export type teams_devices_api_response_collection_common = z.infer<typeof teams_
 export const teams_devices_api_response_collection_common = teams_devices_api_response_common.and(z.strictObject({ result: z.array(z.record(z.string(), z.unknown())).nullable() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type teams_devices_api_response_common_failure = z.infer<typeof teams_devices_api_response_common_failure>;
-export const teams_devices_api_response_common_failure = z.strictObject({ errors: teams_devices_messages, messages: teams_devices_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const teams_devices_api_response_common_failure = z.strictObject({ errors: teams_devices_messages, messages: teams_devices_messages, result: z.null(), success: z.literal(false) });
 
 export type teams_devices_api_response_single = z.infer<typeof teams_devices_api_response_single>;
 export const teams_devices_api_response_single = teams_devices_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()), z.string()]).nullable() }).partial()).and(z.record(z.string(), z.unknown()));
@@ -15663,7 +15663,7 @@ export type tls_certificates_and_hostnames_api_response_collection = z.infer<typ
 export const tls_certificates_and_hostnames_api_response_collection = tls_certificates_and_hostnames_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type tls_certificates_and_hostnames_api_response_common_failure = z.infer<typeof tls_certificates_and_hostnames_api_response_common_failure>;
-export const tls_certificates_and_hostnames_api_response_common_failure = z.strictObject({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const tls_certificates_and_hostnames_api_response_common_failure = z.strictObject({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_messages, result: z.null(), success: z.literal(false) });
 
 export type tls_certificates_and_hostnames_service = z.infer<typeof tls_certificates_and_hostnames_service>;
 export const tls_certificates_and_hostnames_service = z.string();
@@ -16116,7 +16116,7 @@ export type tls_certificates_and_hostnames_custom_hostname_api_response_common =
 export const tls_certificates_and_hostnames_custom_hostname_api_response_common = z.strictObject({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, success: z.literal(true) });
 
 export type tls_certificates_and_hostnames_custom_hostname_api_response_failure = z.infer<typeof tls_certificates_and_hostnames_custom_hostname_api_response_failure>;
-export const tls_certificates_and_hostnames_custom_hostname_api_response_failure = z.strictObject({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const tls_certificates_and_hostnames_custom_hostname_api_response_failure = z.strictObject({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, result: z.null(), success: z.literal(false) });
 
 export type tls_certificates_and_hostnames_custom_hostname_quota = z.infer<typeof tls_certificates_and_hostnames_custom_hostname_quota>;
 export const tls_certificates_and_hostnames_custom_hostname_quota = z.strictObject({ allocated: z.number().int(), exceeded: z.boolean(), hard_cap: z.number().int(), used: z.number().int() });
@@ -16350,10 +16350,10 @@ export type tunnel_api_response_common_2 = z.infer<typeof tunnel_api_response_co
 export const tunnel_api_response_common_2 = z.strictObject({ errors: tunnel_messages_2, messages: tunnel_messages_2, success: z.literal(true) });
 
 export type tunnel_api_response_common_failure = z.infer<typeof tunnel_api_response_common_failure>;
-export const tunnel_api_response_common_failure = z.strictObject({ errors: tunnel_messages, messages: tunnel_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const tunnel_api_response_common_failure = z.strictObject({ errors: tunnel_messages, messages: tunnel_messages, result: z.null(), success: z.literal(false) });
 
 export type tunnel_api_response_common_failure_2 = z.infer<typeof tunnel_api_response_common_failure_2>;
-export const tunnel_api_response_common_failure_2 = z.strictObject({ errors: tunnel_messages_2, messages: tunnel_messages_2, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const tunnel_api_response_common_failure_2 = z.strictObject({ errors: tunnel_messages_2, messages: tunnel_messages_2, result: z.null(), success: z.literal(false) });
 
 export type tunnel_api_response_single = z.infer<typeof tunnel_api_response_single>;
 export const tunnel_api_response_single = tunnel_api_response_common;
@@ -16476,7 +16476,7 @@ export type tunnel_connections = z.infer<typeof tunnel_connections>;
 export const tunnel_connections = z.array(tunnel_schemas_connection);
 
 export type tunnel_empty_response = z.infer<typeof tunnel_empty_response>;
-export const tunnel_empty_response = tunnel_api_response_common.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable() }).partial());
+export const tunnel_empty_response = tunnel_api_response_common.and(z.strictObject({ result: z.null() }).partial());
 
 export type tunnel_existed_at = z.infer<typeof tunnel_existed_at>;
 export const tunnel_existed_at = z.string();
@@ -16815,7 +16815,7 @@ export type vectorize_api_response_collection = z.infer<typeof vectorize_api_res
 export const vectorize_api_response_collection = vectorize_api_response_common.and(z.strictObject({ result: z.array(z.unknown()).nullable(), result_info: vectorize_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type vectorize_api_response_common_failure = z.infer<typeof vectorize_api_response_common_failure>;
-export const vectorize_api_response_common_failure = z.strictObject({ errors: vectorize_messages, messages: vectorize_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const vectorize_api_response_common_failure = z.strictObject({ errors: vectorize_messages, messages: vectorize_messages, result: z.null(), success: z.literal(false) });
 
 export type vectorize_api_response_single = z.infer<typeof vectorize_api_response_single>;
 export const vectorize_api_response_single = vectorize_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()), z.string()]).nullable() }).partial()).and(z.record(z.string(), z.unknown()));
@@ -16935,7 +16935,7 @@ export type vuln_scanner_api_response_collection = z.infer<typeof vuln_scanner_a
 export const vuln_scanner_api_response_collection = vuln_scanner_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type vuln_scanner_api_response_common_failure = z.infer<typeof vuln_scanner_api_response_common_failure>;
-export const vuln_scanner_api_response_common_failure = z.strictObject({ errors: vuln_scanner_messages, messages: vuln_scanner_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const vuln_scanner_api_response_common_failure = z.strictObject({ errors: vuln_scanner_messages, messages: vuln_scanner_messages, result: z.null(), success: z.literal(false) });
 
 export type vuln_scanner_bola_http_status_range = z.infer<typeof vuln_scanner_bola_http_status_range>;
 export const vuln_scanner_bola_http_status_range = z.strictObject({ max: z.number().int().min(0).max(65535), min: z.number().int().min(0).max(65535) });
@@ -17133,7 +17133,7 @@ export type waf_managed_rules_api_response_collection = z.infer<typeof waf_manag
 export const waf_managed_rules_api_response_collection = waf_managed_rules_api_response_common.and(z.strictObject({ result_info: waf_managed_rules_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type waf_managed_rules_api_response_common_failure = z.infer<typeof waf_managed_rules_api_response_common_failure>;
-export const waf_managed_rules_api_response_common_failure = z.strictObject({ errors: waf_managed_rules_messages, messages: waf_managed_rules_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const waf_managed_rules_api_response_common_failure = z.strictObject({ errors: waf_managed_rules_messages, messages: waf_managed_rules_messages, result: z.null(), success: z.literal(false) });
 
 export type waf_managed_rules_api_response_single = z.infer<typeof waf_managed_rules_api_response_single>;
 export const waf_managed_rules_api_response_single = waf_managed_rules_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()).nullable(), z.string().nullable()]).refine((data) => [z.record(z.string(), z.unknown()).nullable().safeParse(data).success, z.string().nullable().safeParse(data).success].filter(Boolean).length === 1, { message: "oneOf" }) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -17196,13 +17196,13 @@ export type waf_product_api_bundle_api_response_collection_2 = z.infer<typeof wa
 export const waf_product_api_bundle_api_response_collection_2 = waf_product_api_bundle_api_response_common_2.and(z.strictObject({ result: z.array(z.record(z.string(), z.unknown())).nullable() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type waf_product_api_bundle_api_response_common_failure = z.infer<typeof waf_product_api_bundle_api_response_common_failure>;
-export const waf_product_api_bundle_api_response_common_failure = z.strictObject({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const waf_product_api_bundle_api_response_common_failure = z.strictObject({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: z.null(), success: z.literal(false) });
 
 export type waf_product_api_bundle_api_response_common_failure_2 = z.infer<typeof waf_product_api_bundle_api_response_common_failure_2>;
-export const waf_product_api_bundle_api_response_common_failure_2 = z.strictObject({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const waf_product_api_bundle_api_response_common_failure_2 = z.strictObject({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: z.null(), success: z.literal(false) });
 
 export type waf_product_api_bundle_api_response_common_failure_3 = z.infer<typeof waf_product_api_bundle_api_response_common_failure_3>;
-export const waf_product_api_bundle_api_response_common_failure_3 = z.strictObject({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const waf_product_api_bundle_api_response_common_failure_3 = z.strictObject({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: z.null(), success: z.literal(false) });
 
 export type waf_product_api_bundle_api_response_single = z.infer<typeof waf_product_api_bundle_api_response_single>;
 export const waf_product_api_bundle_api_response_single = waf_product_api_bundle_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()).nullable(), z.string().nullable()]) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -17283,7 +17283,7 @@ export type waitingroom_api_response_common = z.infer<typeof waitingroom_api_res
 export const waitingroom_api_response_common = z.record(z.string(), z.unknown());
 
 export type waitingroom_api_response_common_failure = z.infer<typeof waitingroom_api_response_common_failure>;
-export const waitingroom_api_response_common_failure = z.strictObject({ errors: waitingroom_messages, messages: waitingroom_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const waitingroom_api_response_common_failure = z.strictObject({ errors: waitingroom_messages, messages: waitingroom_messages, result: z.null(), success: z.literal(false) });
 
 export type waitingroom_api_response_single = z.infer<typeof waitingroom_api_response_single>;
 export const waitingroom_api_response_single = waitingroom_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()), z.string()]).refine((data) => [z.record(z.string(), z.unknown()).safeParse(data).success, z.string().safeParse(data).success].filter(Boolean).length === 1, { message: "oneOf" }) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -17550,7 +17550,7 @@ export type web3_api_response_collection = z.infer<typeof web3_api_response_coll
 export const web3_api_response_collection = web3_api_response_common.and(z.strictObject({ result: z.array(z.unknown()).nullable(), result_info: web3_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type web3_api_response_common_failure = z.infer<typeof web3_api_response_common_failure>;
-export const web3_api_response_common_failure = z.strictObject({ errors: web3_messages, messages: web3_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const web3_api_response_common_failure = z.strictObject({ errors: web3_messages, messages: web3_messages, result: z.null(), success: z.literal(false) });
 
 export type web3_api_response_single = z.infer<typeof web3_api_response_single>;
 export const web3_api_response_single = web3_api_response_common.and(z.strictObject({ result_info: z.union([z.record(z.string(), z.unknown()).nullable(), z.string().nullable()]) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -18003,10 +18003,10 @@ export type workers_api_response_collection = z.infer<typeof workers_api_respons
 export const workers_api_response_collection = workers_api_response_common.and(z.strictObject({ result_info: z.strictObject({ count: z.number(), page: z.number(), per_page: z.number(), total_count: z.number(), total_pages: z.number() }).partial() }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type workers_api_response_common_failure = z.infer<typeof workers_api_response_common_failure>;
-export const workers_api_response_common_failure = z.strictObject({ errors: workers_messages, messages: workers_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const workers_api_response_common_failure = z.strictObject({ errors: workers_messages, messages: workers_messages, result: z.null(), success: z.literal(false) });
 
 export type workers_api_response_null_result = z.infer<typeof workers_api_response_null_result>;
-export const workers_api_response_null_result = workers_api_response_common.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable() }).partial());
+export const workers_api_response_null_result = workers_api_response_common.and(z.strictObject({ result: z.null() }).partial());
 
 export type workers_api_response_single = z.infer<typeof workers_api_response_single>;
 export const workers_api_response_single = workers_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -18048,7 +18048,7 @@ export type workers_exports_reconciliation_error = z.infer<typeof workers_export
 export const workers_exports_reconciliation_error = z.strictObject({ class: z.string(), message: z.string(), namespace_id: z.uuid().optional(), referencing_scripts: z.array(z.string()).optional(), scenario: workers_exports_reconciliation_scenario, suggestion: z.string().optional() });
 
 export type workers_exports_reconciliation_error_response = z.infer<typeof workers_exports_reconciliation_error_response>;
-export const workers_exports_reconciliation_error_response = z.strictObject({ errors: z.array(z.strictObject({ code: z.literal(100402), message: z.string(), meta: z.strictObject({ details: z.array(workers_exports_reconciliation_error) }) })), messages: z.array(z.unknown()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const workers_exports_reconciliation_error_response = z.strictObject({ errors: z.array(z.strictObject({ code: z.literal(100402), message: z.string(), meta: z.strictObject({ details: z.array(workers_exports_reconciliation_error) }) })), messages: z.array(z.unknown()), result: z.null(), success: z.literal(false) });
 
 export type workers_has_assets = z.infer<typeof workers_has_assets>;
 export const workers_has_assets = z.boolean();
@@ -18249,7 +18249,7 @@ export type zaraz_api_response_common = z.infer<typeof zaraz_api_response_common
 export const zaraz_api_response_common = z.strictObject({ errors: zaraz_messages, messages: zaraz_messages, success: z.boolean() });
 
 export type zaraz_api_response_common_failure = z.infer<typeof zaraz_api_response_common_failure>;
-export const zaraz_api_response_common_failure = z.strictObject({ errors: zaraz_messages, messages: zaraz_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const zaraz_api_response_common_failure = z.strictObject({ errors: zaraz_messages, messages: zaraz_messages, result: z.null(), success: z.literal(false) });
 
 export type zaraz_base_tool = z.infer<typeof zaraz_base_tool>;
 export const zaraz_base_tool = z.strictObject({ blockingTriggers: z.array(z.string()), defaultFields: z.record(z.string(), z.union([z.string(), z.boolean()])), defaultPurpose: z.string().optional(), enabled: z.boolean(), name: z.string(), vendorName: z.string().optional(), vendorPolicyUrl: z.string().optional() });
@@ -18363,7 +18363,7 @@ export type zero_trust_gateway_api_response_collection = z.infer<typeof zero_tru
 export const zero_trust_gateway_api_response_collection = zero_trust_gateway_api_response_common.and(z.strictObject({ result_info: zero_trust_gateway_result_info }).partial()).and(z.record(z.string(), z.unknown()));
 
 export type zero_trust_gateway_api_response_common_failure = z.infer<typeof zero_trust_gateway_api_response_common_failure>;
-export const zero_trust_gateway_api_response_common_failure = z.strictObject({ errors: zero_trust_gateway_messages.and(z.record(z.string(), z.unknown())), messages: zero_trust_gateway_messages.and(z.record(z.string(), z.unknown())), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const zero_trust_gateway_api_response_common_failure = z.strictObject({ errors: zero_trust_gateway_messages.and(z.record(z.string(), z.unknown())), messages: zero_trust_gateway_messages.and(z.record(z.string(), z.unknown())), result: z.null(), success: z.literal(false) });
 
 export type zero_trust_gateway_api_response_single = z.infer<typeof zero_trust_gateway_api_response_single>;
 export const zero_trust_gateway_api_response_single = zero_trust_gateway_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -18816,7 +18816,7 @@ export type zone_activation_api_response_common = z.infer<typeof zone_activation
 export const zone_activation_api_response_common = z.strictObject({ errors: zone_activation_messages, messages: zone_activation_messages, success: z.literal(true) });
 
 export type zone_activation_api_response_common_failure = z.infer<typeof zone_activation_api_response_common_failure>;
-export const zone_activation_api_response_common_failure = z.strictObject({ errors: zone_activation_messages, messages: zone_activation_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const zone_activation_api_response_common_failure = z.strictObject({ errors: zone_activation_messages, messages: zone_activation_messages, result: z.null(), success: z.literal(false) });
 
 export type zone_activation_api_response_single = z.infer<typeof zone_activation_api_response_single>;
 export const zone_activation_api_response_single = zone_activation_api_response_common.and(z.record(z.string(), z.unknown()));
@@ -18831,7 +18831,7 @@ export type zone_analytics_api_api_response_common = z.infer<typeof zone_analyti
 export const zone_analytics_api_api_response_common = z.strictObject({ errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: z.union([z.record(z.string(), z.unknown()), z.array(z.unknown()), z.string()]), success: z.literal(true) });
 
 export type zone_analytics_api_api_response_common_failure = z.infer<typeof zone_analytics_api_api_response_common_failure>;
-export const zone_analytics_api_api_response_common_failure = z.strictObject({ errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const zone_analytics_api_api_response_common_failure = z.strictObject({ errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: z.null(), success: z.literal(false) });
 
 export type zone_analytics_api_api_response_single = z.infer<typeof zone_analytics_api_api_response_single>;
 export const zone_analytics_api_api_response_single = zone_analytics_api_api_response_common.and(z.strictObject({ result: z.union([z.record(z.string(), z.unknown()).nullable(), z.string().nullable()]) }).partial()).and(z.record(z.string(), z.unknown()));
@@ -19062,7 +19062,7 @@ export type zones_api_response_common_failure = z.infer<typeof zones_api_respons
 export const zones_api_response_common_failure = z.strictObject({ errors: zones_messages, messages: zones_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.boolean() });
 
 export type zones_api_response_common_failure_2 = z.infer<typeof zones_api_response_common_failure_2>;
-export const zones_api_response_common_failure_2 = z.strictObject({ errors: zones_messages_2, messages: zones_messages_2, result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) });
+export const zones_api_response_common_failure_2 = z.strictObject({ errors: zones_messages_2, messages: zones_messages_2, result: z.null(), success: z.literal(false) });
 
 export type zones_api_response_common_failure_3 = z.infer<typeof zones_api_response_common_failure_3>;
 export const zones_api_response_common_failure_3 = z.strictObject({ errors: zones_messages, messages: zones_messages, result: z.record(z.string(), z.unknown()).nullable(), success: z.boolean() });
@@ -26586,7 +26586,7 @@ export const delete_D1__delete__database = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ account_id: d1_account_identifier, database_id: d1_database_identifier }) },
-  responses: { 200: d1_api_response_common.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable() }).partial()), "4XX": d1_api_response_common_failure },
+  responses: { 200: d1_api_response_common.and(z.strictObject({ result: z.null() }).partial()), "4XX": d1_api_response_common_failure },
 };
 
 export type get_D1__get__database = typeof get_D1__get__database;
@@ -29929,7 +29929,7 @@ export const post_Email__sending__account__send__builder = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ account_id: z.string() }), body: email_sending_EmailBuilder },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: email_sending_EmailSendResponse, result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.enum(["10001", "10200", "10201", "10202"]), message: z.enum(["email.sending.error.invalid_request_schema", "email.sending.error.email.invalid", "email.sending.error.email.no_content_length", "email.sending.error.email.too_big"]) })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 403: z.strictObject({ errors: z.array(z.strictObject({ code: z.enum(["10203", "10204"]), message: z.enum(["email.sending.error.email.sending_disabled", "email.sending.error.email.sender_not_configured"]) })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 429: z.strictObject({ errors: z.array(z.strictObject({ code: z.literal(10004), message: z.literal("email.sending.error.throttled") })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 500: z.strictObject({ errors: z.array(z.strictObject({ code: z.literal(10002), message: z.literal("email.sending.error.internal_server") })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: email_sending_EmailSendResponse, result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.enum(["10001", "10200", "10201", "10202"]), message: z.enum(["email.sending.error.invalid_request_schema", "email.sending.error.email.invalid", "email.sending.error.email.no_content_length", "email.sending.error.email.too_big"]) })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 403: z.strictObject({ errors: z.array(z.strictObject({ code: z.enum(["10203", "10204"]), message: z.enum(["email.sending.error.email.sending_disabled", "email.sending.error.email.sender_not_configured"]) })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 429: z.strictObject({ errors: z.array(z.strictObject({ code: z.literal(10004), message: z.literal("email.sending.error.throttled") })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 500: z.strictObject({ errors: z.array(z.strictObject({ code: z.literal(10002), message: z.literal("email.sending.error.internal_server") })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type post_Email__sending__account__send__raw__message = typeof post_Email__sending__account__send__raw__message;
@@ -29939,7 +29939,7 @@ export const post_Email__sending__account__send__raw__message = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ account_id: z.string() }), body: email_sending_SendRawRequest },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: email_sending_EmailSendResponse, result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.enum(["10001", "10200", "10201", "10202"]), message: z.enum(["email.sending.error.invalid_request_schema", "email.sending.error.email.invalid", "email.sending.error.email.no_content_length", "email.sending.error.email.too_big"]) })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 403: z.strictObject({ errors: z.array(z.strictObject({ code: z.enum(["10203", "10204"]), message: z.enum(["email.sending.error.email.sending_disabled", "email.sending.error.email.sender_not_configured"]) })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 429: z.strictObject({ errors: z.array(z.strictObject({ code: z.literal(10004), message: z.literal("email.sending.error.throttled") })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 500: z.strictObject({ errors: z.array(z.strictObject({ code: z.literal(10002), message: z.literal("email.sending.error.internal_server") })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: email_sending_EmailSendResponse, result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.enum(["10001", "10200", "10201", "10202"]), message: z.enum(["email.sending.error.invalid_request_schema", "email.sending.error.email.invalid", "email.sending.error.email.no_content_length", "email.sending.error.email.too_big"]) })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 403: z.strictObject({ errors: z.array(z.strictObject({ code: z.enum(["10203", "10204"]), message: z.enum(["email.sending.error.email.sending_disabled", "email.sending.error.email.sender_not_configured"]) })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 429: z.strictObject({ errors: z.array(z.strictObject({ code: z.literal(10004), message: z.literal("email.sending.error.throttled") })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 500: z.strictObject({ errors: z.array(z.strictObject({ code: z.literal(10002), message: z.literal("email.sending.error.internal_server") })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type get_Get_publicListSuppressionSending = typeof get_Get_publicListSuppressionSending;
@@ -32300,7 +32300,7 @@ export const delete_Delete__accounts__account_id__logs__control__cmb__config = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ account_id: logcontrol_identifier }), body: z.unknown() },
-  responses: { 200: logcontrol_api_response_common.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable() }).partial()), "4XX": logcontrol_api_response_common_failure },
+  responses: { 200: logcontrol_api_response_common.and(z.strictObject({ result: z.null() }).partial()), "4XX": logcontrol_api_response_common_failure },
 };
 
 export type get_Get__accounts__account_id__logs__control__cmb__config = typeof get_Get__accounts__account_id__logs__control__cmb__config;
@@ -40625,7 +40625,7 @@ export const get_Wor__list__workflows = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { query: z.strictObject({ per_page: z.coerce.number().min(1).max(100).default(10), page: z.coerce.number().min(1).default(1), search: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")) }).partial().optional(), path: z.strictObject({ account_id: z.string() }) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.array(z.strictObject({ class_name: z.string(), created_on: z.iso.datetime(), id: z.uuid(), instances: z.strictObject({ complete: z.number(), errored: z.number(), paused: z.number(), queued: z.number(), rollingBack: z.number(), running: z.number(), terminated: z.number(), waiting: z.number(), waitingForPause: z.number() }).partial(), modified_on: z.iso.datetime(), name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), schedules: z.array(z.strictObject({ cron: z.string(), next_instance: z.string() })).optional(), script_name: z.string(), triggered_on: z.iso.datetime().nullable() })), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.array(z.strictObject({ class_name: z.string(), created_on: z.iso.datetime(), id: z.uuid(), instances: z.strictObject({ complete: z.number(), errored: z.number(), paused: z.number(), queued: z.number(), rollingBack: z.number(), running: z.number(), terminated: z.number(), waiting: z.number(), waitingForPause: z.number() }).partial(), modified_on: z.iso.datetime(), name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), schedules: z.array(z.strictObject({ cron: z.string(), next_instance: z.string() })).optional(), script_name: z.string(), triggered_on: z.iso.datetime().nullable() })), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type delete_Wor__delete__workflow = typeof delete_Wor__delete__workflow;
@@ -40635,7 +40635,7 @@ export const delete_Wor__delete__workflow = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), account_id: z.string() }) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ status: z.literal("ok"), success: z.boolean().nullable() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ status: z.literal("ok"), success: z.boolean().nullable() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type get_Wor__get__workflow__details = typeof get_Wor__get__workflow__details;
@@ -40645,7 +40645,7 @@ export const get_Wor__get__workflow__details = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), account_id: z.string() }) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ class_name: z.string(), created_on: z.iso.datetime(), id: z.uuid(), instances: z.strictObject({ complete: z.number(), errored: z.number(), paused: z.number(), queued: z.number(), rollingBack: z.number(), running: z.number(), terminated: z.number(), waiting: z.number(), waitingForPause: z.number() }).partial(), modified_on: z.iso.datetime(), name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), schedules: z.array(z.strictObject({ cron: z.string(), next_instance: z.string() })).optional(), script_name: z.string(), triggered_on: z.iso.datetime().nullable() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ class_name: z.string(), created_on: z.iso.datetime(), id: z.uuid(), instances: z.strictObject({ complete: z.number(), errored: z.number(), paused: z.number(), queued: z.number(), rollingBack: z.number(), running: z.number(), terminated: z.number(), waiting: z.number(), waitingForPause: z.number() }).partial(), modified_on: z.iso.datetime(), name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), schedules: z.array(z.strictObject({ cron: z.string(), next_instance: z.string() })).optional(), script_name: z.string(), triggered_on: z.iso.datetime().nullable() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type put_Wor__create__or__modify__workflow = typeof put_Wor__create__or__modify__workflow;
@@ -40655,7 +40655,7 @@ export const put_Wor__create__or__modify__workflow = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), account_id: z.string() }), body: z.strictObject({ class_name: z.string().min(1).max(255), limits: z.strictObject({ steps: z.number().int().min(1) }).partial().optional(), schedules: z.array(z.strictObject({ cron: z.string().min(1).max(256) })).max(200).optional(), script_name: z.string().min(1).max(255) }) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ class_name: z.string(), created_on: z.iso.datetime(), id: z.uuid(), is_deleted: z.number(), modified_on: z.iso.datetime(), name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), script_name: z.string(), terminator_running: z.number(), triggered_on: z.iso.datetime().nullable(), version_id: z.uuid() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ class_name: z.string(), created_on: z.iso.datetime(), id: z.uuid(), is_deleted: z.number(), modified_on: z.iso.datetime(), name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), script_name: z.string(), terminator_running: z.number(), triggered_on: z.iso.datetime().nullable(), version_id: z.uuid() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type get_Wor__list__workflow__instances = typeof get_Wor__list__workflow__instances;
@@ -40665,7 +40665,7 @@ export const get_Wor__list__workflow__instances = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { query: z.strictObject({ page: z.coerce.number().min(1), per_page: z.coerce.number().min(1).max(100).default(50), cursor: z.string(), direction: z.enum(["asc", "desc"]), status: z.enum(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), date_start: z.iso.datetime(), date_end: z.iso.datetime() }).partial().optional(), path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), account_id: z.string() }) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.array(z.strictObject({ created_on: z.iso.datetime(), ended_on: z.iso.datetime().nullable(), id: z.string().min(1).max(100).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), modified_on: z.iso.datetime(), started_on: z.iso.datetime().nullable(), status: z.enum(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), trigger_source: z.enum(["unknown", "api", "binding", "event", "cron"]).optional(), version_id: z.uuid(), workflow_id: z.uuid() })), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.array(z.strictObject({ created_on: z.iso.datetime(), ended_on: z.iso.datetime().nullable(), id: z.string().min(1).max(100).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), modified_on: z.iso.datetime(), started_on: z.iso.datetime().nullable(), status: z.enum(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), trigger_source: z.enum(["unknown", "api", "binding", "event", "cron"]).optional(), version_id: z.uuid(), workflow_id: z.uuid() })), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type post_Wor__create__new__workflow__instance = typeof post_Wor__create__new__workflow__instance;
@@ -40675,7 +40675,7 @@ export const post_Wor__create__new__workflow__instance = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), account_id: z.string() }), body: z.strictObject({ instance_id: z.string().regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), instance_retention: z.strictObject({ error_retention: z.union([z.number().int(), z.string().regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$"))]).refine((data) => [z.number().int().safeParse(data).success, z.string().regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$")).safeParse(data).success].filter(Boolean).length === 1, { message: "oneOf" }), success_retention: z.union([z.number().int(), z.string().regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$"))]).refine((data) => [z.number().int().safeParse(data).success, z.string().regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$")).safeParse(data).success].filter(Boolean).length === 1, { message: "oneOf" }) }).partial(), params: z.record(z.string(), z.unknown()) }).partial().optional() },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ id: z.string().min(1).max(100).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), status: z.enum(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), trigger_source: z.enum(["unknown", "api", "binding", "event", "cron"]).optional(), version_id: z.uuid(), workflow_id: z.uuid() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ id: z.string().min(1).max(100).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), status: z.enum(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), trigger_source: z.enum(["unknown", "api", "binding", "event", "cron"]).optional(), version_id: z.uuid(), workflow_id: z.uuid() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type post_Wor__batch__create__workflow__instance = typeof post_Wor__batch__create__workflow__instance;
@@ -40685,7 +40685,7 @@ export const post_Wor__batch__create__workflow__instance = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), account_id: z.string() }), body: z.array(z.strictObject({ instance_id: z.string().regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), instance_retention: z.strictObject({ error_retention: z.union([z.number().int(), z.string().regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$"))]).refine((data) => [z.number().int().safeParse(data).success, z.string().regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$")).safeParse(data).success].filter(Boolean).length === 1, { message: "oneOf" }), success_retention: z.union([z.number().int(), z.string().regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$"))]).refine((data) => [z.number().int().safeParse(data).success, z.string().regex(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$")).safeParse(data).success].filter(Boolean).length === 1, { message: "oneOf" }) }).partial(), params: z.record(z.string(), z.unknown()) }).partial()).min(1).max(100) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.array(z.strictObject({ id: z.string().min(1).max(100).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), status: z.enum(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), trigger_source: z.enum(["unknown", "api", "binding", "event", "cron"]).optional(), version_id: z.uuid(), workflow_id: z.uuid() })), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.array(z.strictObject({ id: z.string().min(1).max(100).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), status: z.enum(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), trigger_source: z.enum(["unknown", "api", "binding", "event", "cron"]).optional(), version_id: z.uuid(), workflow_id: z.uuid() })), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type post_Wor__batch__terminate__workflow__instances = typeof post_Wor__batch__terminate__workflow__instances;
@@ -40695,7 +40695,7 @@ export const post_Wor__batch__terminate__workflow__instances = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), account_id: z.string() }), body: z.array(z.string().regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))).min(1).max(100) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ instancesTerminated: z.number(), status: z.enum(["ok", "already_running"]) }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ instancesTerminated: z.number(), status: z.enum(["ok", "already_running"]) }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type get_Wor__status__terminate__workflow__instances = typeof get_Wor__status__terminate__workflow__instances;
@@ -40705,7 +40705,7 @@ export const get_Wor__status__terminate__workflow__instances = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), account_id: z.string() }) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ status: z.enum(["running", "not_running"]) }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ status: z.enum(["running", "not_running"]) }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type get_Wor__describe__workflow__instance = typeof get_Wor__describe__workflow__instance;
@@ -40715,7 +40715,7 @@ export const get_Wor__describe__workflow__instance = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { query: z.strictObject({ simple: z.enum(["true", "false"]).default("false"), order: z.enum(["asc", "desc"]).default("asc") }).partial().optional(), path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), instance_id: z.string().min(1).max(271), account_id: z.string() }) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ end: z.iso.datetime().nullable(), error: z.strictObject({ message: z.string(), name: z.string() }).nullable(), output: z.union([z.string(), z.number()]), params: z.record(z.string(), z.unknown()), queued: z.iso.datetime(), rollback: z.strictObject({ error: z.strictObject({ message: z.string(), name: z.string() }).nullable(), outcome: z.enum(["complete", "failed"]) }).nullable(), schedule: z.strictObject({ cron: z.string(), scheduledTime: z.number() }).optional(), start: z.iso.datetime().nullable(), status: z.enum(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), step_count: z.number().int(), steps: z.array(z.union([z.strictObject({ attempts: z.array(z.strictObject({ end: z.iso.datetime().nullable(), error: z.strictObject({ message: z.string(), name: z.string() }).nullable(), start: z.iso.datetime(), success: z.boolean().nullable() })), config: z.strictObject({ retries: z.strictObject({ backoff: z.enum(["constant", "linear", "exponential"]).optional(), delay: z.union([z.string(), z.number()]), limit: z.number() }), sensitive: z.literal("output").optional(), timeout: z.union([z.string(), z.number()]) }), end: z.iso.datetime().nullable(), name: z.string(), output: z.string().nullable(), start: z.iso.datetime(), success: z.boolean().nullable(), type: z.enum(["step", "rollback"]) }), z.strictObject({ end: z.iso.datetime(), error: z.strictObject({ message: z.string(), name: z.string() }).nullable(), finished: z.boolean(), name: z.string(), start: z.iso.datetime(), type: z.literal("sleep") }), z.strictObject({ trigger: z.strictObject({ source: z.string() }), type: z.literal("termination") }), z.strictObject({ end: z.iso.datetime(), error: z.strictObject({ message: z.string(), name: z.string() }).nullable(), finished: z.boolean(), name: z.string(), output: z.string().optional(), start: z.iso.datetime(), type: z.literal("waitForEvent") })])), success: z.boolean().nullable(), trigger: z.strictObject({ source: z.enum(["unknown", "api", "binding", "event", "cron"]) }), versionId: z.uuid() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ end: z.iso.datetime().nullable(), error: z.strictObject({ message: z.string(), name: z.string() }).nullable(), output: z.union([z.string(), z.number()]), params: z.record(z.string(), z.unknown()), queued: z.iso.datetime(), rollback: z.strictObject({ error: z.strictObject({ message: z.string(), name: z.string() }).nullable(), outcome: z.enum(["complete", "failed"]) }).nullable(), schedule: z.strictObject({ cron: z.string(), scheduledTime: z.number() }).optional(), start: z.iso.datetime().nullable(), status: z.enum(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), step_count: z.number().int(), steps: z.array(z.union([z.strictObject({ attempts: z.array(z.strictObject({ end: z.iso.datetime().nullable(), error: z.strictObject({ message: z.string(), name: z.string() }).nullable(), start: z.iso.datetime(), success: z.boolean().nullable() })), config: z.strictObject({ retries: z.strictObject({ backoff: z.enum(["constant", "linear", "exponential"]).optional(), delay: z.union([z.string(), z.number()]), limit: z.number() }), sensitive: z.literal("output").optional(), timeout: z.union([z.string(), z.number()]) }), end: z.iso.datetime().nullable(), name: z.string(), output: z.string().nullable(), start: z.iso.datetime(), success: z.boolean().nullable(), type: z.enum(["step", "rollback"]) }), z.strictObject({ end: z.iso.datetime(), error: z.strictObject({ message: z.string(), name: z.string() }).nullable(), finished: z.boolean(), name: z.string(), start: z.iso.datetime(), type: z.literal("sleep") }), z.strictObject({ trigger: z.strictObject({ source: z.string() }), type: z.literal("termination") }), z.strictObject({ end: z.iso.datetime(), error: z.strictObject({ message: z.string(), name: z.string() }).nullable(), finished: z.boolean(), name: z.string(), output: z.string().optional(), start: z.iso.datetime(), type: z.literal("waitForEvent") })])), success: z.boolean().nullable(), trigger: z.strictObject({ source: z.enum(["unknown", "api", "binding", "event", "cron"]) }), versionId: z.uuid() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type post_Wor__send__event__workflow__instance = typeof post_Wor__send__event__workflow__instance;
@@ -40725,7 +40725,7 @@ export const post_Wor__send__event__workflow__instance = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), instance_id: z.string().min(1).max(271), event_type: z.string().min(1).max(100).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), account_id: z.string() }), body: z.record(z.string(), z.unknown()) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.record(z.string(), z.unknown()).optional(), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.record(z.string(), z.unknown()).optional(), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type patch_Wor__change__status__workflow__instance = typeof patch_Wor__change__status__workflow__instance;
@@ -40735,7 +40735,7 @@ export const patch_Wor__change__status__workflow__instance = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), instance_id: z.string().min(1).max(271), account_id: z.string() }), body: z.union([z.strictObject({ status: z.literal("pause") }), z.strictObject({ status: z.literal("resume") }), z.strictObject({ rollback: z.boolean().optional(), status: z.literal("terminate") }), z.strictObject({ from: z.strictObject({ count: z.number().int().gt(0).optional(), name: z.string().min(1).max(256), type: z.enum(["do", "sleep", "waitForEvent"]).optional() }).optional(), status: z.literal("restart") })]).refine((data) => [z.strictObject({ status: z.literal("pause") }).safeParse(data).success, z.strictObject({ status: z.literal("resume") }).safeParse(data).success, z.strictObject({ rollback: z.boolean().optional(), status: z.literal("terminate") }).safeParse(data).success, z.strictObject({ from: z.strictObject({ count: z.number().int().gt(0).optional(), name: z.string().min(1).max(256), type: z.enum(["do", "sleep", "waitForEvent"]).optional() }).optional(), status: z.literal("restart") }).safeParse(data).success].filter(Boolean).length === 1, { message: "oneOf" }) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ status: z.enum(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), timestamp: z.iso.datetime() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 409: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ status: z.enum(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]), timestamp: z.iso.datetime() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 409: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type get_Wor__get__workflow__instance__step = typeof get_Wor__get__workflow__instance__step;
@@ -40745,7 +40745,7 @@ export const get_Wor__get__workflow__instance__step = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { query: z.strictObject({ name: z.string().min(1), type: z.enum(["step", "waitForEvent"]), attempt: z.coerce.number().int().gt(0).optional() }), path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), instance_id: z.string().min(1).max(271), account_id: z.string() }) },
-  responses: { 200: z.union([z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ error: z.strictObject({ message: z.string(), name: z.string() }).nullable(), output: z.record(z.string(), z.unknown()).optional(), status: z.enum(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]) }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), z.custom<Blob>((v) => typeof Blob !== "undefined" && v instanceof Blob)]), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 429: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 500: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.union([z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ error: z.strictObject({ message: z.string(), name: z.string() }).nullable(), output: z.record(z.string(), z.unknown()).optional(), status: z.enum(["queued", "running", "paused", "errored", "terminated", "complete", "waitingForPause", "waiting", "rollingBack"]) }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), z.custom<Blob>((v) => typeof Blob !== "undefined" && v instanceof Blob)]), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 429: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 500: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type get_Wor__list__workflow__versions = typeof get_Wor__list__workflow__versions;
@@ -40755,7 +40755,7 @@ export const get_Wor__list__workflow__versions = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { query: z.strictObject({ per_page: z.coerce.number().min(1).max(100).default(50), page: z.coerce.number().min(1).default(1) }).partial().optional(), path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), account_id: z.string() }) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.array(z.strictObject({ class_name: z.string(), created_on: z.iso.datetime(), has_dag: z.boolean(), id: z.uuid(), language: z.enum(["javascript", "python"]), limits: z.strictObject({ steps: z.number().int().min(1) }).partial().optional(), modified_on: z.iso.datetime(), workflow_id: z.uuid() })), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.array(z.strictObject({ class_name: z.string(), created_on: z.iso.datetime(), has_dag: z.boolean(), id: z.uuid(), language: z.enum(["javascript", "python"]), limits: z.strictObject({ steps: z.number().int().min(1) }).partial().optional(), modified_on: z.iso.datetime(), workflow_id: z.uuid() })), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type get_Wor__describe__workflow__versions = typeof get_Wor__describe__workflow__versions;
@@ -40765,7 +40765,7 @@ export const get_Wor__describe__workflow__versions = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), version_id: z.uuid(), account_id: z.string() }) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ class_name: z.string(), created_on: z.iso.datetime(), has_dag: z.boolean(), id: z.uuid(), language: z.enum(["javascript", "python"]), limits: z.strictObject({ steps: z.number().int().min(1) }).partial().optional(), modified_on: z.iso.datetime(), workflow_id: z.uuid() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ class_name: z.string(), created_on: z.iso.datetime(), has_dag: z.boolean(), id: z.uuid(), language: z.enum(["javascript", "python"]), limits: z.strictObject({ steps: z.number().int().min(1) }).partial().optional(), modified_on: z.iso.datetime(), workflow_id: z.uuid() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 400: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type get_Wor__describe__workflow__versions__dag = typeof get_Wor__describe__workflow__versions__dag;
@@ -40775,7 +40775,7 @@ export const get_Wor__describe__workflow__versions__dag = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), version_id: z.uuid(), account_id: z.string() }) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ class_name: z.string(), created_on: z.iso.datetime(), dag: z.record(z.string(), z.unknown()).nullable(), id: z.uuid(), modified_on: z.iso.datetime(), workflow_id: z.uuid() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ class_name: z.string(), created_on: z.iso.datetime(), dag: z.record(z.string(), z.unknown()).nullable(), id: z.uuid(), modified_on: z.iso.datetime(), workflow_id: z.uuid() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type get_Wor__describe__workflow__versions__graph = typeof get_Wor__describe__workflow__versions__graph;
@@ -40785,7 +40785,7 @@ export const get_Wor__describe__workflow__versions__graph = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ workflow_name: z.string().min(1).max(64).regex(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")), version_id: z.uuid(), account_id: z.string() }) },
-  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ class_name: z.string(), created_on: z.iso.datetime(), graph: z.strictObject({ version: z.number(), workflow: z.strictObject({ class_name: z.string(), functions: z.record(z.string(), z.strictObject({ name: z.string(), nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("function_def") })), nodes: z.array(z.union([z.strictObject({ duration: z.union([z.number(), z.string()]), name: z.string(), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("step_sleep") }), z.strictObject({ config: z.strictObject({ retries: z.strictObject({ backoff: z.enum(["constant", "linear", "exponential"]), delay: z.union([z.number(), z.string()]), limit: z.number() }), timeout: z.union([z.number(), z.string()]) }), name: z.string(), nodes: z.array(z.record(z.string(), z.unknown())), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("step_do") }), z.strictObject({ name: z.string(), options: z.strictObject({ event_type: z.string(), timeout: z.union([z.number(), z.string()]) }).nullable(), payload: z.union([z.strictObject({ type: z.literal("unknown") }), z.strictObject({ fields: z.record(z.string(), z.record(z.string(), z.unknown())), type: z.literal("object") })]).optional(), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("step_wait_for_event") }), z.strictObject({ name: z.string(), resolves: z.number().optional(), starts: z.number().optional(), timestamp: z.string(), type: z.literal("step_sleep_until") }), z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("loop") }), z.strictObject({ kind: z.enum(["all", "any", "all_settled", "race"]), nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("parallel") }), z.strictObject({ catch_block: z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }).nullable(), finally_block: z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }).nullable(), try_block: z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }).nullable(), type: z.literal("try") }), z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }), z.strictObject({ branches: z.array(z.strictObject({ condition: z.string().nullable(), nodes: z.array(z.record(z.string(), z.unknown())) })), type: z.literal("if") }), z.strictObject({ branches: z.array(z.strictObject({ condition: z.string().nullable(), nodes: z.array(z.record(z.string(), z.unknown())) })), discriminant: z.string(), type: z.literal("switch") }), z.strictObject({ class_name: z.string(), functions: z.record(z.string(), z.strictObject({ name: z.string(), nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("function_def") })), nodes: z.array(z.record(z.string(), z.unknown())), payload: z.union([z.strictObject({ type: z.literal("unknown") }), z.strictObject({ fields: z.record(z.string(), z.record(z.string(), z.unknown())), type: z.literal("object") })]).optional(), type: z.literal("start") }), z.strictObject({ name: z.string(), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("function_call") }), z.strictObject({ name: z.string(), nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("function_def") }), z.strictObject({ kind: z.enum(["break", "return"]), type: z.literal("break") })]).refine((data) => [z.strictObject({ duration: z.union([z.number(), z.string()]), name: z.string(), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("step_sleep") }).safeParse(data).success, z.strictObject({ config: z.strictObject({ retries: z.strictObject({ backoff: z.enum(["constant", "linear", "exponential"]), delay: z.union([z.number(), z.string()]), limit: z.number() }), timeout: z.union([z.number(), z.string()]) }), name: z.string(), nodes: z.array(z.record(z.string(), z.unknown())), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("step_do") }).safeParse(data).success, z.strictObject({ name: z.string(), options: z.strictObject({ event_type: z.string(), timeout: z.union([z.number(), z.string()]) }).nullable(), payload: z.union([z.strictObject({ type: z.literal("unknown") }), z.strictObject({ fields: z.record(z.string(), z.record(z.string(), z.unknown())), type: z.literal("object") })]).optional(), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("step_wait_for_event") }).safeParse(data).success, z.strictObject({ name: z.string(), resolves: z.number().optional(), starts: z.number().optional(), timestamp: z.string(), type: z.literal("step_sleep_until") }).safeParse(data).success, z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("loop") }).safeParse(data).success, z.strictObject({ kind: z.enum(["all", "any", "all_settled", "race"]), nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("parallel") }).safeParse(data).success, z.strictObject({ catch_block: z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }).nullable(), finally_block: z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }).nullable(), try_block: z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }).nullable(), type: z.literal("try") }).safeParse(data).success, z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }).safeParse(data).success, z.strictObject({ branches: z.array(z.strictObject({ condition: z.string().nullable(), nodes: z.array(z.record(z.string(), z.unknown())) })), type: z.literal("if") }).safeParse(data).success, z.strictObject({ branches: z.array(z.strictObject({ condition: z.string().nullable(), nodes: z.array(z.record(z.string(), z.unknown())) })), discriminant: z.string(), type: z.literal("switch") }).safeParse(data).success, z.strictObject({ class_name: z.string(), functions: z.record(z.string(), z.strictObject({ name: z.string(), nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("function_def") })), nodes: z.array(z.record(z.string(), z.unknown())), payload: z.union([z.strictObject({ type: z.literal("unknown") }), z.strictObject({ fields: z.record(z.string(), z.record(z.string(), z.unknown())), type: z.literal("object") })]).optional(), type: z.literal("start") }).safeParse(data).success, z.strictObject({ name: z.string(), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("function_call") }).safeParse(data).success, z.strictObject({ name: z.string(), nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("function_def") }).safeParse(data).success, z.strictObject({ kind: z.enum(["break", "return"]), type: z.literal("break") }).safeParse(data).success].filter(Boolean).length === 1, { message: "oneOf" })), payload: z.union([z.strictObject({ type: z.literal("unknown") }), z.strictObject({ fields: z.record(z.string(), z.record(z.string(), z.unknown())), type: z.literal("object") })]).optional() }) }).nullable(), id: z.uuid(), modified_on: z.iso.datetime(), workflow_id: z.uuid() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }) },
+  responses: { 200: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.strictObject({ code: z.number(), message: z.string() })), result: z.strictObject({ class_name: z.string(), created_on: z.iso.datetime(), graph: z.strictObject({ version: z.number(), workflow: z.strictObject({ class_name: z.string(), functions: z.record(z.string(), z.strictObject({ name: z.string(), nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("function_def") })), nodes: z.array(z.union([z.strictObject({ duration: z.union([z.number(), z.string()]), name: z.string(), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("step_sleep") }), z.strictObject({ config: z.strictObject({ retries: z.strictObject({ backoff: z.enum(["constant", "linear", "exponential"]), delay: z.union([z.number(), z.string()]), limit: z.number() }), timeout: z.union([z.number(), z.string()]) }), name: z.string(), nodes: z.array(z.record(z.string(), z.unknown())), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("step_do") }), z.strictObject({ name: z.string(), options: z.strictObject({ event_type: z.string(), timeout: z.union([z.number(), z.string()]) }).nullable(), payload: z.union([z.strictObject({ type: z.literal("unknown") }), z.strictObject({ fields: z.record(z.string(), z.record(z.string(), z.unknown())), type: z.literal("object") })]).optional(), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("step_wait_for_event") }), z.strictObject({ name: z.string(), resolves: z.number().optional(), starts: z.number().optional(), timestamp: z.string(), type: z.literal("step_sleep_until") }), z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("loop") }), z.strictObject({ kind: z.enum(["all", "any", "all_settled", "race"]), nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("parallel") }), z.strictObject({ catch_block: z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }).nullable(), finally_block: z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }).nullable(), try_block: z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }).nullable(), type: z.literal("try") }), z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }), z.strictObject({ branches: z.array(z.strictObject({ condition: z.string().nullable(), nodes: z.array(z.record(z.string(), z.unknown())) })), type: z.literal("if") }), z.strictObject({ branches: z.array(z.strictObject({ condition: z.string().nullable(), nodes: z.array(z.record(z.string(), z.unknown())) })), discriminant: z.string(), type: z.literal("switch") }), z.strictObject({ class_name: z.string(), functions: z.record(z.string(), z.strictObject({ name: z.string(), nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("function_def") })), nodes: z.array(z.record(z.string(), z.unknown())), payload: z.union([z.strictObject({ type: z.literal("unknown") }), z.strictObject({ fields: z.record(z.string(), z.record(z.string(), z.unknown())), type: z.literal("object") })]).optional(), type: z.literal("start") }), z.strictObject({ name: z.string(), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("function_call") }), z.strictObject({ name: z.string(), nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("function_def") }), z.strictObject({ kind: z.enum(["break", "return"]), type: z.literal("break") })]).refine((data) => [z.strictObject({ duration: z.union([z.number(), z.string()]), name: z.string(), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("step_sleep") }).safeParse(data).success, z.strictObject({ config: z.strictObject({ retries: z.strictObject({ backoff: z.enum(["constant", "linear", "exponential"]), delay: z.union([z.number(), z.string()]), limit: z.number() }), timeout: z.union([z.number(), z.string()]) }), name: z.string(), nodes: z.array(z.record(z.string(), z.unknown())), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("step_do") }).safeParse(data).success, z.strictObject({ name: z.string(), options: z.strictObject({ event_type: z.string(), timeout: z.union([z.number(), z.string()]) }).nullable(), payload: z.union([z.strictObject({ type: z.literal("unknown") }), z.strictObject({ fields: z.record(z.string(), z.record(z.string(), z.unknown())), type: z.literal("object") })]).optional(), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("step_wait_for_event") }).safeParse(data).success, z.strictObject({ name: z.string(), resolves: z.number().optional(), starts: z.number().optional(), timestamp: z.string(), type: z.literal("step_sleep_until") }).safeParse(data).success, z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("loop") }).safeParse(data).success, z.strictObject({ kind: z.enum(["all", "any", "all_settled", "race"]), nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("parallel") }).safeParse(data).success, z.strictObject({ catch_block: z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }).nullable(), finally_block: z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }).nullable(), try_block: z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }).nullable(), type: z.literal("try") }).safeParse(data).success, z.strictObject({ nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("block") }).safeParse(data).success, z.strictObject({ branches: z.array(z.strictObject({ condition: z.string().nullable(), nodes: z.array(z.record(z.string(), z.unknown())) })), type: z.literal("if") }).safeParse(data).success, z.strictObject({ branches: z.array(z.strictObject({ condition: z.string().nullable(), nodes: z.array(z.record(z.string(), z.unknown())) })), discriminant: z.string(), type: z.literal("switch") }).safeParse(data).success, z.strictObject({ class_name: z.string(), functions: z.record(z.string(), z.strictObject({ name: z.string(), nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("function_def") })), nodes: z.array(z.record(z.string(), z.unknown())), payload: z.union([z.strictObject({ type: z.literal("unknown") }), z.strictObject({ fields: z.record(z.string(), z.record(z.string(), z.unknown())), type: z.literal("object") })]).optional(), type: z.literal("start") }).safeParse(data).success, z.strictObject({ name: z.string(), resolves: z.number().optional(), starts: z.number().optional(), type: z.literal("function_call") }).safeParse(data).success, z.strictObject({ name: z.string(), nodes: z.array(z.record(z.string(), z.unknown())), type: z.literal("function_def") }).safeParse(data).success, z.strictObject({ kind: z.enum(["break", "return"]), type: z.literal("break") }).safeParse(data).success].filter(Boolean).length === 1, { message: "oneOf" })), payload: z.union([z.strictObject({ type: z.literal("unknown") }), z.strictObject({ fields: z.record(z.string(), z.record(z.string(), z.unknown())), type: z.literal("object") })]).optional() }) }).nullable(), id: z.uuid(), modified_on: z.iso.datetime(), workflow_id: z.uuid() }), result_info: z.strictObject({ count: z.number(), cursor: z.string().optional(), page: z.number().optional(), per_page: z.number(), total_count: z.number(), total_pages: z.number().optional() }).optional(), success: z.literal(true) }), 404: z.strictObject({ errors: z.array(z.strictObject({ code: z.number(), message: z.string() })), messages: z.array(z.string()), result: z.null(), success: z.literal(false) }) },
 };
 
 export type get_Zero__trust__accounts__get__connectivity__settings = typeof get_Zero__trust__accounts__get__connectivity__settings;
@@ -48237,7 +48237,7 @@ export const get_ListZoneSnippets = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { query: z.strictObject({ page: snippets_Page, per_page: snippets_PerPage }).partial().optional(), path: z.strictObject({ zone_id: snippets_ZoneId }) },
-  responses: { 200: snippets_Response.and(z.strictObject({ errors: z.array(z.record(z.string(), z.unknown())), result: z.array(snippets_Snippet_schemas), result_info: snippets_ResultInfo, success: z.literal(true) }).partial()), "4XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: snippets_Response.and(z.strictObject({ errors: z.tuple([]), result: z.array(snippets_Snippet_schemas), result_info: snippets_ResultInfo, success: z.literal(true) }).partial()), "4XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()) },
 };
 
 export type delete_DeleteZoneSnippetRules = typeof delete_DeleteZoneSnippetRules;
@@ -48247,7 +48247,7 @@ export const delete_DeleteZoneSnippetRules = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ zone_id: snippets_ZoneId }) },
-  responses: { 200: snippets_Response.and(z.strictObject({ errors: z.array(z.record(z.string(), z.unknown())), result: snippets_SnippetRules_schemas, success: z.literal(true) }).partial()), "4XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: snippets_Response.and(z.strictObject({ errors: z.tuple([]), result: snippets_SnippetRules_schemas, success: z.literal(true) }).partial()), "4XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()) },
 };
 
 export type get_ListZoneSnippetRules = typeof get_ListZoneSnippetRules;
@@ -48257,7 +48257,7 @@ export const get_ListZoneSnippetRules = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ zone_id: snippets_ZoneId }) },
-  responses: { 200: snippets_Response.and(z.strictObject({ errors: z.array(z.record(z.string(), z.unknown())), result: snippets_SnippetRules_schemas, success: z.literal(true) }).partial()), "4XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: snippets_Response.and(z.strictObject({ errors: z.tuple([]), result: snippets_SnippetRules_schemas, success: z.literal(true) }).partial()), "4XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()) },
 };
 
 export type put_UpdateZoneSnippetRules = typeof put_UpdateZoneSnippetRules;
@@ -48267,7 +48267,7 @@ export const put_UpdateZoneSnippetRules = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ zone_id: snippets_ZoneId }), body: z.strictObject({ rules: snippets_SnippetRules_schemas }) },
-  responses: { 200: snippets_Response.and(z.strictObject({ errors: z.array(z.record(z.string(), z.unknown())), result: snippets_SnippetRules_schemas, success: z.literal(true) }).partial()), "4XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: snippets_Response.and(z.strictObject({ errors: z.tuple([]), result: snippets_SnippetRules_schemas, success: z.literal(true) }).partial()), "4XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()) },
 };
 
 export type delete_DeleteZoneSnippet = typeof delete_DeleteZoneSnippet;
@@ -48277,7 +48277,7 @@ export const delete_DeleteZoneSnippet = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }) },
-  responses: { 200: snippets_Response.and(z.strictObject({ errors: z.array(z.record(z.string(), z.unknown())), result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(true) }).partial()), "4XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: snippets_Response.and(z.strictObject({ errors: z.tuple([]), result: z.null(), success: z.literal(true) }).partial()), "4XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()) },
 };
 
 export type get_GetZoneSnippet = typeof get_GetZoneSnippet;
@@ -48287,7 +48287,7 @@ export const get_GetZoneSnippet = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }) },
-  responses: { 200: snippets_Response.and(z.strictObject({ errors: z.array(z.record(z.string(), z.unknown())), result: snippets_Snippet_schemas, success: z.literal(true) }).partial()), "4XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: snippets_Response.and(z.strictObject({ errors: z.tuple([]), result: snippets_Snippet_schemas, success: z.literal(true) }).partial()), "4XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()) },
 };
 
 export type put_UpdateZoneSnippet = typeof put_UpdateZoneSnippet;
@@ -48297,7 +48297,7 @@ export const put_UpdateZoneSnippet = {
   requestFormat: z.literal("form-data"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }), body: z.object({ metadata: z.strictObject({ main_module: snippets_SnippetMainModule }) }).catchall(snippets_SnippetFiles) },
-  responses: { 200: snippets_Response.and(z.strictObject({ errors: z.array(z.record(z.string(), z.unknown())), result: snippets_Snippet_schemas, success: z.literal(true) }).partial()), "4XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: snippets_Response.and(z.strictObject({ errors: z.tuple([]), result: snippets_Snippet_schemas, success: z.literal(true) }).partial()), "4XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()) },
 };
 
 export type get_GetZoneSnippetContent = typeof get_GetZoneSnippetContent;
@@ -48307,7 +48307,7 @@ export const get_GetZoneSnippetContent = {
   requestFormat: z.literal("json"),
   responseFormat: z.literal("json"),
   parameters: { path: z.strictObject({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }) },
-  responses: { 200: z.unknown(), "4XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.record(z.string(), z.unknown()).nullable(), success: z.literal(false) }).partial()) },
+  responses: { 200: z.unknown(), "4XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()), "5XX": snippets_Response.and(z.strictObject({ result: z.null(), success: z.literal(false) }).partial()) },
   responseHeaders: { 200: z.strictObject({ "cf-entrypoint": snippets_SnippetMainModule }) },
 };
 

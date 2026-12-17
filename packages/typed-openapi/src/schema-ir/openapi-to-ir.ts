@@ -312,7 +312,7 @@ const openApiToIrInnerBody = (input: unknown, ctx: SchemaIrConvertContext, path:
     }
   }
 
-  if (!schemaType && schema.enum) {
+  if (schema.enum) {
     return withNullable(enumToIr(schema.enum, meta), schema);
   }
 

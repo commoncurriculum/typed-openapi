@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
 import { z } from "zod";
+import { type, type Type } from "arktype";
 import { openApiToIr } from "../src/schema-ir/openapi-to-ir.ts";
 import { irToTs, buildIrToTsOptions } from "../src/schema-ir/ir-to-ts.ts";
 import { generateFile } from "../src/generator.ts";
@@ -228,6 +229,28 @@ describe("complex enum runtime + e2e (C002)", () => {
     const schema = new Function("z", `return ${expr}`)(z) as z.ZodType;
     expect(schema.safeParse({ op: "add", n: 1 }).success).toBe(true);
     expect(schema.safeParse({ op: "mul", n: 1 }).success).toBe(false);
+  });
+
+  test("an array schema's enum is the list of arrays it allows", () => {
+    const adapter = getRuntimeAdapter("arktype");
+    const ctx = createEmitCtx(resolveValidationPolicy("formats"), new Set());
+    const node = openApiToIr(
+      {
+        type: "array",
+        items: { type: "string" },
+        enum: [
+          ["user", "name"],
+          ["user", "email"],
+        ],
+      },
+      irCtx,
+    );
+    const schema = new Function("type", `return ${adapter.emitNode(node, ctx)}`)(type) as Type;
+    expect(schema.allows(["user", "name"])).toBe(true);
+    expect(schema.allows(["user", "email"])).toBe(true);
+    expect(schema.allows(["user"])).toBe(false);
+    expect(schema.allows(["user", "id"])).toBe(false);
+    expect(schema.allows(["user", "name", "x"])).toBe(false);
   });
 
   test("generated none client typechecks object enum", { timeout: 60_000 }, async () => {

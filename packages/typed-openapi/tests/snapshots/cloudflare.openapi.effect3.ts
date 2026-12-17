@@ -1075,7 +1075,7 @@ export type access_allowed_origins_2 = S.Schema.Type<typeof access_allowed_origi
 export const access_any_valid_service_token_rule = S.Struct({ any_valid_service_token: S.Record({ key: S.String, value: S.Unknown }) });
 export type access_any_valid_service_token_rule = S.Schema.Type<typeof access_any_valid_service_token_rule>;
 
-export const access_api_response_common_failure = S.Struct({ errors: access_messages, messages: access_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const access_api_response_common_failure = S.Struct({ errors: access_messages, messages: access_messages, result: S.Null, success: S.Literal(false) });
 export type access_api_response_common_failure = S.Schema.Type<typeof access_api_response_common_failure>;
 
 export const access_app_count = S.Int;
@@ -2467,7 +2467,7 @@ export type addressing_advertised_response = S.Schema.Type<typeof addressing_adv
 export const addressing_api_response_collection = addressing_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type addressing_api_response_collection = S.Schema.Type<typeof addressing_api_response_collection>;
 
-export const addressing_api_response_common_failure = S.Struct({ errors: addressing_messages, messages: addressing_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const addressing_api_response_common_failure = S.Struct({ errors: addressing_messages, messages: addressing_messages, result: S.Null, success: S.Literal(false) });
 export type addressing_api_response_common_failure = S.Schema.Type<typeof addressing_api_response_common_failure>;
 
 export const addressing_approved = S.String;
@@ -2773,7 +2773,7 @@ export type alexandria_api_response_common = S.Schema.Type<typeof alexandria_api
 export const alexandria_api_response_collection = alexandria_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type alexandria_api_response_collection = S.Schema.Type<typeof alexandria_api_response_collection>;
 
-export const alexandria_api_response_common_failure = S.Struct({ errors: alexandria_messages, messages: alexandria_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const alexandria_api_response_common_failure = S.Struct({ errors: alexandria_messages, messages: alexandria_messages, result: S.Null, success: S.Literal(false) });
 export type alexandria_api_response_common_failure = S.Schema.Type<typeof alexandria_api_response_common_failure>;
 
 export const alexandria_application_confidence_score = S.Number;
@@ -2968,7 +2968,7 @@ export type api_shield_api_response_common = S.Schema.Type<typeof api_shield_api
 export const api_shield_api_response_collection = api_shield_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type api_shield_api_response_collection = S.Schema.Type<typeof api_shield_api_response_collection>;
 
-export const api_shield_api_response_common_failure = S.Struct({ errors: api_shield_messages, messages: api_shield_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const api_shield_api_response_common_failure = S.Struct({ errors: api_shield_messages, messages: api_shield_messages, result: S.Null, success: S.Literal(false) });
 export type api_shield_api_response_common_failure = S.Schema.Type<typeof api_shield_api_response_common_failure>;
 
 export const api_shield_api_response_single = api_shield_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -3322,7 +3322,7 @@ export type argo_analytics_messages = S.Schema.Type<typeof argo_analytics_messag
 export const argo_analytics_api_response_common = S.Struct({ errors: argo_analytics_messages, messages: argo_analytics_messages, result: S.Union(S.Record({ key: S.String, value: S.Unknown }), S.Array(S.Unknown), S.String), success: S.Literal(true) });
 export type argo_analytics_api_response_common = S.Schema.Type<typeof argo_analytics_api_response_common>;
 
-export const argo_analytics_api_response_common_failure = S.Struct({ errors: argo_analytics_messages, messages: argo_analytics_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const argo_analytics_api_response_common_failure = S.Struct({ errors: argo_analytics_messages, messages: argo_analytics_messages, result: S.Null, success: S.Literal(false) });
 export type argo_analytics_api_response_common_failure = S.Schema.Type<typeof argo_analytics_api_response_common_failure>;
 
 export const argo_analytics_api_response_single = argo_analytics_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Union(S.NullOr(S.Record({ key: S.String, value: S.Unknown })), S.NullOr(S.String))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -3337,7 +3337,7 @@ export type argo_analytics_response_single = S.Schema.Type<typeof argo_analytics
 export const argo_config_messages = S.Array(S.Struct({ code: S.Int.pipe(S.greaterThanOrEqualTo(1000)), message: S.String }));
 export type argo_config_messages = S.Schema.Type<typeof argo_config_messages>;
 
-export const argo_config_api_response_common_failure = S.Struct({ errors: argo_config_messages, messages: argo_config_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const argo_config_api_response_common_failure = S.Struct({ errors: argo_config_messages, messages: argo_config_messages, result: S.Null, success: S.Literal(false) });
 export type argo_config_api_response_common_failure = S.Schema.Type<typeof argo_config_api_response_common_failure>;
 
 export const argo_config_editable = S.Boolean;
@@ -3496,7 +3496,7 @@ export type bill_subs_api_action = S.Schema.Type<typeof bill_subs_api_action>;
 export const bill_subs_api_amount = S.Number;
 export type bill_subs_api_amount = S.Schema.Type<typeof bill_subs_api_amount>;
 
-export const bill_subs_api_api_response_common_failure = S.Struct({ errors: bill_subs_api_messages, messages: bill_subs_api_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const bill_subs_api_api_response_common_failure = S.Struct({ errors: bill_subs_api_messages, messages: bill_subs_api_messages, result: S.Null, success: S.Literal(false) });
 export type bill_subs_api_api_response_common_failure = S.Schema.Type<typeof bill_subs_api_api_response_common_failure>;
 
 export const bill_subs_api_can_subscribe = Boolean_default_false;
@@ -3637,7 +3637,7 @@ export type bot_management_messages = S.Schema.Type<typeof bot_management_messag
 export const bot_management_api_response_common = S.Struct({ errors: bot_management_messages, messages: bot_management_messages, success: S.Literal(true) });
 export type bot_management_api_response_common = S.Schema.Type<typeof bot_management_api_response_common>;
 
-export const bot_management_api_response_common_failure = S.Struct({ errors: bot_management_messages, messages: bot_management_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const bot_management_api_response_common_failure = S.Struct({ errors: bot_management_messages, messages: bot_management_messages, result: S.Null, success: S.Literal(false) });
 export type bot_management_api_response_common_failure = S.Schema.Type<typeof bot_management_api_response_common_failure>;
 
 export const bot_management_api_response_single = bot_management_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -4081,7 +4081,7 @@ export type cache_rules_messages = S.Schema.Type<typeof cache_rules_messages>;
 export const cache_rules_api_response_common = S.Struct({ errors: cache_rules_messages, messages: cache_rules_messages, success: S.Literal(true) });
 export type cache_rules_api_response_common = S.Schema.Type<typeof cache_rules_api_response_common>;
 
-export const cache_rules_api_response_common_failure = S.Struct({ errors: cache_rules_messages.pipe(S.filter((value) => S.is(S.Array(S.Record({ key: S.String, value: S.Unknown })))(value))), messages: cache_rules_messages.pipe(S.filter((value) => S.is(S.Array(S.Record({ key: S.String, value: S.Unknown })))(value))), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const cache_rules_api_response_common_failure = S.Struct({ errors: cache_rules_messages.pipe(S.filter((value) => S.is(S.Array(S.Record({ key: S.String, value: S.Unknown })))(value))), messages: cache_rules_messages.pipe(S.filter((value) => S.is(S.Array(S.Record({ key: S.String, value: S.Unknown })))(value))), result: S.Null, success: S.Literal(false) });
 export type cache_rules_api_response_common_failure = S.Schema.Type<typeof cache_rules_api_response_common_failure>;
 
 export const cache_rules_cache_reserve = cache_rules_base.pipe(S.filter((value) => S.is(S.Struct({ id: S.optional(S.Literal("cache_reserve")) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -4303,7 +4303,7 @@ export type calls_messages = S.Schema.Type<typeof calls_messages>;
 export const calls_api_response_common = S.Struct({ errors: calls_messages, messages: calls_messages, success: S.Literal(true) });
 export type calls_api_response_common = S.Schema.Type<typeof calls_api_response_common>;
 
-export const calls_api_response_common_failure = S.Struct({ errors: calls_messages, messages: calls_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const calls_api_response_common_failure = S.Struct({ errors: calls_messages, messages: calls_messages, result: S.Null, success: S.Literal(false) });
 export type calls_api_response_common_failure = S.Schema.Type<typeof calls_api_response_common_failure>;
 
 export const calls_api_response_single = calls_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -4627,7 +4627,7 @@ export type cc_Messages = S.Schema.Type<typeof cc_Messages>;
 export const cc_ModifyApplicationRequestBody = S.Struct({ configuration: S.optional(cc_ModifyUserDeploymentConfiguration), constraints: S.optional(cc_ApplicationConstraints), instances: S.optional(S.Int), max_instances: S.optional(S.Int), name: S.optional(S.String), observability: S.optional(cc_ApplicationObservability), rollout_active_grace_period: S.optional(cc_ApplicationRolloutActiveGracePeriod), scheduling_policy: S.optional(cc_SchedulingPolicy) });
 export type cc_ModifyApplicationRequestBody = S.Schema.Type<typeof cc_ModifyApplicationRequestBody>;
 
-export const cc_V4BaseErrorResponse = S.Struct({ errors: cc_Messages, messages: cc_Messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Boolean });
+export const cc_V4BaseErrorResponse = S.Struct({ errors: cc_Messages, messages: cc_Messages, result: S.Null, success: S.Boolean });
 export type cc_V4BaseErrorResponse = S.Schema.Type<typeof cc_V4BaseErrorResponse>;
 
 export const cc_V4BaseResponse = S.Struct({ errors: cc_Messages, messages: cc_Messages, success: S.Boolean });
@@ -4645,7 +4645,7 @@ export type cloud_connector_messages = S.Schema.Type<typeof cloud_connector_mess
 export const cloud_connector_api_response_common = S.Struct({ errors: cloud_connector_messages, messages: cloud_connector_messages, success: S.Literal(true) });
 export type cloud_connector_api_response_common = S.Schema.Type<typeof cloud_connector_api_response_common>;
 
-export const cloud_connector_api_response_common_failure = S.Struct({ errors: cloud_connector_messages, messages: cloud_connector_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const cloud_connector_api_response_common_failure = S.Struct({ errors: cloud_connector_messages, messages: cloud_connector_messages, result: S.Null, success: S.Literal(false) });
 export type cloud_connector_api_response_common_failure = S.Schema.Type<typeof cloud_connector_api_response_common_failure>;
 
 export const cloud_connector_identifier = S.String.pipe(S.maxLength(32));
@@ -4876,7 +4876,7 @@ export type cloudforce_one_whois_api_response_common = S.Schema.Type<typeof clou
 export const cloudforce_one_whois_messages = S.Array(S.Struct({ code: S.Int.pipe(S.greaterThanOrEqualTo(1000)), message: S.String }));
 export type cloudforce_one_whois_messages = S.Schema.Type<typeof cloudforce_one_whois_messages>;
 
-export const cloudforce_one_whois_api_response_common_failure = S.Struct({ errors: cloudforce_one_whois_messages, messages: cloudforce_one_whois_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const cloudforce_one_whois_api_response_common_failure = S.Struct({ errors: cloudforce_one_whois_messages, messages: cloudforce_one_whois_messages, result: S.Null, success: S.Literal(false) });
 export type cloudforce_one_whois_api_response_common_failure = S.Schema.Type<typeof cloudforce_one_whois_api_response_common_failure>;
 
 export const cloudforce_one_whois_api_response_single = cloudforce_one_whois_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -4999,7 +4999,7 @@ export type custom_indicator_feeds_api_response_single = S.Schema.Type<typeof cu
 export const custom_indicator_feeds_messages = S.Array(S.Struct({ code: S.Int.pipe(S.greaterThanOrEqualTo(1000)), message: S.String }));
 export type custom_indicator_feeds_messages = S.Schema.Type<typeof custom_indicator_feeds_messages>;
 
-export const custom_indicator_feeds_api_response_common_failure = S.Struct({ errors: custom_indicator_feeds_messages, messages: custom_indicator_feeds_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const custom_indicator_feeds_api_response_common_failure = S.Struct({ errors: custom_indicator_feeds_messages, messages: custom_indicator_feeds_messages, result: S.Null, success: S.Literal(false) });
 export type custom_indicator_feeds_api_response_common_failure = S.Schema.Type<typeof custom_indicator_feeds_api_response_common_failure>;
 
 export const custom_indicator_feeds_description = S.String;
@@ -5101,7 +5101,7 @@ export type custom_pages_api_response_common = S.Schema.Type<typeof custom_pages
 export const custom_pages_api_response_collection = custom_pages_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type custom_pages_api_response_collection = S.Schema.Type<typeof custom_pages_api_response_collection>;
 
-export const custom_pages_api_response_common_failure = S.Struct({ errors: custom_pages_messages, messages: custom_pages_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const custom_pages_api_response_common_failure = S.Struct({ errors: custom_pages_messages, messages: custom_pages_messages, result: S.Null, success: S.Literal(false) });
 export type custom_pages_api_response_common_failure = S.Schema.Type<typeof custom_pages_api_response_common_failure>;
 
 export const custom_pages_api_response_single = custom_pages_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -5167,7 +5167,7 @@ export type d1_messages = S.Schema.Type<typeof d1_messages>;
 export const d1_api_response_common = S.Struct({ errors: d1_messages, messages: d1_messages, result: S.Record({ key: S.String, value: S.Unknown }), success: S.Literal(true) });
 export type d1_api_response_common = S.Schema.Type<typeof d1_api_response_common>;
 
-export const d1_api_response_common_failure = S.Struct({ errors: d1_messages, messages: d1_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const d1_api_response_common_failure = S.Struct({ errors: d1_messages, messages: d1_messages, result: S.Null, success: S.Literal(false) });
 export type d1_api_response_common_failure = S.Schema.Type<typeof d1_api_response_common_failure>;
 
 export const d1_params = S.Array(S.String);
@@ -5275,7 +5275,7 @@ export type digital_experience_monitoring_api_response_collection = S.Schema.Typ
 export const digital_experience_monitoring_api_response_collection_common = digital_experience_monitoring_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Array(S.Unknown))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type digital_experience_monitoring_api_response_collection_common = S.Schema.Type<typeof digital_experience_monitoring_api_response_collection_common>;
 
-export const digital_experience_monitoring_api_response_common_failure = S.Struct({ errors: digital_experience_monitoring_messages, messages: digital_experience_monitoring_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const digital_experience_monitoring_api_response_common_failure = S.Struct({ errors: digital_experience_monitoring_messages, messages: digital_experience_monitoring_messages, result: S.Null, success: S.Literal(false) });
 export type digital_experience_monitoring_api_response_common_failure = S.Schema.Type<typeof digital_experience_monitoring_api_response_common_failure>;
 
 export const digital_experience_monitoring_api_response_single = digital_experience_monitoring_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -5932,7 +5932,7 @@ export type dlp_api_response_common = S.Schema.Type<typeof dlp_api_response_comm
 export const dlp_api_response_collection = dlp_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type dlp_api_response_collection = S.Schema.Type<typeof dlp_api_response_collection>;
 
-export const dlp_api_response_common_failure = S.Struct({ errors: dlp_messages, messages: dlp_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const dlp_api_response_common_failure = S.Struct({ errors: dlp_messages, messages: dlp_messages, result: S.Null, success: S.Literal(false) });
 export type dlp_api_response_common_failure = S.Schema.Type<typeof dlp_api_response_common_failure>;
 
 export const dlp_api_response_single = dlp_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -5983,7 +5983,7 @@ export type dls_api_response_common = S.Schema.Type<typeof dls_api_response_comm
 export const dls_api_response_collection = dls_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type dls_api_response_collection = S.Schema.Type<typeof dls_api_response_collection>;
 
-export const dls_api_response_common_failure = S.Struct({ errors: dls_messages, messages: dls_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const dls_api_response_common_failure = S.Struct({ errors: dls_messages, messages: dls_messages, result: S.Null, success: S.Literal(false) });
 export type dls_api_response_common_failure = S.Schema.Type<typeof dls_api_response_common_failure>;
 
 export const dls_none = S.NullOr(S.Record({ key: S.String, value: S.Unknown }));
@@ -6016,7 +6016,7 @@ export type dns_analytics_messages = S.Schema.Type<typeof dns_analytics_messages
 export const dns_analytics_api_response_common = S.Struct({ errors: dns_analytics_messages, messages: dns_analytics_messages, success: S.Literal(true) });
 export type dns_analytics_api_response_common = S.Schema.Type<typeof dns_analytics_api_response_common>;
 
-export const dns_analytics_api_response_common_failure = S.Struct({ errors: dns_analytics_messages, messages: dns_analytics_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const dns_analytics_api_response_common_failure = S.Struct({ errors: dns_analytics_messages, messages: dns_analytics_messages, result: S.Null, success: S.Literal(false) });
 export type dns_analytics_api_response_common_failure = S.Schema.Type<typeof dns_analytics_api_response_common_failure>;
 
 export const dns_analytics_api_response_single = dns_analytics_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -6100,7 +6100,7 @@ export type dns_custom_nameservers_api_response_single = S.Schema.Type<typeof dn
 export const dns_custom_nameservers_acns_response_single = dns_custom_nameservers_api_response_single.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(dns_custom_nameservers_CustomNS) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type dns_custom_nameservers_acns_response_single = S.Schema.Type<typeof dns_custom_nameservers_acns_response_single>;
 
-export const dns_custom_nameservers_api_response_common_failure = S.Struct({ errors: dns_custom_nameservers_messages, messages: dns_custom_nameservers_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const dns_custom_nameservers_api_response_common_failure = S.Struct({ errors: dns_custom_nameservers_messages, messages: dns_custom_nameservers_messages, result: S.Null, success: S.Literal(false) });
 export type dns_custom_nameservers_api_response_common_failure = S.Schema.Type<typeof dns_custom_nameservers_api_response_common_failure>;
 
 export const dns_custom_nameservers_empty_response = dns_custom_nameservers_api_response_collection.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Array(S.String).pipe(S.maxItems(0))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -6136,7 +6136,7 @@ export type dns_firewall_api_response_common = S.Schema.Type<typeof dns_firewall
 export const dns_firewall_api_response_collection = dns_firewall_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type dns_firewall_api_response_collection = S.Schema.Type<typeof dns_firewall_api_response_collection>;
 
-export const dns_firewall_api_response_common_failure = S.Struct({ errors: dns_firewall_messages, messages: dns_firewall_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const dns_firewall_api_response_common_failure = S.Struct({ errors: dns_firewall_messages, messages: dns_firewall_messages, result: S.Null, success: S.Literal(false) });
 export type dns_firewall_api_response_common_failure = S.Schema.Type<typeof dns_firewall_api_response_common_failure>;
 
 export const dns_firewall_api_response_single = dns_firewall_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -6310,7 +6310,7 @@ export type dns_records_api_response_common = S.Schema.Type<typeof dns_records_a
 export const dns_records_api_response_collection = dns_records_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type dns_records_api_response_collection = S.Schema.Type<typeof dns_records_api_response_collection>;
 
-export const dns_records_api_response_common_failure = S.Struct({ errors: dns_records_messages, messages: dns_records_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const dns_records_api_response_common_failure = S.Struct({ errors: dns_records_messages, messages: dns_records_messages, result: S.Null, success: S.Literal(false) });
 export type dns_records_api_response_common_failure = S.Schema.Type<typeof dns_records_api_response_common_failure>;
 
 export const dns_records_api_response_single = dns_records_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -6475,7 +6475,7 @@ export type dns_settings_api_response_common = S.Schema.Type<typeof dns_settings
 export const dns_settings_api_response_collection = dns_settings_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type dns_settings_api_response_collection = S.Schema.Type<typeof dns_settings_api_response_collection>;
 
-export const dns_settings_api_response_common_failure = S.Struct({ errors: dns_settings_messages, messages: dns_settings_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const dns_settings_api_response_common_failure = S.Struct({ errors: dns_settings_messages, messages: dns_settings_messages, result: S.Null, success: S.Literal(false) });
 export type dns_settings_api_response_common_failure = S.Schema.Type<typeof dns_settings_api_response_common_failure>;
 
 export const dns_settings_api_response_single = dns_settings_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -6550,7 +6550,7 @@ export type dnssec_messages = S.Schema.Type<typeof dnssec_messages>;
 export const dnssec_api_response_common = S.Struct({ errors: dnssec_messages, messages: dnssec_messages, success: S.Literal(true) });
 export type dnssec_api_response_common = S.Schema.Type<typeof dnssec_api_response_common>;
 
-export const dnssec_api_response_common_failure = S.Struct({ errors: dnssec_messages, messages: dnssec_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const dnssec_api_response_common_failure = S.Struct({ errors: dnssec_messages, messages: dnssec_messages, result: S.Null, success: S.Literal(false) });
 export type dnssec_api_response_common_failure = S.Schema.Type<typeof dnssec_api_response_common_failure>;
 
 export const dnssec_api_response_single = dnssec_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -6697,7 +6697,7 @@ export type dos_api_response_common = S.Schema.Type<typeof dos_api_response_comm
 export const dos_api_response_collection = dos_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type dos_api_response_collection = S.Schema.Type<typeof dos_api_response_collection>;
 
-export const dos_api_response_common_failure = S.Struct({ errors: dos_messages, messages: dos_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const dos_api_response_common_failure = S.Struct({ errors: dos_messages, messages: dos_messages, result: S.Null, success: S.Literal(false) });
 export type dos_api_response_common_failure = S.Schema.Type<typeof dos_api_response_common_failure>;
 
 export const dos_api_response_common_paginated = dos_api_response_collection;
@@ -6799,7 +6799,7 @@ export type email_auth_messages = S.Schema.Type<typeof email_auth_messages>;
 export const email_auth_api_response_common = S.Struct({ errors: email_auth_messages, messages: email_auth_messages, success: S.Literal(true) });
 export type email_auth_api_response_common = S.Schema.Type<typeof email_auth_api_response_common>;
 
-export const email_auth_api_response_common_failure = S.Struct({ errors: email_auth_messages, messages: email_auth_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const email_auth_api_response_common_failure = S.Struct({ errors: email_auth_messages, messages: email_auth_messages, result: S.Null, success: S.Literal(false) });
 export type email_auth_api_response_common_failure = S.Schema.Type<typeof email_auth_api_response_common_failure>;
 
 export const email_auth_api_response_single = email_auth_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -7090,7 +7090,7 @@ export type email_security_api_response_common = S.Schema.Type<typeof email_secu
 export const email_security_api_response_collection = email_security_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type email_security_api_response_collection = S.Schema.Type<typeof email_security_api_response_collection>;
 
-export const email_security_api_response_common_failure = S.Struct({ errors: email_security_messages, messages: email_security_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const email_security_api_response_common_failure = S.Struct({ errors: email_security_messages, messages: email_security_messages, result: S.Null, success: S.Literal(false) });
 export type email_security_api_response_common_failure = S.Schema.Type<typeof email_security_api_response_common_failure>;
 
 export const email_security_api_response_single = email_security_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -7450,7 +7450,7 @@ export type firewall_result_info = S.Schema.Type<typeof firewall_result_info>;
 export const firewall_api_response_collection = firewall_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Array(S.Record({ key: S.String, value: S.Unknown })))), result_info: S.optional(firewall_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type firewall_api_response_collection = S.Schema.Type<typeof firewall_api_response_collection>;
 
-export const firewall_api_response_common_failure = S.Struct({ errors: firewall_messages, messages: firewall_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const firewall_api_response_common_failure = S.Struct({ errors: firewall_messages, messages: firewall_messages, result: S.Null, success: S.Literal(false) });
 export type firewall_api_response_common_failure = S.Schema.Type<typeof firewall_api_response_common_failure>;
 
 export const firewall_api_response_single = firewall_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Union(S.NullOr(S.Record({ key: S.String, value: S.Unknown })), S.NullOr(S.String))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -7825,7 +7825,7 @@ export type flagship_DeleteAppResult = S.Schema.Type<typeof flagship_DeleteAppRe
 export const flagship_DeleteFlagResult = S.Struct({ key: S.String });
 export type flagship_DeleteFlagResult = S.Schema.Type<typeof flagship_DeleteFlagResult>;
 
-export const flagship_Error = S.Struct({ errors: S.Array(flagship_ApiMessage), messages: S.Array(flagship_ApiMessage), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Boolean });
+export const flagship_Error = S.Struct({ errors: S.Array(flagship_ApiMessage), messages: S.Array(flagship_ApiMessage), result: S.Null, success: S.Boolean });
 export type flagship_Error = S.Schema.Type<typeof flagship_Error>;
 
 export const flagship_EvaluationResult = S.Struct({ flagKey: S.String, reason: S.Union(S.Literal("TARGETING_MATCH"), S.Literal("DEFAULT"), S.Literal("DISABLED"), S.Literal("SPLIT")), value: S.optional(flagship_JsonValue), variant: S.String });
@@ -7843,7 +7843,7 @@ export type fraud_messages = S.Schema.Type<typeof fraud_messages>;
 export const fraud_api_response_common = S.Struct({ errors: fraud_messages, messages: fraud_messages, success: S.Literal(true) });
 export type fraud_api_response_common = S.Schema.Type<typeof fraud_api_response_common>;
 
-export const fraud_api_response_common_failure = S.Struct({ errors: fraud_messages, messages: fraud_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const fraud_api_response_common_failure = S.Struct({ errors: fraud_messages, messages: fraud_messages, result: S.Null, success: S.Literal(false) });
 export type fraud_api_response_common_failure = S.Schema.Type<typeof fraud_api_response_common_failure>;
 
 export const fraud_api_response_single = fraud_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -7876,7 +7876,7 @@ export type google_tag_gateway_messages = S.Schema.Type<typeof google_tag_gatewa
 export const google_tag_gateway_api_response_common = S.Struct({ errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, success: S.Literal(true) });
 export type google_tag_gateway_api_response_common = S.Schema.Type<typeof google_tag_gateway_api_response_common>;
 
-export const google_tag_gateway_api_response_common_failure = S.Struct({ errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const google_tag_gateway_api_response_common_failure = S.Struct({ errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, result: S.Null, success: S.Literal(false) });
 export type google_tag_gateway_api_response_common_failure = S.Schema.Type<typeof google_tag_gateway_api_response_common_failure>;
 
 export const google_tag_gateway_google_tag_gateway_config = S.Struct({ enabled: S.Boolean, endpoint: S.String, hideOriginalIp: S.Boolean, measurementId: S.String, setUpTag: S.optional(S.NullOr(S.Boolean)) });
@@ -7903,7 +7903,7 @@ export type healthchecks_result_info = S.Schema.Type<typeof healthchecks_result_
 export const healthchecks_api_response_collection = healthchecks_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Array(S.Unknown))), result_info: S.optional(healthchecks_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type healthchecks_api_response_collection = S.Schema.Type<typeof healthchecks_api_response_collection>;
 
-export const healthchecks_api_response_common_failure = S.Struct({ errors: healthchecks_messages, messages: healthchecks_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const healthchecks_api_response_common_failure = S.Struct({ errors: healthchecks_messages, messages: healthchecks_messages, result: S.Null, success: S.Literal(false) });
 export type healthchecks_api_response_common_failure = S.Schema.Type<typeof healthchecks_api_response_common_failure>;
 
 export const healthchecks_api_response_single = healthchecks_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Union(S.Record({ key: S.String, value: S.Unknown }), S.String).pipe(S.filter((data) => [S.is(S.Record({ key: S.String, value: S.Unknown }))(data), S.is(S.String)(data)].filter(Boolean).length === 1))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -7984,7 +7984,7 @@ export type hyperdrive_result_info = S.Schema.Type<typeof hyperdrive_result_info
 export const hyperdrive_api_response_collection = hyperdrive_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(hyperdrive_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type hyperdrive_api_response_collection = S.Schema.Type<typeof hyperdrive_api_response_collection>;
 
-export const hyperdrive_api_response_common_failure = S.Struct({ errors: hyperdrive_messages, messages: hyperdrive_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const hyperdrive_api_response_common_failure = S.Struct({ errors: hyperdrive_messages, messages: hyperdrive_messages, result: S.Null, success: S.Literal(false) });
 export type hyperdrive_api_response_common_failure = S.Schema.Type<typeof hyperdrive_api_response_common_failure>;
 
 export const hyperdrive_api_response_single = hyperdrive_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -8071,7 +8071,7 @@ export type iam_result_info = S.Schema.Type<typeof iam_result_info>;
 export const iam_api_response_collection = iam_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(iam_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type iam_api_response_collection = S.Schema.Type<typeof iam_api_response_collection>;
 
-export const iam_api_response_common_failure = S.Struct({ errors: iam_messages_2, messages: iam_messages_2, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const iam_api_response_common_failure = S.Struct({ errors: iam_messages_2, messages: iam_messages_2, result: S.Null, success: S.Literal(false) });
 export type iam_api_response_common_failure = S.Schema.Type<typeof iam_api_response_common_failure>;
 
 export const iam_api_response_single = iam_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -8629,7 +8629,7 @@ export type images_images_list_continuation_token = S.Schema.Type<typeof images_
 export const images_api_response_collection_v2 = images_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Struct({ continuation_token: S.optional(images_images_list_continuation_token) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type images_api_response_collection_v2 = S.Schema.Type<typeof images_api_response_collection_v2>;
 
-export const images_api_response_common_failure = S.Struct({ errors: images_messages, messages: images_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const images_api_response_common_failure = S.Struct({ errors: images_messages, messages: images_messages, result: S.Null, success: S.Literal(false) });
 export type images_api_response_common_failure = S.Schema.Type<typeof images_api_response_common_failure>;
 
 export const images_api_response_single = images_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Union(S.Record({ key: S.String, value: S.Unknown }), S.String)) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -8917,7 +8917,7 @@ export type infra_api_response_common = S.Schema.Type<typeof infra_api_response_
 export const infra_api_response_collection = infra_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type infra_api_response_collection = S.Schema.Type<typeof infra_api_response_collection>;
 
-export const infra_api_response_common_failure = S.Struct({ errors: infra_messages, messages: infra_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const infra_api_response_common_failure = S.Struct({ errors: infra_messages, messages: infra_messages, result: S.Null, success: S.Literal(false) });
 export type infra_api_response_common_failure = S.Schema.Type<typeof infra_api_response_common_failure>;
 
 export const infra_api_response_single = infra_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -8929,7 +8929,7 @@ export type intel_sinkholes_messages = S.Schema.Type<typeof intel_sinkholes_mess
 export const intel_sinkholes_api_response_common = S.Struct({ errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, success: S.Literal(true) });
 export type intel_sinkholes_api_response_common = S.Schema.Type<typeof intel_sinkholes_api_response_common>;
 
-export const intel_sinkholes_api_response_common_failure = S.Struct({ errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const intel_sinkholes_api_response_common_failure = S.Struct({ errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, result: S.Null, success: S.Literal(false) });
 export type intel_sinkholes_api_response_common_failure = S.Schema.Type<typeof intel_sinkholes_api_response_common_failure>;
 
 export const intel_sinkholes_api_response_common_failure_schemas = intel_sinkholes_api_response_common_failure;
@@ -8980,7 +8980,7 @@ export type intel_result_info = S.Schema.Type<typeof intel_result_info>;
 export const intel_api_response_collection = intel_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Array(S.Union(S.String, S.Record({ key: S.String, value: S.Unknown })).pipe(S.filter((data) => [S.is(S.String)(data), S.is(S.Record({ key: S.String, value: S.Unknown }))(data)].filter(Boolean).length === 1))))), result_info: S.optional(intel_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type intel_api_response_collection = S.Schema.Type<typeof intel_api_response_collection>;
 
-export const intel_api_response_common_failure = S.Struct({ errors: intel_messages, messages: intel_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Boolean });
+export const intel_api_response_common_failure = S.Struct({ errors: intel_messages, messages: intel_messages, result: S.Null, success: S.Boolean });
 export type intel_api_response_common_failure = S.Schema.Type<typeof intel_api_response_common_failure>;
 
 export const intel_schemas_messages = S.Array(S.Struct({ code: S.Int.pipe(S.greaterThanOrEqualTo(1000)), documentation_url: S.optional(S.String), message: S.String, source: S.optional(S.Struct({ pointer: S.optional(S.String) })) }));
@@ -9229,7 +9229,7 @@ export type lists_api_response_common = S.Schema.Type<typeof lists_api_response_
 export const lists_api_response_collection = S.Struct({ result: S.optional(S.NullOr(S.Array(S.Record({ key: S.String, value: S.Unknown })))) }).pipe(S.filter((value) => S.is(lists_api_response_common)(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type lists_api_response_collection = S.Schema.Type<typeof lists_api_response_collection>;
 
-export const lists_api_response_common_failure = S.Struct({ errors: lists_messages, messages: lists_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const lists_api_response_common_failure = S.Struct({ errors: lists_messages, messages: lists_messages, result: S.Null, success: S.Literal(false) });
 export type lists_api_response_common_failure = S.Schema.Type<typeof lists_api_response_common_failure>;
 
 export const lists_operation_id = S.String;
@@ -9415,7 +9415,7 @@ export type load_balancing_result_info = S.Schema.Type<typeof load_balancing_res
 export const load_balancing_api_paginated_response_collection = load_balancing_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(load_balancing_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type load_balancing_api_paginated_response_collection = S.Schema.Type<typeof load_balancing_api_paginated_response_collection>;
 
-export const load_balancing_api_response_common_failure = S.Struct({ errors: load_balancing_messages, messages: load_balancing_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const load_balancing_api_response_common_failure = S.Struct({ errors: load_balancing_messages, messages: load_balancing_messages, result: S.Null, success: S.Literal(false) });
 export type load_balancing_api_response_common_failure = S.Schema.Type<typeof load_balancing_api_response_common_failure>;
 
 export const load_balancing_api_response_single = load_balancing_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Union(S.NullOr(S.Record({ key: S.String, value: S.Unknown })), S.NullOr(S.String))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -9778,7 +9778,7 @@ export type logcontrol_messages = S.Schema.Type<typeof logcontrol_messages>;
 export const logcontrol_api_response_common = S.Struct({ errors: logcontrol_messages, messages: logcontrol_messages, success: S.Literal(true) });
 export type logcontrol_api_response_common = S.Schema.Type<typeof logcontrol_api_response_common>;
 
-export const logcontrol_api_response_common_failure = S.Struct({ errors: logcontrol_messages, messages: logcontrol_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const logcontrol_api_response_common_failure = S.Struct({ errors: logcontrol_messages, messages: logcontrol_messages, result: S.Null, success: S.Literal(false) });
 export type logcontrol_api_response_common_failure = S.Schema.Type<typeof logcontrol_api_response_common_failure>;
 
 export const logcontrol_api_response_single = logcontrol_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -9832,7 +9832,7 @@ export type logpush_messages = S.Schema.Type<typeof logpush_messages>;
 export const logpush_api_response_common = S.Struct({ errors: logpush_messages, messages: logpush_messages, success: S.Literal(true) });
 export type logpush_api_response_common = S.Schema.Type<typeof logpush_api_response_common>;
 
-export const logpush_api_response_common_failure = S.Struct({ errors: logpush_messages, messages: logpush_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const logpush_api_response_common_failure = S.Struct({ errors: logpush_messages, messages: logpush_messages, result: S.Null, success: S.Literal(false) });
 export type logpush_api_response_common_failure = S.Schema.Type<typeof logpush_api_response_common_failure>;
 
 export const logpush_api_response_single = logpush_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -9943,7 +9943,7 @@ export type logpush_validate_response = S.Schema.Type<typeof logpush_validate_re
 export const logshare_messages = S.Array(S.Struct({ code: S.Int.pipe(S.greaterThanOrEqualTo(1000)), documentation_url: S.optional(S.String), message: S.String, source: S.optional(S.Struct({ pointer: S.optional(S.String) })) }));
 export type logshare_messages = S.Schema.Type<typeof logshare_messages>;
 
-export const logshare_api_response_common_failure = S.Struct({ errors: logshare_messages, messages: logshare_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const logshare_api_response_common_failure = S.Struct({ errors: logshare_messages, messages: logshare_messages, result: S.Null, success: S.Literal(false) });
 export type logshare_api_response_common_failure = S.Schema.Type<typeof logshare_api_response_common_failure>;
 
 export const logshare_count = S.Int.pipe(S.greaterThanOrEqualTo(1));
@@ -9985,7 +9985,7 @@ export type magic_transit_messages = S.Schema.Type<typeof magic_transit_messages
 export const magic_transit_api_response_common = S.Struct({ errors: magic_transit_messages, messages: magic_transit_messages, success: S.Literal(true) });
 export type magic_transit_api_response_common = S.Schema.Type<typeof magic_transit_api_response_common>;
 
-export const magic_transit_api_response_common_failure = S.Struct({ errors: magic_transit_messages, messages: magic_transit_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const magic_transit_api_response_common_failure = S.Struct({ errors: magic_transit_messages, messages: magic_transit_messages, result: S.Null, success: S.Literal(false) });
 export type magic_transit_api_response_common_failure = S.Schema.Type<typeof magic_transit_api_response_common_failure>;
 
 export const magic_transit_asn = S.String;
@@ -10120,7 +10120,7 @@ export type magic_visibility_mnm_result_info = S.Schema.Type<typeof magic_visibi
 export const magic_visibility_mnm_api_response_collection = magic_visibility_mnm_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Array(S.Unknown))), result_info: S.optional(magic_visibility_mnm_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type magic_visibility_mnm_api_response_collection = S.Schema.Type<typeof magic_visibility_mnm_api_response_collection>;
 
-export const magic_visibility_mnm_api_response_common_failure = S.Struct({ errors: magic_visibility_mnm_messages, messages: magic_visibility_mnm_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const magic_visibility_mnm_api_response_common_failure = S.Struct({ errors: magic_visibility_mnm_messages, messages: magic_visibility_mnm_messages, result: S.Null, success: S.Literal(false) });
 export type magic_visibility_mnm_api_response_common_failure = S.Schema.Type<typeof magic_visibility_mnm_api_response_common_failure>;
 
 export const magic_visibility_mnm_api_response_single = magic_visibility_mnm_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Union(S.NullOr(S.Record({ key: S.String, value: S.Unknown })), S.NullOr(S.String))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -10222,7 +10222,7 @@ export type magic_visibility_pcaps_result_info = S.Schema.Type<typeof magic_visi
 export const magic_visibility_pcaps_api_response_collection = magic_visibility_pcaps_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Array(S.Unknown))), result_info: S.optional(magic_visibility_pcaps_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type magic_visibility_pcaps_api_response_collection = S.Schema.Type<typeof magic_visibility_pcaps_api_response_collection>;
 
-export const magic_visibility_pcaps_api_response_common_failure = S.Struct({ errors: magic_visibility_pcaps_messages, messages: magic_visibility_pcaps_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const magic_visibility_pcaps_api_response_common_failure = S.Struct({ errors: magic_visibility_pcaps_messages, messages: magic_visibility_pcaps_messages, result: S.Null, success: S.Literal(false) });
 export type magic_visibility_pcaps_api_response_common_failure = S.Schema.Type<typeof magic_visibility_pcaps_api_response_common_failure>;
 
 export const magic_visibility_pcaps_api_response_single = magic_visibility_pcaps_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Union(S.Record({ key: S.String, value: S.Unknown }), S.String)) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -10399,7 +10399,7 @@ export type magic_acls_collection_response = S.Schema.Type<typeof magic_acls_col
 export const magic_allow_null_cipher = S.Boolean;
 export type magic_allow_null_cipher = S.Schema.Type<typeof magic_allow_null_cipher>;
 
-export const magic_api_response_common_failure = S.Struct({ errors: magic_messages, messages: magic_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const magic_api_response_common_failure = S.Struct({ errors: magic_messages, messages: magic_messages, result: S.Null, success: S.Literal(false) });
 export type magic_api_response_common_failure = S.Schema.Type<typeof magic_api_response_common_failure>;
 
 export const magic_managed_app_id = S.String;
@@ -10945,7 +10945,7 @@ export type mcn_error = S.Schema.Type<typeof mcn_error>;
 export const mcn_response = S.Struct({ messages: S.Array(mcn_error), success: S.Boolean });
 export type mcn_response = S.Schema.Type<typeof mcn_response>;
 
-export const mcn_bad_response = mcn_response.pipe(S.filter((value) => S.is(S.Struct({ errors: S.optional(S.Array(mcn_error)), result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
+export const mcn_bad_response = mcn_response.pipe(S.filter((value) => S.is(S.Struct({ errors: S.optional(S.Array(mcn_error)), result: S.optional(S.Null) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type mcn_bad_response = S.Schema.Type<typeof mcn_bad_response>;
 
 export const mcn_catalog_sync_destination_id = S.UUID;
@@ -11662,7 +11662,7 @@ export type observatory_api_response_collection = S.Schema.Type<typeof observato
 export const observatory_messages_2 = S.Array(S.Struct({ code: S.Int.pipe(S.greaterThanOrEqualTo(1000)), documentation_url: S.optional(S.String), message: S.String, source: S.optional(S.Struct({ pointer: S.optional(S.String) })) }));
 export type observatory_messages_2 = S.Schema.Type<typeof observatory_messages_2>;
 
-export const observatory_api_response_common_failure = S.Struct({ errors: observatory_messages_2, messages: observatory_messages_2, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const observatory_api_response_common_failure = S.Struct({ errors: observatory_messages_2, messages: observatory_messages_2, result: S.Null, success: S.Literal(false) });
 export type observatory_api_response_common_failure = S.Schema.Type<typeof observatory_api_response_common_failure>;
 
 export const observatory_api_response_single = observatory_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -11896,7 +11896,7 @@ export type page_shield_result_info = S.Schema.Type<typeof page_shield_result_in
 export const page_shield_api_list_response_collection = page_shield_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: page_shield_result_info }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type page_shield_api_list_response_collection = S.Schema.Type<typeof page_shield_api_list_response_collection>;
 
-export const page_shield_api_response_common_failure = S.Struct({ errors: page_shield_messages, messages: S.optional(page_shield_messages), result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.Literal(false) });
+export const page_shield_api_response_common_failure = S.Struct({ errors: page_shield_messages, messages: S.optional(page_shield_messages), result: S.optional(S.Null), success: S.Literal(false) });
 export type page_shield_api_response_common_failure = S.Schema.Type<typeof page_shield_api_response_common_failure>;
 
 export const page_shield_api_response_single = page_shield_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Union(S.Record({ key: S.String, value: S.Unknown }), S.Array(S.Unknown), S.String)) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -12016,7 +12016,7 @@ export type pages_api_response_common = S.Schema.Type<typeof pages_api_response_
 export const pages_api_response_collection = pages_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type pages_api_response_collection = S.Schema.Type<typeof pages_api_response_collection>;
 
-export const pages_api_response_common_failure = S.Struct({ errors: pages_messages, messages: pages_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const pages_api_response_common_failure = S.Struct({ errors: pages_messages, messages: pages_messages, result: S.Null, success: S.Literal(false) });
 export type pages_api_response_common_failure = S.Schema.Type<typeof pages_api_response_common_failure>;
 
 export const pages_build_config = S.Struct({ build_caching: S.optional(S.NullOr(S.Boolean)), build_command: S.optional(S.NullOr(S.String)), destination_dir: S.optional(S.NullOr(S.String)), root_dir: S.optional(S.NullOr(S.String)), web_analytics_tag: S.NullOr(S.String), web_analytics_token: S.NullOr(S.String) });
@@ -12406,7 +12406,7 @@ export type precursor_messages = S.Schema.Type<typeof precursor_messages>;
 export const precursor_api_response_common = S.Struct({ errors: precursor_messages, messages: precursor_messages, success: S.Literal(true) });
 export type precursor_api_response_common = S.Schema.Type<typeof precursor_api_response_common>;
 
-export const precursor_api_response_common_failure = S.Struct({ errors: precursor_messages, messages: precursor_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const precursor_api_response_common_failure = S.Struct({ errors: precursor_messages, messages: precursor_messages, result: S.Null, success: S.Literal(false) });
 export type precursor_api_response_common_failure = S.Schema.Type<typeof precursor_api_response_common_failure>;
 
 export const precursor_api_response_single = precursor_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -12439,7 +12439,7 @@ export type public_ip_messages = S.Schema.Type<typeof public_ip_messages>;
 export const public_ip_api_response_common = S.Struct({ errors: public_ip_messages, messages: public_ip_messages, success: S.Literal(true) });
 export type public_ip_api_response_common = S.Schema.Type<typeof public_ip_api_response_common>;
 
-export const public_ip_api_response_common_failure = S.Struct({ errors: public_ip_messages, messages: public_ip_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const public_ip_api_response_common_failure = S.Struct({ errors: public_ip_messages, messages: public_ip_messages, result: S.Null, success: S.Literal(false) });
 export type public_ip_api_response_common_failure = S.Schema.Type<typeof public_ip_api_response_common_failure>;
 
 export const public_ip_api_response_single = public_ip_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -12781,7 +12781,7 @@ export type r2_temp_access_creds_response = S.Schema.Type<typeof r2_temp_access_
 export const r2_v4_response = S.Struct({ errors: r2_errors, messages: r2_messages, result: S.Record({ key: S.String, value: S.Unknown }), success: S.Literal(true) });
 export type r2_v4_response = S.Schema.Type<typeof r2_v4_response>;
 
-export const r2_v4_response_failure = S.Struct({ errors: r2_errors, messages: r2_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const r2_v4_response_failure = S.Struct({ errors: r2_errors, messages: r2_messages, result: S.Null, success: S.Literal(false) });
 export type r2_v4_response_failure = S.Schema.Type<typeof r2_v4_response_failure>;
 
 export const r2_v4_response_list = S.extend(r2_v4_response, S.Struct({ result_info: S.optional(r2_result_info) }));
@@ -13012,7 +13012,7 @@ export type registrar_api_sandbox_result_info = S.Schema.Type<typeof registrar_a
 export const registrar_api_sandbox_api_response_collection = registrar_api_sandbox_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Array(S.Unknown))), result_info: S.optional(registrar_api_sandbox_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type registrar_api_sandbox_api_response_collection = S.Schema.Type<typeof registrar_api_sandbox_api_response_collection>;
 
-export const registrar_api_sandbox_api_response_common_failure = S.Struct({ errors: registrar_api_sandbox_messages, messages: registrar_api_sandbox_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const registrar_api_sandbox_api_response_common_failure = S.Struct({ errors: registrar_api_sandbox_messages, messages: registrar_api_sandbox_messages, result: S.Null, success: S.Literal(false) });
 export type registrar_api_sandbox_api_response_common_failure = S.Schema.Type<typeof registrar_api_sandbox_api_response_common_failure>;
 
 export const registrar_api_sandbox_api_response_single = registrar_api_sandbox_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -13207,7 +13207,7 @@ export type registrar_api_result_info = S.Schema.Type<typeof registrar_api_resul
 export const registrar_api_api_response_collection = registrar_api_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Array(S.Unknown))), result_info: S.optional(registrar_api_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type registrar_api_api_response_collection = S.Schema.Type<typeof registrar_api_api_response_collection>;
 
-export const registrar_api_api_response_common_failure = S.Struct({ errors: registrar_api_messages, messages: registrar_api_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const registrar_api_api_response_common_failure = S.Struct({ errors: registrar_api_messages, messages: registrar_api_messages, result: S.Null, success: S.Literal(false) });
 export type registrar_api_api_response_common_failure = S.Schema.Type<typeof registrar_api_api_response_common_failure>;
 
 export const registrar_api_api_response_single = registrar_api_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -13396,7 +13396,7 @@ export type request_tracer_messages = S.Schema.Type<typeof request_tracer_messag
 export const request_tracer_api_response_common = S.Struct({ errors: request_tracer_messages, messages: request_tracer_messages, success: S.Literal(true) });
 export type request_tracer_api_response_common = S.Schema.Type<typeof request_tracer_api_response_common>;
 
-export const request_tracer_api_response_common_failure = S.Struct({ errors: request_tracer_messages, messages: request_tracer_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const request_tracer_api_response_common_failure = S.Struct({ errors: request_tracer_messages, messages: request_tracer_messages, result: S.Null, success: S.Literal(false) });
 export type request_tracer_api_response_common_failure = S.Schema.Type<typeof request_tracer_api_response_common_failure>;
 
 export type request_tracer_trace = ReadonlyArray<Partial<{ action: string, action_parameters: Record<string, unknown>, description: string, expression: string, kind: string, matched: boolean, name: string, step_name: string, trace: request_tracer_trace, type: string }>>
@@ -13423,7 +13423,7 @@ export type resource_sharing_result_info = S.Schema.Type<typeof resource_sharing
 export const resource_sharing_api_response_collection = resource_sharing_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Array(S.Unknown))), result_info: S.optional(resource_sharing_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type resource_sharing_api_response_collection = S.Schema.Type<typeof resource_sharing_api_response_collection>;
 
-export const resource_sharing_api_response_common_failure = S.Struct({ errors: resource_sharing_v4errors, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Boolean });
+export const resource_sharing_api_response_common_failure = S.Struct({ errors: resource_sharing_v4errors, result: S.Null, success: S.Boolean });
 export type resource_sharing_api_response_common_failure = S.Schema.Type<typeof resource_sharing_api_response_common_failure>;
 
 export const resource_sharing_organization_id = S.String.pipe(S.maxLength(32));
@@ -13552,7 +13552,7 @@ export type resource_tagging_messages = S.Schema.Type<typeof resource_tagging_me
 export const resource_tagging_api_response_common = S.Struct({ errors: resource_tagging_messages, messages: resource_tagging_messages, success: S.Literal(true) });
 export type resource_tagging_api_response_common = S.Schema.Type<typeof resource_tagging_api_response_common>;
 
-export const resource_tagging_api_response_common_failure = S.Struct({ errors: resource_tagging_messages, messages: resource_tagging_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const resource_tagging_api_response_common_failure = S.Struct({ errors: resource_tagging_messages, messages: resource_tagging_messages, result: S.Null, success: S.Literal(false) });
 export type resource_tagging_api_response_common_failure = S.Schema.Type<typeof resource_tagging_api_response_common_failure>;
 
 export const resource_tagging_cursor_result_info = S.Struct({ count: S.optional(S.Int), cursor: S.optional(S.NullOr(S.String)) });
@@ -14125,7 +14125,7 @@ export type rum_api_response_common = S.Schema.Type<typeof rum_api_response_comm
 export const rum_messages_2 = S.Array(S.Struct({ code: S.Int.pipe(S.greaterThanOrEqualTo(1000)), documentation_url: S.optional(S.String), message: S.String, source: S.optional(S.Struct({ pointer: S.optional(S.String) })) }));
 export type rum_messages_2 = S.Schema.Type<typeof rum_messages_2>;
 
-export const rum_api_response_common_failure = S.Struct({ errors: rum_messages_2, messages: rum_messages_2, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const rum_api_response_common_failure = S.Struct({ errors: rum_messages_2, messages: rum_messages_2, result: S.Null, success: S.Literal(false) });
 export type rum_api_response_common_failure = S.Schema.Type<typeof rum_api_response_common_failure>;
 
 export const rum_auto_install = S.Boolean;
@@ -14278,7 +14278,7 @@ export type secondary_dns_api_response_common = S.Schema.Type<typeof secondary_d
 export const secondary_dns_api_response_collection = secondary_dns_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type secondary_dns_api_response_collection = S.Schema.Type<typeof secondary_dns_api_response_collection>;
 
-export const secondary_dns_api_response_common_failure = S.Struct({ errors: secondary_dns_messages, messages: secondary_dns_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const secondary_dns_api_response_common_failure = S.Struct({ errors: secondary_dns_messages, messages: secondary_dns_messages, result: S.Null, success: S.Literal(false) });
 export type secondary_dns_api_response_common_failure = S.Schema.Type<typeof secondary_dns_api_response_common_failure>;
 
 export const secondary_dns_api_response_single = secondary_dns_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -14413,7 +14413,7 @@ export type secrets_store_api_response_common = S.Schema.Type<typeof secrets_sto
 export const secrets_store_api_response_collection = secrets_store_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type secrets_store_api_response_collection = S.Schema.Type<typeof secrets_store_api_response_collection>;
 
-export const secrets_store_api_response_common_failure = S.Struct({ errors: secrets_store_messages, messages: secrets_store_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const secrets_store_api_response_common_failure = S.Struct({ errors: secrets_store_messages, messages: secrets_store_messages, result: S.Null, success: S.Literal(false) });
 export type secrets_store_api_response_common_failure = S.Schema.Type<typeof secrets_store_api_response_common_failure>;
 
 export const secrets_store_api_response_single = secrets_store_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -14509,7 +14509,7 @@ export type security_center_api_response_common = S.Schema.Type<typeof security_
 export const security_center_ExternalApiResponseCommon = security_center_api_response_common;
 export type security_center_ExternalApiResponseCommon = S.Schema.Type<typeof security_center_ExternalApiResponseCommon>;
 
-export const security_center_api_response_common_failure = S.Struct({ errors: security_center_messages, messages: security_center_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const security_center_api_response_common_failure = S.Struct({ errors: security_center_messages, messages: security_center_messages, result: S.Null, success: S.Literal(false) });
 export type security_center_api_response_common_failure = S.Schema.Type<typeof security_center_api_response_common_failure>;
 
 export const security_center_ExternalApiResponseCommonFailure = security_center_api_response_common_failure;
@@ -14617,7 +14617,7 @@ export type smartshield_result_info = S.Schema.Type<typeof smartshield_result_in
 export const smartshield_api_response_collection = smartshield_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Array(S.Unknown))), result_info: S.optional(smartshield_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type smartshield_api_response_collection = S.Schema.Type<typeof smartshield_api_response_collection>;
 
-export const smartshield_api_response_common_failure = S.Struct({ errors: smartshield_messages, messages: smartshield_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const smartshield_api_response_common_failure = S.Struct({ errors: smartshield_messages, messages: smartshield_messages, result: S.Null, success: S.Literal(false) });
 export type smartshield_api_response_common_failure = S.Schema.Type<typeof smartshield_api_response_common_failure>;
 
 export const smartshield_api_response_single = smartshield_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Union(S.Record({ key: S.String, value: S.Unknown }), S.String).pipe(S.filter((data) => [S.is(S.Record({ key: S.String, value: S.Unknown }))(data), S.is(S.String)(data)].filter(Boolean).length === 1))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -14767,7 +14767,7 @@ export type spectrum_analytics_messages = S.Schema.Type<typeof spectrum_analytic
 export const spectrum_analytics_api_response_common = S.Struct({ errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, success: S.Literal(true) });
 export type spectrum_analytics_api_response_common = S.Schema.Type<typeof spectrum_analytics_api_response_common>;
 
-export const spectrum_analytics_api_response_common_failure = S.Struct({ errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const spectrum_analytics_api_response_common_failure = S.Struct({ errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, result: S.Null, success: S.Literal(false) });
 export type spectrum_analytics_api_response_common_failure = S.Schema.Type<typeof spectrum_analytics_api_response_common_failure>;
 
 export const spectrum_analytics_api_response_single = spectrum_analytics_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -14824,7 +14824,7 @@ export type spectrum_config_api_response_common = S.Schema.Type<typeof spectrum_
 export const spectrum_config_api_response_collection = spectrum_config_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type spectrum_config_api_response_collection = S.Schema.Type<typeof spectrum_config_api_response_collection>;
 
-export const spectrum_config_api_response_common_failure = S.Struct({ errors: spectrum_config_messages, messages: spectrum_config_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const spectrum_config_api_response_common_failure = S.Struct({ errors: spectrum_config_messages, messages: spectrum_config_messages, result: S.Null, success: S.Literal(false) });
 export type spectrum_config_api_response_common_failure = S.Schema.Type<typeof spectrum_config_api_response_common_failure>;
 
 export const spectrum_config_api_response_single = spectrum_config_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -14980,7 +14980,7 @@ export type stream_addAudioTrackResponse = S.Schema.Type<typeof stream_addAudioT
 export const stream_allowedOrigins = S.Array(S.String);
 export type stream_allowedOrigins = S.Schema.Type<typeof stream_allowedOrigins>;
 
-export const stream_api_response_common_failure = S.Struct({ errors: stream_messages, messages: stream_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const stream_api_response_common_failure = S.Struct({ errors: stream_messages, messages: stream_messages, result: S.Null, success: S.Literal(false) });
 export type stream_api_response_common_failure = S.Schema.Type<typeof stream_api_response_common_failure>;
 
 export const stream_api_response_single = stream_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -15460,7 +15460,7 @@ export type teams_devices_api_response_collection = S.Schema.Type<typeof teams_d
 export const teams_devices_api_response_collection_common = teams_devices_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Array(S.Record({ key: S.String, value: S.Unknown })))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type teams_devices_api_response_collection_common = S.Schema.Type<typeof teams_devices_api_response_collection_common>;
 
-export const teams_devices_api_response_common_failure = S.Struct({ errors: teams_devices_messages, messages: teams_devices_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const teams_devices_api_response_common_failure = S.Struct({ errors: teams_devices_messages, messages: teams_devices_messages, result: S.Null, success: S.Literal(false) });
 export type teams_devices_api_response_common_failure = S.Schema.Type<typeof teams_devices_api_response_common_failure>;
 
 export const teams_devices_api_response_single = teams_devices_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Union(S.Record({ key: S.String, value: S.Unknown }), S.String))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -16117,7 +16117,7 @@ export type tls_certificates_and_hostnames_advanced_type = S.Schema.Type<typeof 
 export const tls_certificates_and_hostnames_api_response_collection = tls_certificates_and_hostnames_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type tls_certificates_and_hostnames_api_response_collection = S.Schema.Type<typeof tls_certificates_and_hostnames_api_response_collection>;
 
-export const tls_certificates_and_hostnames_api_response_common_failure = S.Struct({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const tls_certificates_and_hostnames_api_response_common_failure = S.Struct({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_messages, result: S.Null, success: S.Literal(false) });
 export type tls_certificates_and_hostnames_api_response_common_failure = S.Schema.Type<typeof tls_certificates_and_hostnames_api_response_common_failure>;
 
 export const tls_certificates_and_hostnames_service = S.String;
@@ -16570,7 +16570,7 @@ export type tls_certificates_and_hostnames_custom_hostname_response_messages = S
 export const tls_certificates_and_hostnames_custom_hostname_api_response_common = S.Struct({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, success: S.Literal(true) });
 export type tls_certificates_and_hostnames_custom_hostname_api_response_common = S.Schema.Type<typeof tls_certificates_and_hostnames_custom_hostname_api_response_common>;
 
-export const tls_certificates_and_hostnames_custom_hostname_api_response_failure = S.Struct({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const tls_certificates_and_hostnames_custom_hostname_api_response_failure = S.Struct({ errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, result: S.Null, success: S.Literal(false) });
 export type tls_certificates_and_hostnames_custom_hostname_api_response_failure = S.Schema.Type<typeof tls_certificates_and_hostnames_custom_hostname_api_response_failure>;
 
 export const tls_certificates_and_hostnames_custom_hostname_quota = S.Struct({ allocated: S.Int, exceeded: S.Boolean, hard_cap: S.Int, used: S.Int });
@@ -16804,10 +16804,10 @@ export type tunnel_messages_2 = S.Schema.Type<typeof tunnel_messages_2>;
 export const tunnel_api_response_common_2 = S.Struct({ errors: tunnel_messages_2, messages: tunnel_messages_2, success: S.Literal(true) });
 export type tunnel_api_response_common_2 = S.Schema.Type<typeof tunnel_api_response_common_2>;
 
-export const tunnel_api_response_common_failure = S.Struct({ errors: tunnel_messages, messages: tunnel_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const tunnel_api_response_common_failure = S.Struct({ errors: tunnel_messages, messages: tunnel_messages, result: S.Null, success: S.Literal(false) });
 export type tunnel_api_response_common_failure = S.Schema.Type<typeof tunnel_api_response_common_failure>;
 
-export const tunnel_api_response_common_failure_2 = S.Struct({ errors: tunnel_messages_2, messages: tunnel_messages_2, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const tunnel_api_response_common_failure_2 = S.Struct({ errors: tunnel_messages_2, messages: tunnel_messages_2, result: S.Null, success: S.Literal(false) });
 export type tunnel_api_response_common_failure_2 = S.Schema.Type<typeof tunnel_api_response_common_failure_2>;
 
 export const tunnel_api_response_single = tunnel_api_response_common;
@@ -16930,7 +16930,7 @@ export type tunnel_configuration_response = S.Schema.Type<typeof tunnel_configur
 export const tunnel_connections = S.Array(tunnel_schemas_connection);
 export type tunnel_connections = S.Schema.Type<typeof tunnel_connections>;
 
-export const tunnel_empty_response = S.extend(tunnel_api_response_common, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))) }));
+export const tunnel_empty_response = S.extend(tunnel_api_response_common, S.Struct({ result: S.optional(S.Null) }));
 export type tunnel_empty_response = S.Schema.Type<typeof tunnel_empty_response>;
 
 export const tunnel_existed_at = S.String;
@@ -17269,7 +17269,7 @@ export type vectorize_result_info = S.Schema.Type<typeof vectorize_result_info>;
 export const vectorize_api_response_collection = vectorize_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Array(S.Unknown))), result_info: S.optional(vectorize_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type vectorize_api_response_collection = S.Schema.Type<typeof vectorize_api_response_collection>;
 
-export const vectorize_api_response_common_failure = S.Struct({ errors: vectorize_messages, messages: vectorize_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const vectorize_api_response_common_failure = S.Struct({ errors: vectorize_messages, messages: vectorize_messages, result: S.Null, success: S.Literal(false) });
 export type vectorize_api_response_common_failure = S.Schema.Type<typeof vectorize_api_response_common_failure>;
 
 export const vectorize_api_response_single = vectorize_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Union(S.Record({ key: S.String, value: S.Unknown }), S.String))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -17389,7 +17389,7 @@ export type vuln_scanner_api_response_common = S.Schema.Type<typeof vuln_scanner
 export const vuln_scanner_api_response_collection = vuln_scanner_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type vuln_scanner_api_response_collection = S.Schema.Type<typeof vuln_scanner_api_response_collection>;
 
-export const vuln_scanner_api_response_common_failure = S.Struct({ errors: vuln_scanner_messages, messages: vuln_scanner_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const vuln_scanner_api_response_common_failure = S.Struct({ errors: vuln_scanner_messages, messages: vuln_scanner_messages, result: S.Null, success: S.Literal(false) });
 export type vuln_scanner_api_response_common_failure = S.Schema.Type<typeof vuln_scanner_api_response_common_failure>;
 
 export const vuln_scanner_bola_http_status_range = S.Struct({ max: S.Int.pipe(S.greaterThanOrEqualTo(0), S.lessThanOrEqualTo(65535)), min: S.Int.pipe(S.greaterThanOrEqualTo(0), S.lessThanOrEqualTo(65535)) });
@@ -17587,7 +17587,7 @@ export type waf_managed_rules_result_info = S.Schema.Type<typeof waf_managed_rul
 export const waf_managed_rules_api_response_collection = waf_managed_rules_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(waf_managed_rules_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type waf_managed_rules_api_response_collection = S.Schema.Type<typeof waf_managed_rules_api_response_collection>;
 
-export const waf_managed_rules_api_response_common_failure = S.Struct({ errors: waf_managed_rules_messages, messages: waf_managed_rules_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const waf_managed_rules_api_response_common_failure = S.Struct({ errors: waf_managed_rules_messages, messages: waf_managed_rules_messages, result: S.Null, success: S.Literal(false) });
 export type waf_managed_rules_api_response_common_failure = S.Schema.Type<typeof waf_managed_rules_api_response_common_failure>;
 
 export const waf_managed_rules_api_response_single = waf_managed_rules_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Union(S.NullOr(S.Record({ key: S.String, value: S.Unknown })), S.NullOr(S.String)).pipe(S.filter((data) => [S.is(S.NullOr(S.Record({ key: S.String, value: S.Unknown })))(data), S.is(S.NullOr(S.String))(data)].filter(Boolean).length === 1))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -17650,13 +17650,13 @@ export type waf_product_api_bundle_api_response_common_2 = S.Schema.Type<typeof 
 export const waf_product_api_bundle_api_response_collection_2 = waf_product_api_bundle_api_response_common_2.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Array(S.Record({ key: S.String, value: S.Unknown })))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type waf_product_api_bundle_api_response_collection_2 = S.Schema.Type<typeof waf_product_api_bundle_api_response_collection_2>;
 
-export const waf_product_api_bundle_api_response_common_failure = S.Struct({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const waf_product_api_bundle_api_response_common_failure = S.Struct({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: S.Null, success: S.Literal(false) });
 export type waf_product_api_bundle_api_response_common_failure = S.Schema.Type<typeof waf_product_api_bundle_api_response_common_failure>;
 
-export const waf_product_api_bundle_api_response_common_failure_2 = S.Struct({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const waf_product_api_bundle_api_response_common_failure_2 = S.Struct({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: S.Null, success: S.Literal(false) });
 export type waf_product_api_bundle_api_response_common_failure_2 = S.Schema.Type<typeof waf_product_api_bundle_api_response_common_failure_2>;
 
-export const waf_product_api_bundle_api_response_common_failure_3 = S.Struct({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const waf_product_api_bundle_api_response_common_failure_3 = S.Struct({ errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: S.Null, success: S.Literal(false) });
 export type waf_product_api_bundle_api_response_common_failure_3 = S.Schema.Type<typeof waf_product_api_bundle_api_response_common_failure_3>;
 
 export const waf_product_api_bundle_api_response_single = waf_product_api_bundle_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Union(S.NullOr(S.Record({ key: S.String, value: S.Unknown })), S.NullOr(S.String))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -17737,7 +17737,7 @@ export type waitingroom_api_response_collection = S.Schema.Type<typeof waitingro
 export const waitingroom_api_response_common = S.Record({ key: S.String, value: S.Unknown });
 export type waitingroom_api_response_common = S.Schema.Type<typeof waitingroom_api_response_common>;
 
-export const waitingroom_api_response_common_failure = S.Struct({ errors: waitingroom_messages, messages: waitingroom_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const waitingroom_api_response_common_failure = S.Struct({ errors: waitingroom_messages, messages: waitingroom_messages, result: S.Null, success: S.Literal(false) });
 export type waitingroom_api_response_common_failure = S.Schema.Type<typeof waitingroom_api_response_common_failure>;
 
 export const waitingroom_api_response_single = waitingroom_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Union(S.Record({ key: S.String, value: S.Unknown }), S.String).pipe(S.filter((data) => [S.is(S.Record({ key: S.String, value: S.Unknown }))(data), S.is(S.String)(data)].filter(Boolean).length === 1))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -18004,7 +18004,7 @@ export type web3_result_info = S.Schema.Type<typeof web3_result_info>;
 export const web3_api_response_collection = web3_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.NullOr(S.Array(S.Unknown))), result_info: S.optional(web3_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type web3_api_response_collection = S.Schema.Type<typeof web3_api_response_collection>;
 
-export const web3_api_response_common_failure = S.Struct({ errors: web3_messages, messages: web3_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const web3_api_response_common_failure = S.Struct({ errors: web3_messages, messages: web3_messages, result: S.Null, success: S.Literal(false) });
 export type web3_api_response_common_failure = S.Schema.Type<typeof web3_api_response_common_failure>;
 
 export const web3_api_response_single = web3_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Union(S.NullOr(S.Record({ key: S.String, value: S.Unknown })), S.NullOr(S.String))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -18457,10 +18457,10 @@ export type workers_api_response_common = S.Schema.Type<typeof workers_api_respo
 export const workers_api_response_collection = workers_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(S.Struct({ count: S.optional(S.Number), page: S.optional(S.Number), per_page: S.optional(S.Number), total_count: S.optional(S.Number), total_pages: S.optional(S.Number) })) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type workers_api_response_collection = S.Schema.Type<typeof workers_api_response_collection>;
 
-export const workers_api_response_common_failure = S.Struct({ errors: workers_messages, messages: workers_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const workers_api_response_common_failure = S.Struct({ errors: workers_messages, messages: workers_messages, result: S.Null, success: S.Literal(false) });
 export type workers_api_response_common_failure = S.Schema.Type<typeof workers_api_response_common_failure>;
 
-export const workers_api_response_null_result = S.extend(workers_api_response_common, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))) }));
+export const workers_api_response_null_result = S.extend(workers_api_response_common, S.Struct({ result: S.optional(S.Null) }));
 export type workers_api_response_null_result = S.Schema.Type<typeof workers_api_response_null_result>;
 
 export const workers_api_response_single = workers_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -18502,7 +18502,7 @@ export type workers_etag = S.Schema.Type<typeof workers_etag>;
 export const workers_exports_reconciliation_error = S.Struct({ class: S.String, message: S.String, namespace_id: S.optional(S.UUID), referencing_scripts: S.optional(S.Array(S.String)), scenario: workers_exports_reconciliation_scenario, suggestion: S.optional(S.String) });
 export type workers_exports_reconciliation_error = S.Schema.Type<typeof workers_exports_reconciliation_error>;
 
-export const workers_exports_reconciliation_error_response = S.Struct({ errors: S.Array(S.Struct({ code: S.Literal(100402), message: S.String, meta: S.Struct({ details: S.Array(workers_exports_reconciliation_error) }) })), messages: S.Array(S.Unknown), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const workers_exports_reconciliation_error_response = S.Struct({ errors: S.Array(S.Struct({ code: S.Literal(100402), message: S.String, meta: S.Struct({ details: S.Array(workers_exports_reconciliation_error) }) })), messages: S.Array(S.Unknown), result: S.Null, success: S.Literal(false) });
 export type workers_exports_reconciliation_error_response = S.Schema.Type<typeof workers_exports_reconciliation_error_response>;
 
 export const workers_has_assets = S.Boolean;
@@ -18703,7 +18703,7 @@ export type zaraz_messages = S.Schema.Type<typeof zaraz_messages>;
 export const zaraz_api_response_common = S.Struct({ errors: zaraz_messages, messages: zaraz_messages, success: S.Boolean });
 export type zaraz_api_response_common = S.Schema.Type<typeof zaraz_api_response_common>;
 
-export const zaraz_api_response_common_failure = S.Struct({ errors: zaraz_messages, messages: zaraz_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const zaraz_api_response_common_failure = S.Struct({ errors: zaraz_messages, messages: zaraz_messages, result: S.Null, success: S.Literal(false) });
 export type zaraz_api_response_common_failure = S.Schema.Type<typeof zaraz_api_response_common_failure>;
 
 export const zaraz_base_tool = S.Struct({ blockingTriggers: S.Array(S.String), defaultFields: S.Record({ key: S.String, value: S.Union(S.String, S.Boolean) }), defaultPurpose: S.optional(S.String), enabled: S.Boolean, name: S.String, vendorName: S.optional(S.String), vendorPolicyUrl: S.optional(S.String) });
@@ -18817,7 +18817,7 @@ export type zero_trust_gateway_result_info = S.Schema.Type<typeof zero_trust_gat
 export const zero_trust_gateway_api_response_collection = zero_trust_gateway_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result_info: S.optional(zero_trust_gateway_result_info) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
 export type zero_trust_gateway_api_response_collection = S.Schema.Type<typeof zero_trust_gateway_api_response_collection>;
 
-export const zero_trust_gateway_api_response_common_failure = S.Struct({ errors: zero_trust_gateway_messages.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value))), messages: zero_trust_gateway_messages.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value))), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const zero_trust_gateway_api_response_common_failure = S.Struct({ errors: zero_trust_gateway_messages.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value))), messages: zero_trust_gateway_messages.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value))), result: S.Null, success: S.Literal(false) });
 export type zero_trust_gateway_api_response_common_failure = S.Schema.Type<typeof zero_trust_gateway_api_response_common_failure>;
 
 export const zero_trust_gateway_api_response_single = zero_trust_gateway_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -19270,7 +19270,7 @@ export type zone_activation_messages = S.Schema.Type<typeof zone_activation_mess
 export const zone_activation_api_response_common = S.Struct({ errors: zone_activation_messages, messages: zone_activation_messages, success: S.Literal(true) });
 export type zone_activation_api_response_common = S.Schema.Type<typeof zone_activation_api_response_common>;
 
-export const zone_activation_api_response_common_failure = S.Struct({ errors: zone_activation_messages, messages: zone_activation_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const zone_activation_api_response_common_failure = S.Struct({ errors: zone_activation_messages, messages: zone_activation_messages, result: S.Null, success: S.Literal(false) });
 export type zone_activation_api_response_common_failure = S.Schema.Type<typeof zone_activation_api_response_common_failure>;
 
 export const zone_activation_api_response_single = zone_activation_api_response_common.pipe(S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -19285,7 +19285,7 @@ export type zone_analytics_api_messages = S.Schema.Type<typeof zone_analytics_ap
 export const zone_analytics_api_api_response_common = S.Struct({ errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: S.Union(S.Record({ key: S.String, value: S.Unknown }), S.Array(S.Unknown), S.String), success: S.Literal(true) });
 export type zone_analytics_api_api_response_common = S.Schema.Type<typeof zone_analytics_api_api_response_common>;
 
-export const zone_analytics_api_api_response_common_failure = S.Struct({ errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const zone_analytics_api_api_response_common_failure = S.Struct({ errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: S.Null, success: S.Literal(false) });
 export type zone_analytics_api_api_response_common_failure = S.Schema.Type<typeof zone_analytics_api_api_response_common_failure>;
 
 export const zone_analytics_api_api_response_single = zone_analytics_api_api_response_common.pipe(S.filter((value) => S.is(S.Struct({ result: S.optional(S.Union(S.NullOr(S.Record({ key: S.String, value: S.Unknown })), S.NullOr(S.String))) }))(value)), S.filter((value) => S.is(S.Record({ key: S.String, value: S.Unknown }))(value)));
@@ -19516,7 +19516,7 @@ export type zones_api_response_common_4 = S.Schema.Type<typeof zones_api_respons
 export const zones_api_response_common_failure = S.Struct({ errors: zones_messages, messages: zones_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Boolean });
 export type zones_api_response_common_failure = S.Schema.Type<typeof zones_api_response_common_failure>;
 
-export const zones_api_response_common_failure_2 = S.Struct({ errors: zones_messages_2, messages: zones_messages_2, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) });
+export const zones_api_response_common_failure_2 = S.Struct({ errors: zones_messages_2, messages: zones_messages_2, result: S.Null, success: S.Literal(false) });
 export type zones_api_response_common_failure_2 = S.Schema.Type<typeof zones_api_response_common_failure_2>;
 
 export const zones_api_response_common_failure_3 = S.Struct({ errors: zones_messages, messages: zones_messages, result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Boolean });
@@ -27041,7 +27041,7 @@ export const delete_D1__delete__database = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ account_id: d1_account_identifier, database_id: d1_database_identifier }) },
-  responses: { 200: S.extend(d1_api_response_common, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))) })), "4XX": d1_api_response_common_failure },
+  responses: { 200: S.extend(d1_api_response_common, S.Struct({ result: S.optional(S.Null) })), "4XX": d1_api_response_common_failure },
 };
 
 export type get_D1__get__database = typeof get_D1__get__database;
@@ -30384,7 +30384,7 @@ export const post_Email__sending__account__send__builder = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ account_id: S.String }), body: email_sending_EmailBuilder },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: email_sending_EmailSendResponse, result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Union(S.Literal("10001"), S.Literal("10200"), S.Literal("10201"), S.Literal("10202")), message: S.Union(S.Literal("email.sending.error.invalid_request_schema"), S.Literal("email.sending.error.email.invalid"), S.Literal("email.sending.error.email.no_content_length"), S.Literal("email.sending.error.email.too_big")) })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 403: S.Struct({ errors: S.Array(S.Struct({ code: S.Union(S.Literal("10203"), S.Literal("10204")), message: S.Union(S.Literal("email.sending.error.email.sending_disabled"), S.Literal("email.sending.error.email.sender_not_configured")) })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 429: S.Struct({ errors: S.Array(S.Struct({ code: S.Literal(10004), message: S.Literal("email.sending.error.throttled") })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 500: S.Struct({ errors: S.Array(S.Struct({ code: S.Literal(10002), message: S.Literal("email.sending.error.internal_server") })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: email_sending_EmailSendResponse, result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Union(S.Literal("10001"), S.Literal("10200"), S.Literal("10201"), S.Literal("10202")), message: S.Union(S.Literal("email.sending.error.invalid_request_schema"), S.Literal("email.sending.error.email.invalid"), S.Literal("email.sending.error.email.no_content_length"), S.Literal("email.sending.error.email.too_big")) })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 403: S.Struct({ errors: S.Array(S.Struct({ code: S.Union(S.Literal("10203"), S.Literal("10204")), message: S.Union(S.Literal("email.sending.error.email.sending_disabled"), S.Literal("email.sending.error.email.sender_not_configured")) })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 429: S.Struct({ errors: S.Array(S.Struct({ code: S.Literal(10004), message: S.Literal("email.sending.error.throttled") })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 500: S.Struct({ errors: S.Array(S.Struct({ code: S.Literal(10002), message: S.Literal("email.sending.error.internal_server") })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type post_Email__sending__account__send__raw__message = typeof post_Email__sending__account__send__raw__message;
@@ -30394,7 +30394,7 @@ export const post_Email__sending__account__send__raw__message = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ account_id: S.String }), body: email_sending_SendRawRequest },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: email_sending_EmailSendResponse, result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Union(S.Literal("10001"), S.Literal("10200"), S.Literal("10201"), S.Literal("10202")), message: S.Union(S.Literal("email.sending.error.invalid_request_schema"), S.Literal("email.sending.error.email.invalid"), S.Literal("email.sending.error.email.no_content_length"), S.Literal("email.sending.error.email.too_big")) })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 403: S.Struct({ errors: S.Array(S.Struct({ code: S.Union(S.Literal("10203"), S.Literal("10204")), message: S.Union(S.Literal("email.sending.error.email.sending_disabled"), S.Literal("email.sending.error.email.sender_not_configured")) })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 429: S.Struct({ errors: S.Array(S.Struct({ code: S.Literal(10004), message: S.Literal("email.sending.error.throttled") })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 500: S.Struct({ errors: S.Array(S.Struct({ code: S.Literal(10002), message: S.Literal("email.sending.error.internal_server") })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: email_sending_EmailSendResponse, result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Union(S.Literal("10001"), S.Literal("10200"), S.Literal("10201"), S.Literal("10202")), message: S.Union(S.Literal("email.sending.error.invalid_request_schema"), S.Literal("email.sending.error.email.invalid"), S.Literal("email.sending.error.email.no_content_length"), S.Literal("email.sending.error.email.too_big")) })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 403: S.Struct({ errors: S.Array(S.Struct({ code: S.Union(S.Literal("10203"), S.Literal("10204")), message: S.Union(S.Literal("email.sending.error.email.sending_disabled"), S.Literal("email.sending.error.email.sender_not_configured")) })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 429: S.Struct({ errors: S.Array(S.Struct({ code: S.Literal(10004), message: S.Literal("email.sending.error.throttled") })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 500: S.Struct({ errors: S.Array(S.Struct({ code: S.Literal(10002), message: S.Literal("email.sending.error.internal_server") })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type get_Get_publicListSuppressionSending = typeof get_Get_publicListSuppressionSending;
@@ -32755,7 +32755,7 @@ export const delete_Delete__accounts__account_id__logs__control__cmb__config = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ account_id: logcontrol_identifier }), body: S.Unknown },
-  responses: { 200: S.extend(logcontrol_api_response_common, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))) })), "4XX": logcontrol_api_response_common_failure },
+  responses: { 200: S.extend(logcontrol_api_response_common, S.Struct({ result: S.optional(S.Null) })), "4XX": logcontrol_api_response_common_failure },
 };
 
 export type get_Get__accounts__account_id__logs__control__cmb__config = typeof get_Get__accounts__account_id__logs__control__cmb__config;
@@ -41080,7 +41080,7 @@ export const get_Wor__list__workflows = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { query: S.optional(S.Struct({ per_page: Schema_default_10_prop_355, page: Schema_default_1_prop_246, search: S.optional(S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")))) })), path: S.Struct({ account_id: S.String }) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Array(S.Struct({ class_name: S.String, created_on: S.String, id: S.UUID, instances: S.Struct({ complete: S.optional(S.Number), errored: S.optional(S.Number), paused: S.optional(S.Number), queued: S.optional(S.Number), rollingBack: S.optional(S.Number), running: S.optional(S.Number), terminated: S.optional(S.Number), waiting: S.optional(S.Number), waitingForPause: S.optional(S.Number) }), modified_on: S.String, name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), schedules: S.optional(S.Array(S.Struct({ cron: S.String, next_instance: S.String }))), script_name: S.String, triggered_on: S.NullOr(S.String) })), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Array(S.Struct({ class_name: S.String, created_on: S.String, id: S.UUID, instances: S.Struct({ complete: S.optional(S.Number), errored: S.optional(S.Number), paused: S.optional(S.Number), queued: S.optional(S.Number), rollingBack: S.optional(S.Number), running: S.optional(S.Number), terminated: S.optional(S.Number), waiting: S.optional(S.Number), waitingForPause: S.optional(S.Number) }), modified_on: S.String, name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), schedules: S.optional(S.Array(S.Struct({ cron: S.String, next_instance: S.String }))), script_name: S.String, triggered_on: S.NullOr(S.String) })), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type delete_Wor__delete__workflow = typeof delete_Wor__delete__workflow;
@@ -41090,7 +41090,7 @@ export const delete_Wor__delete__workflow = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: S.String }) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ status: S.Literal("ok"), success: S.NullOr(S.Boolean) }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ status: S.Literal("ok"), success: S.NullOr(S.Boolean) }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type get_Wor__get__workflow__details = typeof get_Wor__get__workflow__details;
@@ -41100,7 +41100,7 @@ export const get_Wor__get__workflow__details = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: S.String }) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ class_name: S.String, created_on: S.String, id: S.UUID, instances: S.Struct({ complete: S.optional(S.Number), errored: S.optional(S.Number), paused: S.optional(S.Number), queued: S.optional(S.Number), rollingBack: S.optional(S.Number), running: S.optional(S.Number), terminated: S.optional(S.Number), waiting: S.optional(S.Number), waitingForPause: S.optional(S.Number) }), modified_on: S.String, name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), schedules: S.optional(S.Array(S.Struct({ cron: S.String, next_instance: S.String }))), script_name: S.String, triggered_on: S.NullOr(S.String) }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ class_name: S.String, created_on: S.String, id: S.UUID, instances: S.Struct({ complete: S.optional(S.Number), errored: S.optional(S.Number), paused: S.optional(S.Number), queued: S.optional(S.Number), rollingBack: S.optional(S.Number), running: S.optional(S.Number), terminated: S.optional(S.Number), waiting: S.optional(S.Number), waitingForPause: S.optional(S.Number) }), modified_on: S.String, name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), schedules: S.optional(S.Array(S.Struct({ cron: S.String, next_instance: S.String }))), script_name: S.String, triggered_on: S.NullOr(S.String) }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type put_Wor__create__or__modify__workflow = typeof put_Wor__create__or__modify__workflow;
@@ -41110,7 +41110,7 @@ export const put_Wor__create__or__modify__workflow = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: S.String }), body: S.Struct({ class_name: S.String.pipe(S.minLength(1), S.maxLength(255)), limits: S.optional(S.Struct({ steps: S.optional(S.Int.pipe(S.greaterThanOrEqualTo(1))) })), schedules: S.optional(S.Array(S.Struct({ cron: S.String.pipe(S.minLength(1), S.maxLength(256)) })).pipe(S.maxItems(200))), script_name: S.String.pipe(S.minLength(1), S.maxLength(255)) }) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ class_name: S.String, created_on: S.String, id: S.UUID, is_deleted: S.Number, modified_on: S.String, name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), script_name: S.String, terminator_running: S.Number, triggered_on: S.NullOr(S.String), version_id: S.UUID }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ class_name: S.String, created_on: S.String, id: S.UUID, is_deleted: S.Number, modified_on: S.String, name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), script_name: S.String, terminator_running: S.Number, triggered_on: S.NullOr(S.String), version_id: S.UUID }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type get_Wor__list__workflow__instances = typeof get_Wor__list__workflow__instances;
@@ -41120,7 +41120,7 @@ export const get_Wor__list__workflow__instances = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { query: S.optional(S.Struct({ page: S.optional(S.NumberFromString.pipe(S.greaterThanOrEqualTo(1))), per_page: Schema_default_50_prop_358, cursor: S.optional(S.String), direction: S.optional(S.Union(S.Literal("asc"), S.Literal("desc"))), status: S.optional(S.Union(S.Literal("queued"), S.Literal("running"), S.Literal("paused"), S.Literal("errored"), S.Literal("terminated"), S.Literal("complete"), S.Literal("waitingForPause"), S.Literal("waiting"), S.Literal("rollingBack"))), date_start: S.optional(S.String), date_end: S.optional(S.String) })), path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: S.String }) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Array(S.Struct({ created_on: S.String, ended_on: S.NullOr(S.String), id: S.String.pipe(S.minLength(1), S.maxLength(100), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), modified_on: S.String, started_on: S.NullOr(S.String), status: S.Union(S.Literal("queued"), S.Literal("running"), S.Literal("paused"), S.Literal("errored"), S.Literal("terminated"), S.Literal("complete"), S.Literal("waitingForPause"), S.Literal("waiting"), S.Literal("rollingBack")), trigger_source: S.optional(S.Union(S.Literal("unknown"), S.Literal("api"), S.Literal("binding"), S.Literal("event"), S.Literal("cron"))), version_id: S.UUID, workflow_id: S.UUID })), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Array(S.Struct({ created_on: S.String, ended_on: S.NullOr(S.String), id: S.String.pipe(S.minLength(1), S.maxLength(100), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), modified_on: S.String, started_on: S.NullOr(S.String), status: S.Union(S.Literal("queued"), S.Literal("running"), S.Literal("paused"), S.Literal("errored"), S.Literal("terminated"), S.Literal("complete"), S.Literal("waitingForPause"), S.Literal("waiting"), S.Literal("rollingBack")), trigger_source: S.optional(S.Union(S.Literal("unknown"), S.Literal("api"), S.Literal("binding"), S.Literal("event"), S.Literal("cron"))), version_id: S.UUID, workflow_id: S.UUID })), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type post_Wor__create__new__workflow__instance = typeof post_Wor__create__new__workflow__instance;
@@ -41130,7 +41130,7 @@ export const post_Wor__create__new__workflow__instance = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: S.String }), body: S.optional(S.Struct({ instance_id: S.optional(S.String.pipe(S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")))), instance_retention: S.optional(S.Struct({ error_retention: S.optional(S.Union(S.Int, S.String.pipe(S.pattern(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$")))).pipe(S.filter((data) => [S.is(S.Int)(data), S.is(S.String.pipe(S.pattern(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$"))))(data)].filter(Boolean).length === 1))), success_retention: S.optional(S.Union(S.Int, S.String.pipe(S.pattern(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$")))).pipe(S.filter((data) => [S.is(S.Int)(data), S.is(S.String.pipe(S.pattern(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$"))))(data)].filter(Boolean).length === 1))) })), params: S.optional(S.Record({ key: S.String, value: S.Unknown })) })) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ id: S.String.pipe(S.minLength(1), S.maxLength(100), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), status: S.Union(S.Literal("queued"), S.Literal("running"), S.Literal("paused"), S.Literal("errored"), S.Literal("terminated"), S.Literal("complete"), S.Literal("waitingForPause"), S.Literal("waiting"), S.Literal("rollingBack")), trigger_source: S.optional(S.Union(S.Literal("unknown"), S.Literal("api"), S.Literal("binding"), S.Literal("event"), S.Literal("cron"))), version_id: S.UUID, workflow_id: S.UUID }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ id: S.String.pipe(S.minLength(1), S.maxLength(100), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), status: S.Union(S.Literal("queued"), S.Literal("running"), S.Literal("paused"), S.Literal("errored"), S.Literal("terminated"), S.Literal("complete"), S.Literal("waitingForPause"), S.Literal("waiting"), S.Literal("rollingBack")), trigger_source: S.optional(S.Union(S.Literal("unknown"), S.Literal("api"), S.Literal("binding"), S.Literal("event"), S.Literal("cron"))), version_id: S.UUID, workflow_id: S.UUID }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type post_Wor__batch__create__workflow__instance = typeof post_Wor__batch__create__workflow__instance;
@@ -41140,7 +41140,7 @@ export const post_Wor__batch__create__workflow__instance = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: S.String }), body: S.Array(S.Struct({ instance_id: S.optional(S.String.pipe(S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")))), instance_retention: S.optional(S.Struct({ error_retention: S.optional(S.Union(S.Int, S.String.pipe(S.pattern(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$")))).pipe(S.filter((data) => [S.is(S.Int)(data), S.is(S.String.pipe(S.pattern(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$"))))(data)].filter(Boolean).length === 1))), success_retention: S.optional(S.Union(S.Int, S.String.pipe(S.pattern(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$")))).pipe(S.filter((data) => [S.is(S.Int)(data), S.is(S.String.pipe(S.pattern(new RegExp("^(\\d+)\\s+(second|minute|hour|day|week|month|year)s?$"))))(data)].filter(Boolean).length === 1))) })), params: S.optional(S.Record({ key: S.String, value: S.Unknown })) })).pipe(S.minItems(1), S.maxItems(100)) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Array(S.Struct({ id: S.String.pipe(S.minLength(1), S.maxLength(100), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), status: S.Union(S.Literal("queued"), S.Literal("running"), S.Literal("paused"), S.Literal("errored"), S.Literal("terminated"), S.Literal("complete"), S.Literal("waitingForPause"), S.Literal("waiting"), S.Literal("rollingBack")), trigger_source: S.optional(S.Union(S.Literal("unknown"), S.Literal("api"), S.Literal("binding"), S.Literal("event"), S.Literal("cron"))), version_id: S.UUID, workflow_id: S.UUID })), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Array(S.Struct({ id: S.String.pipe(S.minLength(1), S.maxLength(100), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), status: S.Union(S.Literal("queued"), S.Literal("running"), S.Literal("paused"), S.Literal("errored"), S.Literal("terminated"), S.Literal("complete"), S.Literal("waitingForPause"), S.Literal("waiting"), S.Literal("rollingBack")), trigger_source: S.optional(S.Union(S.Literal("unknown"), S.Literal("api"), S.Literal("binding"), S.Literal("event"), S.Literal("cron"))), version_id: S.UUID, workflow_id: S.UUID })), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type post_Wor__batch__terminate__workflow__instances = typeof post_Wor__batch__terminate__workflow__instances;
@@ -41150,7 +41150,7 @@ export const post_Wor__batch__terminate__workflow__instances = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: S.String }), body: S.Array(S.String.pipe(S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$")))).pipe(S.minItems(1), S.maxItems(100)) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ instancesTerminated: S.Number, status: S.Union(S.Literal("ok"), S.Literal("already_running")) }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ instancesTerminated: S.Number, status: S.Union(S.Literal("ok"), S.Literal("already_running")) }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type get_Wor__status__terminate__workflow__instances = typeof get_Wor__status__terminate__workflow__instances;
@@ -41160,7 +41160,7 @@ export const get_Wor__status__terminate__workflow__instances = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: S.String }) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ status: S.Union(S.Literal("running"), S.Literal("not_running")) }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ status: S.Union(S.Literal("running"), S.Literal("not_running")) }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type get_Wor__describe__workflow__instance = typeof get_Wor__describe__workflow__instance;
@@ -41170,7 +41170,7 @@ export const get_Wor__describe__workflow__instance = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { query: S.optional(S.Struct({ simple: Union_default_false_prop_421, order: Union_default_asc_prop })), path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), instance_id: S.String.pipe(S.minLength(1), S.maxLength(271)), account_id: S.String }) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ end: S.NullOr(S.String), error: S.NullOr(S.Struct({ message: S.String, name: S.String })), output: S.Union(S.String, S.Number), params: S.Record({ key: S.String, value: S.Unknown }), queued: S.String, rollback: S.NullOr(S.Struct({ error: S.NullOr(S.Struct({ message: S.String, name: S.String })), outcome: S.Union(S.Literal("complete"), S.Literal("failed")) })), schedule: S.optional(S.Struct({ cron: S.String, scheduledTime: S.Number })), start: S.NullOr(S.String), status: S.Union(S.Literal("queued"), S.Literal("running"), S.Literal("paused"), S.Literal("errored"), S.Literal("terminated"), S.Literal("complete"), S.Literal("waitingForPause"), S.Literal("waiting"), S.Literal("rollingBack")), step_count: S.Int, steps: S.Array(S.Union(S.Struct({ attempts: S.Array(S.Struct({ end: S.NullOr(S.String), error: S.NullOr(S.Struct({ message: S.String, name: S.String })), start: S.String, success: S.NullOr(S.Boolean) })), config: S.Struct({ retries: S.Struct({ backoff: S.optional(S.Union(S.Literal("constant"), S.Literal("linear"), S.Literal("exponential"))), delay: S.Union(S.String, S.Number), limit: S.Number }), sensitive: S.optional(S.Literal("output")), timeout: S.Union(S.String, S.Number) }), end: S.NullOr(S.String), name: S.String, output: S.NullOr(S.String), start: S.String, success: S.NullOr(S.Boolean), type: S.Union(S.Literal("step"), S.Literal("rollback")) }), S.Struct({ end: S.String, error: S.NullOr(S.Struct({ message: S.String, name: S.String })), finished: S.Boolean, name: S.String, start: S.String, type: S.Literal("sleep") }), S.Struct({ trigger: S.Struct({ source: S.String }), type: S.Literal("termination") }), S.Struct({ end: S.String, error: S.NullOr(S.Struct({ message: S.String, name: S.String })), finished: S.Boolean, name: S.String, output: S.optional(S.String), start: S.String, type: S.Literal("waitForEvent") }))), success: S.NullOr(S.Boolean), trigger: S.Struct({ source: S.Union(S.Literal("unknown"), S.Literal("api"), S.Literal("binding"), S.Literal("event"), S.Literal("cron")) }), versionId: S.UUID }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ end: S.NullOr(S.String), error: S.NullOr(S.Struct({ message: S.String, name: S.String })), output: S.Union(S.String, S.Number), params: S.Record({ key: S.String, value: S.Unknown }), queued: S.String, rollback: S.NullOr(S.Struct({ error: S.NullOr(S.Struct({ message: S.String, name: S.String })), outcome: S.Union(S.Literal("complete"), S.Literal("failed")) })), schedule: S.optional(S.Struct({ cron: S.String, scheduledTime: S.Number })), start: S.NullOr(S.String), status: S.Union(S.Literal("queued"), S.Literal("running"), S.Literal("paused"), S.Literal("errored"), S.Literal("terminated"), S.Literal("complete"), S.Literal("waitingForPause"), S.Literal("waiting"), S.Literal("rollingBack")), step_count: S.Int, steps: S.Array(S.Union(S.Struct({ attempts: S.Array(S.Struct({ end: S.NullOr(S.String), error: S.NullOr(S.Struct({ message: S.String, name: S.String })), start: S.String, success: S.NullOr(S.Boolean) })), config: S.Struct({ retries: S.Struct({ backoff: S.optional(S.Union(S.Literal("constant"), S.Literal("linear"), S.Literal("exponential"))), delay: S.Union(S.String, S.Number), limit: S.Number }), sensitive: S.optional(S.Literal("output")), timeout: S.Union(S.String, S.Number) }), end: S.NullOr(S.String), name: S.String, output: S.NullOr(S.String), start: S.String, success: S.NullOr(S.Boolean), type: S.Union(S.Literal("step"), S.Literal("rollback")) }), S.Struct({ end: S.String, error: S.NullOr(S.Struct({ message: S.String, name: S.String })), finished: S.Boolean, name: S.String, start: S.String, type: S.Literal("sleep") }), S.Struct({ trigger: S.Struct({ source: S.String }), type: S.Literal("termination") }), S.Struct({ end: S.String, error: S.NullOr(S.Struct({ message: S.String, name: S.String })), finished: S.Boolean, name: S.String, output: S.optional(S.String), start: S.String, type: S.Literal("waitForEvent") }))), success: S.NullOr(S.Boolean), trigger: S.Struct({ source: S.Union(S.Literal("unknown"), S.Literal("api"), S.Literal("binding"), S.Literal("event"), S.Literal("cron")) }), versionId: S.UUID }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type post_Wor__send__event__workflow__instance = typeof post_Wor__send__event__workflow__instance;
@@ -41180,7 +41180,7 @@ export const post_Wor__send__event__workflow__instance = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), instance_id: S.String.pipe(S.minLength(1), S.maxLength(271)), event_type: S.String.pipe(S.minLength(1), S.maxLength(100), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: S.String }), body: S.Record({ key: S.String, value: S.Unknown }) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.optional(S.Record({ key: S.String, value: S.Unknown })), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.optional(S.Record({ key: S.String, value: S.Unknown })), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type patch_Wor__change__status__workflow__instance = typeof patch_Wor__change__status__workflow__instance;
@@ -41190,7 +41190,7 @@ export const patch_Wor__change__status__workflow__instance = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), instance_id: S.String.pipe(S.minLength(1), S.maxLength(271)), account_id: S.String }), body: S.Union(S.Struct({ status: S.Literal("pause") }), S.Struct({ status: S.Literal("resume") }), S.Struct({ rollback: S.optional(S.Boolean), status: S.Literal("terminate") }), S.Struct({ from: S.optional(S.Struct({ count: S.optional(S.Int.pipe(S.greaterThan(0))), name: S.String.pipe(S.minLength(1), S.maxLength(256)), type: S.optional(S.Union(S.Literal("do"), S.Literal("sleep"), S.Literal("waitForEvent"))) })), status: S.Literal("restart") })).pipe(S.filter((data) => [S.is(S.Struct({ status: S.Literal("pause") }))(data), S.is(S.Struct({ status: S.Literal("resume") }))(data), S.is(S.Struct({ rollback: S.optional(S.Boolean), status: S.Literal("terminate") }))(data), S.is(S.Struct({ from: S.optional(S.Struct({ count: S.optional(S.Int.pipe(S.greaterThan(0))), name: S.String.pipe(S.minLength(1), S.maxLength(256)), type: S.optional(S.Union(S.Literal("do"), S.Literal("sleep"), S.Literal("waitForEvent"))) })), status: S.Literal("restart") }))(data)].filter(Boolean).length === 1)) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ status: S.Union(S.Literal("queued"), S.Literal("running"), S.Literal("paused"), S.Literal("errored"), S.Literal("terminated"), S.Literal("complete"), S.Literal("waitingForPause"), S.Literal("waiting"), S.Literal("rollingBack")), timestamp: S.String }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 409: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ status: S.Union(S.Literal("queued"), S.Literal("running"), S.Literal("paused"), S.Literal("errored"), S.Literal("terminated"), S.Literal("complete"), S.Literal("waitingForPause"), S.Literal("waiting"), S.Literal("rollingBack")), timestamp: S.String }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 409: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type get_Wor__get__workflow__instance__step = typeof get_Wor__get__workflow__instance__step;
@@ -41200,7 +41200,7 @@ export const get_Wor__get__workflow__instance__step = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { query: S.Struct({ name: S.String.pipe(S.minLength(1)), type: S.Union(S.Literal("step"), S.Literal("waitForEvent")), attempt: S.optional(S.NumberFromString.pipe(S.int(), S.greaterThan(0))) }), path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), instance_id: S.String.pipe(S.minLength(1), S.maxLength(271)), account_id: S.String }) },
-  responses: { 200: S.Union(S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ error: S.NullOr(S.Struct({ message: S.String, name: S.String })), output: S.optional(S.Record({ key: S.String, value: S.Unknown })), status: S.Union(S.Literal("queued"), S.Literal("running"), S.Literal("paused"), S.Literal("errored"), S.Literal("terminated"), S.Literal("complete"), S.Literal("waitingForPause"), S.Literal("waiting"), S.Literal("rollingBack")) }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), S.declare((v): v is Blob => typeof Blob !== "undefined" && v instanceof Blob)), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 429: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 500: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Union(S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ error: S.NullOr(S.Struct({ message: S.String, name: S.String })), output: S.optional(S.Record({ key: S.String, value: S.Unknown })), status: S.Union(S.Literal("queued"), S.Literal("running"), S.Literal("paused"), S.Literal("errored"), S.Literal("terminated"), S.Literal("complete"), S.Literal("waitingForPause"), S.Literal("waiting"), S.Literal("rollingBack")) }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), S.declare((v): v is Blob => typeof Blob !== "undefined" && v instanceof Blob)), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 429: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 500: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type get_Wor__list__workflow__versions = typeof get_Wor__list__workflow__versions;
@@ -41210,7 +41210,7 @@ export const get_Wor__list__workflow__versions = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { query: S.optional(S.Struct({ per_page: Schema_default_50_prop_358, page: Schema_default_1_prop_246 })), path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), account_id: S.String }) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Array(S.Struct({ class_name: S.String, created_on: S.String, has_dag: S.Boolean, id: S.UUID, language: S.Union(S.Literal("javascript"), S.Literal("python")), limits: S.optional(S.Struct({ steps: S.optional(S.Int.pipe(S.greaterThanOrEqualTo(1))) })), modified_on: S.String, workflow_id: S.UUID })), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Array(S.Struct({ class_name: S.String, created_on: S.String, has_dag: S.Boolean, id: S.UUID, language: S.Union(S.Literal("javascript"), S.Literal("python")), limits: S.optional(S.Struct({ steps: S.optional(S.Int.pipe(S.greaterThanOrEqualTo(1))) })), modified_on: S.String, workflow_id: S.UUID })), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type get_Wor__describe__workflow__versions = typeof get_Wor__describe__workflow__versions;
@@ -41220,7 +41220,7 @@ export const get_Wor__describe__workflow__versions = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), version_id: S.UUID, account_id: S.String }) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ class_name: S.String, created_on: S.String, has_dag: S.Boolean, id: S.UUID, language: S.Union(S.Literal("javascript"), S.Literal("python")), limits: S.optional(S.Struct({ steps: S.optional(S.Int.pipe(S.greaterThanOrEqualTo(1))) })), modified_on: S.String, workflow_id: S.UUID }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ class_name: S.String, created_on: S.String, has_dag: S.Boolean, id: S.UUID, language: S.Union(S.Literal("javascript"), S.Literal("python")), limits: S.optional(S.Struct({ steps: S.optional(S.Int.pipe(S.greaterThanOrEqualTo(1))) })), modified_on: S.String, workflow_id: S.UUID }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 400: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type get_Wor__describe__workflow__versions__dag = typeof get_Wor__describe__workflow__versions__dag;
@@ -41230,7 +41230,7 @@ export const get_Wor__describe__workflow__versions__dag = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), version_id: S.UUID, account_id: S.String }) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ class_name: S.String, created_on: S.String, dag: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), id: S.UUID, modified_on: S.String, workflow_id: S.UUID }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ class_name: S.String, created_on: S.String, dag: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), id: S.UUID, modified_on: S.String, workflow_id: S.UUID }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type get_Wor__describe__workflow__versions__graph = typeof get_Wor__describe__workflow__versions__graph;
@@ -41240,7 +41240,7 @@ export const get_Wor__describe__workflow__versions__graph = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ workflow_name: S.String.pipe(S.minLength(1), S.maxLength(64), S.pattern(new RegExp("^[a-zA-Z0-9_][a-zA-Z0-9-_]*$"))), version_id: S.UUID, account_id: S.String }) },
-  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ class_name: S.String, created_on: S.String, graph: S.NullOr(S.Struct({ version: S.Number, workflow: S.Struct({ class_name: S.String, functions: S.Record({ key: S.String, value: S.Struct({ name: S.String, nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("function_def") }) }), nodes: S.Array(S.Union(S.Struct({ duration: S.Union(S.Number, S.String), name: S.String, resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("step_sleep") }), S.Struct({ config: S.Struct({ retries: S.Struct({ backoff: S.Union(S.Literal("constant"), S.Literal("linear"), S.Literal("exponential")), delay: S.Union(S.Number, S.String), limit: S.Number }), timeout: S.Union(S.Number, S.String) }), name: S.String, nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("step_do") }), S.Struct({ name: S.String, options: S.NullOr(S.Struct({ event_type: S.String, timeout: S.Union(S.Number, S.String) })), payload: S.optional(S.Union(S.Struct({ type: S.Literal("unknown") }), S.Struct({ fields: S.Record({ key: S.String, value: S.Record({ key: S.String, value: S.Unknown }) }), type: S.Literal("object") }))), resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("step_wait_for_event") }), S.Struct({ name: S.String, resolves: S.optional(S.Number), starts: S.optional(S.Number), timestamp: S.String, type: S.Literal("step_sleep_until") }), S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("loop") }), S.Struct({ kind: S.Union(S.Literal("all"), S.Literal("any"), S.Literal("all_settled"), S.Literal("race")), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("parallel") }), S.Struct({ catch_block: S.NullOr(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") })), finally_block: S.NullOr(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") })), try_block: S.NullOr(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") })), type: S.Literal("try") }), S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") }), S.Struct({ branches: S.Array(S.Struct({ condition: S.NullOr(S.String), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })) })), type: S.Literal("if") }), S.Struct({ branches: S.Array(S.Struct({ condition: S.NullOr(S.String), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })) })), discriminant: S.String, type: S.Literal("switch") }), S.Struct({ class_name: S.String, functions: S.Record({ key: S.String, value: S.Struct({ name: S.String, nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("function_def") }) }), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), payload: S.optional(S.Union(S.Struct({ type: S.Literal("unknown") }), S.Struct({ fields: S.Record({ key: S.String, value: S.Record({ key: S.String, value: S.Unknown }) }), type: S.Literal("object") }))), type: S.Literal("start") }), S.Struct({ name: S.String, resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("function_call") }), S.Struct({ name: S.String, nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("function_def") }), S.Struct({ kind: S.Union(S.Literal("break"), S.Literal("return")), type: S.Literal("break") })).pipe(S.filter((data) => [S.is(S.Struct({ duration: S.Union(S.Number, S.String), name: S.String, resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("step_sleep") }))(data), S.is(S.Struct({ config: S.Struct({ retries: S.Struct({ backoff: S.Union(S.Literal("constant"), S.Literal("linear"), S.Literal("exponential")), delay: S.Union(S.Number, S.String), limit: S.Number }), timeout: S.Union(S.Number, S.String) }), name: S.String, nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("step_do") }))(data), S.is(S.Struct({ name: S.String, options: S.NullOr(S.Struct({ event_type: S.String, timeout: S.Union(S.Number, S.String) })), payload: S.optional(S.Union(S.Struct({ type: S.Literal("unknown") }), S.Struct({ fields: S.Record({ key: S.String, value: S.Record({ key: S.String, value: S.Unknown }) }), type: S.Literal("object") }))), resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("step_wait_for_event") }))(data), S.is(S.Struct({ name: S.String, resolves: S.optional(S.Number), starts: S.optional(S.Number), timestamp: S.String, type: S.Literal("step_sleep_until") }))(data), S.is(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("loop") }))(data), S.is(S.Struct({ kind: S.Union(S.Literal("all"), S.Literal("any"), S.Literal("all_settled"), S.Literal("race")), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("parallel") }))(data), S.is(S.Struct({ catch_block: S.NullOr(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") })), finally_block: S.NullOr(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") })), try_block: S.NullOr(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") })), type: S.Literal("try") }))(data), S.is(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") }))(data), S.is(S.Struct({ branches: S.Array(S.Struct({ condition: S.NullOr(S.String), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })) })), type: S.Literal("if") }))(data), S.is(S.Struct({ branches: S.Array(S.Struct({ condition: S.NullOr(S.String), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })) })), discriminant: S.String, type: S.Literal("switch") }))(data), S.is(S.Struct({ class_name: S.String, functions: S.Record({ key: S.String, value: S.Struct({ name: S.String, nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("function_def") }) }), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), payload: S.optional(S.Union(S.Struct({ type: S.Literal("unknown") }), S.Struct({ fields: S.Record({ key: S.String, value: S.Record({ key: S.String, value: S.Unknown }) }), type: S.Literal("object") }))), type: S.Literal("start") }))(data), S.is(S.Struct({ name: S.String, resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("function_call") }))(data), S.is(S.Struct({ name: S.String, nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("function_def") }))(data), S.is(S.Struct({ kind: S.Union(S.Literal("break"), S.Literal("return")), type: S.Literal("break") }))(data)].filter(Boolean).length === 1))), payload: S.optional(S.Union(S.Struct({ type: S.Literal("unknown") }), S.Struct({ fields: S.Record({ key: S.String, value: S.Record({ key: S.String, value: S.Unknown }) }), type: S.Literal("object") }))) }) })), id: S.UUID, modified_on: S.String, workflow_id: S.UUID }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.NullOr(S.Record({ key: S.String, value: S.Unknown })), success: S.Literal(false) }) },
+  responses: { 200: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.Struct({ code: S.Number, message: S.String })), result: S.Struct({ class_name: S.String, created_on: S.String, graph: S.NullOr(S.Struct({ version: S.Number, workflow: S.Struct({ class_name: S.String, functions: S.Record({ key: S.String, value: S.Struct({ name: S.String, nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("function_def") }) }), nodes: S.Array(S.Union(S.Struct({ duration: S.Union(S.Number, S.String), name: S.String, resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("step_sleep") }), S.Struct({ config: S.Struct({ retries: S.Struct({ backoff: S.Union(S.Literal("constant"), S.Literal("linear"), S.Literal("exponential")), delay: S.Union(S.Number, S.String), limit: S.Number }), timeout: S.Union(S.Number, S.String) }), name: S.String, nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("step_do") }), S.Struct({ name: S.String, options: S.NullOr(S.Struct({ event_type: S.String, timeout: S.Union(S.Number, S.String) })), payload: S.optional(S.Union(S.Struct({ type: S.Literal("unknown") }), S.Struct({ fields: S.Record({ key: S.String, value: S.Record({ key: S.String, value: S.Unknown }) }), type: S.Literal("object") }))), resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("step_wait_for_event") }), S.Struct({ name: S.String, resolves: S.optional(S.Number), starts: S.optional(S.Number), timestamp: S.String, type: S.Literal("step_sleep_until") }), S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("loop") }), S.Struct({ kind: S.Union(S.Literal("all"), S.Literal("any"), S.Literal("all_settled"), S.Literal("race")), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("parallel") }), S.Struct({ catch_block: S.NullOr(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") })), finally_block: S.NullOr(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") })), try_block: S.NullOr(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") })), type: S.Literal("try") }), S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") }), S.Struct({ branches: S.Array(S.Struct({ condition: S.NullOr(S.String), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })) })), type: S.Literal("if") }), S.Struct({ branches: S.Array(S.Struct({ condition: S.NullOr(S.String), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })) })), discriminant: S.String, type: S.Literal("switch") }), S.Struct({ class_name: S.String, functions: S.Record({ key: S.String, value: S.Struct({ name: S.String, nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("function_def") }) }), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), payload: S.optional(S.Union(S.Struct({ type: S.Literal("unknown") }), S.Struct({ fields: S.Record({ key: S.String, value: S.Record({ key: S.String, value: S.Unknown }) }), type: S.Literal("object") }))), type: S.Literal("start") }), S.Struct({ name: S.String, resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("function_call") }), S.Struct({ name: S.String, nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("function_def") }), S.Struct({ kind: S.Union(S.Literal("break"), S.Literal("return")), type: S.Literal("break") })).pipe(S.filter((data) => [S.is(S.Struct({ duration: S.Union(S.Number, S.String), name: S.String, resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("step_sleep") }))(data), S.is(S.Struct({ config: S.Struct({ retries: S.Struct({ backoff: S.Union(S.Literal("constant"), S.Literal("linear"), S.Literal("exponential")), delay: S.Union(S.Number, S.String), limit: S.Number }), timeout: S.Union(S.Number, S.String) }), name: S.String, nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("step_do") }))(data), S.is(S.Struct({ name: S.String, options: S.NullOr(S.Struct({ event_type: S.String, timeout: S.Union(S.Number, S.String) })), payload: S.optional(S.Union(S.Struct({ type: S.Literal("unknown") }), S.Struct({ fields: S.Record({ key: S.String, value: S.Record({ key: S.String, value: S.Unknown }) }), type: S.Literal("object") }))), resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("step_wait_for_event") }))(data), S.is(S.Struct({ name: S.String, resolves: S.optional(S.Number), starts: S.optional(S.Number), timestamp: S.String, type: S.Literal("step_sleep_until") }))(data), S.is(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("loop") }))(data), S.is(S.Struct({ kind: S.Union(S.Literal("all"), S.Literal("any"), S.Literal("all_settled"), S.Literal("race")), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("parallel") }))(data), S.is(S.Struct({ catch_block: S.NullOr(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") })), finally_block: S.NullOr(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") })), try_block: S.NullOr(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") })), type: S.Literal("try") }))(data), S.is(S.Struct({ nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("block") }))(data), S.is(S.Struct({ branches: S.Array(S.Struct({ condition: S.NullOr(S.String), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })) })), type: S.Literal("if") }))(data), S.is(S.Struct({ branches: S.Array(S.Struct({ condition: S.NullOr(S.String), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })) })), discriminant: S.String, type: S.Literal("switch") }))(data), S.is(S.Struct({ class_name: S.String, functions: S.Record({ key: S.String, value: S.Struct({ name: S.String, nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("function_def") }) }), nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), payload: S.optional(S.Union(S.Struct({ type: S.Literal("unknown") }), S.Struct({ fields: S.Record({ key: S.String, value: S.Record({ key: S.String, value: S.Unknown }) }), type: S.Literal("object") }))), type: S.Literal("start") }))(data), S.is(S.Struct({ name: S.String, resolves: S.optional(S.Number), starts: S.optional(S.Number), type: S.Literal("function_call") }))(data), S.is(S.Struct({ name: S.String, nodes: S.Array(S.Record({ key: S.String, value: S.Unknown })), type: S.Literal("function_def") }))(data), S.is(S.Struct({ kind: S.Union(S.Literal("break"), S.Literal("return")), type: S.Literal("break") }))(data)].filter(Boolean).length === 1))), payload: S.optional(S.Union(S.Struct({ type: S.Literal("unknown") }), S.Struct({ fields: S.Record({ key: S.String, value: S.Record({ key: S.String, value: S.Unknown }) }), type: S.Literal("object") }))) }) })), id: S.UUID, modified_on: S.String, workflow_id: S.UUID }), result_info: S.optional(S.Struct({ count: S.Number, cursor: S.optional(S.String), page: S.optional(S.Number), per_page: S.Number, total_count: S.Number, total_pages: S.optional(S.Number) })), success: S.Literal(true) }), 404: S.Struct({ errors: S.Array(S.Struct({ code: S.Number, message: S.String })), messages: S.Array(S.String), result: S.Null, success: S.Literal(false) }) },
 };
 
 export type get_Zero__trust__accounts__get__connectivity__settings = typeof get_Zero__trust__accounts__get__connectivity__settings;
@@ -48692,7 +48692,7 @@ export const get_ListZoneSnippets = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { query: S.optional(S.Struct({ page: S.optional(snippets_Page), per_page: S.optional(snippets_PerPage) })), path: S.Struct({ zone_id: snippets_ZoneId }) },
-  responses: { 200: S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Array(S.Record({ key: S.String, value: S.Unknown }))), result: S.optional(S.Array(snippets_Snippet_schemas)), result_info: S.optional(snippets_ResultInfo), success: S.optional(S.Literal(true)) })), "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([])), result: S.optional(S.Array(snippets_Snippet_schemas)), result_info: S.optional(snippets_ResultInfo), success: S.optional(S.Literal(true)) })), "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })) },
 };
 
 export type delete_DeleteZoneSnippetRules = typeof delete_DeleteZoneSnippetRules;
@@ -48702,7 +48702,7 @@ export const delete_DeleteZoneSnippetRules = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ zone_id: snippets_ZoneId }) },
-  responses: { 200: S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Array(S.Record({ key: S.String, value: S.Unknown }))), result: S.optional(snippets_SnippetRules_schemas), success: S.optional(S.Literal(true)) })), "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([])), result: S.optional(snippets_SnippetRules_schemas), success: S.optional(S.Literal(true)) })), "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })) },
 };
 
 export type get_ListZoneSnippetRules = typeof get_ListZoneSnippetRules;
@@ -48712,7 +48712,7 @@ export const get_ListZoneSnippetRules = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ zone_id: snippets_ZoneId }) },
-  responses: { 200: S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Array(S.Record({ key: S.String, value: S.Unknown }))), result: S.optional(snippets_SnippetRules_schemas), success: S.optional(S.Literal(true)) })), "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([])), result: S.optional(snippets_SnippetRules_schemas), success: S.optional(S.Literal(true)) })), "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })) },
 };
 
 export type put_UpdateZoneSnippetRules = typeof put_UpdateZoneSnippetRules;
@@ -48722,7 +48722,7 @@ export const put_UpdateZoneSnippetRules = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ zone_id: snippets_ZoneId }), body: S.Struct({ rules: snippets_SnippetRules_schemas }) },
-  responses: { 200: S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Array(S.Record({ key: S.String, value: S.Unknown }))), result: S.optional(snippets_SnippetRules_schemas), success: S.optional(S.Literal(true)) })), "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([])), result: S.optional(snippets_SnippetRules_schemas), success: S.optional(S.Literal(true)) })), "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })) },
 };
 
 export type delete_DeleteZoneSnippet = typeof delete_DeleteZoneSnippet;
@@ -48732,7 +48732,7 @@ export const delete_DeleteZoneSnippet = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }) },
-  responses: { 200: S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Array(S.Record({ key: S.String, value: S.Unknown }))), result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(true)) })), "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([])), result: S.optional(S.Null), success: S.optional(S.Literal(true)) })), "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })) },
 };
 
 export type get_GetZoneSnippet = typeof get_GetZoneSnippet;
@@ -48742,7 +48742,7 @@ export const get_GetZoneSnippet = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }) },
-  responses: { 200: S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Array(S.Record({ key: S.String, value: S.Unknown }))), result: S.optional(snippets_Snippet_schemas), success: S.optional(S.Literal(true)) })), "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([])), result: S.optional(snippets_Snippet_schemas), success: S.optional(S.Literal(true)) })), "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })) },
 };
 
 export type put_UpdateZoneSnippet = typeof put_UpdateZoneSnippet;
@@ -48752,7 +48752,7 @@ export const put_UpdateZoneSnippet = {
   requestFormat: S.Literal("form-data"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }), body: S.extend(S.Struct({ metadata: S.Struct({ main_module: snippets_SnippetMainModule }) }), S.Record({ key: S.String, value: S.Unknown })).pipe(S.filter((data) => Object.entries(data).every(([key, value]) => Object.prototype.hasOwnProperty.call({ "metadata": 1 }, key) || S.is(snippets_SnippetFiles)(value)))) },
-  responses: { 200: S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Array(S.Record({ key: S.String, value: S.Unknown }))), result: S.optional(snippets_Snippet_schemas), success: S.optional(S.Literal(true)) })), "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: S.extend(snippets_Response, S.Struct({ errors: S.optional(S.Tuple([])), result: S.optional(snippets_Snippet_schemas), success: S.optional(S.Literal(true)) })), "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })) },
 };
 
 export type get_GetZoneSnippetContent = typeof get_GetZoneSnippetContent;
@@ -48762,7 +48762,7 @@ export const get_GetZoneSnippetContent = {
   requestFormat: S.Literal("json"),
   responseFormat: S.Literal("json"),
   parameters: { path: S.Struct({ zone_id: snippets_ZoneId, snippet_name: snippets_SnippetName }) },
-  responses: { 200: S.Unknown, "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.NullOr(S.Record({ key: S.String, value: S.Unknown }))), success: S.optional(S.Literal(false)) })) },
+  responses: { 200: S.Unknown, "4XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })), "5XX": S.extend(snippets_Response, S.Struct({ result: S.optional(S.Null), success: S.optional(S.Literal(false)) })) },
   responseHeaders: { 200: S.Struct({ "cf-entrypoint": snippets_SnippetMainModule }) },
 };
 
