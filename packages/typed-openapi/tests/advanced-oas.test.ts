@@ -158,7 +158,7 @@ describe("advanced OpenAPI keywords", () => {
     expect(valibotSrc).toContain("v.intersect");
     const arkSrc = arktypeAdapter.emitNode(node, ctx);
     expect(arkSrc).toContain('"canine"');
-    expect(arkSrc).toContain(".and(type(");
+    expect(arkSrc).toContain(".and(/* @__PURE__ */ type(");
   });
 
   test("arktype not narrow rejects matching values", async () => {

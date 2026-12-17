@@ -126,10 +126,15 @@ const containsExclusiveUnion = (node: SchemaNode): boolean => {
 
 const unquote = (expr: string): string => expr.slice(1, -1);
 
+// Every call is marked, nested ones too, or a bundler keeps it and the schemas it names.
+// A bundler reads the mark only before a call; an expression that starts with one is already covered.
+const pure = (expression: string): string =>
+  /^[\w$.]+\(/.test(expression) ? `/* @__PURE__ */ ${expression}` : expression;
+
 /** Ensure expr is an ArkType Type (has .or / .array), wrapping raw `{...}` / `[...]` module literals. */
 const asTypeExpr = (expr: string): string => {
   const trimmed = expr.trimStart();
-  if (trimmed.startsWith("{") || trimmed.startsWith("[")) return `type(${expr})`;
+  if (trimmed.startsWith("{") || trimmed.startsWith("[")) return pure(`type(${expr})`);
   return expr;
 };
 
@@ -140,7 +145,7 @@ const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
     if (ctx.moduleSchemaNames && !ctx.moduleRuntimeRefs && isModuleStringDef(inner)) {
       return quote(`${unquote(inner)} | null`);
     }
-    return `${asTypeExpr(inner)}.or(type("null"))`;
+    return `${asTypeExpr(inner)}.or(${pure(`type("null")`)})`;
   }
 
   switch (node.kind) {
@@ -198,7 +203,7 @@ const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
         const restArray =
           ctx.moduleSchemaNames && !ctx.moduleRuntimeRefs && isModuleStringDef(rest)
             ? quote(`${unquote(rest)}[]`)
-            : `${asTypeExpr(rest)}.array()`;
+            : pure(`${asTypeExpr(rest)}.array()`);
         return `type([${items.join(", ")}${items.length ? ", " : ""}"...", ${restArray}])`;
       }
       return `type([${items.join(", ")}])`;
@@ -213,7 +218,7 @@ const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
             if (!member) return [];
             const base = asTypeExpr(emitNode(member, ctx));
             // Override discriminator prop with the wire mapping value.
-            return [`${base}.and(type({ ${objectKey(prop)}: ${quote(value)} }))`];
+            return [pure(`${base}.and(${pure(`type({ ${objectKey(prop)}: ${quote(value)} })`)})`)];
           });
           if (members.length > 0) {
             return members.map(asTypeExpr).reduce((a, b) => `${a}.or(${b})`);
@@ -250,10 +255,10 @@ const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
       const inner = node.members
         .map((member) => {
           const raw = emitNode(member, ctx);
-          const expr = isModuleStringDef(raw) ? `type(${raw})` : asTypeExpr(raw);
+          const expr = isModuleStringDef(raw) ? pure(`type(${raw})`) : asTypeExpr(raw);
           const resolved = resolveSchemaNode(member, ctx);
           if (member.kind === "ref" || resolved.kind === "object" || resolved.kind === "intersection") {
-            return `${expr}.onUndeclaredKey("ignore")`;
+            return pure(`${expr}.onUndeclaredKey("ignore")`);
           }
           return expr;
         })
@@ -351,11 +356,6 @@ const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
   }
 };
 
-// Every call is marked, nested ones too, or a bundler keeps it and the schemas it names.
-// A bundler reads the mark only before a call; an expression that starts with one is already covered.
-const pure = (expression: string): string =>
-  /^[\w$.]+\(/.test(expression) ? `/* @__PURE__ */ ${expression}` : expression;
-
 const emitNode = (node: SchemaNode, ctx: EmitCtx): string =>
   node.kind === "custom" ? emitUnmarked(node, ctx) : pure(emitUnmarked(node, ctx));
 
@@ -410,7 +410,7 @@ export const arktypeAdapter: RuntimeAdapter = {
   emitNode,
   wrapLazy: (_name, body) => body,
   literalString: (value) => pure(`type(${arkUnitDef(value)})`),
-  unknown: () => `type("unknown")`,
+  unknown: () => pure(`type("unknown")`),
   never: () => pure(`type("never")`),
   emitNamedSchema,
   emitNamedSchemas,

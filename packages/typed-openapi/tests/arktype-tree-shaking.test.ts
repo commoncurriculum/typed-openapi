@@ -53,6 +53,24 @@ test("a bundle that imports one arktype endpoint leaves out the schemas and endp
           },
         },
         DroppedItem: { type: "object", properties: { droppedItemField: { type: "string" } } },
+        DroppedNullable: { type: ["string", "null"] },
+        DroppedAll: {
+          allOf: [{ $ref: "#/components/schemas/DroppedItem" }, { $ref: "#/components/schemas/DroppedCat" }],
+        },
+        DroppedRest: {
+          type: "array",
+          prefixItems: [{ type: "boolean" }],
+          items: { $ref: "#/components/schemas/DroppedItem" },
+        },
+        DroppedCat: { type: "object", properties: { kind: { type: "string" }, droppedMeow: { type: "string" } } },
+        DroppedDog: { type: "object", properties: { kind: { type: "string" }, droppedBark: { type: "string" } } },
+        DroppedPet: {
+          oneOf: [{ $ref: "#/components/schemas/DroppedCat" }, { $ref: "#/components/schemas/DroppedDog" }],
+          discriminator: {
+            propertyName: "kind",
+            mapping: { cat: "#/components/schemas/DroppedCat", dog: "#/components/schemas/DroppedDog" },
+          },
+        },
       },
     },
   };
@@ -92,4 +110,7 @@ test("a bundle that imports one arktype endpoint leaves out the schemas and endp
   expect(code).not.toContain("droppedItemField");
   expect(code).not.toContain('"null"');
   expect(code).not.toContain('"boolean"');
+  expect(code).not.toContain("droppedMeow");
+  expect(code).not.toContain("droppedBark");
+  expect(code).not.toContain("kind");
 });
