@@ -58,6 +58,10 @@ describe("generateClientFiles + config file integration", () => {
     await expect(
       generate({ openapi: "3.2.0", info, paths: { "/x": { additionalOperations: { LINK: ok } } } }),
     ).rejects.toThrow('/x: OpenAPI 3.2 "additionalOperations" operations aren\'t supported');
+    const querystring = { name: "q", in: "querystring", required: true, content: { "application/json": {} } };
+    await expect(
+      generate({ openapi: "3.2.0", info, paths: { "/s": { get: { parameters: [querystring], ...ok } } } }),
+    ).rejects.toThrow('/s: OpenAPI 3.2 "querystring" parameters aren\'t supported');
   });
 
   test("writes HTTP input output to inputDir when no output is specified", async () => {

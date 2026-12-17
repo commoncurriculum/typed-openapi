@@ -76,11 +76,6 @@ export const mapOpenApiEndpoints = (
   if (typeof version !== "string" || !version.startsWith("3.")) {
     throw new Error(`Not an OpenAPI 3 document: its "openapi" field is ${JSON.stringify(version)}`);
   }
-  for (const [path, pathItem] of Object.entries(doc.paths ?? {})) {
-    for (const key of ["query", "additionalOperations"]) {
-      if (key in pathItem) throw new Error(`${path}: OpenAPI 3.2 "${key}" operations aren't supported`);
-    }
-  }
 
   const additionalPropertiesDefault = options?.openapi?.additionalPropertiesDefault === true;
   const refs = createRefResolver(doc, options?.nameTransform, options?.transformSchema, additionalPropertiesDefault);
@@ -93,6 +88,9 @@ export const mapOpenApiEndpoints = (
   const endpointAliases = new Set<string>();
 
   Object.entries(doc.paths ?? {}).forEach(([path, pathItemObj]) => {
+    for (const key of ["query", "additionalOperations"]) {
+      if (key in pathItemObj) throw new Error(`${path}: OpenAPI 3.2 "${key}" operations aren't supported`);
+    }
     const pathItem = pick(pathItemObj, ["get", "put", "post", "delete", "options", "head", "patch", "trace"]);
     Object.entries(pathItem).forEach(([method, operation]) => {
       if (operation.deprecated && !options?.includeDeprecatedEndpoints) return;
@@ -134,6 +132,9 @@ export const mapOpenApiEndpoints = (
       const parametersByLocationAndName = new Map<string, ParameterObject>();
       for (const paramOrRef of [...(pathItemObj.parameters ?? []), ...(operation.parameters ?? [])]) {
         const param = refs.unwrap(paramOrRef);
+        if ((param.in as string) === "querystring") {
+          throw new Error(`${path}: OpenAPI 3.2 "querystring" parameters aren't supported`);
+        }
         parametersByLocationAndName.set(`${param.in}:${param.name}`, param);
       }
 
