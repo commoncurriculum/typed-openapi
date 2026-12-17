@@ -116,9 +116,12 @@ const asTypeExpr = (expr: string): string => {
 /** A narrow predicate: how many items match one `contains` schema. */
 const containsPredicate = ({ schema, min, max }: ContainsCheck, ctx: EmitCtx): string => {
   const matches = asTypeExpr(emitNode(schema, ctx));
-  const range = max === undefined ? `count >= ${min}` : `count >= ${min} && count <= ${max}`;
+  const range =
+    min === max
+      ? `count === ${min}`
+      : [min > 0 && `count >= ${min}`, max !== undefined && `count <= ${max}`].filter(Boolean).join(" && ");
   const expected = max === undefined ? `at least ${min}` : min === max ? `exactly ${min}` : `${min} to ${max}`;
-  const items = expected.endsWith(" 1") ? "item" : "items";
+  const items = (max ?? min) === 1 && (min === max || max === undefined) ? "item" : "items";
   const name = schema.kind === "ref" ? schema.name : "its contains schema";
   return `(data, ctx) => { const count = data.filter((item) => ${matches}.allows(item)).length; return (${range}) || ctx.mustBe(${quote(`an array with ${expected} ${items} matching ${name}`)}); }`;
 };
