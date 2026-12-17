@@ -1,7 +1,7 @@
 import { describe, expect, test, vi } from "vitest";
 import { mkdirSync, writeFileSync, rmSync, readFileSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
-import SwaggerParser from "@apidevtools/swagger-parser";
+import { $RefParser } from "@apidevtools/json-schema-ref-parser";
 import { generateClientFiles } from "../src/generate-client-files.ts";
 
 const tmp = join(__dirname, "../tmp/config-generate-integration");
@@ -34,11 +34,41 @@ describe("generateClientFiles + config file integration", () => {
     expect(existsSync(join(tmp, "types-only.types.d.ts"))).toBe(false);
   });
 
+  test("reads OpenAPI 3.2 documents and refuses what it can't read", async () => {
+    rmSync(tmp, { recursive: true, force: true });
+    mkdirSync(tmp, { recursive: true });
+    const specPath = join(tmp, "versions.json");
+    const output = join(tmp, "versions.ts");
+    const info = { title: "versions", version: "1" };
+    const ok = { responses: { "200": { description: "ok" } } };
+    const generate = (document: object) => {
+      writeFileSync(specPath, JSON.stringify(document));
+      return generateClientFiles(specPath, { output, runtime: "none", format: false });
+    };
+
+    await generate({ openapi: "3.2.0", info, paths: { "/hello": { get: { operationId: "getHello", ...ok } } } });
+    expect(readFileSync(output, "utf8")).toContain("get_GetHello");
+
+    await expect(generate({ swagger: "2.0", info, paths: {} })).rejects.toThrow(
+      'Not an OpenAPI 3 document: its "openapi" field is undefined',
+    );
+    await expect(generate({ openapi: "3.2.0", info, paths: { "/search": { get: ok, query: ok } } })).rejects.toThrow(
+      '/search: OpenAPI 3.2 "query" operations aren\'t supported',
+    );
+    await expect(
+      generate({ openapi: "3.2.0", info, paths: { "/x": { additionalOperations: { LINK: ok } } } }),
+    ).rejects.toThrow('/x: OpenAPI 3.2 "additionalOperations" operations aren\'t supported');
+    const querystring = { name: "q", in: "querystring", required: true, content: { "application/json": {} } };
+    await expect(
+      generate({ openapi: "3.2.0", info, paths: { "/s": { get: { parameters: [querystring], ...ok } } } }),
+    ).rejects.toThrow('/s: OpenAPI 3.2 "querystring" parameters aren\'t supported');
+  });
+
   test("writes HTTP input output to inputDir when no output is specified", async () => {
     rmSync(tmp, { recursive: true, force: true });
     mkdirSync(tmp, { recursive: true });
 
-    const bundle = vi.spyOn(SwaggerParser, "bundle").mockResolvedValue({
+    const bundle = vi.spyOn($RefParser.prototype, "bundle").mockResolvedValue({
       openapi: "3.0.3",
       info: { title: "remote", version: "1" },
       paths: {},
