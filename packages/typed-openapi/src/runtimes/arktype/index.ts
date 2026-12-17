@@ -126,21 +126,27 @@ const containsExclusiveUnion = (node: SchemaNode): boolean => {
 
 const unquote = (expr: string): string => expr.slice(1, -1);
 
+// A bundler keeps any unmarked call and the schemas it names. One mark at the start of an expression
+// covers its receiver chain, but a call in argument position (`.or(type("null"))`) needs its own.
+// A mark anywhere but before a call draws a Rollup warning.
+const pure = (expression: string): string =>
+  /^[\w$.]+\(/.test(expression) ? `/* @__PURE__ */ ${expression}` : expression;
+
 /** Ensure expr is an ArkType Type (has .or / .array), wrapping raw `{...}` / `[...]` module literals. */
 const asTypeExpr = (expr: string): string => {
   const trimmed = expr.trimStart();
-  if (trimmed.startsWith("{") || trimmed.startsWith("[")) return `type(${expr})`;
+  if (trimmed.startsWith("{") || trimmed.startsWith("[")) return pure(`type(${expr})`);
   return expr;
 };
 
-const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
+const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
   const nullInner = isNullOr(node);
   if (nullInner) {
     const inner = emitNode(nullInner, ctx);
     if (ctx.moduleSchemaNames && !ctx.moduleRuntimeRefs && isModuleStringDef(inner)) {
       return quote(`${unquote(inner)} | null`);
     }
-    return `${asTypeExpr(inner)}.or(type("null"))`;
+    return `${asTypeExpr(inner)}.or(${pure(`type("null")`)})`;
   }
 
   switch (node.kind) {
@@ -198,7 +204,7 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
         const restArray =
           ctx.moduleSchemaNames && !ctx.moduleRuntimeRefs && isModuleStringDef(rest)
             ? quote(`${unquote(rest)}[]`)
-            : `${asTypeExpr(rest)}.array()`;
+            : pure(`${asTypeExpr(rest)}.array()`);
         return `type([${items.join(", ")}${items.length ? ", " : ""}"...", ${restArray}])`;
       }
       return `type([${items.join(", ")}])`;
@@ -213,7 +219,7 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
             if (!member) return [];
             const base = asTypeExpr(emitNode(member, ctx));
             // Override discriminator prop with the wire mapping value.
-            return [`${base}.and(type({ ${objectKey(prop)}: ${quote(value)} }))`];
+            return [pure(`${base}.and(${pure(`type({ ${objectKey(prop)}: ${quote(value)} })`)})`)];
           });
           if (members.length > 0) {
             return members.map(asTypeExpr).reduce((a, b) => `${a}.or(${b})`);
@@ -250,10 +256,10 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
       const inner = node.members
         .map((member) => {
           const raw = emitNode(member, ctx);
-          const expr = isModuleStringDef(raw) ? `type(${raw})` : asTypeExpr(raw);
+          const expr = isModuleStringDef(raw) ? pure(`type(${raw})`) : asTypeExpr(raw);
           const resolved = resolveSchemaNode(member, ctx);
           if (member.kind === "ref" || resolved.kind === "object" || resolved.kind === "intersection") {
-            return `${expr}.onUndeclaredKey("ignore")`;
+            return pure(`${expr}.onUndeclaredKey("ignore")`);
           }
           return expr;
         })
@@ -293,7 +299,7 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
           const keyLit = (optional || forceOptional) && !hasDefault ? quote(`${key}?`) : objectKey(key);
           // ArkType defaults only valid on object/tuple properties as string defs.
           if (hasDefault) {
-            const plainTypeArg = expr.match(/^type\(("(?:\\.|[^"\\])*")\)$/);
+            const plainTypeArg = expr.match(/^(?:\/\* @__PURE__ \*\/ )?type\(("(?:\\.|[^"\\])*")\)$/);
             if (plainTypeArg?.[1]) {
               const withDef = arktypeDefaultDef(plainTypeArg[1], meta);
               if (withDef) return `${keyLit}: ${withDef}`;
@@ -342,7 +348,6 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
       return expr;
     }
     case "custom":
-      if (node.runtime) return node.runtime;
       return `type.unknown() as unknown as import("arktype").Type<${node.type ?? "unknown"}>`;
     default: {
       const _e: never = node;
@@ -350,6 +355,9 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
     }
   }
 };
+
+const emitNode = (node: SchemaNode, ctx: EmitCtx): string =>
+  node.kind === "custom" && node.runtime ? node.runtime : pure(emitUnmarked(node, ctx));
 
 const emitNamedSchema = (name: string, node: SchemaNode, ctx: EmitCtx, typeReference?: string): string => {
   const childCtx = { ...ctx, currentSchemaName: name };
@@ -383,12 +391,19 @@ const emitNamedSchemas = (
     })
     .join("\n");
 
-  let out = `${hasExclusiveUnion ? "let __moduleSchemas: any;\n" : ""}const __schemas = type.module({\n${entries}\n});\n${hasExclusiveUnion ? "__moduleSchemas = __schemas;\n" : ""}\n`;
+  const module = `type.module({\n${entries}\n})`;
+  // Exclusive-union predicates read the module through `__moduleSchemas`; assigning it inside the
+  // marked call lets a bundler drop both when nothing reads a schema.
+  let out = hasExclusiveUnion
+    ? `let __moduleSchemas: any;\nconst __schemas = /* @__PURE__ */ (() => (__moduleSchemas = ${module}))();\n\n`
+    : `const __schemas = /* @__PURE__ */ ${module};\n\n`;
   for (const { name } of schemas) {
     const typeReference = typeReferenceForName?.(name);
+    // A bundler keeps a bare property read, and with it the whole module; a marked call it can drop.
+    const value = `/* @__PURE__ */ (() => __schemas.${name})()`;
     out += typeReference
-      ? `export type ${name} = ${typeReference};\nexport const ${name} = __schemas.${name};\n\n`
-      : `export const ${name} = __schemas.${name};\nexport type ${name} = typeof ${name}.infer;\n\n`;
+      ? `export type ${name} = ${typeReference};\nexport const ${name} = ${value};\n\n`
+      : `export const ${name} = ${value};\nexport type ${name} = typeof ${name}.infer;\n\n`;
   }
   return out.trimEnd();
 };
@@ -401,9 +416,9 @@ export const arktypeAdapter: RuntimeAdapter = {
   annotateSchema: (schemaExpr, typeReference) => `${schemaExpr} as unknown as import("arktype").Type<${typeReference}>`,
   emitNode,
   wrapLazy: (_name, body) => body,
-  literalString: (value) => `type(${arkUnitDef(value)})`,
-  unknown: () => `type("unknown")`,
-  never: () => `type("never")`,
+  literalString: (value) => pure(`type(${arkUnitDef(value)})`),
+  unknown: () => pure(`type("unknown")`),
+  never: () => pure(`type("never")`),
   emitNamedSchema,
   emitNamedSchemas,
 };

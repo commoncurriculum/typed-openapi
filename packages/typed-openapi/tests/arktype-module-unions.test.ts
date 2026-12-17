@@ -5,6 +5,7 @@ import { resolveValidationPolicy } from "../src/runtimes/validation.ts";
 import type { SchemaNode } from "../src/schema-ir/types.ts";
 
 const arktype = getRuntimeAdapter("arktype");
+const unmarked = (src: string) => src.replaceAll("/* @__PURE__ */ ", "");
 
 const enumGender: SchemaNode = {
   kind: "enum",
@@ -30,7 +31,7 @@ const binaryUnion: SchemaNode = {
 describe("arktype type.module unions", () => {
   test("ternary enum|string|null nests as binary tuples (not flat 5-tuple)", () => {
     const ctx = createEmitCtx(resolveValidationPolicy("loose"), new Set(["Gender"]));
-    const src = arktype.emitNamedSchemas!([{ name: "Gender", node: ternaryUnion }], ctx);
+    const src = unmarked(arktype.emitNamedSchemas!([{ name: "Gender", node: ternaryUnion }], ctx));
     // Nested: [enum, "|", [string, "|", null]] — avoids TS2322 flat 5-elem vs 3-elem.
     expect(src).toContain("type.module({");
     expect(src).toContain('"|", [type("string"), "|", type("null")]');
@@ -39,7 +40,7 @@ describe("arktype type.module unions", () => {
 
   test('binary unions stay a single [A, "|", B] tuple', () => {
     const ctx = createEmitCtx(resolveValidationPolicy("loose"), new Set(["OpenGender"]));
-    const src = arktype.emitNamedSchemas!([{ name: "OpenGender", node: binaryUnion }], ctx);
+    const src = unmarked(arktype.emitNamedSchemas!([{ name: "OpenGender", node: binaryUnion }], ctx));
     expect(src).toMatch(/\[type\.enumerated\([^)]+\), "\|", type\("string"\)\]/);
   });
 

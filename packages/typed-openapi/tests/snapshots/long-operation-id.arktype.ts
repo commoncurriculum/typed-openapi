@@ -7,28 +7,28 @@ import { type } from "arktype";
 // <Endpoints>
 export type get_Get_users = typeof get_Get_users;
 export const get_Get_users = {
-  method: type("'GET'"),
-  path: type("'/users'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: type("never"),
-  responses: { 200: type("string").array() },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/users'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: /* @__PURE__ */ type("never"),
+  responses: { 200: /* @__PURE__ */ type("string").array() },
 };
 
 export type post_Very_very_very_very_very_very_very_very_very_very_long =
   typeof post_Very_very_very_very_very_very_very_very_very_very_long;
 export const post_Very_very_very_very_very_very_very_very_very_very_long = {
-  method: type("'POST'"),
-  path: type("'/users'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/users'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: {
-    body: type({ username: type("string") })
+    body: /* @__PURE__ */ type({ username: /* @__PURE__ */ type("string") })
       .partial()
       .onUndeclaredKey("reject")
       .optional(),
   },
-  responses: { 201: type("unknown") },
+  responses: { 201: /* @__PURE__ */ type("unknown") },
 };
 
 // </Endpoints>
