@@ -351,9 +351,13 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
   }
 };
 
+// A bundler reads the mark only before a call; a bare schema name needs none.
+const pure = (expression: string): string =>
+  /^[\w$.]+\(/.test(expression) ? `/* @__PURE__ */ ${expression}` : expression;
+
 const emitNamedSchema = (name: string, node: SchemaNode, ctx: EmitCtx, typeReference?: string): string => {
   const childCtx = { ...ctx, currentSchemaName: name };
-  const body = `/* @__PURE__ */ ${emitNode(node, childCtx)}`;
+  const body = pure(emitNode(node, childCtx));
   if (typeReference) {
     return `export type ${name} = ${typeReference};\nexport const ${name} = ${body};`;
   }
@@ -401,10 +405,10 @@ export const arktypeAdapter: RuntimeAdapter = {
   annotateSchema: (schemaExpr, typeReference) => `${schemaExpr} as unknown as import("arktype").Type<${typeReference}>`,
   emitNode,
   wrapLazy: (_name, body) => body,
-  literalString: (value) => `type(${arkUnitDef(value)})`,
+  literalString: (value) => pure(`type(${arkUnitDef(value)})`),
   unknown: () => `type("unknown")`,
-  never: () => `type("never")`,
+  never: () => pure(`type("never")`),
   emitNamedSchema,
   emitNamedSchemas,
-  pureEndpoints: true,
+  pure,
 };

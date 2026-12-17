@@ -326,7 +326,7 @@ export const get_ContainerList = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ all: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), limit: type("string.integer.parse"), size: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), filters: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ ContainerSummary.array(), 400: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ ContainerSummary.array(), 400: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerCreate = typeof post_ContainerCreate;
@@ -336,7 +336,7 @@ export const post_ContainerCreate = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ name: type("string").narrow((s) => typeof s === "string" && new RegExp("^/?[a-zA-Z0-9][a-zA-Z0-9_.-]+$").test(s)), platform: type("string") }).partial().onUndeclaredKey("reject").optional(), body: /* @__PURE__ */ ContainerConfig.onUndeclaredKey("ignore").and(type({ HostConfig: HostConfig, NetworkingConfig: NetworkingConfig }).partial().onUndeclaredKey("reject").onUndeclaredKey("ignore")).onUndeclaredKey("reject") },
-  responses: { 201: /* @__PURE__ */ ContainerCreateResponse, 400: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 409: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 201: ContainerCreateResponse, 400: ErrorResponse, 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ContainerInspect = typeof get_ContainerInspect;
@@ -346,7 +346,7 @@ export const get_ContainerInspect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ size: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type({ Id: type("string"), Created: type("string"), Path: type("string"), Args: type("string").array(), State: ContainerState, Image: type("string"), ResolvConfPath: type("string"), HostnamePath: type("string"), HostsPath: type("string"), LogPath: type("string"), Name: type("string"), RestartCount: type("number.integer"), Driver: type("string"), Platform: type("string"), MountLabel: type("string"), ProcessLabel: type("string"), AppArmorProfile: type("string"), ExecIDs: type("string").array().or(type("null")), HostConfig: HostConfig, GraphDriver: GraphDriverData, SizeRw: type("number.integer"), SizeRootFs: type("number.integer"), Mounts: MountPoint.array(), Config: ContainerConfig, NetworkSettings: NetworkSettings }).partial().onUndeclaredKey("reject"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type({ Id: type("string"), Created: type("string"), Path: type("string"), Args: type("string").array(), State: ContainerState, Image: type("string"), ResolvConfPath: type("string"), HostnamePath: type("string"), HostsPath: type("string"), LogPath: type("string"), Name: type("string"), RestartCount: type("number.integer"), Driver: type("string"), Platform: type("string"), MountLabel: type("string"), ProcessLabel: type("string"), AppArmorProfile: type("string"), ExecIDs: type("string").array().or(type("null")), HostConfig: HostConfig, GraphDriver: GraphDriverData, SizeRw: type("number.integer"), SizeRootFs: type("number.integer"), Mounts: MountPoint.array(), Config: ContainerConfig, NetworkSettings: NetworkSettings }).partial().onUndeclaredKey("reject"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ContainerTop = typeof get_ContainerTop;
@@ -356,7 +356,7 @@ export const get_ContainerTop = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ ps_args: "string = \"-ef\"" }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type({ Titles: type("string").array(), Processes: type("string").array().array() }).partial().onUndeclaredKey("reject"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type({ Titles: type("string").array(), Processes: type("string").array().array() }).partial().onUndeclaredKey("reject"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ContainerLogs = typeof get_ContainerLogs;
@@ -376,7 +376,7 @@ export const get_ContainerChanges = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ FilesystemChange.array(), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ FilesystemChange.array(), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ContainerExport = typeof get_ContainerExport;
@@ -386,7 +386,7 @@ export const get_ContainerExport = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse.or(type("unknown")), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse.or(type("unknown")), 500: ErrorResponse },
 };
 
 export type get_ContainerStats = typeof get_ContainerStats;
@@ -396,7 +396,7 @@ export const get_ContainerStats = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ stream: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), "one-shot": type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type({ "[string]": type("unknown") }), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type({ "[string]": type("unknown") }), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerResize = typeof post_ContainerResize;
@@ -406,7 +406,7 @@ export const post_ContainerResize = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ h: type("string.integer.parse"), w: type("string.integer.parse") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse.or(type("unknown")), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse.or(type("unknown")), 500: ErrorResponse },
 };
 
 export type post_ContainerStart = typeof post_ContainerStart;
@@ -416,7 +416,7 @@ export const post_ContainerStart = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ detachKeys: type("string") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 304: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 304: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerStop = typeof post_ContainerStop;
@@ -426,7 +426,7 @@ export const post_ContainerStop = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ signal: type("string"), t: type("string.integer.parse") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 304: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 304: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerRestart = typeof post_ContainerRestart;
@@ -436,7 +436,7 @@ export const post_ContainerRestart = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ signal: type("string"), t: type("string.integer.parse") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerKill = typeof post_ContainerKill;
@@ -446,7 +446,7 @@ export const post_ContainerKill = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ signal: "string = \"SIGKILL\"" }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 409: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerUpdate = typeof post_ContainerUpdate;
@@ -456,7 +456,7 @@ export const post_ContainerUpdate = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject"), body: /* @__PURE__ */ Resources.onUndeclaredKey("ignore").and(type({ RestartPolicy: RestartPolicy }).partial().onUndeclaredKey("reject").onUndeclaredKey("ignore")).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type({ Warnings: type("string").array() }).partial().onUndeclaredKey("reject"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type({ Warnings: type("string").array() }).partial().onUndeclaredKey("reject"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerRename = typeof post_ContainerRename;
@@ -466,7 +466,7 @@ export const post_ContainerRename = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject"), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 409: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerPause = typeof post_ContainerPause;
@@ -476,7 +476,7 @@ export const post_ContainerPause = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerUnpause = typeof post_ContainerUnpause;
@@ -486,7 +486,7 @@ export const post_ContainerUnpause = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerAttach = typeof post_ContainerAttach;
@@ -506,7 +506,7 @@ export const get_ContainerAttachWebsocket = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ detachKeys: type("string"), logs: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), stream: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), stdin: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), stdout: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), stderr: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 101: /* @__PURE__ */ type("unknown"), 200: /* @__PURE__ */ type("unknown"), 400: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 101: /* @__PURE__ */ type("unknown"), 200: /* @__PURE__ */ type("unknown"), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ContainerWait = typeof post_ContainerWait;
@@ -516,7 +516,7 @@ export const post_ContainerWait = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ condition: type.enumerated("not-running", "next-exit", "removed") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ ContainerWaitResponse, 400: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: ContainerWaitResponse, 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type delete_ContainerDelete = typeof delete_ContainerDelete;
@@ -526,7 +526,7 @@ export const delete_ContainerDelete = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ v: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), force: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), link: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 400: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 409: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 400: ErrorResponse, 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ContainerArchive = typeof get_ContainerArchive;
@@ -546,7 +546,7 @@ export const put_PutContainerArchive = {
   requestFormat: /* @__PURE__ */ type("'binary'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ path: type("string"), "noOverwriteDirNonDir?": type("string"), "copyUIDGID?": type("string") }).onUndeclaredKey("reject"), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject"), body: /* @__PURE__ */ type.instanceOf(Blob) },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 400: /* @__PURE__ */ ErrorResponse, 403: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 400: ErrorResponse, 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type head_ContainerArchiveInfo = typeof head_ContainerArchiveInfo;
@@ -556,7 +556,7 @@ export const head_ContainerArchiveInfo = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ path: type("string") }).onUndeclaredKey("reject"), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 400: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
   responseHeaders: { 200: /* @__PURE__ */ type({ "X-Docker-Container-Path-Stat": type("string") }).onUndeclaredKey("reject") },
 };
 
@@ -567,7 +567,7 @@ export const post_ContainerPrune = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ filters: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ type({ ContainersDeleted: type("string").array(), SpaceReclaimed: type("number.integer") }).partial().onUndeclaredKey("reject"), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type({ ContainersDeleted: type("string").array(), SpaceReclaimed: type("number.integer") }).partial().onUndeclaredKey("reject"), 500: ErrorResponse },
 };
 
 export type get_ImageList = typeof get_ImageList;
@@ -577,7 +577,7 @@ export const get_ImageList = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ all: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), filters: type("string"), "shared-size": type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), digests: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ ImageSummary.array(), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ ImageSummary.array(), 500: ErrorResponse },
 };
 
 export type post_ImageBuild = typeof post_ImageBuild;
@@ -587,7 +587,7 @@ export const post_ImageBuild = {
   requestFormat: /* @__PURE__ */ type("'binary'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ dockerfile: "string = \"Dockerfile\"", t: type("string"), extrahosts: type("string"), remote: type("string"), q: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), nocache: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), cachefrom: type("string"), pull: type("string"), rm: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), forcerm: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), memory: type("string.integer.parse"), memswap: type("string.integer.parse"), cpushares: type("string.integer.parse"), cpusetcpus: type("string"), cpuperiod: type("string.integer.parse"), cpuquota: type("string.integer.parse"), buildargs: type("string"), shmsize: type("string.integer.parse"), squash: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), labels: type("string"), networkmode: type("string"), platform: type("string"), target: type("string"), outputs: type("string") }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "Content-type": type("'application/x-tar'"), "X-Registry-Config": type("string") }).partial().onUndeclaredKey("reject").optional(), body: /* @__PURE__ */ type.instanceOf(Blob) },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 400: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 400: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_BuildPrune = typeof post_BuildPrune;
@@ -597,7 +597,7 @@ export const post_BuildPrune = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ "keep-storage": type("string.integer.parse"), all: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), filters: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ type({ CachesDeleted: type("string").array(), SpaceReclaimed: type("number.integer") }).partial().onUndeclaredKey("reject"), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type({ CachesDeleted: type("string").array(), SpaceReclaimed: type("number.integer") }).partial().onUndeclaredKey("reject"), 500: ErrorResponse },
 };
 
 export type post_ImageCreate = typeof post_ImageCreate;
@@ -607,7 +607,7 @@ export const post_ImageCreate = {
   requestFormat: /* @__PURE__ */ type("'text'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ fromImage: type("string"), fromSrc: type("string"), repo: type("string"), tag: type("string"), message: type("string"), changes: type("string").array(), platform: type("string") }).partial().onUndeclaredKey("reject").optional(), header: /* @__PURE__ */ type({ "X-Registry-Auth": type("string") }).partial().onUndeclaredKey("reject").optional(), body: /* @__PURE__ */ type("string") },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ImageInspect = typeof get_ImageInspect;
@@ -617,7 +617,7 @@ export const get_ImageInspect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ ImageInspect, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: ImageInspect, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ImageHistory = typeof get_ImageHistory;
@@ -627,7 +627,7 @@ export const get_ImageHistory = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type({ Id: type("string"), Created: type("number.integer"), CreatedBy: type("string"), Tags: type("string").array(), Size: type("number.integer"), Comment: type("string") }).onUndeclaredKey("reject").array(), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type({ Id: type("string"), Created: type("number.integer"), CreatedBy: type("string"), Tags: type("string").array(), Size: type("number.integer"), Comment: type("string") }).onUndeclaredKey("reject").array(), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ImagePush = typeof post_ImagePush;
@@ -637,7 +637,7 @@ export const post_ImagePush = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ tag: type("string") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Registry-Auth": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ImageTag = typeof post_ImageTag;
@@ -647,7 +647,7 @@ export const post_ImageTag = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ repo: type("string"), tag: type("string") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject") },
-  responses: { 201: /* @__PURE__ */ type("unknown"), 400: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 409: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 201: /* @__PURE__ */ type("unknown"), 400: ErrorResponse, 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type delete_ImageDelete = typeof delete_ImageDelete;
@@ -657,7 +657,7 @@ export const delete_ImageDelete = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ force: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), noprune: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ ImageDeleteResponseItem.array(), 404: /* @__PURE__ */ ErrorResponse, 409: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ ImageDeleteResponseItem.array(), 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ImageSearch = typeof get_ImageSearch;
@@ -667,7 +667,7 @@ export const get_ImageSearch = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ term: type("string"), "limit?": type("string.integer.parse"), "filters?": type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type({ description: type("string"), is_official: type("boolean"), is_automated: type("boolean"), name: type("string"), star_count: type("number.integer") }).partial().onUndeclaredKey("reject").array(), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type({ description: type("string"), is_official: type("boolean"), is_automated: type("boolean"), name: type("string"), star_count: type("number.integer") }).partial().onUndeclaredKey("reject").array(), 500: ErrorResponse },
 };
 
 export type post_ImagePrune = typeof post_ImagePrune;
@@ -677,7 +677,7 @@ export const post_ImagePrune = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ filters: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ type({ ImagesDeleted: ImageDeleteResponseItem.array(), SpaceReclaimed: type("number.integer") }).partial().onUndeclaredKey("reject"), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type({ ImagesDeleted: ImageDeleteResponseItem.array(), SpaceReclaimed: type("number.integer") }).partial().onUndeclaredKey("reject"), 500: ErrorResponse },
 };
 
 export type post_SystemAuth = typeof post_SystemAuth;
@@ -686,8 +686,8 @@ export const post_SystemAuth = {
   path: /* @__PURE__ */ type("'/auth'"),
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
-  parameters: { body: /* @__PURE__ */ AuthConfig },
-  responses: { 200: /* @__PURE__ */ type({ Status: type("string"), "IdentityToken?": type("string") }).onUndeclaredKey("reject"), 204: /* @__PURE__ */ type("unknown"), 401: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  parameters: { body: AuthConfig },
+  responses: { 200: /* @__PURE__ */ type({ Status: type("string"), "IdentityToken?": type("string") }).onUndeclaredKey("reject"), 204: /* @__PURE__ */ type("unknown"), 401: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_SystemInfo = typeof get_SystemInfo;
@@ -697,7 +697,7 @@ export const get_SystemInfo = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: /* @__PURE__ */ type("never"),
-  responses: { 200: /* @__PURE__ */ SystemInfo, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: SystemInfo, 500: ErrorResponse },
 };
 
 export type get_SystemVersion = typeof get_SystemVersion;
@@ -707,7 +707,7 @@ export const get_SystemVersion = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: /* @__PURE__ */ type("never"),
-  responses: { 200: /* @__PURE__ */ SystemVersion, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: SystemVersion, 500: ErrorResponse },
 };
 
 export type get_SystemPing = typeof get_SystemPing;
@@ -717,7 +717,7 @@ export const get_SystemPing = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: /* @__PURE__ */ type("never"),
-  responses: { 200: /* @__PURE__ */ type("string"), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("string"), 500: ErrorResponse },
   responseHeaders: { 200: /* @__PURE__ */ type({ Swarm: type.enumerated("inactive", "pending", "error", "locked", "active/worker", "active/manager"), "Docker-Experimental": type("boolean"), "Cache-Control": "string = \"no-cache, no-store, must-revalidate\"", Pragma: "string = \"no-cache\"", "API-Version": type("string"), "Builder-Version": "string = \"2\"" }).onUndeclaredKey("reject"), 500: /* @__PURE__ */ type({ "Cache-Control": "string = \"no-cache, no-store, must-revalidate\"", Pragma: "string = \"no-cache\"" }).onUndeclaredKey("reject") },
 };
 
@@ -728,7 +728,7 @@ export const head_SystemPingHead = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: /* @__PURE__ */ type("never"),
-  responses: { 200: /* @__PURE__ */ type("string"), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("string"), 500: ErrorResponse },
   responseHeaders: { 200: /* @__PURE__ */ type({ Swarm: type.enumerated("inactive", "pending", "error", "locked", "active/worker", "active/manager"), "Docker-Experimental": type("boolean"), "Cache-Control": "string = \"no-cache, no-store, must-revalidate\"", Pragma: "string = \"no-cache\"", "API-Version": type("string"), "Builder-Version": type("string") }).onUndeclaredKey("reject") },
 };
 
@@ -738,8 +738,8 @@ export const post_ImageCommit = {
   path: /* @__PURE__ */ type("'/commit'"),
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
-  parameters: { query: /* @__PURE__ */ type({ container: type("string"), repo: type("string"), tag: type("string"), comment: type("string"), author: type("string"), pause: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), changes: type("string") }).partial().onUndeclaredKey("reject").optional(), body: /* @__PURE__ */ ContainerConfig },
-  responses: { 201: /* @__PURE__ */ IdResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  parameters: { query: /* @__PURE__ */ type({ container: type("string"), repo: type("string"), tag: type("string"), comment: type("string"), author: type("string"), pause: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), changes: type("string") }).partial().onUndeclaredKey("reject").optional(), body: ContainerConfig },
+  responses: { 201: IdResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_SystemEvents = typeof get_SystemEvents;
@@ -749,7 +749,7 @@ export const get_SystemEvents = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ since: type("string"), until: type("string"), filters: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ EventMessage, 400: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: EventMessage, 400: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_SystemDataUsage = typeof get_SystemDataUsage;
@@ -759,7 +759,7 @@ export const get_SystemDataUsage = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ type: type.enumerated("container", "image", "volume", "build-cache").array() }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ type({ LayersSize: type("number.integer"), Images: ImageSummary.array(), Containers: ContainerSummary.array(), Volumes: Volume.array(), BuildCache: BuildCache.array() }).partial().onUndeclaredKey("reject"), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type({ LayersSize: type("number.integer"), Images: ImageSummary.array(), Containers: ContainerSummary.array(), Volumes: Volume.array(), BuildCache: BuildCache.array() }).partial().onUndeclaredKey("reject"), 500: ErrorResponse },
 };
 
 export type get_ImageGet = typeof get_ImageGet;
@@ -789,7 +789,7 @@ export const post_ImageLoad = {
   requestFormat: /* @__PURE__ */ type("'text'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ quiet: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 500: ErrorResponse },
 };
 
 export type post_ContainerExec = typeof post_ContainerExec;
@@ -799,7 +799,7 @@ export const post_ContainerExec = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject"), body: /* @__PURE__ */ type({ AttachStdin: type("boolean"), AttachStdout: type("boolean"), AttachStderr: type("boolean"), ConsoleSize: type("number.integer >= 0").array().or(type("null")), DetachKeys: type("string"), Tty: type("boolean"), Env: type("string").array(), Cmd: type("string").array(), Privileged: "boolean = false", User: type("string"), WorkingDir: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 201: /* @__PURE__ */ IdResponse, 404: /* @__PURE__ */ ErrorResponse, 409: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 201: IdResponse, 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_ExecStart = typeof post_ExecStart;
@@ -819,7 +819,7 @@ export const post_ExecResize = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ h: type("string.integer.parse"), w: type("string.integer.parse") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 400: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_ExecInspect = typeof get_ExecInspect;
@@ -829,7 +829,7 @@ export const get_ExecInspect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type({ CanRemove: type("boolean"), DetachKeys: type("string"), ID: type("string"), Running: type("boolean"), ExitCode: type("number.integer"), ProcessConfig: ProcessConfig, OpenStdin: type("boolean"), OpenStderr: type("boolean"), OpenStdout: type("boolean"), ContainerID: type("string"), Pid: type("number.integer") }).partial().onUndeclaredKey("reject"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type({ CanRemove: type("boolean"), DetachKeys: type("string"), ID: type("string"), Running: type("boolean"), ExitCode: type("number.integer"), ProcessConfig: ProcessConfig, OpenStdin: type("boolean"), OpenStderr: type("boolean"), OpenStdout: type("boolean"), ContainerID: type("string"), Pid: type("number.integer") }).partial().onUndeclaredKey("reject"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_VolumeList = typeof get_VolumeList;
@@ -839,7 +839,7 @@ export const get_VolumeList = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ filters: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ VolumeListResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: VolumeListResponse, 500: ErrorResponse },
 };
 
 export type post_VolumeCreate = typeof post_VolumeCreate;
@@ -848,8 +848,8 @@ export const post_VolumeCreate = {
   path: /* @__PURE__ */ type("'/volumes/create'"),
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
-  parameters: { body: /* @__PURE__ */ VolumeCreateOptions },
-  responses: { 201: /* @__PURE__ */ Volume, 500: /* @__PURE__ */ ErrorResponse },
+  parameters: { body: VolumeCreateOptions },
+  responses: { 201: Volume, 500: ErrorResponse },
 };
 
 export type get_VolumeInspect = typeof get_VolumeInspect;
@@ -859,7 +859,7 @@ export const get_VolumeInspect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ Volume, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: Volume, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type put_VolumeUpdate = typeof put_VolumeUpdate;
@@ -869,7 +869,7 @@ export const put_VolumeUpdate = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ version: type("string.integer.parse") }).onUndeclaredKey("reject"), path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject"), body: /* @__PURE__ */ type({ Spec: ClusterVolumeSpec }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 400: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type delete_VolumeDelete = typeof delete_VolumeDelete;
@@ -879,7 +879,7 @@ export const delete_VolumeDelete = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ force: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject") },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 409: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_VolumePrune = typeof post_VolumePrune;
@@ -889,7 +889,7 @@ export const post_VolumePrune = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ filters: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ type({ VolumesDeleted: type("string").array(), SpaceReclaimed: type("number.integer") }).partial().onUndeclaredKey("reject"), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type({ VolumesDeleted: type("string").array(), SpaceReclaimed: type("number.integer") }).partial().onUndeclaredKey("reject"), 500: ErrorResponse },
 };
 
 export type get_NetworkList = typeof get_NetworkList;
@@ -899,7 +899,7 @@ export const get_NetworkList = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ filters: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ Network.array(), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ Network.array(), 500: ErrorResponse },
 };
 
 export type get_NetworkInspect = typeof get_NetworkInspect;
@@ -909,7 +909,7 @@ export const get_NetworkInspect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ verbose: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), scope: type("string") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ Network, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: Network, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type delete_NetworkDelete = typeof delete_NetworkDelete;
@@ -919,7 +919,7 @@ export const delete_NetworkDelete = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 403: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_NetworkCreate = typeof post_NetworkCreate;
@@ -929,7 +929,7 @@ export const post_NetworkCreate = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { body: /* @__PURE__ */ type({ Name: type("string"), "CheckDuplicate?": type("boolean"), Driver: "string = \"bridge\"", "Internal?": type("boolean"), "Attachable?": type("boolean"), "Ingress?": type("boolean"), "IPAM?": IPAM, "EnableIPv6?": type("boolean"), "Options?": type({ "[string]": type("string") }), "Labels?": type({ "[string]": type("string") }) }).onUndeclaredKey("reject") },
-  responses: { 201: /* @__PURE__ */ type({ Id: type("string"), Warning: type("string") }).partial().onUndeclaredKey("reject"), 403: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 201: /* @__PURE__ */ type({ Id: type("string"), Warning: type("string") }).partial().onUndeclaredKey("reject"), 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_NetworkConnect = typeof post_NetworkConnect;
@@ -939,7 +939,7 @@ export const post_NetworkConnect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject"), body: /* @__PURE__ */ type({ Container: type("string"), EndpointConfig: EndpointSettings }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 403: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_NetworkDisconnect = typeof post_NetworkDisconnect;
@@ -949,7 +949,7 @@ export const post_NetworkDisconnect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject"), body: /* @__PURE__ */ type({ Container: type("string"), Force: type("boolean") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 403: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 403: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_NetworkPrune = typeof post_NetworkPrune;
@@ -959,7 +959,7 @@ export const post_NetworkPrune = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ filters: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ type({ NetworksDeleted: type("string").array() }).partial().onUndeclaredKey("reject"), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type({ NetworksDeleted: type("string").array() }).partial().onUndeclaredKey("reject"), 500: ErrorResponse },
 };
 
 export type get_PluginList = typeof get_PluginList;
@@ -969,7 +969,7 @@ export const get_PluginList = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ filters: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ Plugin.array(), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ Plugin.array(), 500: ErrorResponse },
 };
 
 export type get_GetPluginPrivileges = typeof get_GetPluginPrivileges;
@@ -979,7 +979,7 @@ export const get_GetPluginPrivileges = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ remote: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ PluginPrivilege.array(), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ PluginPrivilege.array(), 500: ErrorResponse },
 };
 
 export type post_PluginPull = typeof post_PluginPull;
@@ -989,7 +989,7 @@ export const post_PluginPull = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ remote: type("string"), "name?": type("string") }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Registry-Auth": type("string") }).partial().onUndeclaredKey("reject").optional(), body: /* @__PURE__ */ PluginPrivilege.array() },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 500: ErrorResponse },
 };
 
 export type get_PluginInspect = typeof get_PluginInspect;
@@ -999,7 +999,7 @@ export const get_PluginInspect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ Plugin, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: Plugin, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type delete_PluginDelete = typeof delete_PluginDelete;
@@ -1009,7 +1009,7 @@ export const delete_PluginDelete = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ force: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ Plugin, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: Plugin, 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_PluginEnable = typeof post_PluginEnable;
@@ -1019,7 +1019,7 @@ export const post_PluginEnable = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ timeout: type("string.integer.parse") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_PluginDisable = typeof post_PluginDisable;
@@ -1029,7 +1029,7 @@ export const post_PluginDisable = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ force: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_PluginUpgrade = typeof post_PluginUpgrade;
@@ -1039,7 +1039,7 @@ export const post_PluginUpgrade = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ remote: type("string") }).onUndeclaredKey("reject"), path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Registry-Auth": type("string") }).partial().onUndeclaredKey("reject").optional(), body: /* @__PURE__ */ PluginPrivilege.array() },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_PluginCreate = typeof post_PluginCreate;
@@ -1049,7 +1049,7 @@ export const post_PluginCreate = {
   requestFormat: /* @__PURE__ */ type("'text'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject") },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 500: ErrorResponse },
 };
 
 export type post_PluginPush = typeof post_PluginPush;
@@ -1059,7 +1059,7 @@ export const post_PluginPush = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_PluginSet = typeof post_PluginSet;
@@ -1069,7 +1069,7 @@ export const post_PluginSet = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject"), body: /* @__PURE__ */ type("string").array() },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse },
 };
 
 export type get_NodeList = typeof get_NodeList;
@@ -1079,7 +1079,7 @@ export const get_NodeList = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ filters: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ Node.array(), 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ Node.array(), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_NodeInspect = typeof get_NodeInspect;
@@ -1089,7 +1089,7 @@ export const get_NodeInspect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ Node, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: Node, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type delete_NodeDelete = typeof delete_NodeDelete;
@@ -1099,7 +1099,7 @@ export const delete_NodeDelete = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ force: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_NodeUpdate = typeof post_NodeUpdate;
@@ -1108,8 +1108,8 @@ export const post_NodeUpdate = {
   path: /* @__PURE__ */ type("'/nodes/{id}/update'"),
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
-  parameters: { query: /* @__PURE__ */ type({ version: type("string.integer.parse") }).onUndeclaredKey("reject"), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject"), body: /* @__PURE__ */ NodeSpec },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 400: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  parameters: { query: /* @__PURE__ */ type({ version: type("string.integer.parse") }).onUndeclaredKey("reject"), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject"), body: NodeSpec },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_SwarmInspect = typeof get_SwarmInspect;
@@ -1119,7 +1119,7 @@ export const get_SwarmInspect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: /* @__PURE__ */ type("never"),
-  responses: { 200: /* @__PURE__ */ Swarm, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: Swarm, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_SwarmInit = typeof post_SwarmInit;
@@ -1129,7 +1129,7 @@ export const post_SwarmInit = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { body: /* @__PURE__ */ type({ ListenAddr: type("string"), AdvertiseAddr: type("string"), DataPathAddr: type("string"), DataPathPort: type("number.integer"), DefaultAddrPool: type("string").array(), ForceNewCluster: type("boolean"), SubnetSize: type("number.integer"), Spec: SwarmSpec }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ type("string"), 400: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("string"), 400: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_SwarmJoin = typeof post_SwarmJoin;
@@ -1139,7 +1139,7 @@ export const post_SwarmJoin = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { body: /* @__PURE__ */ type({ ListenAddr: type("string"), AdvertiseAddr: type("string"), DataPathAddr: type("string"), RemoteAddrs: type("string").array(), JoinToken: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 400: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 400: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_SwarmLeave = typeof post_SwarmLeave;
@@ -1149,7 +1149,7 @@ export const post_SwarmLeave = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ force: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_SwarmUpdate = typeof post_SwarmUpdate;
@@ -1158,8 +1158,8 @@ export const post_SwarmUpdate = {
   path: /* @__PURE__ */ type("'/swarm/update'"),
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
-  parameters: { query: /* @__PURE__ */ type({ version: type("string.integer.parse"), rotateWorkerToken: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), rotateManagerToken: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), rotateManagerUnlockKey: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).onUndeclaredKey("reject"), body: /* @__PURE__ */ SwarmSpec },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 400: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  parameters: { query: /* @__PURE__ */ type({ version: type("string.integer.parse"), rotateWorkerToken: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), rotateManagerToken: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1"), rotateManagerUnlockKey: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).onUndeclaredKey("reject"), body: SwarmSpec },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 400: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_SwarmUnlockkey = typeof get_SwarmUnlockkey;
@@ -1169,7 +1169,7 @@ export const get_SwarmUnlockkey = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: /* @__PURE__ */ type("never"),
-  responses: { 200: /* @__PURE__ */ type({ UnlockKey: type("string") }).partial().onUndeclaredKey("reject"), 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type({ UnlockKey: type("string") }).partial().onUndeclaredKey("reject"), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_SwarmUnlock = typeof post_SwarmUnlock;
@@ -1179,7 +1179,7 @@ export const post_SwarmUnlock = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { body: /* @__PURE__ */ type({ UnlockKey: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_ServiceList = typeof get_ServiceList;
@@ -1189,7 +1189,7 @@ export const get_ServiceList = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ filters: type("string"), status: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ Service.array(), 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ Service.array(), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_ServiceCreate = typeof post_ServiceCreate;
@@ -1199,7 +1199,7 @@ export const post_ServiceCreate = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { header: /* @__PURE__ */ type({ "X-Registry-Auth": type("string") }).partial().onUndeclaredKey("reject").optional(), body: /* @__PURE__ */ ServiceSpec.onUndeclaredKey("ignore").and(type({ "[string]": type("unknown") })) },
-  responses: { 201: /* @__PURE__ */ type({ ID: type("string"), Warning: type("string") }).partial().onUndeclaredKey("reject"), 400: /* @__PURE__ */ ErrorResponse, 403: /* @__PURE__ */ ErrorResponse, 409: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 201: /* @__PURE__ */ type({ ID: type("string"), Warning: type("string") }).partial().onUndeclaredKey("reject"), 400: ErrorResponse, 403: ErrorResponse, 409: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_ServiceInspect = typeof get_ServiceInspect;
@@ -1209,7 +1209,7 @@ export const get_ServiceInspect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ insertDefaults: type("boolean | string | number").pipe((x) => x === true || x === "true" || x === 1 || x === "1") }).partial().onUndeclaredKey("reject").optional(), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ Service, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: Service, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type delete_ServiceDelete = typeof delete_ServiceDelete;
@@ -1219,7 +1219,7 @@ export const delete_ServiceDelete = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_ServiceUpdate = typeof post_ServiceUpdate;
@@ -1229,7 +1229,7 @@ export const post_ServiceUpdate = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ version: type("string.integer.parse"), registryAuthFrom: type.enumerated("spec", "previous-spec"), "rollback?": type("string") }).onUndeclaredKey("reject"), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject"), header: /* @__PURE__ */ type({ "X-Registry-Auth": type("string") }).partial().onUndeclaredKey("reject").optional(), body: /* @__PURE__ */ ServiceSpec.onUndeclaredKey("ignore").and(type({ "[string]": type("unknown") })) },
-  responses: { 200: /* @__PURE__ */ ServiceUpdateResponse, 400: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: ServiceUpdateResponse, 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_ServiceLogs = typeof get_ServiceLogs;
@@ -1249,7 +1249,7 @@ export const get_TaskList = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ filters: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ Task.array(), 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ Task.array(), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_TaskInspect = typeof get_TaskInspect;
@@ -1259,7 +1259,7 @@ export const get_TaskInspect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ Task, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: Task, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_TaskLogs = typeof get_TaskLogs;
@@ -1279,7 +1279,7 @@ export const get_SecretList = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ filters: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ Secret.array(), 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ Secret.array(), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_SecretCreate = typeof post_SecretCreate;
@@ -1289,7 +1289,7 @@ export const post_SecretCreate = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { body: /* @__PURE__ */ SecretSpec.onUndeclaredKey("ignore").and(type({ "[string]": type("unknown") })) },
-  responses: { 201: /* @__PURE__ */ IdResponse, 409: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 201: IdResponse, 409: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_SecretInspect = typeof get_SecretInspect;
@@ -1299,7 +1299,7 @@ export const get_SecretInspect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ Secret, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: Secret, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type delete_SecretDelete = typeof delete_SecretDelete;
@@ -1309,7 +1309,7 @@ export const delete_SecretDelete = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_SecretUpdate = typeof post_SecretUpdate;
@@ -1318,8 +1318,8 @@ export const post_SecretUpdate = {
   path: /* @__PURE__ */ type("'/secrets/{id}/update'"),
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
-  parameters: { query: /* @__PURE__ */ type({ version: type("string.integer.parse") }).onUndeclaredKey("reject"), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject"), body: /* @__PURE__ */ SecretSpec },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 400: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  parameters: { query: /* @__PURE__ */ type({ version: type("string.integer.parse") }).onUndeclaredKey("reject"), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject"), body: SecretSpec },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_ConfigList = typeof get_ConfigList;
@@ -1329,7 +1329,7 @@ export const get_ConfigList = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { query: /* @__PURE__ */ type({ filters: type("string") }).partial().onUndeclaredKey("reject").optional() },
-  responses: { 200: /* @__PURE__ */ Config.array(), 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: /* @__PURE__ */ Config.array(), 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_ConfigCreate = typeof post_ConfigCreate;
@@ -1339,7 +1339,7 @@ export const post_ConfigCreate = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { body: /* @__PURE__ */ ConfigSpec.onUndeclaredKey("ignore").and(type({ "[string]": type("unknown") })) },
-  responses: { 201: /* @__PURE__ */ IdResponse, 409: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 201: IdResponse, 409: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_ConfigInspect = typeof get_ConfigInspect;
@@ -1349,7 +1349,7 @@ export const get_ConfigInspect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ Config, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: Config, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type delete_ConfigDelete = typeof delete_ConfigDelete;
@@ -1359,7 +1359,7 @@ export const delete_ConfigDelete = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject") },
-  responses: { 204: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  responses: { 204: /* @__PURE__ */ type("unknown"), 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type post_ConfigUpdate = typeof post_ConfigUpdate;
@@ -1368,8 +1368,8 @@ export const post_ConfigUpdate = {
   path: /* @__PURE__ */ type("'/configs/{id}/update'"),
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
-  parameters: { query: /* @__PURE__ */ type({ version: type("string.integer.parse") }).onUndeclaredKey("reject"), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject"), body: /* @__PURE__ */ ConfigSpec },
-  responses: { 200: /* @__PURE__ */ type("unknown"), 400: /* @__PURE__ */ ErrorResponse, 404: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse, 503: /* @__PURE__ */ ErrorResponse },
+  parameters: { query: /* @__PURE__ */ type({ version: type("string.integer.parse") }).onUndeclaredKey("reject"), path: /* @__PURE__ */ type({ id: type("string") }).onUndeclaredKey("reject"), body: ConfigSpec },
+  responses: { 200: /* @__PURE__ */ type("unknown"), 400: ErrorResponse, 404: ErrorResponse, 500: ErrorResponse, 503: ErrorResponse },
 };
 
 export type get_DistributionInspect = typeof get_DistributionInspect;
@@ -1379,7 +1379,7 @@ export const get_DistributionInspect = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ name: type("string") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ DistributionInspect, 401: /* @__PURE__ */ ErrorResponse, 500: /* @__PURE__ */ ErrorResponse },
+  responses: { 200: DistributionInspect, 401: ErrorResponse, 500: ErrorResponse },
 };
 
 export type post_Session = typeof post_Session;

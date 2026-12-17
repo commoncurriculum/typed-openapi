@@ -83,9 +83,9 @@ export const put_UpdatePet = {
   path: /* @__PURE__ */ type("'/pet'"),
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
-  parameters: { body: /* @__PURE__ */ Pet },
+  parameters: { body: Pet },
   responses: {
-    200: /* @__PURE__ */ Pet,
+    200: Pet,
     400: /* @__PURE__ */ type("unknown"),
     404: /* @__PURE__ */ type("unknown"),
     405: /* @__PURE__ */ type("unknown"),
@@ -98,8 +98,8 @@ export const post_AddPet = {
   path: /* @__PURE__ */ type("'/pet'"),
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
-  parameters: { body: /* @__PURE__ */ Pet },
-  responses: { 200: /* @__PURE__ */ Pet, 405: /* @__PURE__ */ type("unknown") },
+  parameters: { body: Pet },
+  responses: { 200: Pet, 405: /* @__PURE__ */ type("unknown") },
 };
 
 export type get_FindPetsByStatus = typeof get_FindPetsByStatus;
@@ -147,7 +147,7 @@ export const get_GetPetById = {
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ petId: type("string.integer.parse") }).onUndeclaredKey("reject") },
   responses: {
-    200: /* @__PURE__ */ Pet,
+    200: Pet,
     400: /* @__PURE__ */ type({ code: type("number.integer"), message: type("string") }).onUndeclaredKey("reject"),
     404: /* @__PURE__ */ type({ code: type("number.integer"), message: type("string") }).onUndeclaredKey("reject"),
   },
@@ -199,7 +199,7 @@ export const post_UploadFile = {
     path: /* @__PURE__ */ type({ petId: type("string.integer.parse") }).onUndeclaredKey("reject"),
     body: /* @__PURE__ */ type.instanceOf(Blob),
   },
-  responses: { 200: /* @__PURE__ */ ApiResponse },
+  responses: { 200: ApiResponse },
 };
 
 export type get_GetInventory = typeof get_GetInventory;
@@ -218,8 +218,8 @@ export const post_PlaceOrder = {
   path: /* @__PURE__ */ type("'/store/order'"),
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
-  parameters: { body: /* @__PURE__ */ Order },
-  responses: { 200: /* @__PURE__ */ Order, 405: /* @__PURE__ */ type("unknown") },
+  parameters: { body: Order },
+  responses: { 200: Order, 405: /* @__PURE__ */ type("unknown") },
 };
 
 export type get_GetOrderById = typeof get_GetOrderById;
@@ -229,7 +229,7 @@ export const get_GetOrderById = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ orderId: type("string.integer.parse") }).onUndeclaredKey("reject") },
-  responses: { 200: /* @__PURE__ */ Order, 400: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ type("unknown") },
+  responses: { 200: Order, 400: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ type("unknown") },
 };
 
 export type delete_DeleteOrder = typeof delete_DeleteOrder;
@@ -248,8 +248,8 @@ export const post_CreateUser = {
   path: /* @__PURE__ */ type("'/user'"),
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
-  parameters: { body: /* @__PURE__ */ User },
-  responses: { default: /* @__PURE__ */ User },
+  parameters: { body: User },
+  responses: { default: User },
 };
 
 export type post_CreateUsersWithListInput = typeof post_CreateUsersWithListInput;
@@ -259,7 +259,7 @@ export const post_CreateUsersWithListInput = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { body: /* @__PURE__ */ User.array() },
-  responses: { 200: /* @__PURE__ */ User, default: /* @__PURE__ */ type("unknown") },
+  responses: { 200: User, default: /* @__PURE__ */ type("unknown") },
 };
 
 export type get_LoginUser = typeof get_LoginUser;
@@ -302,7 +302,7 @@ export const get_GetUserByName = {
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: { path: /* @__PURE__ */ type({ username: type("string") }).onUndeclaredKey("reject") },
   responses: {
-    200: /* @__PURE__ */ User,
+    200: User,
     201: /* @__PURE__ */ type({ id: type("number.integer"), username: type("string") }).onUndeclaredKey("reject"),
     400: /* @__PURE__ */ type({ code: type("number.integer"), message: type("string") }).onUndeclaredKey("reject"),
     404: /* @__PURE__ */ type("unknown"),
@@ -315,10 +315,7 @@ export const put_UpdateUser = {
   path: /* @__PURE__ */ type("'/user/{username}'"),
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
-  parameters: {
-    path: /* @__PURE__ */ type({ username: type("string") }).onUndeclaredKey("reject"),
-    body: /* @__PURE__ */ User,
-  },
+  parameters: { path: /* @__PURE__ */ type({ username: type("string") }).onUndeclaredKey("reject"), body: User },
   responses: { default: /* @__PURE__ */ type("unknown") },
 };
 
@@ -339,7 +336,7 @@ export const get_GetPetTextPlain = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: /* @__PURE__ */ type("never"),
-  responses: { 200: /* @__PURE__ */ User },
+  responses: { 200: User },
 };
 
 export type get_GetPetEmpty = typeof get_GetPetEmpty;
@@ -359,7 +356,7 @@ export const get_GetPetCustom = {
   requestFormat: /* @__PURE__ */ type("'json'"),
   responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: /* @__PURE__ */ type("never"),
-  responses: { 200: /* @__PURE__ */ Pet },
+  responses: { 200: Pet },
 };
 
 // </Endpoints>

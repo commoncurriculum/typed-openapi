@@ -39,10 +39,11 @@ test("a bundle that imports one arktype endpoint leaves out the schemas and endp
   const directory = join(__dirname, "tmp/arktype-tree-shaking");
   rmSync(directory, { recursive: true, force: true });
   mkdirSync(directory, { recursive: true });
-  writeFileSync(
-    join(directory, "api.ts"),
-    generateFile({ ...mapOpenApiEndpoints(doc), runtime: "arktype", includeClient: false }),
-  );
+  const api = generateFile({ ...mapOpenApiEndpoints(doc), runtime: "arktype", includeClient: false });
+  expect(api).toContain("/* @__PURE__ */ type(");
+  // Rollup warns on a mark that isn't before a call, e.g. before a bare schema name.
+  expect(api).not.toMatch(/\/\* @__PURE__ \*\/ (?![\w$.]+\()/);
+  writeFileSync(join(directory, "api.ts"), api);
   writeFileSync(
     join(directory, "app.ts"),
     `import { post_Kept } from "./api.ts";\nexport const check = post_Kept.responses[200];\n`,
