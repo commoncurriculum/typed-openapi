@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
 import { generateClientFiles, type GenerateClientFilesOptions } from "../src/generate-client-files.ts";
@@ -124,6 +124,14 @@ test("regenerating replaces the whole directory, so modules of removed endpoints
   expect(readdirSync(join(directory, "api/endpoints"))).toEqual(["get_GetPet.ts"]);
   expect(readdirSync(join(directory, "api/schemas")).sort()).toEqual(["Pet.ts", "Tag.ts"]);
   expect(readdirSync(directory).sort()).toEqual(["api", "openapi.json"]);
+});
+
+test("the directory gets the mode any new directory gets, not a temporary directory's private one", async () => {
+  const directory = freshDirectory("mode");
+  await generate(directory, spec());
+
+  mkdirSync(join(directory, "plain"));
+  expect(statSync(join(directory, "api")).mode).toBe(statSync(join(directory, "plain")).mode);
 });
 
 test("refuses to replace a directory or file it didn't write, and leaves it as it was", async () => {
