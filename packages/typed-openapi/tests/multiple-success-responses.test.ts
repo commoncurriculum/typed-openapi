@@ -424,7 +424,7 @@ describe("multiple success responses", () => {
       // </ApiClientTypes>
 
       // <TypedStatusError>
-      export class TypedStatusError<TData = unknown> extends Error {
+      export class TypedStatusError<TData = unknown> extends globalThis.Error {
         response: TypedErrorResponse<TData, ErrorStatusCode, unknown>;
         status: number;
         constructor(response: TypedErrorResponse<TData, ErrorStatusCode, unknown>) {
