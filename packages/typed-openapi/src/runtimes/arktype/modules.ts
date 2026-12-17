@@ -1,4 +1,4 @@
-import { collectRefNamesFromEndpoints, collectRefNamesFromNode } from "../../filter-spec.ts";
+import { collectRefNamesFromNode } from "../../filter-spec.ts";
 import type { Endpoint } from "../../map-openapi-endpoints.ts";
 import { emitEndpointDeclaration } from "../emit-runtime-file.ts";
 import { findRecursiveSchemaNames, renderInternedDefaults } from "../shared.ts";
@@ -61,17 +61,20 @@ export const emitArktypeModules = ({
   includeDescriptions,
 }: EmitArktypeModulesArgs): RuntimeModule[] => {
   const schemaNodes = new Map(namedSchemas.map(({ name, node }) => [name, node]));
-  const ctxFor = (group: NamedSchema[]): EmitCtx =>
-    createEmitCtx(validation, findRecursiveSchemaNames(group), {
+  const ctxFor = (group: NamedSchema[]): EmitCtx => ({
+    ...createEmitCtx(validation, findRecursiveSchemaNames(group), {
       transformDates,
       transformBigInt,
       includeDescriptions,
       schemaNodes,
       schemaOrder: new Map(group.map(({ name }, position) => [name, position])),
-    });
-  const render = (ctx: EmitCtx, declarations: string, refs: Set<string>, from: string) =>
-    `${arktypeAdapter.imports()}\n${[...refs]
-      .filter((ref) => schemaNodes.has(ref))
+    }),
+    referencedSchemaNames: new Set(),
+  });
+  // Imports come from what emission named, not from the IR: a flattened allOf names its members' refs.
+  const render = (ctx: EmitCtx, declarations: string, group: NamedSchema[], from: string) =>
+    `${arktypeAdapter.imports()}\n${[...ctx.referencedSchemaNames!]
+      .filter((ref) => schemaNodes.has(ref) && !group.some(({ name }) => name === ref))
       .map((ref) => `import { ${ref} } from "${from}${ref}.js";\n`)
       .join("")}\n${renderInternedDefaults(ctx)}${declarations}\n`;
 
@@ -79,11 +82,8 @@ export const emitArktypeModules = ({
   for (const group of stronglyConnectedGroups(namedSchemas)) {
     const [first, ...others] = group as [NamedSchema, ...NamedSchema[]];
     const ctx = ctxFor(group);
-    const refs = new Set<string>();
-    for (const { node } of group) collectRefNamesFromNode(node, refs);
-    for (const { name } of group) refs.delete(name);
     const declarations = emitNamedSchemas(group, ctx);
-    modules.push({ path: `schemas/${first.name}.ts`, content: render(ctx, declarations, refs, "./") });
+    modules.push({ path: `schemas/${first.name}.ts`, content: render(ctx, declarations, group, "./") });
     for (const { name } of others) {
       modules.push({ path: `schemas/${name}.ts`, content: `export { ${name} } from "./${first.name}.js";\n` });
     }
@@ -94,7 +94,7 @@ export const emitArktypeModules = ({
     const declaration = emitEndpointDeclaration(arktypeAdapter, endpoint, ctx, coerce);
     modules.push({
       path: `endpoints/${endpoint.meta.alias}.ts`,
-      content: render(ctx, declaration, collectRefNamesFromEndpoints([endpoint]), "../schemas/"),
+      content: render(ctx, declaration, [], "../schemas/"),
     });
   }
   return modules;

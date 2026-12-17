@@ -92,6 +92,30 @@ test("endpoint modules validate through the schemas they import, cycles included
   expect(nodeOk.allows({ leaf: { parent: { tag: {} } } })).toBe(false);
 });
 
+test("a module imports schemas its declaration names through an allOf it flattens", async () => {
+  const directory = freshDirectory("flattened");
+  const open = (properties: object) => ({ type: "object", properties, additionalProperties: { type: "string" } });
+  await generate(directory, {
+    openapi: "3.1.0",
+    info: { title: "flattened", version: "1" },
+    paths: {
+      "/a": { get: { operationId: "getA", responses: { "200": { description: "ok", content: json(ref("A")) } } } },
+    },
+    components: {
+      schemas: {
+        D: { type: "object", properties: { size: { type: "number" } }, required: ["size"] },
+        B: open({ value: ref("D") }),
+        C: open({ label: { type: "string" } }),
+        A: { allOf: [ref("B"), ref("C")] },
+      },
+    },
+  });
+  const { get_GetA } = await import(join(directory, "api/endpoints/get_GetA.ts"));
+
+  expect(get_GetA.responses[200].allows({ value: { size: 1 }, label: "x" })).toBe(true);
+  expect(get_GetA.responses[200].allows({ value: { size: "big" } })).toBe(false);
+});
+
 test("regenerating replaces the whole directory, so modules of removed endpoints and schemas are gone", async () => {
   const directory = freshDirectory("replace");
   await generate(directory, spec());
