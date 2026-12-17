@@ -69,6 +69,15 @@ const reservedWords = new Set([
   "global",
   "symbol",
   "bigint",
+  // Globals the generated client uses, which a schema's module-level const would shadow
+  "Blob",
+  "Error",
+  "Headers",
+  "Math",
+  "Promise",
+  "ReadableStream",
+  "URL",
+  "URLSearchParams",
 ]);
 
 export function sanitizeName(name: string, type: "schema" | "endpoint") {
