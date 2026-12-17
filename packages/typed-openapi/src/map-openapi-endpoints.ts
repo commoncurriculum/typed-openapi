@@ -72,6 +72,16 @@ export const mapOpenApiEndpoints = (
     openapi?: OpenapiConfig;
   },
 ) => {
+  const version: unknown = doc.openapi;
+  if (typeof version !== "string" || !version.startsWith("3.")) {
+    throw new Error(`Not an OpenAPI 3 document: its "openapi" field is ${JSON.stringify(version)}`);
+  }
+  for (const [path, pathItem] of Object.entries(doc.paths ?? {})) {
+    for (const key of ["query", "additionalOperations"]) {
+      if (key in pathItem) throw new Error(`${path}: OpenAPI 3.2 "${key}" operations aren't supported`);
+    }
+  }
+
   const additionalPropertiesDefault = options?.openapi?.additionalPropertiesDefault === true;
   const refs = createRefResolver(doc, options?.nameTransform, options?.transformSchema, additionalPropertiesDefault);
   const irCtx: SchemaIrConvertContext = {
