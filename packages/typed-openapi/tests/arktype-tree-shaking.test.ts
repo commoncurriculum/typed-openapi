@@ -1,0 +1,68 @@
+import { expect, test } from "vitest";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { build, type Rollup } from "vite";
+import type { OpenAPIObject } from "openapi3-ts/oas31";
+import { generateFile } from "../src/generator.ts";
+import { mapOpenApiEndpoints } from "../src/map-openapi-endpoints.ts";
+
+const json = (schema: object) => ({ "application/json": { schema } });
+
+test("a bundle that imports one arktype endpoint leaves out the schemas and endpoints it doesn't use", async () => {
+  const doc: OpenAPIObject = {
+    openapi: "3.1.0",
+    info: { title: "tree-shaking", version: "1" },
+    paths: {
+      "/kept": {
+        post: {
+          operationId: "kept",
+          requestBody: { content: json({ $ref: "#/components/schemas/KeptBody" }) },
+          responses: { "200": { description: "ok", content: json({ $ref: "#/components/schemas/KeptResult" }) } },
+        },
+      },
+      "/dropped": {
+        get: {
+          operationId: "dropped",
+          parameters: [{ in: "query", name: "droppedQuery", schema: { type: "string" } }],
+          responses: { "200": { description: "ok", content: json({ $ref: "#/components/schemas/DroppedResult" }) } },
+        },
+      },
+    },
+    components: {
+      schemas: {
+        KeptBody: { type: "object", properties: { keptField: { type: "string" } } },
+        KeptResult: { type: "object", properties: { keptAnswer: { type: "integer" } } },
+        DroppedResult: { type: "object", properties: { droppedField: { type: "string" } } },
+      },
+    },
+  };
+  const directory = join(__dirname, "tmp/arktype-tree-shaking");
+  rmSync(directory, { recursive: true, force: true });
+  mkdirSync(directory, { recursive: true });
+  writeFileSync(
+    join(directory, "api.ts"),
+    generateFile({ ...mapOpenApiEndpoints(doc), runtime: "arktype", includeClient: false }),
+  );
+  writeFileSync(
+    join(directory, "app.ts"),
+    `import { post_Kept } from "./api.ts";\nexport const check = post_Kept.responses[200];\n`,
+  );
+
+  const [output] = (await build({
+    configFile: false,
+    logLevel: "silent",
+    root: directory,
+    build: {
+      write: false,
+      minify: false,
+      lib: { entry: join(directory, "app.ts"), formats: ["es"], fileName: "app" },
+      rollupOptions: { external: ["arktype"] },
+    },
+  })) as Rollup.RollupOutput[];
+  const code = output!.output.map((chunk) => (chunk.type === "chunk" ? chunk.code : "")).join("\n");
+
+  expect(code).toContain("keptAnswer");
+  expect(code).not.toContain("droppedField");
+  expect(code).not.toContain("droppedQuery");
+  expect(code).not.toContain("/dropped");
+});

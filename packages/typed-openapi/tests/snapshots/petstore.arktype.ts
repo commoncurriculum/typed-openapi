@@ -1,7 +1,7 @@
 import { type } from "arktype";
 
 // <Schemas>
-export const Order = type({
+export const Order = /* @__PURE__ */ type({
   id: type("number.integer"),
   petId: type("number.integer"),
   quantity: type("number.integer"),
@@ -13,7 +13,7 @@ export const Order = type({
   .onUndeclaredKey("reject");
 export type Order = typeof Order.infer;
 
-export const Address = type({
+export const Address = /* @__PURE__ */ type({
   street: type("string"),
   city: type("string"),
   state: type("string"),
@@ -23,17 +23,21 @@ export const Address = type({
   .onUndeclaredKey("reject");
 export type Address = typeof Address.infer;
 
-export const Customer = type({ id: type("number.integer"), username: type("string"), address: Address.array() })
+export const Customer = /* @__PURE__ */ type({
+  id: type("number.integer"),
+  username: type("string"),
+  address: Address.array(),
+})
   .partial()
   .onUndeclaredKey("reject");
 export type Customer = typeof Customer.infer;
 
-export const Category = type({ id: type("number.integer"), name: type("string") })
+export const Category = /* @__PURE__ */ type({ id: type("number.integer"), name: type("string") })
   .partial()
   .onUndeclaredKey("reject");
 export type Category = typeof Category.infer;
 
-export const User = type({
+export const User = /* @__PURE__ */ type({
   id: type("number.integer"),
   username: type("string"),
   firstName: type("string"),
@@ -47,12 +51,12 @@ export const User = type({
   .onUndeclaredKey("reject");
 export type User = typeof User.infer;
 
-export const Tag = type({ id: type("number.integer"), name: type("string") })
+export const Tag = /* @__PURE__ */ type({ id: type("number.integer"), name: type("string") })
   .partial()
   .onUndeclaredKey("reject");
 export type Tag = typeof Tag.infer;
 
-export const Pet = type({
+export const Pet = /* @__PURE__ */ type({
   "id?": type("number.integer"),
   name: type("string"),
   "category?": Category,
@@ -62,7 +66,11 @@ export const Pet = type({
 }).onUndeclaredKey("reject");
 export type Pet = typeof Pet.infer;
 
-export const ApiResponse = type({ code: type("number.integer"), type: type("string"), message: type("string") })
+export const ApiResponse = /* @__PURE__ */ type({
+  code: type("number.integer"),
+  type: type("string"),
+  message: type("string"),
+})
   .partial()
   .onUndeclaredKey("reject");
 export type ApiResponse = typeof ApiResponse.infer;
@@ -71,275 +79,287 @@ export type ApiResponse = typeof ApiResponse.infer;
 // <Endpoints>
 export type put_UpdatePet = typeof put_UpdatePet;
 export const put_UpdatePet = {
-  method: type("'PUT'"),
-  path: type("'/pet'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { body: Pet },
-  responses: { 200: Pet, 400: type("unknown"), 404: type("unknown"), 405: type("unknown") },
+  method: /* @__PURE__ */ type("'PUT'"),
+  path: /* @__PURE__ */ type("'/pet'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { body: /* @__PURE__ */ Pet },
+  responses: {
+    200: /* @__PURE__ */ Pet,
+    400: /* @__PURE__ */ type("unknown"),
+    404: /* @__PURE__ */ type("unknown"),
+    405: /* @__PURE__ */ type("unknown"),
+  },
 };
 
 export type post_AddPet = typeof post_AddPet;
 export const post_AddPet = {
-  method: type("'POST'"),
-  path: type("'/pet'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { body: Pet },
-  responses: { 200: Pet, 405: type("unknown") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/pet'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { body: /* @__PURE__ */ Pet },
+  responses: { 200: /* @__PURE__ */ Pet, 405: /* @__PURE__ */ type("unknown") },
 };
 
 export type get_FindPetsByStatus = typeof get_FindPetsByStatus;
 export const get_FindPetsByStatus = {
-  method: type("'GET'"),
-  path: type("'/pet/findByStatus'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/pet/findByStatus'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: {
-    query: type({ status: type.enumerated("available", "pending", "sold") })
+    query: /* @__PURE__ */ type({ status: type.enumerated("available", "pending", "sold") })
       .partial()
       .onUndeclaredKey("reject")
       .optional(),
   },
   responses: {
-    200: Pet.array(),
-    304: type("unknown"),
-    400: type({ code: type("number.integer"), message: type("string") }).onUndeclaredKey("reject"),
+    200: /* @__PURE__ */ Pet.array(),
+    304: /* @__PURE__ */ type("unknown"),
+    400: /* @__PURE__ */ type({ code: type("number.integer"), message: type("string") }).onUndeclaredKey("reject"),
   },
 };
 
 export type get_FindPetsByTags = typeof get_FindPetsByTags;
 export const get_FindPetsByTags = {
-  method: type("'GET'"),
-  path: type("'/pet/findByTags'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/pet/findByTags'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: {
-    query: type({ tags: type("string").array() })
+    query: /* @__PURE__ */ type({ tags: type("string").array() })
       .partial()
       .onUndeclaredKey("reject")
       .optional(),
   },
-  responses: { 200: Pet.array().or(User.array()).or(Tag.array()), 400: type("unknown") },
+  responses: {
+    200: /* @__PURE__ */ Pet.array().or(User.array()).or(Tag.array()),
+    400: /* @__PURE__ */ type("unknown"),
+  },
 };
 
 export type get_GetPetById = typeof get_GetPetById;
 export const get_GetPetById = {
-  method: type("'GET'"),
-  path: type("'/pet/{petId}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ petId: type("string.integer.parse") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/pet/{petId}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ petId: type("string.integer.parse") }).onUndeclaredKey("reject") },
   responses: {
-    200: Pet,
-    400: type({ code: type("number.integer"), message: type("string") }).onUndeclaredKey("reject"),
-    404: type({ code: type("number.integer"), message: type("string") }).onUndeclaredKey("reject"),
+    200: /* @__PURE__ */ Pet,
+    400: /* @__PURE__ */ type({ code: type("number.integer"), message: type("string") }).onUndeclaredKey("reject"),
+    404: /* @__PURE__ */ type({ code: type("number.integer"), message: type("string") }).onUndeclaredKey("reject"),
   },
 };
 
 export type post_UpdatePetWithForm = typeof post_UpdatePetWithForm;
 export const post_UpdatePetWithForm = {
-  method: type("'POST'"),
-  path: type("'/pet/{petId}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/pet/{petId}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: {
-    query: type({ name: type("string"), status: type("string") })
+    query: /* @__PURE__ */ type({ name: type("string"), status: type("string") })
       .partial()
       .onUndeclaredKey("reject")
       .optional(),
-    path: type({ petId: type("string.integer.parse") }).onUndeclaredKey("reject"),
+    path: /* @__PURE__ */ type({ petId: type("string.integer.parse") }).onUndeclaredKey("reject"),
   },
-  responses: { 405: type("unknown") },
+  responses: { 405: /* @__PURE__ */ type("unknown") },
 };
 
 export type delete_DeletePet = typeof delete_DeletePet;
 export const delete_DeletePet = {
-  method: type("'DELETE'"),
-  path: type("'/pet/{petId}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
+  method: /* @__PURE__ */ type("'DELETE'"),
+  path: /* @__PURE__ */ type("'/pet/{petId}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: {
-    path: type({ petId: type("string.integer.parse") }).onUndeclaredKey("reject"),
-    header: type({ api_key: type("string") })
+    path: /* @__PURE__ */ type({ petId: type("string.integer.parse") }).onUndeclaredKey("reject"),
+    header: /* @__PURE__ */ type({ api_key: type("string") })
       .partial()
       .onUndeclaredKey("reject")
       .optional(),
   },
-  responses: { 400: type("unknown") },
+  responses: { 400: /* @__PURE__ */ type("unknown") },
 };
 
 export type post_UploadFile = typeof post_UploadFile;
 export const post_UploadFile = {
-  method: type("'POST'"),
-  path: type("'/pet/{petId}/uploadImage'"),
-  requestFormat: type("'binary'"),
-  responseFormat: type("'json'"),
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/pet/{petId}/uploadImage'"),
+  requestFormat: /* @__PURE__ */ type("'binary'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: {
-    query: type({ additionalMetadata: type("string") })
+    query: /* @__PURE__ */ type({ additionalMetadata: type("string") })
       .partial()
       .onUndeclaredKey("reject")
       .optional(),
-    path: type({ petId: type("string.integer.parse") }).onUndeclaredKey("reject"),
-    body: type.instanceOf(Blob),
+    path: /* @__PURE__ */ type({ petId: type("string.integer.parse") }).onUndeclaredKey("reject"),
+    body: /* @__PURE__ */ type.instanceOf(Blob),
   },
-  responses: { 200: ApiResponse },
+  responses: { 200: /* @__PURE__ */ ApiResponse },
 };
 
 export type get_GetInventory = typeof get_GetInventory;
 export const get_GetInventory = {
-  method: type("'GET'"),
-  path: type("'/store/inventory'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: type("never"),
-  responses: { 200: type({ "[string]": type("number.integer") }) },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/store/inventory'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: /* @__PURE__ */ type("never"),
+  responses: { 200: /* @__PURE__ */ type({ "[string]": type("number.integer") }) },
 };
 
 export type post_PlaceOrder = typeof post_PlaceOrder;
 export const post_PlaceOrder = {
-  method: type("'POST'"),
-  path: type("'/store/order'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { body: Order },
-  responses: { 200: Order, 405: type("unknown") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/store/order'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { body: /* @__PURE__ */ Order },
+  responses: { 200: /* @__PURE__ */ Order, 405: /* @__PURE__ */ type("unknown") },
 };
 
 export type get_GetOrderById = typeof get_GetOrderById;
 export const get_GetOrderById = {
-  method: type("'GET'"),
-  path: type("'/store/order/{orderId}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ orderId: type("string.integer.parse") }).onUndeclaredKey("reject") },
-  responses: { 200: Order, 400: type("unknown"), 404: type("unknown") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/store/order/{orderId}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ orderId: type("string.integer.parse") }).onUndeclaredKey("reject") },
+  responses: { 200: /* @__PURE__ */ Order, 400: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ type("unknown") },
 };
 
 export type delete_DeleteOrder = typeof delete_DeleteOrder;
 export const delete_DeleteOrder = {
-  method: type("'DELETE'"),
-  path: type("'/store/order/{orderId}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ orderId: type("string.integer.parse") }).onUndeclaredKey("reject") },
-  responses: { 400: type("unknown"), 404: type("unknown") },
+  method: /* @__PURE__ */ type("'DELETE'"),
+  path: /* @__PURE__ */ type("'/store/order/{orderId}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ orderId: type("string.integer.parse") }).onUndeclaredKey("reject") },
+  responses: { 400: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ type("unknown") },
 };
 
 export type post_CreateUser = typeof post_CreateUser;
 export const post_CreateUser = {
-  method: type("'POST'"),
-  path: type("'/user'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { body: User },
-  responses: { default: User },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/user'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { body: /* @__PURE__ */ User },
+  responses: { default: /* @__PURE__ */ User },
 };
 
 export type post_CreateUsersWithListInput = typeof post_CreateUsersWithListInput;
 export const post_CreateUsersWithListInput = {
-  method: type("'POST'"),
-  path: type("'/user/createWithList'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { body: User.array() },
-  responses: { 200: User, default: type("unknown") },
+  method: /* @__PURE__ */ type("'POST'"),
+  path: /* @__PURE__ */ type("'/user/createWithList'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { body: /* @__PURE__ */ User.array() },
+  responses: { 200: /* @__PURE__ */ User, default: /* @__PURE__ */ type("unknown") },
 };
 
 export type get_LoginUser = typeof get_LoginUser;
 export const get_LoginUser = {
-  method: type("'GET'"),
-  path: type("'/user/login'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/user/login'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
   parameters: {
-    query: type({ username: type("string"), password: type("string") })
+    query: /* @__PURE__ */ type({ username: type("string"), password: type("string") })
       .partial()
       .onUndeclaredKey("reject")
       .optional(),
   },
-  responses: { 200: type("string"), 400: type("unknown") },
+  responses: { 200: /* @__PURE__ */ type("string"), 400: /* @__PURE__ */ type("unknown") },
   responseHeaders: {
-    200: type({ "X-Rate-Limit": type("number.integer"), "X-Expires-After": type("string.date") }).onUndeclaredKey(
-      "reject",
-    ),
-    400: type({ "X-Error": type("string") }).onUndeclaredKey("reject"),
+    200: /* @__PURE__ */ type({
+      "X-Rate-Limit": type("number.integer"),
+      "X-Expires-After": type("string.date"),
+    }).onUndeclaredKey("reject"),
+    400: /* @__PURE__ */ type({ "X-Error": type("string") }).onUndeclaredKey("reject"),
   },
 };
 
 export type get_LogoutUser = typeof get_LogoutUser;
 export const get_LogoutUser = {
-  method: type("'GET'"),
-  path: type("'/user/logout'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: type("never"),
-  responses: { default: type("unknown") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/user/logout'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: /* @__PURE__ */ type("never"),
+  responses: { default: /* @__PURE__ */ type("unknown") },
 };
 
 export type get_GetUserByName = typeof get_GetUserByName;
 export const get_GetUserByName = {
-  method: type("'GET'"),
-  path: type("'/user/{username}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ username: type("string") }).onUndeclaredKey("reject") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/user/{username}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ username: type("string") }).onUndeclaredKey("reject") },
   responses: {
-    200: User,
-    201: type({ id: type("number.integer"), username: type("string") }).onUndeclaredKey("reject"),
-    400: type({ code: type("number.integer"), message: type("string") }).onUndeclaredKey("reject"),
-    404: type("unknown"),
+    200: /* @__PURE__ */ User,
+    201: /* @__PURE__ */ type({ id: type("number.integer"), username: type("string") }).onUndeclaredKey("reject"),
+    400: /* @__PURE__ */ type({ code: type("number.integer"), message: type("string") }).onUndeclaredKey("reject"),
+    404: /* @__PURE__ */ type("unknown"),
   },
 };
 
 export type put_UpdateUser = typeof put_UpdateUser;
 export const put_UpdateUser = {
-  method: type("'PUT'"),
-  path: type("'/user/{username}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ username: type("string") }).onUndeclaredKey("reject"), body: User },
-  responses: { default: type("unknown") },
+  method: /* @__PURE__ */ type("'PUT'"),
+  path: /* @__PURE__ */ type("'/user/{username}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: {
+    path: /* @__PURE__ */ type({ username: type("string") }).onUndeclaredKey("reject"),
+    body: /* @__PURE__ */ User,
+  },
+  responses: { default: /* @__PURE__ */ type("unknown") },
 };
 
 export type delete_DeleteUser = typeof delete_DeleteUser;
 export const delete_DeleteUser = {
-  method: type("'DELETE'"),
-  path: type("'/user/{username}'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: { path: type({ username: type("string") }).onUndeclaredKey("reject") },
-  responses: { 400: type("unknown"), 404: type("unknown") },
+  method: /* @__PURE__ */ type("'DELETE'"),
+  path: /* @__PURE__ */ type("'/user/{username}'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: { path: /* @__PURE__ */ type({ username: type("string") }).onUndeclaredKey("reject") },
+  responses: { 400: /* @__PURE__ */ type("unknown"), 404: /* @__PURE__ */ type("unknown") },
 };
 
 export type get_GetPetTextPlain = typeof get_GetPetTextPlain;
 export const get_GetPetTextPlain = {
-  method: type("'GET'"),
-  path: type("'/pet/text'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: type("never"),
-  responses: { 200: User },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/pet/text'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: /* @__PURE__ */ type("never"),
+  responses: { 200: /* @__PURE__ */ User },
 };
 
 export type get_GetPetEmpty = typeof get_GetPetEmpty;
 export const get_GetPetEmpty = {
-  method: type("'GET'"),
-  path: type("'/pet/empty'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: type("never"),
-  responses: { 204: type("unknown") },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/pet/empty'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: /* @__PURE__ */ type("never"),
+  responses: { 204: /* @__PURE__ */ type("unknown") },
 };
 
 export type get_GetPetCustom = typeof get_GetPetCustom;
 export const get_GetPetCustom = {
-  method: type("'GET'"),
-  path: type("'/pet/custom'"),
-  requestFormat: type("'json'"),
-  responseFormat: type("'json'"),
-  parameters: type("never"),
-  responses: { 200: Pet },
+  method: /* @__PURE__ */ type("'GET'"),
+  path: /* @__PURE__ */ type("'/pet/custom'"),
+  requestFormat: /* @__PURE__ */ type("'json'"),
+  responseFormat: /* @__PURE__ */ type("'json'"),
+  parameters: /* @__PURE__ */ type("never"),
+  responses: { 200: /* @__PURE__ */ Pet },
 };
 
 // </Endpoints>

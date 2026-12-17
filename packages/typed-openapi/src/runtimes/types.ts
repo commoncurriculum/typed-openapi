@@ -94,6 +94,8 @@ export type RuntimeAdapter = {
   literalString: (value: string) => string;
   unknown: () => string;
   never: () => string;
+  /** Marks each validator an endpoint holds `/* @__PURE__ *\/`, so a bundler drops the endpoints a page doesn't import. */
+  pureEndpoints?: true;
 };
 
 export const createEmitCtx = (

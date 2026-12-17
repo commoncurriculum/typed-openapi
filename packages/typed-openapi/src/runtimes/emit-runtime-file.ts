@@ -139,13 +139,16 @@ const wrapOptionalParamGroup = (adapter: RuntimeAdapter, expr: string): string =
   }
 };
 
+const pure = (adapter: RuntimeAdapter, expr: string): string =>
+  adapter.pureEndpoints ? `/* @__PURE__ */ ${expr}` : expr;
+
 const emitParameters = (
   adapter: RuntimeAdapter,
   parameters: Endpoint["parameters"],
   ctx: ReturnType<typeof createEmitCtx>,
   coerce: boolean,
 ): string => {
-  if (!parameters) return adapter.never();
+  if (!parameters) return pure(adapter, adapter.never());
 
   const parts: string[] = [];
   for (const key of ["query", "path", "header", "cookie", "body"] as const) {
@@ -156,7 +159,7 @@ const emitParameters = (
     if (node.kind === "object" && node.partial) {
       expr = wrapOptionalParamGroup(adapter, expr);
     }
-    parts.push(`${key}: ${expr}`);
+    parts.push(`${key}: ${pure(adapter, expr)}`);
   }
 
   return `{ ${parts.join(", ")} }`;
@@ -170,7 +173,7 @@ const emitResponses = (
   if (!responses) return `{ }`;
   const parts = Object.entries(responses).map(([status, node]) => {
     const expr = adapter.emitNode(node, ctx);
-    return `${wrapWithQuotesIfNeeded(status)}: ${expr}`;
+    return `${wrapWithQuotesIfNeeded(status)}: ${pure(adapter, expr)}`;
   });
   return `{ ${parts.join(", ")} }`;
 };
@@ -183,7 +186,7 @@ const emitResponseHeaders = (
   if (!headers) return "";
   const parts = Object.entries(headers).map(([status, node]) => {
     const expr = adapter.emitNode(node, ctx);
-    return `${wrapWithQuotesIfNeeded(status.toLowerCase())}: ${expr}`;
+    return `${wrapWithQuotesIfNeeded(status.toLowerCase())}: ${pure(adapter, expr)}`;
   });
   return `responseHeaders: { ${parts.join(", ")} },`;
 };
@@ -288,11 +291,11 @@ export const emitRuntimeFile = ({
       endpointsBlock += typeNamespace
         ? `export type ${endpoint.meta.alias} = ${endpointType};\nexport const ${endpoint.meta.alias} = {\n`
         : `export type ${endpoint.meta.alias} = typeof ${endpoint.meta.alias};\nexport const ${endpoint.meta.alias} = {\n`;
-      endpointsBlock += `  method: ${adapter.literalString(endpoint.method.toUpperCase())},\n`;
-      endpointsBlock += `  path: ${adapter.literalString(endpoint.path)},\n`;
-      endpointsBlock += `  requestFormat: ${adapter.literalString(endpoint.requestFormat)},\n`;
-      endpointsBlock += `  responseFormat: ${adapter.literalString(endpoint.responseFormat)},\n`;
-      endpointsBlock += `  parameters: ${endpoint.meta.hasParameters ? parameters : adapter.never()},\n`;
+      endpointsBlock += `  method: ${pure(adapter, adapter.literalString(endpoint.method.toUpperCase()))},\n`;
+      endpointsBlock += `  path: ${pure(adapter, adapter.literalString(endpoint.path))},\n`;
+      endpointsBlock += `  requestFormat: ${pure(adapter, adapter.literalString(endpoint.requestFormat))},\n`;
+      endpointsBlock += `  responseFormat: ${pure(adapter, adapter.literalString(endpoint.responseFormat))},\n`;
+      endpointsBlock += `  parameters: ${endpoint.meta.hasParameters ? parameters : pure(adapter, adapter.never())},\n`;
       endpointsBlock += `  responses: ${responses},\n`;
       if (responseHeaders) endpointsBlock += `  ${responseHeaders}\n`;
       endpointsBlock += `};\n\n`;

@@ -353,7 +353,7 @@ const emitNode = (node: SchemaNode, ctx: EmitCtx): string => {
 
 const emitNamedSchema = (name: string, node: SchemaNode, ctx: EmitCtx, typeReference?: string): string => {
   const childCtx = { ...ctx, currentSchemaName: name };
-  const body = emitNode(node, childCtx);
+  const body = `/* @__PURE__ */ ${emitNode(node, childCtx)}`;
   if (typeReference) {
     return `export type ${name} = ${typeReference};\nexport const ${name} = ${body};`;
   }
@@ -383,7 +383,7 @@ const emitNamedSchemas = (
     })
     .join("\n");
 
-  let out = `${hasExclusiveUnion ? "let __moduleSchemas: any;\n" : ""}const __schemas = type.module({\n${entries}\n});\n${hasExclusiveUnion ? "__moduleSchemas = __schemas;\n" : ""}\n`;
+  let out = `${hasExclusiveUnion ? "let __moduleSchemas: any;\n" : ""}const __schemas = /* @__PURE__ */ type.module({\n${entries}\n});\n${hasExclusiveUnion ? "__moduleSchemas = __schemas;\n" : ""}\n`;
   for (const { name } of schemas) {
     const typeReference = typeReferenceForName?.(name);
     out += typeReference
@@ -406,4 +406,5 @@ export const arktypeAdapter: RuntimeAdapter = {
   never: () => `type("never")`,
   emitNamedSchema,
   emitNamedSchemas,
+  pureEndpoints: true,
 };
