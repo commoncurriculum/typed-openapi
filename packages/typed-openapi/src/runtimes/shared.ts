@@ -126,7 +126,7 @@ export const containsNamedRef = (node: SchemaNode): boolean => {
       if (builtinGenericRefs.has(node.name)) return false;
       return true;
     case "array":
-      return containsNamedRef(node.items);
+      return containsNamedRef(node.items) || (node.contains?.some(({ schema }) => containsNamedRef(schema)) ?? false);
     case "tuple":
       return node.items.some(containsNamedRef) || (node.rest ? containsNamedRef(node.rest) : false);
     case "object":
@@ -173,7 +173,10 @@ export const containsDeferredNamedRef = (
         (node.generics?.some((generic) => containsDeferredNamedRef(generic, ctx)) ?? false)
       );
     case "array":
-      return containsDeferredNamedRef(node.items, ctx);
+      return (
+        containsDeferredNamedRef(node.items, ctx) ||
+        (node.contains?.some(({ schema }) => containsDeferredNamedRef(schema, ctx)) ?? false)
+      );
     case "tuple":
       return (
         node.items.some((item) => containsDeferredNamedRef(item, ctx)) ||
@@ -449,7 +452,6 @@ export type AppliedArrayConstraints = {
   minItems?: number;
   maxItems?: number;
   uniqueItems?: boolean;
-  contains?: ArrayConstraints["contains"];
 };
 
 export type AppliedObjectConstraints = {
@@ -507,7 +509,6 @@ export const applyArrayConstraints = (
   if (constraints.minItems !== undefined) out.minItems = constraints.minItems;
   if (constraints.maxItems !== undefined) out.maxItems = constraints.maxItems;
   if (constraints.uniqueItems) out.uniqueItems = true;
-  if (constraints.contains) out.contains = constraints.contains;
   return out;
 };
 
@@ -549,6 +550,7 @@ export const findRecursiveSchemaNames = (schemas: Array<{ name: string; node: Sc
         break;
       case "array":
         refsIn(node.items, into);
+        node.contains?.forEach(({ schema }) => refsIn(schema, into));
         break;
       case "tuple":
         node.items.forEach((i) => refsIn(i, into));

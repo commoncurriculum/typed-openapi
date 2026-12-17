@@ -36,9 +36,10 @@ export type ArrayConstraints = {
   minItems?: number;
   maxItems?: number;
   uniqueItems?: boolean;
-  /** Each `contains`: how many items must match its schema. */
-  contains?: Array<{ schema: SchemaNode; min: number; max?: number }>;
 };
+
+/** A `contains`: how many items must match its schema. Never vacuous (`min` > 0 or a `max`). */
+export type ContainsCheck = { schema: SchemaNode; min: number; max?: number };
 
 export type ObjectConstraints = {
   minProperties?: number;
@@ -54,7 +55,7 @@ export type SchemaNode =
   | { kind: "null"; meta: SchemaMeta }
   | { kind: "literal"; value: LiteralValue; meta: SchemaMeta }
   | { kind: "enum"; values: LiteralValue[]; meta: SchemaMeta }
-  | { kind: "array"; items: SchemaNode; constraints: ArrayConstraints; meta: SchemaMeta }
+  | { kind: "array"; items: SchemaNode; contains?: ContainsCheck[]; constraints: ArrayConstraints; meta: SchemaMeta }
   | { kind: "tuple"; items: SchemaNode[]; rest?: SchemaNode | undefined; meta: SchemaMeta }
   | {
       kind: "object";

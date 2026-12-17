@@ -207,6 +207,66 @@ test("a recursive schema's arrays keep their length bounds and contains counts",
   expect(tree.allows(node("root", [node("a"), node("b"), node("c"), node("d")]))).toBe(false);
 });
 
+const containsCycle = (): OpenAPIObject => ({
+  openapi: "3.1.0",
+  info: { title: "contains cycle", version: "1" },
+  paths: {
+    "/tree": {
+      get: { operationId: "getTree", responses: { "200": { description: "ok", content: json(ref("Tree")) } } },
+    },
+  },
+  components: {
+    schemas: {
+      Tree: {
+        type: "object",
+        properties: {
+          children: { type: "array", items: { type: "object" }, contains: ref("Leaf"), maxContains: 1 },
+        },
+        required: ["children"],
+      },
+      Leaf: {
+        type: "object",
+        properties: { leaf: { const: true }, parent: ref("Tree") },
+        required: ["leaf"],
+      },
+    },
+  },
+});
+
+test("a cycle through contains shares one module, and its predicate reads the module", async () => {
+  const directory = freshDirectory("contains-cycle");
+  await generate(directory, containsCycle());
+  expect(readFileSync(join(directory, "api/schemas/Leaf.ts"), "utf8")).toMatch(
+    /^export \{ Leaf \} from "\.\/Tree\.js";\n$/,
+  );
+  const { get_GetTree } = await import(join(directory, "api/endpoints/get_GetTree.ts"));
+  const tree = get_GetTree.responses[200];
+
+  expect(tree.allows({ children: [{ leaf: true }, { other: 1 }] })).toBe(true);
+  expect(tree.allows({ children: [{ leaf: true }, { leaf: true }] })).toBe(false);
+  expect(tree.allows({ children: [{ leaf: true, parent: { children: [{ leaf: true }, { leaf: true }] } }] })).toBe(
+    false,
+  );
+});
+
+test("a schema used only through contains is declared when schemas are inlined", async () => {
+  const directory = freshDirectory("contains-inline");
+  const doc = containsCycle();
+  doc.components!.schemas!.Leaf = { type: "object", properties: { leaf: { const: true } }, required: ["leaf"] };
+  const output = join(directory, "api.ts");
+  writeFileSync(join(directory, "openapi.json"), JSON.stringify(doc));
+  await generateClientFiles(join(directory, "openapi.json"), {
+    runtime: "arktype",
+    schemaNaming: "prefer-inline",
+    output,
+  });
+  const { get_GetTree } = await import(output);
+  const tree = get_GetTree.responses[200];
+
+  expect(tree.allows({ children: [{ leaf: true }] })).toBe(true);
+  expect(tree.allows({ children: [{ leaf: true }, { leaf: true }] })).toBe(false);
+});
+
 test("regenerating replaces the whole directory, so modules of removed endpoints and schemas are gone", async () => {
   const directory = freshDirectory("replace");
   await generate(directory, spec());
