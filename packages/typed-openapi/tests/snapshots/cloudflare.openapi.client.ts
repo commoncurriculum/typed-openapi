@@ -208,7 +208,7 @@ export type access_allowed_methods = Array<("GET" | "POST" | "HEAD" | "PUT" | "D
 export type access_allowed_origins = Array<string>
 export type access_allowed_origins_2 = Array<unknown>
 export type access_any_valid_service_token_rule = { any_valid_service_token: Record<string, unknown> }
-export type access_api_response_common_failure = { errors: access_messages, messages: access_messages, result: (Record<string, unknown> | null), success: false }
+export type access_api_response_common_failure = { errors: access_messages, messages: access_messages, result: null, success: false }
 export type access_app_count = number
 export type access_app_count_2 = number
 export type access_identifier = string
@@ -672,7 +672,7 @@ export type addressing_components_schemas_advertised = boolean
 export type addressing_modified_at_nullable = (string | null)
 export type addressing_advertised_response = (addressing_api_response_single & Partial<{ result: Partial<{ advertised: addressing_components_schemas_advertised, advertised_modified_at: addressing_modified_at_nullable }> }>)
 export type addressing_api_response_collection = (addressing_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type addressing_api_response_common_failure = { errors: addressing_messages, messages: addressing_messages, result: (Record<string, unknown> | null), success: false }
+export type addressing_api_response_common_failure = { errors: addressing_messages, messages: addressing_messages, result: null, success: false }
 export type addressing_approved = string
 export type addressing_asn = number
 export type addressing_asn_prepend_count = number
@@ -774,7 +774,7 @@ export type aig_billing_TopupStatusResponse = { errors: Array<{ code: number, me
 export type alexandria_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type alexandria_api_response_common = { errors: alexandria_messages, messages: alexandria_messages, success: true }
 export type alexandria_api_response_collection = (alexandria_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number }> }> & Record<string, unknown>)
-export type alexandria_api_response_common_failure = { errors: alexandria_messages, messages: alexandria_messages, result: (Record<string, unknown> | null), success: false }
+export type alexandria_api_response_common_failure = { errors: alexandria_messages, messages: alexandria_messages, result: null, success: false }
 export type alexandria_application_confidence_score = number
 export type alexandria_application_score_composition = (Record<string, unknown> | null)
 export type alexandria_application_source = string
@@ -839,7 +839,7 @@ export type api_shield_after = Partial<{ after: string }>
 export type api_shield_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type api_shield_api_response_common = { errors: api_shield_messages, messages: api_shield_messages, success: true }
 export type api_shield_api_response_collection = (api_shield_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type api_shield_api_response_common_failure = { errors: api_shield_messages, messages: api_shield_messages, result: (Record<string, unknown> | null), success: false }
+export type api_shield_api_response_common_failure = { errors: api_shield_messages, messages: api_shield_messages, result: null, success: false }
 export type api_shield_api_response_single = (api_shield_api_response_common & Record<string, unknown>)
 export type api_shield_api_response_single_obj = (api_shield_api_response_common & Partial<{ result: Record<string, unknown> }>)
 export type api_shield_api_discovery_origin = ("ML" | "SessionIdentifier" | "LabelDiscovery")
@@ -957,12 +957,12 @@ export type api_shield_selector_operation_state = ("included" | "excluded" | "ig
 export type api_shield_single_operation_response = (api_shield_api_response_common & { result: (api_shield_operation & Partial<{ schemas: api_shield_operation_schemas }>) })
 export type argo_analytics_messages = Array<{ code: number, message: string }>
 export type argo_analytics_api_response_common = { errors: argo_analytics_messages, messages: argo_analytics_messages, result: (Record<string, unknown> | Array<unknown> | string), success: true }
-export type argo_analytics_api_response_common_failure = { errors: argo_analytics_messages, messages: argo_analytics_messages, result: (Record<string, unknown> | null), success: false }
+export type argo_analytics_api_response_common_failure = { errors: argo_analytics_messages, messages: argo_analytics_messages, result: null, success: false }
 export type argo_analytics_api_response_single = (argo_analytics_api_response_common & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
 export type argo_analytics_identifier = string
 export type argo_analytics_response_single = (argo_analytics_api_response_single & Partial<{ result: Record<string, unknown> }>)
 export type argo_config_messages = Array<{ code: number, message: string }>
-export type argo_config_api_response_common_failure = { errors: argo_config_messages, messages: argo_config_messages, result: (Record<string, unknown> | null), success: false }
+export type argo_config_api_response_common_failure = { errors: argo_config_messages, messages: argo_config_messages, result: null, success: false }
 export type argo_config_editable = boolean
 export type argo_config_setting_id = string
 export type argo_config_modified_on = string
@@ -1015,7 +1015,7 @@ export type bill_subs_api_api_response_single = (bill_subs_api_api_response_comm
 export type bill_subs_api_account_subscription_response_single = (bill_subs_api_api_response_single & Partial<{ result: bill_subs_api_subscription }>)
 export type bill_subs_api_action = string
 export type bill_subs_api_amount = number
-export type bill_subs_api_api_response_common_failure = { errors: bill_subs_api_messages, messages: bill_subs_api_messages, result: (Record<string, unknown> | null), success: false }
+export type bill_subs_api_api_response_common_failure = { errors: bill_subs_api_messages, messages: bill_subs_api_messages, result: null, success: false }
 export type bill_subs_api_can_subscribe = boolean
 export type bill_subs_api_externally_managed = boolean
 export type bill_subs_api_schemas_frequency = ("weekly" | "monthly" | "quarterly" | "yearly")
@@ -1062,7 +1062,7 @@ export type billable_usage_api_v2_usage_response = { errors: (Array<billable_usa
 export type bot_management_ai_bots_protection = ("block" | "disabled" | "only_on_ad_pages")
 export type bot_management_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type bot_management_api_response_common = { errors: bot_management_messages, messages: bot_management_messages, success: true }
-export type bot_management_api_response_common_failure = { errors: bot_management_messages, messages: bot_management_messages, result: (Record<string, unknown> | null), success: false }
+export type bot_management_api_response_common_failure = { errors: bot_management_messages, messages: bot_management_messages, result: null, success: false }
 export type bot_management_api_response_single = (bot_management_api_response_common & Record<string, unknown>)
 export type bot_management_auto_update_model = boolean
 export type bot_management_cf_robots_variant = ("off" | "policy_only")
@@ -1210,7 +1210,7 @@ export type cache_rules_aegis = (cache_rules_base & Partial<{ id: "aegis", value
 export type cache_rules_aegis_response_value = Partial<{ result: cache_rules_aegis }>
 export type cache_rules_messages = Array<{ code: number, message: string }>
 export type cache_rules_api_response_common = { errors: cache_rules_messages, messages: cache_rules_messages, success: true }
-export type cache_rules_api_response_common_failure = { errors: (cache_rules_messages & Array<Record<string, unknown>>), messages: (cache_rules_messages & Array<Record<string, unknown>>), result: (Record<string, unknown> | null), success: false }
+export type cache_rules_api_response_common_failure = { errors: (cache_rules_messages & Array<Record<string, unknown>>), messages: (cache_rules_messages & Array<Record<string, unknown>>), result: null, success: false }
 export type cache_rules_cache_reserve = (cache_rules_base & Partial<{ id: "cache_reserve" }> & Record<string, unknown>)
 export type cache_rules_cache_reserve_clear = (cache_rules_base & Partial<{ id: "cache_reserve_clear" }> & Record<string, unknown>)
 export type cache_rules_cache_reserve_clear_end_ts = string
@@ -1284,7 +1284,7 @@ export type cache_schemas_patch = { value: cache_schemas_value }
 export type calls_account_identifier = string
 export type calls_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type calls_api_response_common = { errors: calls_messages, messages: calls_messages, success: true }
-export type calls_api_response_common_failure = { errors: calls_messages, messages: calls_messages, result: (Record<string, unknown> | null), success: false }
+export type calls_api_response_common_failure = { errors: calls_messages, messages: calls_messages, result: null, success: false }
 export type calls_api_response_single = (calls_api_response_common & Record<string, unknown>)
 export type calls_created = string
 export type calls_modified = string
@@ -1392,13 +1392,13 @@ export type cc_ListApplications = Array<cc_Application>
 export type cc_ListContainerInstances = { instances: Array<cc_ContainerInstance> }
 export type cc_Messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type cc_ModifyApplicationRequestBody = Partial<{ configuration: cc_ModifyUserDeploymentConfiguration, constraints: cc_ApplicationConstraints, instances: number, max_instances: number, name: string, observability: cc_ApplicationObservability, rollout_active_grace_period: cc_ApplicationRolloutActiveGracePeriod, scheduling_policy: cc_SchedulingPolicy }>
-export type cc_V4BaseErrorResponse = { errors: cc_Messages, messages: cc_Messages, result: (Record<string, unknown> | null), success: boolean }
+export type cc_V4BaseErrorResponse = { errors: cc_Messages, messages: cc_Messages, result: null, success: boolean }
 export type cc_V4BaseResponse = { errors: cc_Messages, messages: cc_Messages, success: boolean }
 export type cc_V4BasePaginatedResponse = (cc_V4BaseResponse & { result_info: Partial<{ next_page_token: string, page_token: string, per_page: number }> } & Record<string, unknown>)
 export type cc_WranglerSSHResponse = { token: string, url: string }
 export type cloud_connector_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type cloud_connector_api_response_common = { errors: cloud_connector_messages, messages: cloud_connector_messages, success: true }
-export type cloud_connector_api_response_common_failure = { errors: cloud_connector_messages, messages: cloud_connector_messages, result: (Record<string, unknown> | null), success: false }
+export type cloud_connector_api_response_common_failure = { errors: cloud_connector_messages, messages: cloud_connector_messages, result: null, success: false }
 export type cloud_connector_identifier = string
 export type cloud_connector_provider = ("aws_s3" | "cloudflare_r2" | "gcp_storage" | "azure_storage")
 export type cloud_connector_rule = Partial<{ description: string, enabled: boolean, expression: string, id: string, parameters: Partial<{ host: string }>, provider: cloud_connector_provider }>
@@ -1475,7 +1475,7 @@ export type cloudforce_one_requests_request_types = Array<string>
 export type cloudforce_one_whois_schemas_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type cloudforce_one_whois_api_response_common = { errors: cloudforce_one_whois_schemas_messages, messages: cloudforce_one_whois_schemas_messages, success: true }
 export type cloudforce_one_whois_messages = Array<{ code: number, message: string }>
-export type cloudforce_one_whois_api_response_common_failure = { errors: cloudforce_one_whois_messages, messages: cloudforce_one_whois_messages, result: (Record<string, unknown> | null), success: false }
+export type cloudforce_one_whois_api_response_common_failure = { errors: cloudforce_one_whois_messages, messages: cloudforce_one_whois_messages, result: null, success: false }
 export type cloudforce_one_whois_api_response_single = (cloudforce_one_whois_api_response_common & Record<string, unknown>)
 export type cloudforce_one_whois_domain_name = string
 export type cloudforce_one_whois_identifier = string
@@ -1516,7 +1516,7 @@ export type custom_indicator_feeds_messages_2 = Array<{ code: number, documentat
 export type custom_indicator_feeds_api_response_common = { errors: custom_indicator_feeds_messages_2, messages: custom_indicator_feeds_messages_2, success: true }
 export type custom_indicator_feeds_api_response_single = (custom_indicator_feeds_api_response_common & Record<string, unknown>)
 export type custom_indicator_feeds_messages = Array<{ code: number, message: string }>
-export type custom_indicator_feeds_api_response_common_failure = { errors: custom_indicator_feeds_messages, messages: custom_indicator_feeds_messages, result: (Record<string, unknown> | null), success: false }
+export type custom_indicator_feeds_api_response_common_failure = { errors: custom_indicator_feeds_messages, messages: custom_indicator_feeds_messages, result: null, success: false }
 export type custom_indicator_feeds_description = string
 export type custom_indicator_feeds_name = string
 export type custom_indicator_feeds_create_feed = Partial<{ description: custom_indicator_feeds_description, name: custom_indicator_feeds_name }>
@@ -1550,7 +1550,7 @@ export type custom_indicator_feeds_update_public_field_response = (custom_indica
 export type custom_pages_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type custom_pages_api_response_common = { errors: custom_pages_messages, messages: custom_pages_messages, success: true }
 export type custom_pages_api_response_collection = (custom_pages_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type custom_pages_api_response_common_failure = { errors: custom_pages_messages, messages: custom_pages_messages, result: (Record<string, unknown> | null), success: false }
+export type custom_pages_api_response_common_failure = { errors: custom_pages_messages, messages: custom_pages_messages, result: null, success: false }
 export type custom_pages_api_response_single = (custom_pages_api_response_common & Record<string, unknown>)
 export type custom_pages_asset_description = string
 export type custom_pages_asset_name = string
@@ -1572,7 +1572,7 @@ export type custom_pages_preview_token_result = (custom_pages_api_response_singl
 export type d1_account_identifier = string
 export type d1_messages = Array<{ code: number, message: string }>
 export type d1_api_response_common = { errors: d1_messages, messages: d1_messages, result: Record<string, unknown>, success: true }
-export type d1_api_response_common_failure = { errors: d1_messages, messages: d1_messages, result: (Record<string, unknown> | null), success: false }
+export type d1_api_response_common_failure = { errors: d1_messages, messages: d1_messages, result: null, success: false }
 export type d1_params = Array<string>
 export type d1_sql = string
 export type d1_single_query = { params?: d1_params, sql: d1_sql }
@@ -1608,7 +1608,7 @@ export type digital_experience_monitoring_messages = Array<{ code: number, docum
 export type digital_experience_monitoring_api_response_common = { errors: digital_experience_monitoring_messages, messages: digital_experience_monitoring_messages, success: true }
 export type digital_experience_monitoring_api_response_collection = (digital_experience_monitoring_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export type digital_experience_monitoring_api_response_collection_common = (digital_experience_monitoring_api_response_common & Partial<{ result: (Array<unknown> | null) }> & Record<string, unknown>)
-export type digital_experience_monitoring_api_response_common_failure = { errors: digital_experience_monitoring_messages, messages: digital_experience_monitoring_messages, result: (Record<string, unknown> | null), success: false }
+export type digital_experience_monitoring_api_response_common_failure = { errors: digital_experience_monitoring_messages, messages: digital_experience_monitoring_messages, result: null, success: false }
 export type digital_experience_monitoring_api_response_single = (digital_experience_monitoring_api_response_common & Record<string, unknown>)
 export type digital_experience_monitoring_colo = string
 export type digital_experience_monitoring_colos_response = Array<{ airportCode: string, city: string, countryCode: string }>
@@ -1827,7 +1827,7 @@ export type dlp_UpdateIntegrationBody = { active: boolean, reference_id?: (strin
 export type dlp_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type dlp_api_response_common = { errors: dlp_messages, messages: dlp_messages, success: true }
 export type dlp_api_response_collection = (dlp_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type dlp_api_response_common_failure = { errors: dlp_messages, messages: dlp_messages, result: (Record<string, unknown> | null), success: false }
+export type dlp_api_response_common_failure = { errors: dlp_messages, messages: dlp_messages, result: null, success: false }
 export type dlp_api_response_single = (dlp_api_response_common & Record<string, unknown>)
 export type dls_CreatePrefixBindingInput = { cidr: string, prefix_id: string, region_key: string }
 export interface dls_coded_message { code: number, error_chain?: Array<dls_coded_message>, message: string }
@@ -1844,7 +1844,7 @@ export type dls_account_identifier = string
 export type dls_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type dls_api_response_common = { errors: dls_messages, messages: dls_messages, success: true }
 export type dls_api_response_collection = (dls_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type dls_api_response_common_failure = { errors: dls_messages, messages: dls_messages, result: (Record<string, unknown> | null), success: false }
+export type dls_api_response_common_failure = { errors: dls_messages, messages: dls_messages, result: null, success: false }
 export type dls_none = (Record<string, unknown> | null)
 export type dls_bad_response = (dls_response & { errors: Array<dls_coded_message>, result?: dls_none })
 export type dls_hostname_schemas = string
@@ -1855,7 +1855,7 @@ export type dls_routing = string
 export type dls_regional_hostname_response = { created_on: dls_timestamp, hostname: dls_hostname_schemas, region_key: dls_region_key, routing: dls_routing }
 export type dns_analytics_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type dns_analytics_api_response_common = { errors: dns_analytics_messages, messages: dns_analytics_messages, success: true }
-export type dns_analytics_api_response_common_failure = { errors: dns_analytics_messages, messages: dns_analytics_messages, result: (Record<string, unknown> | null), success: false }
+export type dns_analytics_api_response_common_failure = { errors: dns_analytics_messages, messages: dns_analytics_messages, result: null, success: false }
 export type dns_analytics_api_response_single = (dns_analytics_api_response_common & Record<string, unknown>)
 export type dns_analytics_data = Array<{ dimensions: Array<string> }>
 export type dns_analytics_dimensions = string
@@ -1883,7 +1883,7 @@ export type dns_custom_nameservers_api_response_collection = (dns_custom_nameser
 export type dns_custom_nameservers_acns_response_collection = (dns_custom_nameservers_api_response_collection & Partial<{ result: Array<dns_custom_nameservers_CustomNS> }> & Record<string, unknown>)
 export type dns_custom_nameservers_api_response_single = (dns_custom_nameservers_api_response_common & Record<string, unknown>)
 export type dns_custom_nameservers_acns_response_single = (dns_custom_nameservers_api_response_single & Partial<{ result: dns_custom_nameservers_CustomNS }> & Record<string, unknown>)
-export type dns_custom_nameservers_api_response_common_failure = { errors: dns_custom_nameservers_messages, messages: dns_custom_nameservers_messages, result: (Record<string, unknown> | null), success: false }
+export type dns_custom_nameservers_api_response_common_failure = { errors: dns_custom_nameservers_messages, messages: dns_custom_nameservers_messages, result: null, success: false }
 export type dns_custom_nameservers_empty_response = (dns_custom_nameservers_api_response_collection & Partial<{ result: Array<string> }> & Record<string, unknown>)
 export type dns_custom_nameservers_empty_response_2 = (dns_custom_nameservers_api_response_collection & Partial<{ result: Array<string> }> & Record<string, unknown>)
 export type dns_custom_nameservers_zone_metadata = Partial<{ enabled: boolean, ns_set: number }>
@@ -1895,7 +1895,7 @@ export type dns_custom_nameservers_tcns_response_single = (dns_custom_nameserver
 export type dns_firewall_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type dns_firewall_api_response_common = { errors: dns_firewall_messages, messages: dns_firewall_messages, success: true }
 export type dns_firewall_api_response_collection = (dns_firewall_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type dns_firewall_api_response_common_failure = { errors: dns_firewall_messages, messages: dns_firewall_messages, result: (Record<string, unknown> | null), success: false }
+export type dns_firewall_api_response_common_failure = { errors: dns_firewall_messages, messages: dns_firewall_messages, result: null, success: false }
 export type dns_firewall_api_response_single = (dns_firewall_api_response_common & Record<string, unknown>)
 export type dns_firewall_attack_mitigation = (Partial<{ enabled: boolean, only_when_upstream_unhealthy: boolean }> | null)
 export type dns_firewall_deprecate_any_requests = boolean
@@ -1953,7 +1953,7 @@ export type dns_records_URIRecord = (dns_records_dns_record_shared_fields & Part
 export type dns_records_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type dns_records_api_response_common = { errors: dns_records_messages, messages: dns_records_messages, success: true }
 export type dns_records_api_response_collection = (dns_records_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type dns_records_api_response_common_failure = { errors: dns_records_messages, messages: dns_records_messages, result: (Record<string, unknown> | null), success: false }
+export type dns_records_api_response_common_failure = { errors: dns_records_messages, messages: dns_records_messages, result: null, success: false }
 export type dns_records_api_response_single = (dns_records_api_response_common & Record<string, unknown>)
 export type dns_records_direction = ("asc" | "desc")
 export type dns_records_identifier = string
@@ -2008,7 +2008,7 @@ export type dns_settings_account_settings_patch = Partial<{ enforce_dns_only: dn
 export type dns_settings_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type dns_settings_api_response_common = { errors: dns_settings_messages, messages: dns_settings_messages, success: true }
 export type dns_settings_api_response_collection = (dns_settings_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type dns_settings_api_response_common_failure = { errors: dns_settings_messages, messages: dns_settings_messages, result: (Record<string, unknown> | null), success: false }
+export type dns_settings_api_response_common_failure = { errors: dns_settings_messages, messages: dns_settings_messages, result: null, success: false }
 export type dns_settings_api_response_single = (dns_settings_api_response_common & Record<string, unknown>)
 export type dns_settings_created_time = string
 export type dns_settings_direction = ("asc" | "desc")
@@ -2033,7 +2033,7 @@ export type dns_settings_per_page = number
 export type dnssec_algorithm = (string | null)
 export type dnssec_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type dnssec_api_response_common = { errors: dnssec_messages, messages: dnssec_messages, success: true }
-export type dnssec_api_response_common_failure = { errors: dnssec_messages, messages: dnssec_messages, result: (Record<string, unknown> | null), success: false }
+export type dnssec_api_response_common_failure = { errors: dnssec_messages, messages: dnssec_messages, result: null, success: false }
 export type dnssec_api_response_single = (dnssec_api_response_common & Record<string, unknown>)
 export type dnssec_delete_dnssec_response_single = (dnssec_api_response_single & Partial<{ result: string }>)
 export type dnssec_digest = (string | null)
@@ -2082,7 +2082,7 @@ export type dos_UpdateProtectionStatus = { enabled: boolean }
 export type dos_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type dos_api_response_common = { errors: dos_messages, messages: dos_messages, success: true }
 export type dos_api_response_collection = (dos_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type dos_api_response_common_failure = { errors: dos_messages, messages: dos_messages, result: (Record<string, unknown> | null), success: false }
+export type dos_api_response_common_failure = { errors: dos_messages, messages: dos_messages, result: null, success: false }
 export type dos_api_response_common_paginated = dos_api_response_collection
 export type dos_asn = number
 export type dos_asn_country = string
@@ -2116,7 +2116,7 @@ export interface email_auth_SpfTree { components: Array<email_auth_SpfComponent>
 export interface email_auth_SpfComponent { lookup_count: number, nested?: email_auth_SpfTree, result: email_auth_SpfResult, type: ("ALL" | "A" | "MX" | "IP4" | "IP6" | "EXISTS" | "INCLUDE" | "PTR" | "REDIRECT"), value: string }
 export type email_auth_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type email_auth_api_response_common = { errors: email_auth_messages, messages: email_auth_messages, success: true }
-export type email_auth_api_response_common_failure = { errors: email_auth_messages, messages: email_auth_messages, result: (Record<string, unknown> | null), success: false }
+export type email_auth_api_response_common_failure = { errors: email_auth_messages, messages: email_auth_messages, result: null, success: false }
 export type email_auth_api_response_single = (email_auth_api_response_common & Record<string, unknown>)
 export type email_auth_identifier = string
 export type email_security_ActionEntryProperties = Partial<{ folder: (string | null), requested_by: (string | null), requested_disposition: (string | null), service: (string | null), submission_id: (string | null), submission_type: (string | null) }>
@@ -2213,7 +2213,7 @@ export type email_security_UrlIgnorePattern = { comments?: (string | null), crea
 export type email_security_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type email_security_api_response_common = { errors: email_security_messages, messages: email_security_messages, success: true }
 export type email_security_api_response_collection = (email_security_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number }> }> & Record<string, unknown>)
-export type email_security_api_response_common_failure = { errors: email_security_messages, messages: email_security_messages, result: (Record<string, unknown> | null), success: false }
+export type email_security_api_response_common_failure = { errors: email_security_messages, messages: email_security_messages, result: null, success: false }
 export type email_security_api_response_single = (email_security_api_response_common & Record<string, unknown>)
 export type email_security_identifier = string
 export type email_sending_EmailAddressObject = { address: string, name?: (string | null) }
@@ -2333,7 +2333,7 @@ export type firewall_messages = Array<{ code: number, message: string }>
 export type firewall_api_response_common = { errors: firewall_messages, messages: firewall_messages, result: (Record<string, unknown> | Array<Record<string, unknown>> | string), success: true }
 export type firewall_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type firewall_api_response_collection = (firewall_api_response_common & Partial<{ result: (Array<Record<string, unknown>> | null), result_info: firewall_result_info }> & Record<string, unknown>)
-export type firewall_api_response_common_failure = { errors: firewall_messages, messages: firewall_messages, result: (Record<string, unknown> | null), success: false }
+export type firewall_api_response_common_failure = { errors: firewall_messages, messages: firewall_messages, result: null, success: false }
 export type firewall_api_response_single = (firewall_api_response_common & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
 export type firewall_api_response_single_id = (firewall_api_response_common & Partial<{ result: ({ id: firewall_identifier } | null) }> & Record<string, unknown>)
 export type firewall_asn_configuration = Partial<{ target: "asn", value: string }>
@@ -2460,13 +2460,13 @@ export type flagship_ChangelogEntry = ({ after: flagship_Flag, event: "create", 
 export type flagship_ChangelogPage = Array<flagship_ChangelogEntry>
 export type flagship_DeleteAppResult = { id: string }
 export type flagship_DeleteFlagResult = { key: string }
-export type flagship_Error = { errors: Array<flagship_ApiMessage>, messages: Array<flagship_ApiMessage>, result: (Record<string, unknown> | null), success: boolean }
+export type flagship_Error = { errors: Array<flagship_ApiMessage>, messages: Array<flagship_ApiMessage>, result: null, success: boolean }
 export type flagship_EvaluationResult = { flagKey: string, reason: ("TARGETING_MATCH" | "DEFAULT" | "DISABLED" | "SPLIT"), value?: flagship_JsonValue, variant: string }
 export type flagship_FlagsPage = Array<flagship_Flag>
 export type flagship_ResultInfo = { count: number, cursor: (string | null) }
 export type fraud_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type fraud_api_response_common = { errors: fraud_messages, messages: fraud_messages, success: true }
-export type fraud_api_response_common_failure = { errors: fraud_messages, messages: fraud_messages, result: (Record<string, unknown> | null), success: false }
+export type fraud_api_response_common_failure = { errors: fraud_messages, messages: fraud_messages, result: null, success: false }
 export type fraud_api_response_single = (fraud_api_response_common & Record<string, unknown>)
 export type fraud_auth_criteria = { kind: "status_code", status_codes?: Array<number> }
 export type fraud_authentication_settings = Partial<{ failure_criteria: fraud_auth_criteria, success_criteria: fraud_auth_criteria }>
@@ -2477,7 +2477,7 @@ export type fraud_fraud_settings_response_body = (fraud_api_response_single & Pa
 export type fraud_identifier = string
 export type google_tag_gateway_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type google_tag_gateway_api_response_common = { errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, success: true }
-export type google_tag_gateway_api_response_common_failure = { errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, result: (Record<string, unknown> | null), success: false }
+export type google_tag_gateway_api_response_common_failure = { errors: google_tag_gateway_messages, messages: google_tag_gateway_messages, result: null, success: false }
 export type google_tag_gateway_google_tag_gateway_config = { enabled: boolean, endpoint: string, hideOriginalIp: boolean, measurementId: string, setUpTag?: (boolean | null) }
 export type google_tag_gateway_identifier = string
 export type google_tag_gateway_zone_identifier = google_tag_gateway_identifier
@@ -2486,7 +2486,7 @@ export type healthchecks_messages = Array<{ code: number, message: string }>
 export type healthchecks_api_response_common = { errors: healthchecks_messages, messages: healthchecks_messages, result: (Record<string, unknown> | Array<unknown> | string), success: true }
 export type healthchecks_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type healthchecks_api_response_collection = (healthchecks_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: healthchecks_result_info }> & Record<string, unknown>)
-export type healthchecks_api_response_common_failure = { errors: healthchecks_messages, messages: healthchecks_messages, result: (Record<string, unknown> | null), success: false }
+export type healthchecks_api_response_common_failure = { errors: healthchecks_messages, messages: healthchecks_messages, result: null, success: false }
 export type healthchecks_api_response_single = (healthchecks_api_response_common & Partial<{ result: (Record<string, unknown> | string) }> & Record<string, unknown>)
 export type healthchecks_check_regions = (Array<("WNAM" | "ENAM" | "WEU" | "EEU" | "NSAM" | "SSAM" | "OC" | "ME" | "NAF" | "SAF" | "IN" | "SEAS" | "NEAS" | "ALL_REGIONS")> | null)
 export type healthchecks_consecutive_fails = number
@@ -2513,7 +2513,7 @@ export type hyperdrive_messages = Array<{ code: number, message: string }>
 export type hyperdrive_api_response_common = { errors: hyperdrive_messages, messages: hyperdrive_messages, result: Record<string, unknown>, success: true }
 export type hyperdrive_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type hyperdrive_api_response_collection = (hyperdrive_api_response_common & Partial<{ result_info: hyperdrive_result_info }> & Record<string, unknown>)
-export type hyperdrive_api_response_common_failure = { errors: hyperdrive_messages, messages: hyperdrive_messages, result: (Record<string, unknown> | null), success: false }
+export type hyperdrive_api_response_common_failure = { errors: hyperdrive_messages, messages: hyperdrive_messages, result: null, success: false }
 export type hyperdrive_api_response_single = (hyperdrive_api_response_common & Record<string, unknown>)
 export type hyperdrive_hyperdrive_caching_common = Partial<{ disabled: boolean }>
 export type hyperdrive_hyperdrive_caching_disabled = (hyperdrive_hyperdrive_caching_common & Record<string, unknown>)
@@ -2542,7 +2542,7 @@ export type iam_messages_2 = Array<{ code: number, documentation_url?: string, m
 export type iam_api_response_common = { errors: iam_messages_2, messages: iam_messages_2, success: true }
 export type iam_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type iam_api_response_collection = (iam_api_response_common & Partial<{ result_info: iam_result_info }> & Record<string, unknown>)
-export type iam_api_response_common_failure = { errors: iam_messages_2, messages: iam_messages_2, result: (Record<string, unknown> | null), success: false }
+export type iam_api_response_common_failure = { errors: iam_messages_2, messages: iam_messages_2, result: null, success: false }
 export type iam_api_response_single = (iam_api_response_common & Record<string, unknown>)
 export type iam_api_response_single_id = (iam_api_response_common & Partial<{ result: ({ id: iam_common_components_schemas_identifier } | null) }> & Record<string, unknown>)
 export type iam_api_access_enabled = (boolean | null)
@@ -2728,7 +2728,7 @@ export type images_messages = Array<{ code: number, message: string }>
 export type images_api_response_common = { errors: images_messages, messages: images_messages, result: (Record<string, unknown> | Array<unknown> | string), success: true }
 export type images_images_list_continuation_token = (string | null)
 export type images_api_response_collection_v2 = (images_api_response_common & Partial<{ result: Partial<{ continuation_token: images_images_list_continuation_token }> }> & Record<string, unknown>)
-export type images_api_response_common_failure = { errors: images_messages, messages: images_messages, result: (Record<string, unknown> | null), success: false }
+export type images_api_response_common_failure = { errors: images_messages, messages: images_messages, result: null, success: false }
 export type images_api_response_single = (images_api_response_common & Partial<{ result: (Record<string, unknown> | string) }> & Record<string, unknown>)
 export type images_deleted_response = (images_api_response_single & Partial<{ result: Record<string, unknown> }>)
 export type images_image_creator = (string | null)
@@ -2824,11 +2824,11 @@ export type infra_TargetArray = Array<infra_Target>
 export type infra_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type infra_api_response_common = { errors: infra_messages, messages: infra_messages, success: true }
 export type infra_api_response_collection = (infra_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type infra_api_response_common_failure = { errors: infra_messages, messages: infra_messages, result: (Record<string, unknown> | null), success: false }
+export type infra_api_response_common_failure = { errors: infra_messages, messages: infra_messages, result: null, success: false }
 export type infra_api_response_single = (infra_api_response_common & Record<string, unknown>)
 export type intel_sinkholes_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type intel_sinkholes_api_response_common = { errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, success: true }
-export type intel_sinkholes_api_response_common_failure = { errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, result: (Record<string, unknown> | null), success: false }
+export type intel_sinkholes_api_response_common_failure = { errors: intel_sinkholes_messages, messages: intel_sinkholes_messages, result: null, success: false }
 export type intel_sinkholes_api_response_common_failure_schemas = intel_sinkholes_api_response_common_failure
 export type intel_sinkholes_api_response_single_empty = (intel_sinkholes_api_response_common & Partial<{ result: Record<string, unknown> }>)
 export type intel_sinkholes_identifier = string
@@ -2845,7 +2845,7 @@ export type intel_messages = Array<{ code: number, message: string }>
 export type intel_api_response_common = { errors: intel_messages, messages: intel_messages, result: (Record<string, unknown> | Array<(string | Record<string, unknown>)> | string), success: true }
 export type intel_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type intel_api_response_collection = (intel_api_response_common & Partial<{ result: (Array<(string | Record<string, unknown>)> | null), result_info: intel_result_info }> & Record<string, unknown>)
-export type intel_api_response_common_failure = { errors: intel_messages, messages: intel_messages, result: (Record<string, unknown> | null), success: boolean }
+export type intel_api_response_common_failure = { errors: intel_messages, messages: intel_messages, result: null, success: boolean }
 export type intel_schemas_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type intel_schemas_api_response_common = { errors: intel_schemas_messages, messages: intel_schemas_messages, success: true }
 export type intel_api_response_single = (intel_schemas_api_response_common & Record<string, unknown>)
@@ -2928,7 +2928,7 @@ export type lists_account_id = string
 export type lists_messages = Array<{ code: number, message: string }>
 export type lists_api_response_common = { errors: lists_messages, messages: lists_messages, result: (Record<string, unknown> | Array<Record<string, unknown>>), success: true }
 export type lists_api_response_collection = (Partial<{ result: (Array<Record<string, unknown>> | null) }> & lists_api_response_common & Record<string, unknown>)
-export type lists_api_response_common_failure = { errors: lists_messages, messages: lists_messages, result: (Record<string, unknown> | null), success: false }
+export type lists_api_response_common_failure = { errors: lists_messages, messages: lists_messages, result: null, success: false }
 export type lists_operation_id = string
 export type lists_bulk_operation_pending_or_running = { id: lists_operation_id, status: ("pending" | "running") }
 export type lists_completed = string
@@ -2990,7 +2990,7 @@ export type load_balancing_messages = Array<{ code: number, message: string }>
 export type load_balancing_api_response_common = { errors: load_balancing_messages, messages: load_balancing_messages, success: true }
 export type load_balancing_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }>
 export type load_balancing_api_paginated_response_collection = (load_balancing_api_response_common & Partial<{ result_info: load_balancing_result_info }> & Record<string, unknown>)
-export type load_balancing_api_response_common_failure = { errors: load_balancing_messages, messages: load_balancing_messages, result: (Record<string, unknown> | null), success: false }
+export type load_balancing_api_response_common_failure = { errors: load_balancing_messages, messages: load_balancing_messages, result: null, success: false }
 export type load_balancing_api_response_single = (load_balancing_api_response_common & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
 export type load_balancing_check_regions = (Array<("WNAM" | "ENAM" | "WEU" | "EEU" | "NSAM" | "SSAM" | "OC" | "ME" | "NAF" | "SAF" | "SAS" | "SEAS" | "NEAS" | "ALL_REGIONS")> | null)
 export type load_balancing_components_schemas_description = string
@@ -3111,7 +3111,7 @@ export type logcontrol_account_identifier = logcontrol_identifier
 export type logcontrol_allow_out_of_region_access = boolean
 export type logcontrol_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type logcontrol_api_response_common = { errors: logcontrol_messages, messages: logcontrol_messages, success: true }
-export type logcontrol_api_response_common_failure = { errors: logcontrol_messages, messages: logcontrol_messages, result: (Record<string, unknown> | null), success: false }
+export type logcontrol_api_response_common_failure = { errors: logcontrol_messages, messages: logcontrol_messages, result: null, success: false }
 export type logcontrol_api_response_single = (logcontrol_api_response_common & Record<string, unknown>)
 export type logcontrol_regions = string
 export type logcontrol_cmb_config = (Partial<{ allow_out_of_region_access: logcontrol_allow_out_of_region_access, regions: logcontrol_regions }> | null)
@@ -3129,7 +3129,7 @@ export type logpull_SecretAccessKey = string
 export type logpull_TimestampRFC3339 = string
 export type logpush_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type logpush_api_response_common = { errors: logpush_messages, messages: logpush_messages, success: true }
-export type logpush_api_response_common_failure = { errors: logpush_messages, messages: logpush_messages, result: (Record<string, unknown> | null), success: false }
+export type logpush_api_response_common_failure = { errors: logpush_messages, messages: logpush_messages, result: null, success: false }
 export type logpush_api_response_single = (logpush_api_response_common & Record<string, unknown>)
 export type logpush_dataset = (("access_requests" | "audit_logs" | "audit_logs_v2" | "biso_user_actions" | "casb_findings" | "device_posture_results" | "dex_application_tests" | "dex_device_state_events" | "dlp_forensic_copies" | "dns_firewall_logs" | "dns_logs" | "email_security_alerts" | "email_security_post_delivery_events" | "firewall_events" | "gateway_dns" | "gateway_http" | "gateway_network" | "http_requests" | "ipsec_logs" | "magic_ids_detections" | "mcp_portal_logs" | "mnm_flow_logs" | "nel_reports" | "network_analytics_logs" | "page_shield_events" | "sinkhole_http_logs" | "spectrum_events" | "ssh_logs" | "turnstile_events" | "warp_config_changes" | "warp_toggle_changes" | "websocket_analytics" | "workers_trace_events" | "zaraz_events" | "zero_trust_network_sessions") | null)
 export type logpush_destination_conf = string
@@ -3166,7 +3166,7 @@ export type logpush_ownership_challenge = string
 export type logpush_validate_ownership_response = (logpush_api_response_common & Partial<{ result: (Partial<{ valid: boolean }> | null) }>)
 export type logpush_validate_response = (logpush_api_response_common & Partial<{ result: (Partial<{ message: string, valid: boolean }> | null) }>)
 export type logshare_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
-export type logshare_api_response_common_failure = { errors: logshare_messages, messages: logshare_messages, result: (Record<string, unknown> | null), success: false }
+export type logshare_api_response_common_failure = { errors: logshare_messages, messages: logshare_messages, result: null, success: false }
 export type logshare_count = number
 export type logshare_end = (string | number)
 export type logshare_fields = string
@@ -3180,7 +3180,7 @@ export type logshare_timestamps = ("unix" | "unixnano" | "rfc3339")
 export type logshare_zone_identifier = logshare_identifier
 export type magic_transit_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type magic_transit_api_response_common = { errors: magic_transit_messages, messages: magic_transit_messages, success: true }
-export type magic_transit_api_response_common_failure = { errors: magic_transit_messages, messages: magic_transit_messages, result: (Record<string, unknown> | null), success: false }
+export type magic_transit_api_response_common_failure = { errors: magic_transit_messages, messages: magic_transit_messages, result: null, success: false }
 export type magic_transit_asn = string
 export type magic_transit_check_type = "icmp"
 export type magic_transit_colo_city = string
@@ -3225,7 +3225,7 @@ export type magic_visibility_mnm_messages = Array<{ code: number, message: strin
 export type magic_visibility_mnm_api_response_common = { errors: magic_visibility_mnm_messages, messages: magic_visibility_mnm_messages, result: (Record<string, unknown> | Array<unknown> | string), success: true }
 export type magic_visibility_mnm_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type magic_visibility_mnm_api_response_collection = (magic_visibility_mnm_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: magic_visibility_mnm_result_info }> & Record<string, unknown>)
-export type magic_visibility_mnm_api_response_common_failure = { errors: magic_visibility_mnm_messages, messages: magic_visibility_mnm_messages, result: (Record<string, unknown> | null), success: false }
+export type magic_visibility_mnm_api_response_common_failure = { errors: magic_visibility_mnm_messages, messages: magic_visibility_mnm_messages, result: null, success: false }
 export type magic_visibility_mnm_api_response_single = (magic_visibility_mnm_api_response_common & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
 export type magic_visibility_mnm_mnm_config_default_sampling = number
 export type magic_visibility_mnm_mnm_config_name = string
@@ -3259,7 +3259,7 @@ export type magic_visibility_pcaps_messages = Array<{ code: number, message: str
 export type magic_visibility_pcaps_api_response_common = { errors: magic_visibility_pcaps_messages, messages: magic_visibility_pcaps_messages, result: (Record<string, unknown> | Array<unknown> | string), success: true }
 export type magic_visibility_pcaps_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type magic_visibility_pcaps_api_response_collection = (magic_visibility_pcaps_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: magic_visibility_pcaps_result_info }> & Record<string, unknown>)
-export type magic_visibility_pcaps_api_response_common_failure = { errors: magic_visibility_pcaps_messages, messages: magic_visibility_pcaps_messages, result: (Record<string, unknown> | null), success: false }
+export type magic_visibility_pcaps_api_response_common_failure = { errors: magic_visibility_pcaps_messages, messages: magic_visibility_pcaps_messages, result: null, success: false }
 export type magic_visibility_pcaps_api_response_single = (magic_visibility_pcaps_api_response_common & Partial<{ result: (Record<string, unknown> | string) }> & Record<string, unknown>)
 export type magic_visibility_pcaps_identifier = string
 export type magic_visibility_pcaps_pcaps_byte_limit = number
@@ -3318,7 +3318,7 @@ export type magic_acl_update_request = Partial<{ description: string, forward_lo
 export type magic_acls_add_single_request = { description?: string, forward_locally?: magic_forward_locally, lan_1: magic_lan_acl_configuration, lan_2: magic_lan_acl_configuration, name: string, protocols?: Array<("tcp" | "udp" | "icmp")>, unidirectional?: magic_unidirectional }
 export type magic_acls_collection_response = (magic_api_response_single & Partial<{ result: Array<magic_acl> }>)
 export type magic_allow_null_cipher = boolean
-export type magic_api_response_common_failure = { errors: magic_messages, messages: magic_messages, result: (Record<string, unknown> | null), success: false }
+export type magic_api_response_common_failure = { errors: magic_messages, messages: magic_messages, result: null, success: false }
 export type magic_managed_app_id = string
 export type magic_managed_app = { hostnames?: magic_app_hostnames, ip_subnets?: magic_app_subnets, managed_app_id: magic_managed_app_id, name?: magic_app_name, source_subnets?: magic_app_source_subnets, type?: magic_app_type }
 export type magic_app = (magic_account_app | magic_managed_app)
@@ -3500,7 +3500,7 @@ export type mcn_error_meta = Partial<{ l10n_key: string, loggable_error: string,
 export type mcn_error_source = Partial<{ parameter: string, parameter_value_index: number, pointer: string }>
 export type mcn_error = { code: (1001 | 1002 | 1003 | 1004 | 1005 | 1006 | 1007 | 1008 | 1009 | 1010 | 1011 | 1012 | 1013 | 1014 | 1015 | 1016 | 1017 | 1018 | 2001 | 2002 | 2003 | 2004 | 2005 | 2006 | 2007 | 2008 | 2009 | 2010 | 2011 | 2012 | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 3001 | 3002 | 3003 | 3004 | 3005 | 3006 | 3007 | 4001 | 4002 | 4003 | 4004 | 4005 | 4006 | 4007 | 4008 | 4009 | 4010 | 4011 | 4012 | 4013 | 4014 | 4015 | 4016 | 4017 | 4018 | 4019 | 4020 | 4021 | 4022 | 4023 | 5001 | 5002 | 5003 | 5004 | 102000 | 102001 | 102002 | 102003 | 102004 | 102005 | 102006 | 102007 | 102008 | 102009 | 102010 | 102011 | 102012 | 102013 | 102014 | 102015 | 102016 | 102017 | 102018 | 102019 | 102020 | 102021 | 102022 | 102023 | 102024 | 102025 | 102026 | 102027 | 102028 | 102029 | 102030 | 102031 | 102032 | 102033 | 102034 | 102035 | 102036 | 102037 | 102038 | 102039 | 102040 | 102041 | 102042 | 102043 | 102044 | 102045 | 102046 | 102047 | 102048 | 102049 | 102050 | 102051 | 102052 | 102053 | 102054 | 102055 | 102056 | 102057 | 102058 | 102059 | 102060 | 102061 | 102062 | 102063 | 102064 | 102065 | 102066 | 102067 | 102068 | 102069 | 102070 | 102071 | 102072 | 103001 | 103002 | 103003 | 103004 | 103005 | 103006 | 103007 | 103008), documentation_url?: string, message: string, meta?: mcn_error_meta, source?: mcn_error_source }
 export type mcn_response = { messages: Array<mcn_error>, success: boolean }
-export type mcn_bad_response = (mcn_response & Partial<{ errors: Array<mcn_error>, result: (Record<string, unknown> | null) }> & Record<string, unknown>)
+export type mcn_bad_response = (mcn_response & Partial<{ errors: Array<mcn_error>, result: null }> & Record<string, unknown>)
 export type mcn_catalog_sync_destination_id = string
 export type mcn_catalog_sync_destination_type = ("NONE" | "ZERO_TRUST_LIST")
 export type mcn_catalog_sync_id = string
@@ -3739,7 +3739,7 @@ export type observatory_messages = Array<{ code: number, message: string }>
 export type observatory_api_response_common = { errors: observatory_messages, messages: observatory_messages, success: boolean }
 export type observatory_api_response_collection = (observatory_api_response_common & Record<string, unknown>)
 export type observatory_messages_2 = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
-export type observatory_api_response_common_failure = { errors: observatory_messages_2, messages: observatory_messages_2, result: (Record<string, unknown> | null), success: false }
+export type observatory_api_response_common_failure = { errors: observatory_messages_2, messages: observatory_messages_2, result: null, success: false }
 export type observatory_api_response_single = (observatory_api_response_common & Record<string, unknown>)
 export type observatory_plan_properties_info = Partial<{ business: number, enterprise: number, free: number, pro: number }>
 export type observatory_region = ("asia-east1" | "asia-northeast1" | "asia-northeast2" | "asia-south1" | "asia-southeast1" | "australia-southeast1" | "europe-north1" | "europe-southwest1" | "europe-west1" | "europe-west2" | "europe-west3" | "europe-west4" | "europe-west8" | "europe-west9" | "me-west1" | "southamerica-east1" | "us-central1" | "us-east1" | "us-east4" | "us-south1" | "us-west1")
@@ -3817,7 +3817,7 @@ export type page_shield_api_response_common = { errors?: page_shield_messages, m
 export type page_shield_api_get_response_collection = (page_shield_api_response_common & Partial<{ result: (Record<string, unknown> | null) }> & Record<string, unknown>)
 export type page_shield_result_info = { count: number, page: number, per_page: number, total_count: number, total_pages: number }
 export type page_shield_api_list_response_collection = (page_shield_api_response_common & { result_info: page_shield_result_info } & Record<string, unknown>)
-export type page_shield_api_response_common_failure = { errors: page_shield_messages, messages?: page_shield_messages, result?: (Record<string, unknown> | null), success: false }
+export type page_shield_api_response_common_failure = { errors: page_shield_messages, messages?: page_shield_messages, result?: null, success: false }
 export type page_shield_api_response_single = (page_shield_api_response_common & Partial<{ result: (Record<string, unknown> | Array<unknown> | string) }> & Record<string, unknown>)
 export type page_shield_id = string
 export type page_shield_connection = { added_at: string, domain_reported_malicious?: boolean, first_page_url?: string, first_seen_at: string, host: string, id: page_shield_id, last_seen_at: string, malicious_domain_categories?: Array<string>, malicious_url_categories?: Array<string>, page_urls?: Array<string>, url: string, url_contains_cdn_cgi_path: boolean, url_reported_malicious?: boolean }
@@ -3857,7 +3857,7 @@ export type page_shield_zone_settings_response_single = (page_shield_api_respons
 export type pages_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type pages_api_response_common = { errors: pages_messages, messages: pages_messages, success: true }
 export type pages_api_response_collection = (pages_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type pages_api_response_common_failure = { errors: pages_messages, messages: pages_messages, result: (Record<string, unknown> | null), success: false }
+export type pages_api_response_common_failure = { errors: pages_messages, messages: pages_messages, result: null, success: false }
 export type pages_build_config = { build_caching?: (boolean | null), build_command?: (string | null), destination_dir?: (string | null), root_dir?: (string | null), web_analytics_tag: (string | null), web_analytics_token: (string | null) }
 export type pages_plain_text_env_var = ({ type: "plain_text", value: string } | null)
 export type pages_secret_text_env_var = ({ type: "secret_text", value: string } | null)
@@ -3988,7 +3988,7 @@ export type posture_api_webhook_list_response = (posture_api_api_response_common
 export type posture_api_webhook_response = (posture_api_api_response_common & Partial<{ result: posture_api_Webhook }> & Record<string, unknown>)
 export type precursor_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type precursor_api_response_common = { errors: precursor_messages, messages: precursor_messages, success: true }
-export type precursor_api_response_common_failure = { errors: precursor_messages, messages: precursor_messages, result: (Record<string, unknown> | null), success: false }
+export type precursor_api_response_common_failure = { errors: precursor_messages, messages: precursor_messages, result: null, success: false }
 export type precursor_api_response_single = (precursor_api_response_common & Record<string, unknown>)
 export type precursor_default_mode = ("off" | "min-friction" | "max-security")
 export type precursor_enforcement_rule_mode = ("min-friction" | "max-security")
@@ -3999,7 +3999,7 @@ export type precursor_precursor_config = Partial<{ default_mode: precursor_defau
 export type precursor_precursor_config_response_body = (precursor_api_response_single & Partial<{ result: precursor_precursor_config }>)
 export type public_ip_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type public_ip_api_response_common = { errors: public_ip_messages, messages: public_ip_messages, success: true }
-export type public_ip_api_response_common_failure = { errors: public_ip_messages, messages: public_ip_messages, result: (Record<string, unknown> | null), success: false }
+export type public_ip_api_response_common_failure = { errors: public_ip_messages, messages: public_ip_messages, result: null, success: false }
 export type public_ip_api_response_single = (public_ip_api_response_common & Record<string, unknown>)
 export type public_ip_etag = string
 export type public_ip_ipv4_cidrs = Array<string>
@@ -4113,7 +4113,7 @@ export type r2_sippy = Partial<{ destination: Partial<{ accessKeyId: string, acc
 export type r2_temp_access_creds_request = { bucket: string, objects?: Array<string>, parentAccessKeyId: string, permission: ("admin-read-write" | "admin-read-only" | "object-read-write" | "object-read-only"), prefixes?: Array<string>, ttlSeconds: number }
 export type r2_temp_access_creds_response = Partial<{ accessKeyId: string, secretAccessKey: string, sessionToken: string }>
 export type r2_v4_response = { errors: r2_errors, messages: r2_messages, result: Record<string, unknown>, success: true }
-export type r2_v4_response_failure = { errors: r2_errors, messages: r2_messages, result: (Record<string, unknown> | null), success: false }
+export type r2_v4_response_failure = { errors: r2_errors, messages: r2_messages, result: null, success: false }
 export type r2_v4_response_list = (r2_v4_response & Partial<{ result_info: r2_result_info }>)
 export type realtimekit_SummarizationConfig = Partial<{ summary_type: ("general" | "team_meeting" | "sales_call" | "client_check_in" | "interview" | "daily_standup" | "one_on_one_meeting" | "lecture" | "code_review"), text_format: ("plain_text" | "markdown"), word_limit: number }>
 export type realtimekit_TranscriptionConfig = Partial<{ keywords: Array<string>, language: ("en-US" | "en-IN" | "de" | "hi" | "sv" | "ru" | "pl" | "el" | "fr" | "nl"), profanity_filter: boolean }>
@@ -4190,7 +4190,7 @@ export type registrar_api_sandbox_messages = Array<{ code: number, message: stri
 export type registrar_api_sandbox_api_response_common = { errors: registrar_api_sandbox_messages, messages: registrar_api_sandbox_messages, result: (Record<string, unknown> | Array<Record<string, unknown>> | string), success: true }
 export type registrar_api_sandbox_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type registrar_api_sandbox_api_response_collection = (registrar_api_sandbox_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: registrar_api_sandbox_result_info }> & Record<string, unknown>)
-export type registrar_api_sandbox_api_response_common_failure = { errors: registrar_api_sandbox_messages, messages: registrar_api_sandbox_messages, result: (Record<string, unknown> | null), success: false }
+export type registrar_api_sandbox_api_response_common_failure = { errors: registrar_api_sandbox_messages, messages: registrar_api_sandbox_messages, result: null, success: false }
 export type registrar_api_sandbox_api_response_single = (registrar_api_sandbox_api_response_common & Partial<{ result: (Record<string, unknown> | null) }> & Record<string, unknown>)
 export type registrar_api_sandbox_auto_renew = boolean
 export type registrar_api_sandbox_available = boolean
@@ -4255,7 +4255,7 @@ export type registrar_api_messages = Array<{ code: number, message: string }>
 export type registrar_api_api_response_common = { errors: registrar_api_messages, messages: registrar_api_messages, result: (Record<string, unknown> | Array<Record<string, unknown>> | string), success: true }
 export type registrar_api_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type registrar_api_api_response_collection = (registrar_api_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: registrar_api_result_info }> & Record<string, unknown>)
-export type registrar_api_api_response_common_failure = { errors: registrar_api_messages, messages: registrar_api_messages, result: (Record<string, unknown> | null), success: false }
+export type registrar_api_api_response_common_failure = { errors: registrar_api_messages, messages: registrar_api_messages, result: null, success: false }
 export type registrar_api_api_response_single = (registrar_api_api_response_common & Partial<{ result: (Record<string, unknown> | null) }> & Record<string, unknown>)
 export type registrar_api_auto_renew = boolean
 export type registrar_api_available = boolean
@@ -4318,7 +4318,7 @@ export type request_tracer_identifier = string
 export type request_tracer_account_identifier = request_tracer_identifier
 export type request_tracer_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type request_tracer_api_response_common = { errors: request_tracer_messages, messages: request_tracer_messages, success: true }
-export type request_tracer_api_response_common_failure = { errors: request_tracer_messages, messages: request_tracer_messages, result: (Record<string, unknown> | null), success: false }
+export type request_tracer_api_response_common_failure = { errors: request_tracer_messages, messages: request_tracer_messages, result: null, success: false }
 export type request_tracer_trace = Array<Partial<{ action: string, action_parameters: Record<string, unknown>, description: string, expression: string, kind: string, matched: boolean, name: string, step_name: string, trace: request_tracer_trace, type: string }>>
 export type resource_sharing_account_id = string
 export type resource_sharing_account_name = string
@@ -4327,7 +4327,7 @@ export type resource_sharing_v4errors = Array<resource_sharing_v4error>
 export type resource_sharing_api_response_common = { errors: resource_sharing_v4errors, result?: (Record<string, unknown> | Array<unknown> | string), success: boolean }
 export type resource_sharing_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }>
 export type resource_sharing_api_response_collection = (resource_sharing_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: resource_sharing_result_info }> & Record<string, unknown>)
-export type resource_sharing_api_response_common_failure = { errors: resource_sharing_v4errors, result: (Record<string, unknown> | null), success: boolean }
+export type resource_sharing_api_response_common_failure = { errors: resource_sharing_v4errors, result: null, success: boolean }
 export type resource_sharing_organization_id = string
 export type resource_sharing_create_share_recipient_request = Partial<{ account_id: resource_sharing_account_id, organization_id: resource_sharing_organization_id, recipient_account_id: resource_sharing_account_id }>
 export type resource_sharing_share_name = string
@@ -4370,7 +4370,7 @@ export type resource_tagging_account_resource_type_base_enum = ("access_applicat
 export type resource_tagging_account_resource_type_worker_version_enum = "worker_version"
 export type resource_tagging_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type resource_tagging_api_response_common = { errors: resource_tagging_messages, messages: resource_tagging_messages, success: true }
-export type resource_tagging_api_response_common_failure = { errors: resource_tagging_messages, messages: resource_tagging_messages, result: (Record<string, unknown> | null), success: false }
+export type resource_tagging_api_response_common_failure = { errors: resource_tagging_messages, messages: resource_tagging_messages, result: null, success: false }
 export type resource_tagging_cursor_result_info = Partial<{ count: number, cursor: (string | null) }>
 export type resource_tagging_resource_id = string
 export type resource_tagging_delete_tags_request_account_level_base = { resource_id: resource_tagging_resource_id, resource_type: resource_tagging_account_resource_type_base_enum }
@@ -4561,7 +4561,7 @@ export type rulesets_ZoneId = string
 export type rum_messages = Array<{ code: number, message: string }>
 export type rum_api_response_common = { errors: rum_messages, messages: rum_messages, success: boolean }
 export type rum_messages_2 = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
-export type rum_api_response_common_failure = { errors: rum_messages_2, messages: rum_messages_2, result: (Record<string, unknown> | null), success: false }
+export type rum_api_response_common_failure = { errors: rum_messages_2, messages: rum_messages_2, result: null, success: false }
 export type rum_auto_install = boolean
 export type rum_create_rule_request = Partial<{ host: string, inclusive: boolean, is_paused: boolean, paths: Array<string> }>
 export type rum_host = string
@@ -4612,7 +4612,7 @@ export type secondary_dns_algo = string
 export type secondary_dns_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type secondary_dns_api_response_common = { errors: secondary_dns_messages, messages: secondary_dns_messages, success: true }
 export type secondary_dns_api_response_collection = (secondary_dns_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type secondary_dns_api_response_common_failure = { errors: secondary_dns_messages, messages: secondary_dns_messages, result: (Record<string, unknown> | null), success: false }
+export type secondary_dns_api_response_common_failure = { errors: secondary_dns_messages, messages: secondary_dns_messages, result: null, success: false }
 export type secondary_dns_api_response_single = (secondary_dns_api_response_common & Record<string, unknown>)
 export type secondary_dns_auto_refresh_seconds = number
 export type secondary_dns_disable_transfer_result = string
@@ -4657,7 +4657,7 @@ export type secrets_store_account_tag_schemas = string
 export type secrets_store_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type secrets_store_api_response_common = { errors: secrets_store_messages, messages: secrets_store_messages, success: true }
 export type secrets_store_api_response_collection = (secrets_store_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type secrets_store_api_response_common_failure = { errors: secrets_store_messages, messages: secrets_store_messages, result: (Record<string, unknown> | null), success: false }
+export type secrets_store_api_response_common_failure = { errors: secrets_store_messages, messages: secrets_store_messages, result: null, success: false }
 export type secrets_store_api_response_single = (secrets_store_api_response_common & Record<string, unknown>)
 export type secrets_store_comment = string
 export type secrets_store_secret_name = string
@@ -4689,7 +4689,7 @@ export type secrets_store_stores_response_collection = (secrets_store_api_respon
 export type security_center_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type security_center_api_response_common = { errors: security_center_messages, messages: security_center_messages, success: true }
 export type security_center_ExternalApiResponseCommon = security_center_api_response_common
-export type security_center_api_response_common_failure = { errors: security_center_messages, messages: security_center_messages, result: (Record<string, unknown> | null), success: false }
+export type security_center_api_response_common_failure = { errors: security_center_messages, messages: security_center_messages, result: null, success: false }
 export type security_center_ExternalApiResponseCommonFailure = security_center_api_response_common_failure
 export type security_center_api_response_single = (security_center_api_response_common & Record<string, unknown>)
 export type security_center_ExternalApiResponseSingle = security_center_api_response_single
@@ -4725,7 +4725,7 @@ export type smartshield_messages = Array<{ code: number, message: string }>
 export type smartshield_api_response_common = { errors: smartshield_messages, messages: smartshield_messages, result: (Record<string, unknown> | Array<unknown> | string), success: true }
 export type smartshield_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type smartshield_api_response_collection = (smartshield_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: smartshield_result_info }> & Record<string, unknown>)
-export type smartshield_api_response_common_failure = { errors: smartshield_messages, messages: smartshield_messages, result: (Record<string, unknown> | null), success: false }
+export type smartshield_api_response_common_failure = { errors: smartshield_messages, messages: smartshield_messages, result: null, success: false }
 export type smartshield_api_response_single = (smartshield_api_response_common & Partial<{ result: (Record<string, unknown> | string) }> & Record<string, unknown>)
 export type smartshield_base = { id: string, modified_on?: (string | null) }
 export type smartshield_cache_reserve_clear = (smartshield_base & Partial<{ id: "cache_reserve_clear" }> & Record<string, unknown>)
@@ -4775,7 +4775,7 @@ export type snippets_SnippetRules_schemas = Array<{ description?: string, enable
 export type snippets_ZoneId = string
 export type spectrum_analytics_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type spectrum_analytics_api_response_common = { errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, success: true }
-export type spectrum_analytics_api_response_common_failure = { errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, result: (Record<string, unknown> | null), success: false }
+export type spectrum_analytics_api_response_common_failure = { errors: spectrum_analytics_messages, messages: spectrum_analytics_messages, result: null, success: false }
 export type spectrum_analytics_api_response_single = (spectrum_analytics_api_response_common & Record<string, unknown>)
 export type spectrum_analytics_app_id_param = string
 export type spectrum_analytics_column = Partial<{ dimensions: Array<string>, metrics: (Array<number> | Array<Array<number>>) }>
@@ -4794,7 +4794,7 @@ export type spectrum_analytics_query_response_single = (spectrum_analytics_api_r
 export type spectrum_config_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type spectrum_config_api_response_common = { errors: spectrum_config_messages, messages: spectrum_config_messages, success: true }
 export type spectrum_config_api_response_collection = (spectrum_config_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type spectrum_config_api_response_common_failure = { errors: spectrum_config_messages, messages: spectrum_config_messages, result: (Record<string, unknown> | null), success: false }
+export type spectrum_config_api_response_common_failure = { errors: spectrum_config_messages, messages: spectrum_config_messages, result: null, success: false }
 export type spectrum_config_api_response_single = (spectrum_config_api_response_common & Record<string, unknown>)
 export type spectrum_config_identifier = string
 export type spectrum_config_api_response_single_id = (spectrum_config_api_response_common & Partial<{ result: ({ id: spectrum_config_identifier } | null) }> & Record<string, unknown>)
@@ -4846,7 +4846,7 @@ export type stream_identifier = string
 export type stream_additionalAudio = Partial<{ default: stream_audio_default, label: stream_audio_label, status: stream_audio_state, uid: stream_identifier }>
 export type stream_addAudioTrackResponse = (stream_api_response_common & Partial<{ result: stream_additionalAudio }>)
 export type stream_allowedOrigins = Array<string>
-export type stream_api_response_common_failure = { errors: stream_messages, messages: stream_messages, result: (Record<string, unknown> | null), success: false }
+export type stream_api_response_common_failure = { errors: stream_messages, messages: stream_messages, result: null, success: false }
 export type stream_api_response_single = (stream_api_response_common & Record<string, unknown>)
 export type stream_asc = boolean
 export type stream_audio_identifier = string
@@ -5006,7 +5006,7 @@ export type teams_devices_api_response_common = { errors: teams_devices_messages
 export type teams_devices_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type teams_devices_api_response_collection = (teams_devices_api_response_common & Partial<{ result: (Array<Record<string, unknown>> | null), result_info: teams_devices_result_info }> & Record<string, unknown>)
 export type teams_devices_api_response_collection_common = (teams_devices_api_response_common & Partial<{ result: (Array<Record<string, unknown>> | null) }> & Record<string, unknown>)
-export type teams_devices_api_response_common_failure = { errors: teams_devices_messages, messages: teams_devices_messages, result: (Record<string, unknown> | null), success: false }
+export type teams_devices_api_response_common_failure = { errors: teams_devices_messages, messages: teams_devices_messages, result: null, success: false }
 export type teams_devices_api_response_single = (teams_devices_api_response_common & Partial<{ result: ((Record<string, unknown> | string) | null) }> & Record<string, unknown>)
 export type teams_devices_application_input_request = { operating_system: ("windows" | "linux" | "mac"), path: string, sha256?: string, thumbprint?: string }
 export type teams_devices_auto_connect = number
@@ -5225,7 +5225,7 @@ export type tls_certificates_and_hostnames_certificate_pack = { certificate_auth
 export type tls_certificates_and_hostnames_advanced_certificate_pack_response_single = (tls_certificates_and_hostnames_api_response_single & Partial<{ result: tls_certificates_and_hostnames_certificate_pack }>)
 export type tls_certificates_and_hostnames_advanced_type = "advanced"
 export type tls_certificates_and_hostnames_api_response_collection = (tls_certificates_and_hostnames_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type tls_certificates_and_hostnames_api_response_common_failure = { errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_messages, result: (Record<string, unknown> | null), success: false }
+export type tls_certificates_and_hostnames_api_response_common_failure = { errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_messages, result: null, success: false }
 export type tls_certificates_and_hostnames_service = string
 export type tls_certificates_and_hostnames_status_10 = string
 export type tls_certificates_and_hostnames_associationObject = Partial<{ service: tls_certificates_and_hostnames_service, status: tls_certificates_and_hostnames_status_10 }>
@@ -5376,7 +5376,7 @@ export type tls_certificates_and_hostnames_custom_csr_response_single = (tls_cer
 export type tls_certificates_and_hostnames_custom_csr_response_single_2 = (tls_certificates_and_hostnames_api_response_single & Partial<{ result: tls_certificates_and_hostnames_custom_csr_2 }>)
 export type tls_certificates_and_hostnames_custom_hostname_response_messages = Array<string>
 export type tls_certificates_and_hostnames_custom_hostname_api_response_common = { errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, success: true }
-export type tls_certificates_and_hostnames_custom_hostname_api_response_failure = { errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, result: (Record<string, unknown> | null), success: false }
+export type tls_certificates_and_hostnames_custom_hostname_api_response_failure = { errors: tls_certificates_and_hostnames_messages, messages: tls_certificates_and_hostnames_custom_hostname_response_messages, result: null, success: false }
 export type tls_certificates_and_hostnames_custom_hostname_quota = { allocated: number, exceeded: boolean, hard_cap: number, used: number }
 export type tls_certificates_and_hostnames_custom_hostname_quota_response = (tls_certificates_and_hostnames_custom_hostname_api_response_common & Partial<{ result: tls_certificates_and_hostnames_custom_hostname_quota }>)
 export type tls_certificates_and_hostnames_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }>
@@ -5454,8 +5454,8 @@ export type tunnel_result_info = Partial<{ count: number, page: number, per_page
 export type tunnel_api_response_collection = (tunnel_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: tunnel_result_info }> & Record<string, unknown>)
 export type tunnel_messages_2 = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type tunnel_api_response_common_2 = { errors: tunnel_messages_2, messages: tunnel_messages_2, success: true }
-export type tunnel_api_response_common_failure = { errors: tunnel_messages, messages: tunnel_messages, result: (Record<string, unknown> | null), success: false }
-export type tunnel_api_response_common_failure_2 = { errors: tunnel_messages_2, messages: tunnel_messages_2, result: (Record<string, unknown> | null), success: false }
+export type tunnel_api_response_common_failure = { errors: tunnel_messages, messages: tunnel_messages, result: null, success: false }
+export type tunnel_api_response_common_failure_2 = { errors: tunnel_messages_2, messages: tunnel_messages_2, result: null, success: false }
 export type tunnel_api_response_single = tunnel_api_response_common
 export type tunnel_api_response_single_2 = (tunnel_api_response_common_2 & Record<string, unknown>)
 export type tunnel_arch = string
@@ -5496,7 +5496,7 @@ export type tunnel_tunnel_id_2 = string
 export type tunnel_configuration = Partial<{ account_id: tunnel_identifier, config: tunnel_config, created_at: tunnel_timestamp, source: tunnel_config_src_2, tunnel_id: tunnel_tunnel_id_2, version: tunnel_config_version_2 }>
 export type tunnel_configuration_response = (tunnel_api_response_single_2 & Partial<{ result: tunnel_configuration }>)
 export type tunnel_connections = Array<tunnel_schemas_connection>
-export type tunnel_empty_response = (tunnel_api_response_common & Partial<{ result: (Record<string, unknown> | null) }>)
+export type tunnel_empty_response = (tunnel_api_response_common & Partial<{ result: null }>)
 export type tunnel_existed_at = string
 export type tunnel_features = Array<string>
 export type tunnel_ha_status = ("offline" | "passive" | "active")
@@ -5609,7 +5609,7 @@ export type vectorize_messages = Array<{ code: number, message: string }>
 export type vectorize_api_response_common = { errors: vectorize_messages, messages: vectorize_messages, result: (Record<string, unknown> | Array<unknown> | string), success: true }
 export type vectorize_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type vectorize_api_response_collection = (vectorize_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: vectorize_result_info }> & Record<string, unknown>)
-export type vectorize_api_response_common_failure = { errors: vectorize_messages, messages: vectorize_messages, result: (Record<string, unknown> | null), success: false }
+export type vectorize_api_response_common_failure = { errors: vectorize_messages, messages: vectorize_messages, result: null, success: false }
 export type vectorize_api_response_single = (vectorize_api_response_common & Partial<{ result: ((Record<string, unknown> | string) | null) }> & Record<string, unknown>)
 export type vectorize_index_dimensions = number
 export type vectorize_index_metric = ("cosine" | "euclidean" | "dot-product")
@@ -5649,7 +5649,7 @@ export type vectorize_update_index_request = { description: vectorize_index_desc
 export type vuln_scanner_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type vuln_scanner_api_response_common = { errors: vuln_scanner_messages, messages: vuln_scanner_messages, success: true }
 export type vuln_scanner_api_response_collection = (vuln_scanner_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type vuln_scanner_api_response_common_failure = { errors: vuln_scanner_messages, messages: vuln_scanner_messages, result: (Record<string, unknown> | null), success: false }
+export type vuln_scanner_api_response_common_failure = { errors: vuln_scanner_messages, messages: vuln_scanner_messages, result: null, success: false }
 export type vuln_scanner_bola_http_status_range = { max: number, min: number }
 export type vuln_scanner_bola_assertion_kind = { parameters: vuln_scanner_bola_http_status_range, type: "http_status_within_range" }
 export type vuln_scanner_bola_body_response_not_found = { kind: "not_found" }
@@ -5715,7 +5715,7 @@ export type waf_managed_rules_messages = Array<{ code: number, message: string }
 export type waf_managed_rules_api_response_common = { errors: waf_managed_rules_messages, messages: waf_managed_rules_messages, success: true }
 export type waf_managed_rules_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type waf_managed_rules_api_response_collection = (waf_managed_rules_api_response_common & Partial<{ result_info: waf_managed_rules_result_info }> & Record<string, unknown>)
-export type waf_managed_rules_api_response_common_failure = { errors: waf_managed_rules_messages, messages: waf_managed_rules_messages, result: (Record<string, unknown> | null), success: false }
+export type waf_managed_rules_api_response_common_failure = { errors: waf_managed_rules_messages, messages: waf_managed_rules_messages, result: null, success: false }
 export type waf_managed_rules_api_response_single = (waf_managed_rules_api_response_common & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
 export type waf_managed_rules_default_mode = ("disable" | "simulate" | "block" | "challenge")
 export type waf_managed_rules_description = (string | null)
@@ -5736,9 +5736,9 @@ export type waf_product_api_bundle_api_response_common = { errors: waf_product_a
 export type waf_product_api_bundle_api_response_collection = (waf_product_api_bundle_api_response_common & Partial<{ result: (Array<Record<string, unknown>> | null) }> & Record<string, unknown>)
 export type waf_product_api_bundle_api_response_common_2 = { errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: (Record<string, unknown> | Array<Record<string, unknown>> | (string | null)), success: true }
 export type waf_product_api_bundle_api_response_collection_2 = (waf_product_api_bundle_api_response_common_2 & Partial<{ result: (Array<Record<string, unknown>> | null) }> & Record<string, unknown>)
-export type waf_product_api_bundle_api_response_common_failure = { errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: (Record<string, unknown> | null), success: false }
-export type waf_product_api_bundle_api_response_common_failure_2 = { errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: (Record<string, unknown> | null), success: false }
-export type waf_product_api_bundle_api_response_common_failure_3 = { errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: (Record<string, unknown> | null), success: false }
+export type waf_product_api_bundle_api_response_common_failure = { errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: null, success: false }
+export type waf_product_api_bundle_api_response_common_failure_2 = { errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: null, success: false }
+export type waf_product_api_bundle_api_response_common_failure_3 = { errors: waf_product_api_bundle_messages, messages: waf_product_api_bundle_messages, result: null, success: false }
 export type waf_product_api_bundle_api_response_single = (waf_product_api_bundle_api_response_common & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
 export type waf_product_api_bundle_api_response_single_2 = (waf_product_api_bundle_api_response_common_2 & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
 export type waf_product_api_bundle_identifier = string
@@ -5765,7 +5765,7 @@ export type waitingroom_messages = Array<{ code: number, documentation_url?: str
 export type waitingroom_schemas_api_response_common = { errors: waitingroom_messages, messages: waitingroom_messages, success: true }
 export type waitingroom_api_response_collection = (waitingroom_schemas_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
 export type waitingroom_api_response_common = Record<string, unknown>
-export type waitingroom_api_response_common_failure = { errors: waitingroom_messages, messages: waitingroom_messages, result: (Record<string, unknown> | null), success: false }
+export type waitingroom_api_response_common_failure = { errors: waitingroom_messages, messages: waitingroom_messages, result: null, success: false }
 export type waitingroom_api_response_single = (waitingroom_api_response_common & Partial<{ result: (Record<string, unknown> | string) }> & Record<string, unknown>)
 export type waitingroom_cookie_attributes = Partial<{ samesite: ("auto" | "lax" | "none" | "strict"), secure: ("auto" | "always" | "never") }>
 export type waitingroom_cookie_suffix = string
@@ -5854,7 +5854,7 @@ export type web3_messages = Array<{ code: number, message: string }>
 export type web3_api_response_common = { errors: web3_messages, messages: web3_messages, result: (Record<string, unknown> | Array<unknown> | string), success: true }
 export type web3_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type web3_api_response_collection = (web3_api_response_common & Partial<{ result: (Array<unknown> | null), result_info: web3_result_info }> & Record<string, unknown>)
-export type web3_api_response_common_failure = { errors: web3_messages, messages: web3_messages, result: (Record<string, unknown> | null), success: false }
+export type web3_api_response_common_failure = { errors: web3_messages, messages: web3_messages, result: null, success: false }
 export type web3_api_response_single = (web3_api_response_common & Partial<{ result_info: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
 export type web3_identifier = string
 export type web3_api_response_single_id = (web3_api_response_common & Partial<{ result: ({ id: web3_identifier } | null) }> & Record<string, unknown>)
@@ -6007,8 +6007,8 @@ export type workers_account_settings = Partial<{ default_usage_model: string, gr
 export type workers_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type workers_api_response_common = { errors: workers_messages, messages: workers_messages, success: true }
 export type workers_api_response_collection = (workers_api_response_common & Partial<{ result_info: Partial<{ count: number, page: number, per_page: number, total_count: number, total_pages: number }> }> & Record<string, unknown>)
-export type workers_api_response_common_failure = { errors: workers_messages, messages: workers_messages, result: (Record<string, unknown> | null), success: false }
-export type workers_api_response_null_result = (workers_api_response_common & Partial<{ result: (Record<string, unknown> | null) }>)
+export type workers_api_response_common_failure = { errors: workers_messages, messages: workers_messages, result: null, success: false }
+export type workers_api_response_null_result = (workers_api_response_common & Partial<{ result: null }>)
 export type workers_api_response_single = (workers_api_response_common & Record<string, unknown>)
 export type workers_assets = Partial<{ config: Partial<{ _headers: string, _redirects: string, html_handling: ("auto-trailing-slash" | "force-trailing-slash" | "drop-trailing-slash" | "none"), not_found_handling: ("none" | "404-page" | "single-page-application"), run_worker_first: (Array<string> | boolean), serve_directly: boolean }>, jwt: string }>
 export type workers_completed_upload_assets_response = (workers_api_response_common & Partial<{ result: Partial<{ jwt: string }> }>)
@@ -6022,7 +6022,7 @@ export type workers_dispatch_namespace_name = string
 export type workers_environment = string
 export type workers_etag = string
 export type workers_exports_reconciliation_error = { class: string, message: string, namespace_id?: string, referencing_scripts?: Array<string>, scenario: workers_exports_reconciliation_scenario, suggestion?: string }
-export type workers_exports_reconciliation_error_response = { errors: Array<{ code: 100402, message: string, meta: { details: Array<workers_exports_reconciliation_error> } }>, messages: Array<unknown>, result: (Record<string, unknown> | null), success: false }
+export type workers_exports_reconciliation_error_response = { errors: Array<{ code: 100402, message: string, meta: { details: Array<workers_exports_reconciliation_error> } }>, messages: Array<unknown>, result: null, success: false }
 export type workers_has_assets = boolean
 export type workers_has_modules = boolean
 export type workers_identifier = string
@@ -6089,7 +6089,7 @@ export type workers_versions_single_response = (workers_api_response_common & { 
 export type workers_versions_upload_response = (workers_api_response_common & { result: workers_version_item_uploaded })
 export type zaraz_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type zaraz_api_response_common = { errors: zaraz_messages, messages: zaraz_messages, success: boolean }
-export type zaraz_api_response_common_failure = { errors: zaraz_messages, messages: zaraz_messages, result: (Record<string, unknown> | null), success: false }
+export type zaraz_api_response_common_failure = { errors: zaraz_messages, messages: zaraz_messages, result: null, success: false }
 export type zaraz_base_tool = { blockingTriggers: Array<string>, defaultFields: Record<string, (string | boolean)>, defaultPurpose?: string, enabled: boolean, name: string, vendorName?: string, vendorPolicyUrl?: string }
 export type zaraz_base_mc = (zaraz_base_tool & { actions?: Record<string, { actionType: string, blockingTriggers: Array<string>, data: Record<string, unknown>, firingTriggers: Array<string> }>, component: string, neoEvents?: Array<{ actionType: string, blockingTriggers: Array<string>, data: Record<string, unknown>, firingTriggers: Array<string> }>, permissions: Array<string>, settings: Record<string, (string | boolean)> })
 export type zaraz_click_listener_rule = { action: "clickListener", id: string, settings: { selector: string, type: ("xpath" | "css"), waitForTags: number } }
@@ -6127,7 +6127,7 @@ export type zero_trust_gateway_messages = Array<{ code: number, message: string 
 export type zero_trust_gateway_api_response_common = { errors: zero_trust_gateway_messages, messages: zero_trust_gateway_messages, success: true }
 export type zero_trust_gateway_result_info = Partial<{ count: number, page: number, per_page: number, total_count: number }>
 export type zero_trust_gateway_api_response_collection = (zero_trust_gateway_api_response_common & Partial<{ result_info: zero_trust_gateway_result_info }> & Record<string, unknown>)
-export type zero_trust_gateway_api_response_common_failure = { errors: (zero_trust_gateway_messages & Record<string, unknown>), messages: (zero_trust_gateway_messages & Record<string, unknown>), result: (Record<string, unknown> | null), success: false }
+export type zero_trust_gateway_api_response_common_failure = { errors: (zero_trust_gateway_messages & Record<string, unknown>), messages: (zero_trust_gateway_messages & Record<string, unknown>), result: null, success: false }
 export type zero_trust_gateway_api_response_single = (zero_trust_gateway_api_response_common & Record<string, unknown>)
 export type zero_trust_gateway_app_type_id = number
 export type zero_trust_gateway_timestamp = string
@@ -6278,12 +6278,12 @@ export type zero_trust_gateway_single_response_7 = (zero_trust_gateway_api_respo
 export type zero_trust_gateway_single_response_with_list_items = (zero_trust_gateway_api_response_single & Partial<{ result: Partial<{ created_at: zero_trust_gateway_read_only_timestamp, description: zero_trust_gateway_description, id: zero_trust_gateway_uuid_2, items: zero_trust_gateway_items, name: zero_trust_gateway_name, type: zero_trust_gateway_type_2, updated_at: zero_trust_gateway_read_only_timestamp }> }> & Record<string, unknown>)
 export type zone_activation_messages = Array<{ code: number, documentation_url?: string, message: string, source?: Partial<{ pointer: string }> }>
 export type zone_activation_api_response_common = { errors: zone_activation_messages, messages: zone_activation_messages, success: true }
-export type zone_activation_api_response_common_failure = { errors: zone_activation_messages, messages: zone_activation_messages, result: (Record<string, unknown> | null), success: false }
+export type zone_activation_api_response_common_failure = { errors: zone_activation_messages, messages: zone_activation_messages, result: null, success: false }
 export type zone_activation_api_response_single = (zone_activation_api_response_common & Record<string, unknown>)
 export type zone_activation_identifier = string
 export type zone_analytics_api_messages = Array<{ code: number, message: string }>
 export type zone_analytics_api_api_response_common = { errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: (Record<string, unknown> | Array<unknown> | string), success: true }
-export type zone_analytics_api_api_response_common_failure = { errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: (Record<string, unknown> | null), success: false }
+export type zone_analytics_api_api_response_common_failure = { errors: zone_analytics_api_messages, messages: zone_analytics_api_messages, result: null, success: false }
 export type zone_analytics_api_api_response_single = (zone_analytics_api_api_response_common & Partial<{ result: ((Record<string, unknown> | null) | (string | null)) }> & Record<string, unknown>)
 export type zone_analytics_api_bandwidth = Partial<{ all: number, cached: number, content_type: Record<string, unknown>, country: Record<string, unknown>, ssl: Partial<{ encrypted: number, unencrypted: number }>, ssl_protocols: Partial<{ TLSv1: number, "TLSv1.1": number, "TLSv1.2": number, "TLSv1.3": number, none: number }>, uncached: number }>
 export type zone_analytics_api_bandwidth_by_colo = Partial<{ all: number, cached: number, uncached: number }>
@@ -6360,7 +6360,7 @@ export type zones_api_response_common_2 = { errors: zones_messages_2, messages: 
 export type zones_api_response_common_3 = { errors: zones_messages, messages: zones_messages, result: (Record<string, unknown> | Array<unknown> | string), success: true }
 export type zones_api_response_common_4 = { errors: zones_messages, messages: zones_messages, success: boolean }
 export type zones_api_response_common_failure = { errors: zones_messages, messages: zones_messages, result: (Record<string, unknown> | null), success: boolean }
-export type zones_api_response_common_failure_2 = { errors: zones_messages_2, messages: zones_messages_2, result: (Record<string, unknown> | null), success: false }
+export type zones_api_response_common_failure_2 = { errors: zones_messages_2, messages: zones_messages_2, result: null, success: false }
 export type zones_api_response_common_failure_3 = { errors: zones_messages, messages: zones_messages, result: (Record<string, unknown> | null), success: boolean }
 export type zones_api_response_single = (zones_api_response_common_2 & Record<string, unknown>)
 export type zones_api_response_single_2 = (zones_api_response_common_3 & Partial<{ result: (Record<string, unknown> | string) }> & Record<string, unknown>)
@@ -18866,7 +18866,7 @@ export type delete_D1__delete__database = {
         
         
           }
-      responses: {200: (Schemas.d1_api_response_common & Partial<{ result: (Record<string, unknown> | null) }>),
+      responses: {200: (Schemas.d1_api_response_common & Partial<{ result: null }>),
 "4XX": Schemas.d1_api_response_common_failure,
 },
       
@@ -24585,10 +24585,10 @@ export type post_Email__sending__account__send__builder = {
         body:  Schemas.email_sending_EmailBuilder,
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: Schemas.email_sending_EmailSendResponse, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number }, success: true },
-400: { errors: Array<{ code: ("10001" | "10200" | "10201" | "10202"), message: ("email.sending.error.invalid_request_schema" | "email.sending.error.email.invalid" | "email.sending.error.email.no_content_length" | "email.sending.error.email.too_big") }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-403: { errors: Array<{ code: ("10203" | "10204"), message: ("email.sending.error.email.sending_disabled" | "email.sending.error.email.sender_not_configured") }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-429: { errors: Array<{ code: 10004, message: "email.sending.error.throttled" }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-500: { errors: Array<{ code: 10002, message: "email.sending.error.internal_server" }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: ("10001" | "10200" | "10201" | "10202"), message: ("email.sending.error.invalid_request_schema" | "email.sending.error.email.invalid" | "email.sending.error.email.no_content_length" | "email.sending.error.email.too_big") }>, messages: Array<string>, result: null, success: false },
+403: { errors: Array<{ code: ("10203" | "10204"), message: ("email.sending.error.email.sending_disabled" | "email.sending.error.email.sender_not_configured") }>, messages: Array<string>, result: null, success: false },
+429: { errors: Array<{ code: 10004, message: "email.sending.error.throttled" }>, messages: Array<string>, result: null, success: false },
+500: { errors: Array<{ code: 10002, message: "email.sending.error.internal_server" }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -24605,10 +24605,10 @@ export type post_Email__sending__account__send__raw__message = {
         body:  Schemas.email_sending_SendRawRequest,
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: Schemas.email_sending_EmailSendResponse, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number }, success: true },
-400: { errors: Array<{ code: ("10001" | "10200" | "10201" | "10202"), message: ("email.sending.error.invalid_request_schema" | "email.sending.error.email.invalid" | "email.sending.error.email.no_content_length" | "email.sending.error.email.too_big") }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-403: { errors: Array<{ code: ("10203" | "10204"), message: ("email.sending.error.email.sending_disabled" | "email.sending.error.email.sender_not_configured") }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-429: { errors: Array<{ code: 10004, message: "email.sending.error.throttled" }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-500: { errors: Array<{ code: 10002, message: "email.sending.error.internal_server" }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: ("10001" | "10200" | "10201" | "10202"), message: ("email.sending.error.invalid_request_schema" | "email.sending.error.email.invalid" | "email.sending.error.email.no_content_length" | "email.sending.error.email.too_big") }>, messages: Array<string>, result: null, success: false },
+403: { errors: Array<{ code: ("10203" | "10204"), message: ("email.sending.error.email.sending_disabled" | "email.sending.error.email.sender_not_configured") }>, messages: Array<string>, result: null, success: false },
+429: { errors: Array<{ code: 10004, message: "email.sending.error.throttled" }>, messages: Array<string>, result: null, success: false },
+500: { errors: Array<{ code: 10002, message: "email.sending.error.internal_server" }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -28700,7 +28700,7 @@ export type delete_Delete__accounts__account_id__logs__control__cmb__config = {
         
         body:  unknown,
           }
-      responses: {200: (Schemas.logcontrol_api_response_common & Partial<{ result: (Record<string, unknown> | null) }>),
+      responses: {200: (Schemas.logcontrol_api_response_common & Partial<{ result: null }>),
 "4XX": Schemas.logcontrol_api_response_common_failure,
 },
       
@@ -43208,7 +43208,7 @@ export type get_Wor__list__workflows = {
         
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: Array<{ class_name: string, created_on: string, id: string, instances: Partial<{ complete: number, errored: number, paused: number, queued: number, rollingBack: number, running: number, terminated: number, waiting: number, waitingForPause: number }>, modified_on: string, name: string, schedules?: Array<{ cron: string, next_instance: string }>, script_name: string, triggered_on: (string | null) }>, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43225,8 +43225,8 @@ export type delete_Wor__delete__workflow = {
         
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: { status: "ok", success: (boolean | null) }, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43243,8 +43243,8 @@ export type get_Wor__get__workflow__details = {
         
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: { class_name: string, created_on: string, id: string, instances: Partial<{ complete: number, errored: number, paused: number, queued: number, rollingBack: number, running: number, terminated: number, waiting: number, waitingForPause: number }>, modified_on: string, name: string, schedules?: Array<{ cron: string, next_instance: string }>, script_name: string, triggered_on: (string | null) }, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43261,7 +43261,7 @@ export type put_Wor__create__or__modify__workflow = {
         body:  { class_name: string, limits?: Partial<{ steps: number }>, schedules?: Array<{ cron: string }>, script_name: string },
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: { class_name: string, created_on: string, id: string, is_deleted: number, modified_on: string, name: string, script_name: string, terminator_running: number, triggered_on: (string | null), version_id: string }, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43278,8 +43278,8 @@ export type get_Wor__list__workflow__instances = {
         
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: Array<{ created_on: string, ended_on: (string | null), id: string, modified_on: string, started_on: (string | null), status: ("queued" | "running" | "paused" | "errored" | "terminated" | "complete" | "waitingForPause" | "waiting" | "rollingBack"), trigger_source?: ("unknown" | "api" | "binding" | "event" | "cron"), version_id: string, workflow_id: string }>, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43296,8 +43296,8 @@ export type post_Wor__create__new__workflow__instance = {
         body?:  Partial<{ instance_id: string, instance_retention: Partial<{ error_retention: (number | string), success_retention: (number | string) }>, params: Record<string, unknown> }>,
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: { id: string, status: ("queued" | "running" | "paused" | "errored" | "terminated" | "complete" | "waitingForPause" | "waiting" | "rollingBack"), trigger_source?: ("unknown" | "api" | "binding" | "event" | "cron"), version_id: string, workflow_id: string }, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43314,8 +43314,8 @@ export type post_Wor__batch__create__workflow__instance = {
         body:  Array<Partial<{ instance_id: string, instance_retention: Partial<{ error_retention: (number | string), success_retention: (number | string) }>, params: Record<string, unknown> }>>,
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: Array<{ id: string, status: ("queued" | "running" | "paused" | "errored" | "terminated" | "complete" | "waitingForPause" | "waiting" | "rollingBack"), trigger_source?: ("unknown" | "api" | "binding" | "event" | "cron"), version_id: string, workflow_id: string }>, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43332,8 +43332,8 @@ export type post_Wor__batch__terminate__workflow__instances = {
         body:  Array<string>,
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: { instancesTerminated: number, status: ("ok" | "already_running") }, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43350,8 +43350,8 @@ export type get_Wor__status__terminate__workflow__instances = {
         
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: { status: ("running" | "not_running") }, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43368,8 +43368,8 @@ export type get_Wor__describe__workflow__instance = {
         
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: { end: (string | null), error: ({ message: string, name: string } | null), output: (string | number), params: Record<string, unknown>, queued: string, rollback: ({ error: ({ message: string, name: string } | null), outcome: ("complete" | "failed") } | null), schedule?: { cron: string, scheduledTime: number }, start: (string | null), status: ("queued" | "running" | "paused" | "errored" | "terminated" | "complete" | "waitingForPause" | "waiting" | "rollingBack"), step_count: number, steps: Array<({ attempts: Array<{ end: (string | null), error: ({ message: string, name: string } | null), start: string, success: (boolean | null) }>, config: { retries: { backoff?: ("constant" | "linear" | "exponential"), delay: (string | number), limit: number }, sensitive?: "output", timeout: (string | number) }, end: (string | null), name: string, output: (string | null), start: string, success: (boolean | null), type: ("step" | "rollback") } | { end: string, error: ({ message: string, name: string } | null), finished: boolean, name: string, start: string, type: "sleep" } | { trigger: { source: string }, type: "termination" } | { end: string, error: ({ message: string, name: string } | null), finished: boolean, name: string, output?: string, start: string, type: "waitForEvent" })>, success: (boolean | null), trigger: { source: ("unknown" | "api" | "binding" | "event" | "cron") }, versionId: string }, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43386,8 +43386,8 @@ export type post_Wor__send__event__workflow__instance = {
         body:  Record<string, unknown>,
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result?: Record<string, unknown>, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43404,9 +43404,9 @@ export type patch_Wor__change__status__workflow__instance = {
         body:  ({ status: "pause" } | { status: "resume" } | { rollback?: boolean, status: "terminate" } | { from?: { count?: number, name: string, type?: ("do" | "sleep" | "waitForEvent") }, status: "restart" }),
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: { status: ("queued" | "running" | "paused" | "errored" | "terminated" | "complete" | "waitingForPause" | "waiting" | "rollingBack"), timestamp: string }, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-409: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+409: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43423,10 +43423,10 @@ export type get_Wor__get__workflow__instance__step = {
         
           }
       responses: {200: ({ errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: { error: ({ message: string, name: string } | null), output?: Record<string, unknown>, status: ("queued" | "running" | "paused" | "errored" | "terminated" | "complete" | "waitingForPause" | "waiting" | "rollingBack") }, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true } | Blob),
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-429: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-500: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+429: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+500: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43443,7 +43443,7 @@ export type get_Wor__list__workflow__versions = {
         
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: Array<{ class_name: string, created_on: string, has_dag: boolean, id: string, language: ("javascript" | "python"), limits?: Partial<{ steps: number }>, modified_on: string, workflow_id: string }>, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43460,8 +43460,8 @@ export type get_Wor__describe__workflow__versions = {
         
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: { class_name: string, created_on: string, has_dag: boolean, id: string, language: ("javascript" | "python"), limits?: Partial<{ steps: number }>, modified_on: string, workflow_id: string }, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
-404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+400: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
+404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43478,7 +43478,7 @@ export type get_Wor__describe__workflow__versions__dag = {
         
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: { class_name: string, created_on: string, dag: (Record<string, unknown> | null), id: string, modified_on: string, workflow_id: string }, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -43495,7 +43495,7 @@ export type get_Wor__describe__workflow__versions__graph = {
         
           }
       responses: {200: { errors: Array<{ code: number, message: string }>, messages: Array<{ code: number, message: string }>, result: { class_name: string, created_on: string, graph: ({ version: number, workflow: { class_name: string, functions: Record<string, { name: string, nodes: Array<Record<string, unknown>>, type: "function_def" }>, nodes: Array<({ duration: (number | string), name: string, resolves?: number, starts?: number, type: "step_sleep" } | { config: { retries: { backoff: ("constant" | "linear" | "exponential"), delay: (number | string), limit: number }, timeout: (number | string) }, name: string, nodes: Array<Record<string, unknown>>, resolves?: number, starts?: number, type: "step_do" } | { name: string, options: ({ event_type: string, timeout: (number | string) } | null), payload?: ({ type: "unknown" } | { fields: Record<string, Record<string, unknown>>, type: "object" }), resolves?: number, starts?: number, type: "step_wait_for_event" } | { name: string, resolves?: number, starts?: number, timestamp: string, type: "step_sleep_until" } | { nodes: Array<Record<string, unknown>>, type: "loop" } | { kind: ("all" | "any" | "all_settled" | "race"), nodes: Array<Record<string, unknown>>, type: "parallel" } | { catch_block: ({ nodes: Array<Record<string, unknown>>, type: "block" } | null), finally_block: ({ nodes: Array<Record<string, unknown>>, type: "block" } | null), try_block: ({ nodes: Array<Record<string, unknown>>, type: "block" } | null), type: "try" } | { nodes: Array<Record<string, unknown>>, type: "block" } | { branches: Array<{ condition: (string | null), nodes: Array<Record<string, unknown>> }>, type: "if" } | { branches: Array<{ condition: (string | null), nodes: Array<Record<string, unknown>> }>, discriminant: string, type: "switch" } | { class_name: string, functions: Record<string, { name: string, nodes: Array<Record<string, unknown>>, type: "function_def" }>, nodes: Array<Record<string, unknown>>, payload?: ({ type: "unknown" } | { fields: Record<string, Record<string, unknown>>, type: "object" }), type: "start" } | { name: string, resolves?: number, starts?: number, type: "function_call" } | { name: string, nodes: Array<Record<string, unknown>>, type: "function_def" } | { kind: ("break" | "return"), type: "break" })>, payload?: ({ type: "unknown" } | { fields: Record<string, Record<string, unknown>>, type: "object" }) } } | null), id: string, modified_on: string, workflow_id: string }, result_info?: { count: number, cursor?: string, page?: number, per_page: number, total_count: number, total_pages?: number }, success: true },
-404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: (Record<string, unknown> | null), success: false },
+404: { errors: Array<{ code: number, message: string }>, messages: Array<string>, result: null, success: false },
 },
       
     }
@@ -56125,9 +56125,9 @@ export type get_ListZoneSnippets = {
         
         
           }
-      responses: {200: (Schemas.snippets_Response & Partial<{ errors: Array<Record<string, unknown>>, result: Array<Schemas.snippets_Snippet_schemas>, result_info: Schemas.snippets_ResultInfo, success: true }>),
-"4XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
-"5XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
+      responses: {200: (Schemas.snippets_Response & Partial<{ errors: [], result: Array<Schemas.snippets_Snippet_schemas>, result_info: Schemas.snippets_ResultInfo, success: true }>),
+"4XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
+"5XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
 },
       
     }
@@ -56143,9 +56143,9 @@ export type delete_DeleteZoneSnippetRules = {
         
         
           }
-      responses: {200: (Schemas.snippets_Response & Partial<{ errors: Array<Record<string, unknown>>, result: Schemas.snippets_SnippetRules_schemas, success: true }>),
-"4XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
-"5XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
+      responses: {200: (Schemas.snippets_Response & Partial<{ errors: [], result: Schemas.snippets_SnippetRules_schemas, success: true }>),
+"4XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
+"5XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
 },
       
     }
@@ -56161,9 +56161,9 @@ export type get_ListZoneSnippetRules = {
         
         
           }
-      responses: {200: (Schemas.snippets_Response & Partial<{ errors: Array<Record<string, unknown>>, result: Schemas.snippets_SnippetRules_schemas, success: true }>),
-"4XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
-"5XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
+      responses: {200: (Schemas.snippets_Response & Partial<{ errors: [], result: Schemas.snippets_SnippetRules_schemas, success: true }>),
+"4XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
+"5XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
 },
       
     }
@@ -56179,9 +56179,9 @@ export type put_UpdateZoneSnippetRules = {
         
         body:  { rules: Schemas.snippets_SnippetRules_schemas },
           }
-      responses: {200: (Schemas.snippets_Response & Partial<{ errors: Array<Record<string, unknown>>, result: Schemas.snippets_SnippetRules_schemas, success: true }>),
-"4XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
-"5XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
+      responses: {200: (Schemas.snippets_Response & Partial<{ errors: [], result: Schemas.snippets_SnippetRules_schemas, success: true }>),
+"4XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
+"5XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
 },
       
     }
@@ -56197,9 +56197,9 @@ export type delete_DeleteZoneSnippet = {
         
         
           }
-      responses: {200: (Schemas.snippets_Response & Partial<{ errors: Array<Record<string, unknown>>, result: (Record<string, unknown> | null), success: true }>),
-"4XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
-"5XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
+      responses: {200: (Schemas.snippets_Response & Partial<{ errors: [], result: null, success: true }>),
+"4XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
+"5XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
 },
       
     }
@@ -56215,9 +56215,9 @@ export type get_GetZoneSnippet = {
         
         
           }
-      responses: {200: (Schemas.snippets_Response & Partial<{ errors: Array<Record<string, unknown>>, result: Schemas.snippets_Snippet_schemas, success: true }>),
-"4XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
-"5XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
+      responses: {200: (Schemas.snippets_Response & Partial<{ errors: [], result: Schemas.snippets_Snippet_schemas, success: true }>),
+"4XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
+"5XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
 },
       
     }
@@ -56233,9 +56233,9 @@ export type put_UpdateZoneSnippet = {
         
         body:  ({ metadata: { main_module: Schemas.snippets_SnippetMainModule } } & Record<string, { main_module: Schemas.snippets_SnippetMainModule } | Schemas.snippets_SnippetFiles>),
           }
-      responses: {200: (Schemas.snippets_Response & Partial<{ errors: Array<Record<string, unknown>>, result: Schemas.snippets_Snippet_schemas, success: true }>),
-"4XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
-"5XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
+      responses: {200: (Schemas.snippets_Response & Partial<{ errors: [], result: Schemas.snippets_Snippet_schemas, success: true }>),
+"4XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
+"5XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
 },
       
     }
@@ -56252,8 +56252,8 @@ export type get_GetZoneSnippetContent = {
         
           }
       responses: {200: unknown,
-"4XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
-"5XX": (Schemas.snippets_Response & Partial<{ result: (Record<string, unknown> | null), success: false }>),
+"4XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
+"5XX": (Schemas.snippets_Response & Partial<{ result: null, success: false }>),
 },
       responseHeaders: {200: { "cf-entrypoint": Schemas.snippets_SnippetMainModule },
 },

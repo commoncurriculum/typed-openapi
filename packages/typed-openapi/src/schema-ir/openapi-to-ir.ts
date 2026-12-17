@@ -133,7 +133,7 @@ const literalFromEnumValue = (value: unknown): SchemaNode => {
 /** Primitive enums stay `kind: "enum"`; object/array members become a union of literals. */
 const enumToIr = (values: unknown[], meta: SchemaMeta): SchemaNode => {
   if (values.length === 0) return { kind: "never", meta };
-  if (values.length === 1) return literalFromEnumValue(values[0]);
+  if (values.length === 1) return { ...literalFromEnumValue(values[0]), meta };
   if (values.every(isLiteralEnumValue)) {
     return { kind: "enum", values: values as Array<string | number | boolean | null>, meta };
   }
@@ -267,6 +267,10 @@ const openApiToIrInnerBody = (input: unknown, ctx: SchemaIrConvertContext, path:
     return simplifyIntersection(members, meta, schema);
   }
 
+  if (schema.enum) {
+    return withNullable(enumToIr(schema.enum, meta), schema);
+  }
+
   // OAS 3.1 prefixItems → tuple
   if (schema.type === "array" && Array.isArray((schema as { prefixItems?: unknown }).prefixItems)) {
     const prefixItems = (schema as { prefixItems: Array<LibSchemaObject | ReferenceObject> }).prefixItems;
@@ -282,10 +286,6 @@ const openApiToIrInnerBody = (input: unknown, ctx: SchemaIrConvertContext, path:
   const schemaType = schema.type ? (schema.type.toLowerCase() as NonNullable<typeof schema.type>) : undefined;
 
   if (schemaType && isPrimitiveType(schemaType)) {
-    if (schema.enum) {
-      return withNullable(enumToIr(schema.enum, meta), schema);
-    }
-
     if (schemaType === "string") {
       const format = schema.format;
       if (format === "binary" || format === "byte") {
@@ -310,10 +310,6 @@ const openApiToIrInnerBody = (input: unknown, ctx: SchemaIrConvertContext, path:
     if (schemaType === "null") {
       return { kind: "null", meta };
     }
-  }
-
-  if (!schemaType && schema.enum) {
-    return withNullable(enumToIr(schema.enum, meta), schema);
   }
 
   if (schemaType === "array") {

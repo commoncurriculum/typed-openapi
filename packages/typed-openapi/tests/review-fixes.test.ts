@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
 import { z } from "zod";
+import { type, type Type } from "arktype";
 import { openApiToIr } from "../src/schema-ir/openapi-to-ir.ts";
 import { irToTs, buildIrToTsOptions } from "../src/schema-ir/ir-to-ts.ts";
 import { generateFile } from "../src/generator.ts";
@@ -228,6 +229,48 @@ describe("complex enum runtime + e2e (C002)", () => {
     const schema = new Function("z", `return ${expr}`)(z) as z.ZodType;
     expect(schema.safeParse({ op: "add", n: 1 }).success).toBe(true);
     expect(schema.safeParse({ op: "mul", n: 1 }).success).toBe(false);
+  });
+
+  const arktypeOf = (schema: object) => {
+    const ctx = createEmitCtx(resolveValidationPolicy("formats"), new Set());
+    const expression = getRuntimeAdapter("arktype").emitNode(openApiToIr(schema, irCtx), ctx);
+    return new Function("type", `return ${expression}`)(type) as Type;
+  };
+  const pairs = [
+    ["user", "name"],
+    ["user", "email"],
+  ];
+
+  test("an array schema's enum is the list of arrays it allows", () => {
+    for (const schema of [
+      arktypeOf({ type: "array", items: { type: "string" }, enum: pairs }),
+      arktypeOf({ type: "array", prefixItems: [{ type: "string" }, { type: "string" }], enum: pairs }),
+    ]) {
+      expect(schema.allows(["user", "name"])).toBe(true);
+      expect(schema.allows(["user", "email"])).toBe(true);
+      expect(schema.allows(["user"])).toBe(false);
+      expect(schema.allows(["user", "id"])).toBe(false);
+      expect(schema.allows(["user", "name", "x"])).toBe(false);
+    }
+  });
+
+  test("an object schema's enum is the list of objects it allows", () => {
+    const schema = arktypeOf({ type: "object", properties: { op: { type: "string" } }, enum: [{ op: "add" }] });
+    expect(schema.allows({ op: "add" })).toBe(true);
+    expect(schema.allows({ op: "sub" })).toBe(false);
+    expect(schema.allows({})).toBe(false);
+  });
+
+  test("a one-value enum allows only that value and keeps the schema's description", () => {
+    const nothing = arktypeOf({ type: "object", nullable: true, enum: [null] });
+    expect(nothing.allows(null)).toBe(true);
+    expect(nothing.allows({})).toBe(false);
+    const empty = arktypeOf({ type: "array", items: { type: "string" }, enum: [[]] });
+    expect(empty.allows([])).toBe(true);
+    expect(empty.allows(["a"])).toBe(false);
+    expect(openApiToIr({ type: "string", description: "Only ok", enum: ["ok"] }, irCtx).meta.description).toBe(
+      "Only ok",
+    );
   });
 
   test("generated none client typechecks object enum", { timeout: 60_000 }, async () => {
