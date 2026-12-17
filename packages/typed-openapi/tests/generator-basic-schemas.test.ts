@@ -6,7 +6,7 @@ import { mapOpenApiEndpoints } from "../src/map-openapi-endpoints.ts";
 import { generateFile } from "../src/generator.ts";
 import { prettify } from "../src/format.ts";
 
-const makeDoc = (schemas: SchemasObject) => ({ components: { schemas } }) as any;
+const makeDoc = (schemas: SchemasObject) => ({ openapi: "3.1.0", components: { schemas } }) as any;
 
 const getSchemaBox = async (schema: LibSchemaObject) => {
   const output = await prettify(generateFile(mapOpenApiEndpoints(makeDoc({ _Test: schema }))));

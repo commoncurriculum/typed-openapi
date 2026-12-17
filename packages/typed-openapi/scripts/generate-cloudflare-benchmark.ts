@@ -1,6 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import SwaggerParser from "@apidevtools/swagger-parser";
+import { $RefParser } from "@apidevtools/json-schema-ref-parser";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
 import { generateFile, generateRuntimeTypeDeclarations, type GeneratorOptions } from "../src/generator.ts";
 import { mapOpenApiEndpoints } from "../src/map-openapi-endpoints.ts";
@@ -17,7 +17,7 @@ const variants = [
   { name: "forced-cast-nocheck", strategy: "cast", noCheck: true },
 ] as const;
 
-const document = (await SwaggerParser.bundle(input)) as OpenAPIObject;
+const document = (await new $RefParser().bundle(input)) as OpenAPIObject;
 const context = mapOpenApiEndpoints(document);
 await mkdir(outputDir, { recursive: true });
 

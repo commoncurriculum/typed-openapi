@@ -7,7 +7,7 @@ import { mkdirSync, writeFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
-import SwaggerParser from "@apidevtools/swagger-parser";
+import { $RefParser } from "@apidevtools/json-schema-ref-parser";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
 import { z } from "zod";
 import { mapOpenApiEndpoints } from "../../src/map-openapi-endpoints.ts";
@@ -96,8 +96,8 @@ describe("GitHub issue regressions", () => {
     expect(file).toContain("shouldValidateOutput");
   });
 
-  test("#26 multi-file OpenAPI via SwaggerParser.bundle", async () => {
-    const openApiDoc = (await SwaggerParser.bundle("./tests/samples/multi-file/main.yaml")) as OpenAPIObject;
+  test("#26 multi-file OpenAPI via $RefParser.bundle", async () => {
+    const openApiDoc = (await new $RefParser().bundle("./tests/samples/multi-file/main.yaml")) as OpenAPIObject;
     const ctx = mapOpenApiEndpoints(openApiDoc);
     expect(() => generateFile({ ...ctx, runtime: "zod", includeClient: true })).not.toThrow();
     const file = generateFile({ ...ctx, runtime: "zod", includeClient: true });
@@ -173,7 +173,7 @@ describe("GitHub issue regressions", () => {
   });
 
   test("#27 nested swagger definitions do not crash", async () => {
-    const openApiDoc = (await SwaggerParser.bundle(
+    const openApiDoc = (await new $RefParser().bundle(
       "./tests/samples/github-issues/issue-27-nested-definitions.yaml",
     )) as OpenAPIObject;
     const ctx = mapOpenApiEndpoints(openApiDoc);

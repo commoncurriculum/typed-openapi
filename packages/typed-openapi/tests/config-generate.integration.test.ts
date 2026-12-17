@@ -34,22 +34,30 @@ describe("generateClientFiles + config file integration", () => {
     expect(existsSync(join(tmp, "types-only.types.d.ts"))).toBe(false);
   });
 
-  test("reads OpenAPI 3.2 documents and refuses documents that aren't OpenAPI 3", async () => {
+  test("reads OpenAPI 3.2 documents and refuses what it can't read", async () => {
     rmSync(tmp, { recursive: true, force: true });
     mkdirSync(tmp, { recursive: true });
     const specPath = join(tmp, "versions.json");
     const output = join(tmp, "versions.ts");
     const info = { title: "versions", version: "1" };
-    const hello = { "/hello": { get: { operationId: "getHello", responses: { "200": { description: "ok" } } } } };
+    const ok = { responses: { "200": { description: "ok" } } };
+    const generate = (document: object) => {
+      writeFileSync(specPath, JSON.stringify(document));
+      return generateClientFiles(specPath, { output, runtime: "none", format: false });
+    };
 
-    writeFileSync(specPath, JSON.stringify({ openapi: "3.2.0", info, paths: hello }));
-    await generateClientFiles(specPath, { output, runtime: "none", format: false });
+    await generate({ openapi: "3.2.0", info, paths: { "/hello": { get: { operationId: "getHello", ...ok } } } });
     expect(readFileSync(output, "utf8")).toContain("get_GetHello");
 
-    writeFileSync(specPath, JSON.stringify({ swagger: "2.0", info, paths: hello }));
-    await expect(generateClientFiles(specPath, { output, runtime: "none", format: false })).rejects.toThrow(
-      'is not an OpenAPI 3 document: its "openapi" field is undefined',
+    await expect(generate({ swagger: "2.0", info, paths: {} })).rejects.toThrow(
+      'Not an OpenAPI 3 document: its "openapi" field is undefined',
     );
+    await expect(generate({ openapi: "3.2.0", info, paths: { "/search": { get: ok, query: ok } } })).rejects.toThrow(
+      '/search: OpenAPI 3.2 "query" operations aren\'t supported',
+    );
+    await expect(
+      generate({ openapi: "3.2.0", info, paths: { "/x": { additionalOperations: { LINK: ok } } } }),
+    ).rejects.toThrow('/x: OpenAPI 3.2 "additionalOperations" operations aren\'t supported');
   });
 
   test("writes HTTP input output to inputDir when no output is specified", async () => {
