@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { build, type Rollup } from "vite";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
@@ -7,6 +7,45 @@ import { generateFile } from "../src/generator.ts";
 import { mapOpenApiEndpoints } from "../src/map-openapi-endpoints.ts";
 
 const json = (schema: object) => ({ "application/json": { schema } });
+
+const bundle = async (directory: string, app: string) => {
+  writeFileSync(join(directory, "app.ts"), app);
+  const warnings: string[] = [];
+  const [output] = (await build({
+    configFile: false,
+    logLevel: "silent",
+    root: directory,
+    build: {
+      write: false,
+      minify: false,
+      lib: { entry: join(directory, "app.ts"), formats: ["es"], fileName: "app" },
+      rollupOptions: { external: ["arktype"], onwarn: (warning) => void warnings.push(warning.message) },
+    },
+  })) as Rollup.RollupOutput[];
+  const code = output!.output.map((chunk) => (chunk.type === "chunk" ? chunk.code : "")).join("\n");
+  return { code, warnings };
+};
+
+test.each([
+  ["petstore.arktype", "get_FindPetsByStatus"],
+  ["docker.openapi.arktype", "get_ContainerList"],
+  ["long-operation-id.arktype", "get_Get_users"],
+])("a bundle that imports %s's %s keeps no stray statement from the rest", async (snapshot, endpoint) => {
+  const directory = join(__dirname, "tmp/arktype-tree-shaking-corpus", snapshot);
+  rmSync(directory, { recursive: true, force: true });
+  mkdirSync(directory, { recursive: true });
+  copyFileSync(join(__dirname, "snapshots", `${snapshot}.ts`), join(directory, "api.ts"));
+  const { code, warnings } = await bundle(
+    directory,
+    `import { ${endpoint} } from "./api.ts";\nexport const check = ${endpoint};\n`,
+  );
+
+  expect(warnings).toEqual([]);
+  expect(code).toContain("var check = {");
+  const statements = code.replace(/\/\*\*[\s\S]*?\*\//g, "");
+  // Column 0 holds only declarations and their closing brackets; anything else is a kept call.
+  expect(statements).not.toMatch(/^(?!import |export |var |\/\/|[}\])])\S/m);
+});
 
 test("a bundle that imports one arktype endpoint leaves out the schemas and endpoints it doesn't use", async () => {
   const doc: OpenAPIObject = {
@@ -62,12 +101,18 @@ test("a bundle that imports one arktype endpoint leaves out the schemas and endp
           prefixItems: [{ type: "boolean" }],
           items: { $ref: "#/components/schemas/DroppedItem" },
         },
-        DroppedCat: { type: "object", properties: { kind: { type: "string" }, droppedMeow: { type: "string" } } },
-        DroppedDog: { type: "object", properties: { kind: { type: "string" }, droppedBark: { type: "string" } } },
+        DroppedCat: {
+          type: "object",
+          properties: { droppedKind: { type: "string" }, droppedMeow: { type: "string" } },
+        },
+        DroppedDog: {
+          type: "object",
+          properties: { droppedKind: { type: "string" }, droppedBark: { type: "string" } },
+        },
         DroppedPet: {
           oneOf: [{ $ref: "#/components/schemas/DroppedCat" }, { $ref: "#/components/schemas/DroppedDog" }],
           discriminator: {
-            propertyName: "kind",
+            propertyName: "droppedKind",
             mapping: { cat: "#/components/schemas/DroppedCat", dog: "#/components/schemas/DroppedDog" },
           },
         },
@@ -112,5 +157,5 @@ test("a bundle that imports one arktype endpoint leaves out the schemas and endp
   expect(code).not.toContain('"boolean"');
   expect(code).not.toContain("droppedMeow");
   expect(code).not.toContain("droppedBark");
-  expect(code).not.toContain("kind");
+  expect(code).not.toContain("droppedKind");
 });

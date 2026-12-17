@@ -357,7 +357,7 @@ const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
 };
 
 const emitNode = (node: SchemaNode, ctx: EmitCtx): string =>
-  node.kind === "custom" ? emitUnmarked(node, ctx) : pure(emitUnmarked(node, ctx));
+  node.kind === "custom" && node.runtime ? node.runtime : pure(emitUnmarked(node, ctx));
 
 const emitNamedSchema = (name: string, node: SchemaNode, ctx: EmitCtx, typeReference?: string): string => {
   const childCtx = { ...ctx, currentSchemaName: name };
