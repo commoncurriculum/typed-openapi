@@ -169,6 +169,7 @@ async function writeModulesDirectory(output: string, modules: RuntimeModule[], f
   }
   const existing = await readdir(outputPath).catch((error: NodeJS.ErrnoException) => {
     if (error.code === "ENOENT") return undefined;
+    if (error.code === "ENOTDIR") throw new Error(`${outputPath} is a file; --modules writes a directory there`);
     throw error;
   });
   if (existing?.length && !existing.includes(modulesMarker)) {
@@ -176,6 +177,7 @@ async function writeModulesDirectory(output: string, modules: RuntimeModule[], f
   }
   await ensureDir(dirname(outputPath));
   const staging = await mkdtemp(`${outputPath}.tmp-`);
+  const previous = `${staging}.previous`;
   try {
     await Promise.all(
       modules.map(async ({ path, content }) => {
@@ -185,10 +187,14 @@ async function writeModulesDirectory(output: string, modules: RuntimeModule[], f
       }),
     );
     await writeFile(join(staging, modulesMarker), "");
-    await rm(outputPath, { recursive: true, force: true });
-    await rename(staging, outputPath);
+    if (existing) await rename(outputPath, previous);
+    await rename(staging, outputPath).catch(async (error) => {
+      if (existing) await rename(previous, outputPath);
+      throw error;
+    });
   } finally {
     await rm(staging, { recursive: true, force: true });
+    await rm(previous, { recursive: true, force: true });
   }
 }
 

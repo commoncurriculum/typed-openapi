@@ -1,7 +1,7 @@
 import { collectRefNamesFromEndpoints, collectRefNamesFromNode } from "../../filter-spec.ts";
 import type { Endpoint } from "../../map-openapi-endpoints.ts";
 import { emitEndpointDeclaration } from "../emit-runtime-file.ts";
-import { renderInternedDefaults } from "../shared.ts";
+import { findRecursiveSchemaNames, renderInternedDefaults } from "../shared.ts";
 import { createEmitCtx, type EmitCtx, type NamedSchema } from "../types.ts";
 import type { ValidationPolicy } from "../validation.ts";
 import { arktypeAdapter, emitNamedSchemas } from "./index.ts";
@@ -19,24 +19,27 @@ export type EmitArktypeModulesArgs = {
 };
 
 /** Schemas that reference each other in a cycle share a module: ES modules can't evaluate a cycle of eager initializers. */
-const cyclicGroups = (namedSchemas: NamedSchema[]): NamedSchema[][] => {
+const stronglyConnectedGroups = (namedSchemas: NamedSchema[]): NamedSchema[][] => {
   const byName = new Map(namedSchemas.map((schema) => [schema.name, schema]));
   const index = new Map<string, number>();
   const lowLink = new Map<string, number>();
   const stack: string[] = [];
+  const onStack = new Set<string>();
   const groups: NamedSchema[][] = [];
 
   const visit = (name: string) => {
     index.set(name, index.size);
     lowLink.set(name, index.get(name)!);
     stack.push(name);
+    onStack.add(name);
     for (const ref of collectRefNamesFromNode(byName.get(name)!.node)) {
       if (!byName.has(ref)) continue;
       if (!index.has(ref)) visit(ref);
-      if (stack.includes(ref)) lowLink.set(name, Math.min(lowLink.get(name)!, lowLink.get(ref)!));
+      if (onStack.has(ref)) lowLink.set(name, Math.min(lowLink.get(name)!, lowLink.get(ref)!));
     }
     if (lowLink.get(name) !== index.get(name)) return;
     const members = new Set(stack.splice(stack.indexOf(name)));
+    for (const member of members) onStack.delete(member);
     groups.push(namedSchemas.filter((schema) => members.has(schema.name)));
   };
 
@@ -58,8 +61,8 @@ export const emitArktypeModules = ({
   includeDescriptions,
 }: EmitArktypeModulesArgs): RuntimeModule[] => {
   const schemaNodes = new Map(namedSchemas.map(({ name, node }) => [name, node]));
-  const ctxFor = (group: NamedSchema[], cyclic: boolean): EmitCtx =>
-    createEmitCtx(validation, new Set(cyclic ? group.map(({ name }) => name) : []), {
+  const ctxFor = (group: NamedSchema[]): EmitCtx =>
+    createEmitCtx(validation, findRecursiveSchemaNames(group), {
       transformDates,
       transformBigInt,
       includeDescriptions,
@@ -73,11 +76,11 @@ export const emitArktypeModules = ({
       .join("")}\n${renderInternedDefaults(ctx)}${declarations}\n`;
 
   const modules: RuntimeModule[] = [];
-  for (const group of cyclicGroups(namedSchemas)) {
+  for (const group of stronglyConnectedGroups(namedSchemas)) {
     const [first, ...others] = group as [NamedSchema, ...NamedSchema[]];
+    const ctx = ctxFor(group);
     const refs = new Set<string>();
     for (const { node } of group) collectRefNamesFromNode(node, refs);
-    const ctx = ctxFor(group, others.length > 0 || refs.has(first.name));
     for (const { name } of group) refs.delete(name);
     const declarations = emitNamedSchemas(group, ctx);
     modules.push({ path: `schemas/${first.name}.ts`, content: render(ctx, declarations, refs, "./") });
@@ -87,7 +90,7 @@ export const emitArktypeModules = ({
   }
 
   for (const endpoint of endpointList) {
-    const ctx = ctxFor([], false);
+    const ctx = ctxFor([]);
     const declaration = emitEndpointDeclaration(arktypeAdapter, endpoint, ctx, coerce);
     modules.push({
       path: `endpoints/${endpoint.meta.alias}.ts`,

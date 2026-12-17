@@ -111,7 +111,7 @@ test("refuses to replace a directory or file it didn't write, and leaves it as i
 
   rmSync(join(directory, "api"), { recursive: true });
   writeFileSync(join(directory, "api"), "keep");
-  await expect(generate(directory, spec())).rejects.toThrow("ENOTDIR");
+  await expect(generate(directory, spec())).rejects.toThrow("is a file");
   expect(readFileSync(join(directory, "api"), "utf8")).toBe("keep");
 });
 
