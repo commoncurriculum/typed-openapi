@@ -126,8 +126,9 @@ const containsExclusiveUnion = (node: SchemaNode): boolean => {
 
 const unquote = (expr: string): string => expr.slice(1, -1);
 
-// Every call is marked, nested ones too, or a bundler keeps it and the schemas it names.
-// A bundler reads the mark only before a call; an expression that starts with one is already covered.
+// A bundler keeps any unmarked call and the schemas it names. One mark at the start of an expression
+// covers its receiver chain, but a call in argument position (`.or(type("null"))`) needs its own.
+// A mark anywhere but before a call draws a Rollup warning.
 const pure = (expression: string): string =>
   /^[\w$.]+\(/.test(expression) ? `/* @__PURE__ */ ${expression}` : expression;
 
@@ -347,7 +348,6 @@ const emitUnmarked = (node: SchemaNode, ctx: EmitCtx): string => {
       return expr;
     }
     case "custom":
-      if (node.runtime) return node.runtime;
       return `type.unknown() as unknown as import("arktype").Type<${node.type ?? "unknown"}>`;
     default: {
       const _e: never = node;
@@ -391,12 +391,19 @@ const emitNamedSchemas = (
     })
     .join("\n");
 
-  let out = `${hasExclusiveUnion ? "let __moduleSchemas: any;\n" : ""}const __schemas = /* @__PURE__ */ type.module({\n${entries}\n});\n${hasExclusiveUnion ? "__moduleSchemas = __schemas;\n" : ""}\n`;
+  const module = `type.module({\n${entries}\n})`;
+  // Exclusive-union predicates read the module through `__moduleSchemas`; assigning it inside the
+  // marked call lets a bundler drop both when nothing reads a schema.
+  let out = hasExclusiveUnion
+    ? `let __moduleSchemas: any;\nconst __schemas = /* @__PURE__ */ (() => (__moduleSchemas = ${module}))();\n\n`
+    : `const __schemas = /* @__PURE__ */ ${module};\n\n`;
   for (const { name } of schemas) {
     const typeReference = typeReferenceForName?.(name);
+    // A bundler keeps a bare property read, and with it the whole module; a marked call it can drop.
+    const value = `/* @__PURE__ */ (() => __schemas.${name})()`;
     out += typeReference
-      ? `export type ${name} = ${typeReference};\nexport const ${name} = __schemas.${name};\n\n`
-      : `export const ${name} = __schemas.${name};\nexport type ${name} = typeof ${name}.infer;\n\n`;
+      ? `export type ${name} = ${typeReference};\nexport const ${name} = ${value};\n\n`
+      : `export const ${name} = ${value};\nexport type ${name} = typeof ${name}.infer;\n\n`;
   }
   return out.trimEnd();
 };

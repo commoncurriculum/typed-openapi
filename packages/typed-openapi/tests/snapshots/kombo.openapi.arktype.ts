@@ -3,7 +3,7 @@
 
 // <Schemas>
 let __moduleSchemas: any;
-const __schemas = /* @__PURE__ */ type.module({
+const __schemas = /* @__PURE__ */ (() => (__moduleSchemas = type.module({
   GetCheckApiKeyPositiveResponse: { status: /* @__PURE__ */ type("'success'"), data: { environment_id: /* @__PURE__ */ type("string"), customer_id: /* @__PURE__ */ type("string"), "+": "reject" }, "+": "reject" },
   PostForceSyncPositiveResponse: { status: /* @__PURE__ */ type("'success'"), data: { already_queued: /* @__PURE__ */ type("boolean"), sync_id: /* @__PURE__ */ type("string"), type: /* @__PURE__ */ type.enumerated("FULL", "DELTA"), "+": "reject" }, "+": "reject" },
   PostForceSyncRequestBody: { type: /* @__PURE__ */ type.enumerated("FULL", "DELTA"), "+": "reject" },
@@ -544,1627 +544,1626 @@ const __schemas = /* @__PURE__ */ type.module({
   BulkImportJobPostingLocation: { country: /* @__PURE__ */ type("string"), "postal_code?": /* @__PURE__ */ type("string"), "+": "reject" },
   BulkImportJobPostingInput: { url: /* @__PURE__ */ type("string.url"), career_site_label: /* @__PURE__ */ type("string"), "job_code?": /* @__PURE__ */ type("string"), "location?": "BulkImportJobPostingLocation | null", "+": "reject" },
   BulkImportResponse: { status: /* @__PURE__ */ type("'success'"), data: { created: /* @__PURE__ */ type("number.integer"), processed: /* @__PURE__ */ type("number.integer"), archived: /* @__PURE__ */ type("number.integer"), "+": "reject" }, "+": "reject" },
-});
-__moduleSchemas = __schemas;
+})))();
 
-export const GetCheckApiKeyPositiveResponse = __schemas.GetCheckApiKeyPositiveResponse;
+export const GetCheckApiKeyPositiveResponse = /* @__PURE__ */ (() => __schemas.GetCheckApiKeyPositiveResponse)();
 export type GetCheckApiKeyPositiveResponse = typeof GetCheckApiKeyPositiveResponse.infer;
 
-export const PostForceSyncPositiveResponse = __schemas.PostForceSyncPositiveResponse;
+export const PostForceSyncPositiveResponse = /* @__PURE__ */ (() => __schemas.PostForceSyncPositiveResponse)();
 export type PostForceSyncPositiveResponse = typeof PostForceSyncPositiveResponse.infer;
 
-export const PostForceSyncRequestBody = __schemas.PostForceSyncRequestBody;
+export const PostForceSyncRequestBody = /* @__PURE__ */ (() => __schemas.PostForceSyncRequestBody)();
 export type PostForceSyncRequestBody = typeof PostForceSyncRequestBody.infer;
 
-export const PostPassthroughToolApiParameterTool = __schemas.PostPassthroughToolApiParameterTool;
+export const PostPassthroughToolApiParameterTool = /* @__PURE__ */ (() => __schemas.PostPassthroughToolApiParameterTool)();
 export type PostPassthroughToolApiParameterTool = typeof PostPassthroughToolApiParameterTool.infer;
 
-export const PostPassthroughToolApiParameterApi = __schemas.PostPassthroughToolApiParameterApi;
+export const PostPassthroughToolApiParameterApi = /* @__PURE__ */ (() => __schemas.PostPassthroughToolApiParameterApi)();
 export type PostPassthroughToolApiParameterApi = typeof PostPassthroughToolApiParameterApi.infer;
 
-export const PostPassthroughToolApiPositiveResponse = __schemas.PostPassthroughToolApiPositiveResponse;
+export const PostPassthroughToolApiPositiveResponse = /* @__PURE__ */ (() => __schemas.PostPassthroughToolApiPositiveResponse)();
 export type PostPassthroughToolApiPositiveResponse = typeof PostPassthroughToolApiPositiveResponse.infer;
 
-export const PostPassthroughToolApiRequestBody = __schemas.PostPassthroughToolApiRequestBody;
+export const PostPassthroughToolApiRequestBody = /* @__PURE__ */ (() => __schemas.PostPassthroughToolApiRequestBody)();
 export type PostPassthroughToolApiRequestBody = typeof PostPassthroughToolApiRequestBody.infer;
 
-export const DeleteIntegrationsIntegrationIdParameterIntegrationId = __schemas.DeleteIntegrationsIntegrationIdParameterIntegrationId;
+export const DeleteIntegrationsIntegrationIdParameterIntegrationId = /* @__PURE__ */ (() => __schemas.DeleteIntegrationsIntegrationIdParameterIntegrationId)();
 export type DeleteIntegrationsIntegrationIdParameterIntegrationId = typeof DeleteIntegrationsIntegrationIdParameterIntegrationId.infer;
 
-export const DeleteIntegrationsIntegrationIdPositiveResponse = __schemas.DeleteIntegrationsIntegrationIdPositiveResponse;
+export const DeleteIntegrationsIntegrationIdPositiveResponse = /* @__PURE__ */ (() => __schemas.DeleteIntegrationsIntegrationIdPositiveResponse)();
 export type DeleteIntegrationsIntegrationIdPositiveResponse = typeof DeleteIntegrationsIntegrationIdPositiveResponse.infer;
 
-export const DeleteIntegrationsIntegrationIdRequestBody = __schemas.DeleteIntegrationsIntegrationIdRequestBody;
+export const DeleteIntegrationsIntegrationIdRequestBody = /* @__PURE__ */ (() => __schemas.DeleteIntegrationsIntegrationIdRequestBody)();
 export type DeleteIntegrationsIntegrationIdRequestBody = typeof DeleteIntegrationsIntegrationIdRequestBody.infer;
 
-export const GetIntegrationsIntegrationIdParameterIntegrationId = __schemas.GetIntegrationsIntegrationIdParameterIntegrationId;
+export const GetIntegrationsIntegrationIdParameterIntegrationId = /* @__PURE__ */ (() => __schemas.GetIntegrationsIntegrationIdParameterIntegrationId)();
 export type GetIntegrationsIntegrationIdParameterIntegrationId = typeof GetIntegrationsIntegrationIdParameterIntegrationId.infer;
 
-export const GetIntegrationsIntegrationIdPositiveResponse = __schemas.GetIntegrationsIntegrationIdPositiveResponse;
+export const GetIntegrationsIntegrationIdPositiveResponse = /* @__PURE__ */ (() => __schemas.GetIntegrationsIntegrationIdPositiveResponse)();
 export type GetIntegrationsIntegrationIdPositiveResponse = typeof GetIntegrationsIntegrationIdPositiveResponse.infer;
 
-export const PutIntegrationsIntegrationIdEnabledParameterIntegrationId = __schemas.PutIntegrationsIntegrationIdEnabledParameterIntegrationId;
+export const PutIntegrationsIntegrationIdEnabledParameterIntegrationId = /* @__PURE__ */ (() => __schemas.PutIntegrationsIntegrationIdEnabledParameterIntegrationId)();
 export type PutIntegrationsIntegrationIdEnabledParameterIntegrationId = typeof PutIntegrationsIntegrationIdEnabledParameterIntegrationId.infer;
 
-export const PutIntegrationsIntegrationIdEnabledPositiveResponse = __schemas.PutIntegrationsIntegrationIdEnabledPositiveResponse;
+export const PutIntegrationsIntegrationIdEnabledPositiveResponse = /* @__PURE__ */ (() => __schemas.PutIntegrationsIntegrationIdEnabledPositiveResponse)();
 export type PutIntegrationsIntegrationIdEnabledPositiveResponse = typeof PutIntegrationsIntegrationIdEnabledPositiveResponse.infer;
 
-export const PutIntegrationsIntegrationIdEnabledRequestBody = __schemas.PutIntegrationsIntegrationIdEnabledRequestBody;
+export const PutIntegrationsIntegrationIdEnabledRequestBody = /* @__PURE__ */ (() => __schemas.PutIntegrationsIntegrationIdEnabledRequestBody)();
 export type PutIntegrationsIntegrationIdEnabledRequestBody = typeof PutIntegrationsIntegrationIdEnabledRequestBody.infer;
 
-export const PostIntegrationsIntegrationIdRelinkParameterIntegrationId = __schemas.PostIntegrationsIntegrationIdRelinkParameterIntegrationId;
+export const PostIntegrationsIntegrationIdRelinkParameterIntegrationId = /* @__PURE__ */ (() => __schemas.PostIntegrationsIntegrationIdRelinkParameterIntegrationId)();
 export type PostIntegrationsIntegrationIdRelinkParameterIntegrationId = typeof PostIntegrationsIntegrationIdRelinkParameterIntegrationId.infer;
 
-export const PostIntegrationsIntegrationIdRelinkPositiveResponse = __schemas.PostIntegrationsIntegrationIdRelinkPositiveResponse;
+export const PostIntegrationsIntegrationIdRelinkPositiveResponse = /* @__PURE__ */ (() => __schemas.PostIntegrationsIntegrationIdRelinkPositiveResponse)();
 export type PostIntegrationsIntegrationIdRelinkPositiveResponse = typeof PostIntegrationsIntegrationIdRelinkPositiveResponse.infer;
 
-export const PostIntegrationsIntegrationIdRelinkRequestBody = __schemas.PostIntegrationsIntegrationIdRelinkRequestBody;
+export const PostIntegrationsIntegrationIdRelinkRequestBody = /* @__PURE__ */ (() => __schemas.PostIntegrationsIntegrationIdRelinkRequestBody)();
 export type PostIntegrationsIntegrationIdRelinkRequestBody = typeof PostIntegrationsIntegrationIdRelinkRequestBody.infer;
 
-export const PostIntegrationsIntegrationIdSetupLinkParameterIntegrationId = __schemas.PostIntegrationsIntegrationIdSetupLinkParameterIntegrationId;
+export const PostIntegrationsIntegrationIdSetupLinkParameterIntegrationId = /* @__PURE__ */ (() => __schemas.PostIntegrationsIntegrationIdSetupLinkParameterIntegrationId)();
 export type PostIntegrationsIntegrationIdSetupLinkParameterIntegrationId = typeof PostIntegrationsIntegrationIdSetupLinkParameterIntegrationId.infer;
 
-export const PostIntegrationsIntegrationIdSetupLinkPositiveResponse = __schemas.PostIntegrationsIntegrationIdSetupLinkPositiveResponse;
+export const PostIntegrationsIntegrationIdSetupLinkPositiveResponse = /* @__PURE__ */ (() => __schemas.PostIntegrationsIntegrationIdSetupLinkPositiveResponse)();
 export type PostIntegrationsIntegrationIdSetupLinkPositiveResponse = typeof PostIntegrationsIntegrationIdSetupLinkPositiveResponse.infer;
 
-export const PostIntegrationsIntegrationIdSetupLinkRequestBody = __schemas.PostIntegrationsIntegrationIdSetupLinkRequestBody;
+export const PostIntegrationsIntegrationIdSetupLinkRequestBody = /* @__PURE__ */ (() => __schemas.PostIntegrationsIntegrationIdSetupLinkRequestBody)();
 export type PostIntegrationsIntegrationIdSetupLinkRequestBody = typeof PostIntegrationsIntegrationIdSetupLinkRequestBody.infer;
 
-export const GetIntegrationsIntegrationIdIntegrationFieldsParameterIntegrationId = __schemas.GetIntegrationsIntegrationIdIntegrationFieldsParameterIntegrationId;
+export const GetIntegrationsIntegrationIdIntegrationFieldsParameterIntegrationId = /* @__PURE__ */ (() => __schemas.GetIntegrationsIntegrationIdIntegrationFieldsParameterIntegrationId)();
 export type GetIntegrationsIntegrationIdIntegrationFieldsParameterIntegrationId = typeof GetIntegrationsIntegrationIdIntegrationFieldsParameterIntegrationId.infer;
 
-export const GetIntegrationsIntegrationIdIntegrationFieldsParameterCursor = __schemas.GetIntegrationsIntegrationIdIntegrationFieldsParameterCursor;
+export const GetIntegrationsIntegrationIdIntegrationFieldsParameterCursor = /* @__PURE__ */ (() => __schemas.GetIntegrationsIntegrationIdIntegrationFieldsParameterCursor)();
 export type GetIntegrationsIntegrationIdIntegrationFieldsParameterCursor = typeof GetIntegrationsIntegrationIdIntegrationFieldsParameterCursor.infer;
 
-export const GetIntegrationsIntegrationIdIntegrationFieldsParameterPageSize = __schemas.GetIntegrationsIntegrationIdIntegrationFieldsParameterPageSize;
+export const GetIntegrationsIntegrationIdIntegrationFieldsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetIntegrationsIntegrationIdIntegrationFieldsParameterPageSize)();
 export type GetIntegrationsIntegrationIdIntegrationFieldsParameterPageSize = typeof GetIntegrationsIntegrationIdIntegrationFieldsParameterPageSize.infer;
 
-export const GetIntegrationsIntegrationIdIntegrationFieldsPositiveResponse = __schemas.GetIntegrationsIntegrationIdIntegrationFieldsPositiveResponse;
+export const GetIntegrationsIntegrationIdIntegrationFieldsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetIntegrationsIntegrationIdIntegrationFieldsPositiveResponse)();
 export type GetIntegrationsIntegrationIdIntegrationFieldsPositiveResponse = typeof GetIntegrationsIntegrationIdIntegrationFieldsPositiveResponse.infer;
 
-export const PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationId = __schemas.PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationId;
+export const PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationId = /* @__PURE__ */ (() => __schemas.PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationId)();
 export type PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationId = typeof PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationId.infer;
 
-export const PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationFieldId = __schemas.PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationFieldId;
+export const PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationFieldId = /* @__PURE__ */ (() => __schemas.PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationFieldId)();
 export type PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationFieldId = typeof PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdParameterIntegrationFieldId.infer;
 
-export const PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdPositiveResponse = __schemas.PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdPositiveResponse;
+export const PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdPositiveResponse = /* @__PURE__ */ (() => __schemas.PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdPositiveResponse)();
 export type PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdPositiveResponse = typeof PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdPositiveResponse.infer;
 
-export const PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdRequestBody = __schemas.PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdRequestBody;
+export const PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdRequestBody = /* @__PURE__ */ (() => __schemas.PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdRequestBody)();
 export type PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdRequestBody = typeof PatchIntegrationsIntegrationIdIntegrationFieldsIntegrationFieldIdRequestBody.infer;
 
-export const GetIntegrationsIntegrationIdCustomFieldsParameterIntegrationId = __schemas.GetIntegrationsIntegrationIdCustomFieldsParameterIntegrationId;
+export const GetIntegrationsIntegrationIdCustomFieldsParameterIntegrationId = /* @__PURE__ */ (() => __schemas.GetIntegrationsIntegrationIdCustomFieldsParameterIntegrationId)();
 export type GetIntegrationsIntegrationIdCustomFieldsParameterIntegrationId = typeof GetIntegrationsIntegrationIdCustomFieldsParameterIntegrationId.infer;
 
-export const GetIntegrationsIntegrationIdCustomFieldsParameterCursor = __schemas.GetIntegrationsIntegrationIdCustomFieldsParameterCursor;
+export const GetIntegrationsIntegrationIdCustomFieldsParameterCursor = /* @__PURE__ */ (() => __schemas.GetIntegrationsIntegrationIdCustomFieldsParameterCursor)();
 export type GetIntegrationsIntegrationIdCustomFieldsParameterCursor = typeof GetIntegrationsIntegrationIdCustomFieldsParameterCursor.infer;
 
-export const GetIntegrationsIntegrationIdCustomFieldsParameterPageSize = __schemas.GetIntegrationsIntegrationIdCustomFieldsParameterPageSize;
+export const GetIntegrationsIntegrationIdCustomFieldsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetIntegrationsIntegrationIdCustomFieldsParameterPageSize)();
 export type GetIntegrationsIntegrationIdCustomFieldsParameterPageSize = typeof GetIntegrationsIntegrationIdCustomFieldsParameterPageSize.infer;
 
-export const GetIntegrationsIntegrationIdCustomFieldsPositiveResponse = __schemas.GetIntegrationsIntegrationIdCustomFieldsPositiveResponse;
+export const GetIntegrationsIntegrationIdCustomFieldsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetIntegrationsIntegrationIdCustomFieldsPositiveResponse)();
 export type GetIntegrationsIntegrationIdCustomFieldsPositiveResponse = typeof GetIntegrationsIntegrationIdCustomFieldsPositiveResponse.infer;
 
-export const PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterIntegrationId = __schemas.PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterIntegrationId;
+export const PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterIntegrationId = /* @__PURE__ */ (() => __schemas.PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterIntegrationId)();
 export type PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterIntegrationId = typeof PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterIntegrationId.infer;
 
-export const PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterCustomFieldId = __schemas.PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterCustomFieldId;
+export const PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterCustomFieldId = /* @__PURE__ */ (() => __schemas.PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterCustomFieldId)();
 export type PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterCustomFieldId = typeof PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdParameterCustomFieldId.infer;
 
-export const PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdPositiveResponse = __schemas.PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdPositiveResponse;
+export const PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdPositiveResponse = /* @__PURE__ */ (() => __schemas.PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdPositiveResponse)();
 export type PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdPositiveResponse = typeof PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdPositiveResponse.infer;
 
-export const PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdRequestBody = __schemas.PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdRequestBody;
+export const PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdRequestBody = /* @__PURE__ */ (() => __schemas.PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdRequestBody)();
 export type PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdRequestBody = typeof PutIntegrationsIntegrationIdCustomFieldsCustomFieldIdRequestBody.infer;
 
-export const GetToolsCategoryParameterCategory = __schemas.GetToolsCategoryParameterCategory;
+export const GetToolsCategoryParameterCategory = /* @__PURE__ */ (() => __schemas.GetToolsCategoryParameterCategory)();
 export type GetToolsCategoryParameterCategory = typeof GetToolsCategoryParameterCategory.infer;
 
-export const GetToolsCategoryPositiveResponse = __schemas.GetToolsCategoryPositiveResponse;
+export const GetToolsCategoryPositiveResponse = /* @__PURE__ */ (() => __schemas.GetToolsCategoryPositiveResponse)();
 export type GetToolsCategoryPositiveResponse = typeof GetToolsCategoryPositiveResponse.infer;
 
-export const PostHrisProvisioningGroupsGroupIdDiffParameterGroupId = __schemas.PostHrisProvisioningGroupsGroupIdDiffParameterGroupId;
+export const PostHrisProvisioningGroupsGroupIdDiffParameterGroupId = /* @__PURE__ */ (() => __schemas.PostHrisProvisioningGroupsGroupIdDiffParameterGroupId)();
 export type PostHrisProvisioningGroupsGroupIdDiffParameterGroupId = typeof PostHrisProvisioningGroupsGroupIdDiffParameterGroupId.infer;
 
-export const PostHrisProvisioningGroupsGroupIdDiffPositiveResponse = __schemas.PostHrisProvisioningGroupsGroupIdDiffPositiveResponse;
+export const PostHrisProvisioningGroupsGroupIdDiffPositiveResponse = /* @__PURE__ */ (() => __schemas.PostHrisProvisioningGroupsGroupIdDiffPositiveResponse)();
 export type PostHrisProvisioningGroupsGroupIdDiffPositiveResponse = typeof PostHrisProvisioningGroupsGroupIdDiffPositiveResponse.infer;
 
-export const PostHrisProvisioningGroupsGroupIdDiffRequestBody = __schemas.PostHrisProvisioningGroupsGroupIdDiffRequestBody;
+export const PostHrisProvisioningGroupsGroupIdDiffRequestBody = /* @__PURE__ */ (() => __schemas.PostHrisProvisioningGroupsGroupIdDiffRequestBody)();
 export type PostHrisProvisioningGroupsGroupIdDiffRequestBody = typeof PostHrisProvisioningGroupsGroupIdDiffRequestBody.infer;
 
-export const PostHrisProvisioningGroupsGroupIdSetupLinksParameterGroupId = __schemas.PostHrisProvisioningGroupsGroupIdSetupLinksParameterGroupId;
+export const PostHrisProvisioningGroupsGroupIdSetupLinksParameterGroupId = /* @__PURE__ */ (() => __schemas.PostHrisProvisioningGroupsGroupIdSetupLinksParameterGroupId)();
 export type PostHrisProvisioningGroupsGroupIdSetupLinksParameterGroupId = typeof PostHrisProvisioningGroupsGroupIdSetupLinksParameterGroupId.infer;
 
-export const PostHrisProvisioningGroupsGroupIdSetupLinksPositiveResponse = __schemas.PostHrisProvisioningGroupsGroupIdSetupLinksPositiveResponse;
+export const PostHrisProvisioningGroupsGroupIdSetupLinksPositiveResponse = /* @__PURE__ */ (() => __schemas.PostHrisProvisioningGroupsGroupIdSetupLinksPositiveResponse)();
 export type PostHrisProvisioningGroupsGroupIdSetupLinksPositiveResponse = typeof PostHrisProvisioningGroupsGroupIdSetupLinksPositiveResponse.infer;
 
-export const PostHrisProvisioningGroupsGroupIdSetupLinksRequestBody = __schemas.PostHrisProvisioningGroupsGroupIdSetupLinksRequestBody;
+export const PostHrisProvisioningGroupsGroupIdSetupLinksRequestBody = /* @__PURE__ */ (() => __schemas.PostHrisProvisioningGroupsGroupIdSetupLinksRequestBody)();
 export type PostHrisProvisioningGroupsGroupIdSetupLinksRequestBody = typeof PostHrisProvisioningGroupsGroupIdSetupLinksRequestBody.infer;
 
-export const GetHrisEmployeesParameterCursor = __schemas.GetHrisEmployeesParameterCursor;
+export const GetHrisEmployeesParameterCursor = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterCursor)();
 export type GetHrisEmployeesParameterCursor = typeof GetHrisEmployeesParameterCursor.infer;
 
-export const GetHrisEmployeesParameterPageSize = __schemas.GetHrisEmployeesParameterPageSize;
+export const GetHrisEmployeesParameterPageSize = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterPageSize)();
 export type GetHrisEmployeesParameterPageSize = typeof GetHrisEmployeesParameterPageSize.infer;
 
-export const GetHrisEmployeesParameterUpdatedAfter = __schemas.GetHrisEmployeesParameterUpdatedAfter;
+export const GetHrisEmployeesParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterUpdatedAfter)();
 export type GetHrisEmployeesParameterUpdatedAfter = typeof GetHrisEmployeesParameterUpdatedAfter.infer;
 
-export const GetHrisEmployeesParameterIncludeDeleted = __schemas.GetHrisEmployeesParameterIncludeDeleted;
+export const GetHrisEmployeesParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterIncludeDeleted)();
 export type GetHrisEmployeesParameterIncludeDeleted = typeof GetHrisEmployeesParameterIncludeDeleted.infer;
 
-export const GetHrisEmployeesParameterIgnoreUnsupportedFilters = __schemas.GetHrisEmployeesParameterIgnoreUnsupportedFilters;
+export const GetHrisEmployeesParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterIgnoreUnsupportedFilters)();
 export type GetHrisEmployeesParameterIgnoreUnsupportedFilters = typeof GetHrisEmployeesParameterIgnoreUnsupportedFilters.infer;
 
-export const GetHrisEmployeesParameterIds = __schemas.GetHrisEmployeesParameterIds;
+export const GetHrisEmployeesParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterIds)();
 export type GetHrisEmployeesParameterIds = typeof GetHrisEmployeesParameterIds.infer;
 
-export const GetHrisEmployeesParameterRemoteIds = __schemas.GetHrisEmployeesParameterRemoteIds;
+export const GetHrisEmployeesParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterRemoteIds)();
 export type GetHrisEmployeesParameterRemoteIds = typeof GetHrisEmployeesParameterRemoteIds.infer;
 
-export const GetHrisEmployeesParameterEmploymentStatus = __schemas.GetHrisEmployeesParameterEmploymentStatus;
+export const GetHrisEmployeesParameterEmploymentStatus = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterEmploymentStatus)();
 export type GetHrisEmployeesParameterEmploymentStatus = typeof GetHrisEmployeesParameterEmploymentStatus.infer;
 
-export const GetHrisEmployeesParameterEmploymentStatuses = __schemas.GetHrisEmployeesParameterEmploymentStatuses;
+export const GetHrisEmployeesParameterEmploymentStatuses = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterEmploymentStatuses)();
 export type GetHrisEmployeesParameterEmploymentStatuses = typeof GetHrisEmployeesParameterEmploymentStatuses.infer;
 
-export const GetHrisEmployeesParameterGroupIds = __schemas.GetHrisEmployeesParameterGroupIds;
+export const GetHrisEmployeesParameterGroupIds = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterGroupIds)();
 export type GetHrisEmployeesParameterGroupIds = typeof GetHrisEmployeesParameterGroupIds.infer;
 
-export const GetHrisEmployeesParameterLegalEntityIds = __schemas.GetHrisEmployeesParameterLegalEntityIds;
+export const GetHrisEmployeesParameterLegalEntityIds = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterLegalEntityIds)();
 export type GetHrisEmployeesParameterLegalEntityIds = typeof GetHrisEmployeesParameterLegalEntityIds.infer;
 
-export const GetHrisEmployeesParameterWorkLocationIds = __schemas.GetHrisEmployeesParameterWorkLocationIds;
+export const GetHrisEmployeesParameterWorkLocationIds = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterWorkLocationIds)();
 export type GetHrisEmployeesParameterWorkLocationIds = typeof GetHrisEmployeesParameterWorkLocationIds.infer;
 
-export const GetHrisEmployeesParameterWorkEmails = __schemas.GetHrisEmployeesParameterWorkEmails;
+export const GetHrisEmployeesParameterWorkEmails = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterWorkEmails)();
 export type GetHrisEmployeesParameterWorkEmails = typeof GetHrisEmployeesParameterWorkEmails.infer;
 
-export const GetHrisEmployeesParameterPersonalEmails = __schemas.GetHrisEmployeesParameterPersonalEmails;
+export const GetHrisEmployeesParameterPersonalEmails = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterPersonalEmails)();
 export type GetHrisEmployeesParameterPersonalEmails = typeof GetHrisEmployeesParameterPersonalEmails.infer;
 
-export const GetHrisEmployeesParameterCustomFields = __schemas.GetHrisEmployeesParameterCustomFields;
+export const GetHrisEmployeesParameterCustomFields = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesParameterCustomFields)();
 export type GetHrisEmployeesParameterCustomFields = typeof GetHrisEmployeesParameterCustomFields.infer;
 
-export const GetHrisEmployeesPositiveResponse = __schemas.GetHrisEmployeesPositiveResponse;
+export const GetHrisEmployeesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesPositiveResponse)();
 export type GetHrisEmployeesPositiveResponse = typeof GetHrisEmployeesPositiveResponse.infer;
 
-export const PostHrisEmployeesPositiveResponse = __schemas.PostHrisEmployeesPositiveResponse;
+export const PostHrisEmployeesPositiveResponse = /* @__PURE__ */ (() => __schemas.PostHrisEmployeesPositiveResponse)();
 export type PostHrisEmployeesPositiveResponse = typeof PostHrisEmployeesPositiveResponse.infer;
 
-export const PostHrisEmployeesRequestBody = __schemas.PostHrisEmployeesRequestBody;
+export const PostHrisEmployeesRequestBody = /* @__PURE__ */ (() => __schemas.PostHrisEmployeesRequestBody)();
 export type PostHrisEmployeesRequestBody = typeof PostHrisEmployeesRequestBody.infer;
 
-export const Schema1 = __schemas.Schema1;
+export const Schema1 = /* @__PURE__ */ (() => __schemas.Schema1)();
 export type Schema1 = typeof Schema1.infer;
 
-export const Schema2 = __schemas.Schema2;
+export const Schema2 = /* @__PURE__ */ (() => __schemas.Schema2)();
 export type Schema2 = typeof Schema2.infer;
 
-export const GetHrisEmployeesFormPositiveResponse = __schemas.GetHrisEmployeesFormPositiveResponse;
+export const GetHrisEmployeesFormPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisEmployeesFormPositiveResponse)();
 export type GetHrisEmployeesFormPositiveResponse = typeof GetHrisEmployeesFormPositiveResponse.infer;
 
-export const PostHrisEmployeesFormPositiveResponse = __schemas.PostHrisEmployeesFormPositiveResponse;
+export const PostHrisEmployeesFormPositiveResponse = /* @__PURE__ */ (() => __schemas.PostHrisEmployeesFormPositiveResponse)();
 export type PostHrisEmployeesFormPositiveResponse = typeof PostHrisEmployeesFormPositiveResponse.infer;
 
-export const Schema6 = __schemas.Schema6;
+export const Schema6 = /* @__PURE__ */ (() => __schemas.Schema6)();
 export type Schema6 = typeof Schema6.infer;
 
-export const Schema4 = __schemas.Schema4;
+export const Schema4 = /* @__PURE__ */ (() => __schemas.Schema4)();
 export type Schema4 = typeof Schema4.infer;
 
-export const Schema5 = __schemas.Schema5;
+export const Schema5 = /* @__PURE__ */ (() => __schemas.Schema5)();
 export type Schema5 = typeof Schema5.infer;
 
-export const Schema3 = __schemas.Schema3;
+export const Schema3 = /* @__PURE__ */ (() => __schemas.Schema3)();
 export type Schema3 = typeof Schema3.infer;
 
-export const PostHrisEmployeesFormRequestBody = __schemas.PostHrisEmployeesFormRequestBody;
+export const PostHrisEmployeesFormRequestBody = /* @__PURE__ */ (() => __schemas.PostHrisEmployeesFormRequestBody)();
 export type PostHrisEmployeesFormRequestBody = typeof PostHrisEmployeesFormRequestBody.infer;
 
-export const PatchHrisEmployeesEmployeeIdParameterEmployeeId = __schemas.PatchHrisEmployeesEmployeeIdParameterEmployeeId;
+export const PatchHrisEmployeesEmployeeIdParameterEmployeeId = /* @__PURE__ */ (() => __schemas.PatchHrisEmployeesEmployeeIdParameterEmployeeId)();
 export type PatchHrisEmployeesEmployeeIdParameterEmployeeId = typeof PatchHrisEmployeesEmployeeIdParameterEmployeeId.infer;
 
-export const PatchHrisEmployeesEmployeeIdPositiveResponse = __schemas.PatchHrisEmployeesEmployeeIdPositiveResponse;
+export const PatchHrisEmployeesEmployeeIdPositiveResponse = /* @__PURE__ */ (() => __schemas.PatchHrisEmployeesEmployeeIdPositiveResponse)();
 export type PatchHrisEmployeesEmployeeIdPositiveResponse = typeof PatchHrisEmployeesEmployeeIdPositiveResponse.infer;
 
-export const PatchHrisEmployeesEmployeeIdRequestBody = __schemas.PatchHrisEmployeesEmployeeIdRequestBody;
+export const PatchHrisEmployeesEmployeeIdRequestBody = /* @__PURE__ */ (() => __schemas.PatchHrisEmployeesEmployeeIdRequestBody)();
 export type PatchHrisEmployeesEmployeeIdRequestBody = typeof PatchHrisEmployeesEmployeeIdRequestBody.infer;
 
-export const PostHrisEmployeesEmployeeIdDocumentsParameterEmployeeId = __schemas.PostHrisEmployeesEmployeeIdDocumentsParameterEmployeeId;
+export const PostHrisEmployeesEmployeeIdDocumentsParameterEmployeeId = /* @__PURE__ */ (() => __schemas.PostHrisEmployeesEmployeeIdDocumentsParameterEmployeeId)();
 export type PostHrisEmployeesEmployeeIdDocumentsParameterEmployeeId = typeof PostHrisEmployeesEmployeeIdDocumentsParameterEmployeeId.infer;
 
-export const PostHrisEmployeesEmployeeIdDocumentsPositiveResponse = __schemas.PostHrisEmployeesEmployeeIdDocumentsPositiveResponse;
+export const PostHrisEmployeesEmployeeIdDocumentsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostHrisEmployeesEmployeeIdDocumentsPositiveResponse)();
 export type PostHrisEmployeesEmployeeIdDocumentsPositiveResponse = typeof PostHrisEmployeesEmployeeIdDocumentsPositiveResponse.infer;
 
-export const PostHrisEmployeesEmployeeIdDocumentsRequestBody = __schemas.PostHrisEmployeesEmployeeIdDocumentsRequestBody;
+export const PostHrisEmployeesEmployeeIdDocumentsRequestBody = /* @__PURE__ */ (() => __schemas.PostHrisEmployeesEmployeeIdDocumentsRequestBody)();
 export type PostHrisEmployeesEmployeeIdDocumentsRequestBody = typeof PostHrisEmployeesEmployeeIdDocumentsRequestBody.infer;
 
-export const GetHrisEmployeeDocumentCategoriesParameterCursor = __schemas.GetHrisEmployeeDocumentCategoriesParameterCursor;
+export const GetHrisEmployeeDocumentCategoriesParameterCursor = /* @__PURE__ */ (() => __schemas.GetHrisEmployeeDocumentCategoriesParameterCursor)();
 export type GetHrisEmployeeDocumentCategoriesParameterCursor = typeof GetHrisEmployeeDocumentCategoriesParameterCursor.infer;
 
-export const GetHrisEmployeeDocumentCategoriesParameterPageSize = __schemas.GetHrisEmployeeDocumentCategoriesParameterPageSize;
+export const GetHrisEmployeeDocumentCategoriesParameterPageSize = /* @__PURE__ */ (() => __schemas.GetHrisEmployeeDocumentCategoriesParameterPageSize)();
 export type GetHrisEmployeeDocumentCategoriesParameterPageSize = typeof GetHrisEmployeeDocumentCategoriesParameterPageSize.infer;
 
-export const GetHrisEmployeeDocumentCategoriesParameterUpdatedAfter = __schemas.GetHrisEmployeeDocumentCategoriesParameterUpdatedAfter;
+export const GetHrisEmployeeDocumentCategoriesParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetHrisEmployeeDocumentCategoriesParameterUpdatedAfter)();
 export type GetHrisEmployeeDocumentCategoriesParameterUpdatedAfter = typeof GetHrisEmployeeDocumentCategoriesParameterUpdatedAfter.infer;
 
-export const GetHrisEmployeeDocumentCategoriesParameterIncludeDeleted = __schemas.GetHrisEmployeeDocumentCategoriesParameterIncludeDeleted;
+export const GetHrisEmployeeDocumentCategoriesParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetHrisEmployeeDocumentCategoriesParameterIncludeDeleted)();
 export type GetHrisEmployeeDocumentCategoriesParameterIncludeDeleted = typeof GetHrisEmployeeDocumentCategoriesParameterIncludeDeleted.infer;
 
-export const GetHrisEmployeeDocumentCategoriesParameterIgnoreUnsupportedFilters = __schemas.GetHrisEmployeeDocumentCategoriesParameterIgnoreUnsupportedFilters;
+export const GetHrisEmployeeDocumentCategoriesParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetHrisEmployeeDocumentCategoriesParameterIgnoreUnsupportedFilters)();
 export type GetHrisEmployeeDocumentCategoriesParameterIgnoreUnsupportedFilters = typeof GetHrisEmployeeDocumentCategoriesParameterIgnoreUnsupportedFilters.infer;
 
-export const GetHrisEmployeeDocumentCategoriesParameterIds = __schemas.GetHrisEmployeeDocumentCategoriesParameterIds;
+export const GetHrisEmployeeDocumentCategoriesParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisEmployeeDocumentCategoriesParameterIds)();
 export type GetHrisEmployeeDocumentCategoriesParameterIds = typeof GetHrisEmployeeDocumentCategoriesParameterIds.infer;
 
-export const GetHrisEmployeeDocumentCategoriesParameterRemoteIds = __schemas.GetHrisEmployeeDocumentCategoriesParameterRemoteIds;
+export const GetHrisEmployeeDocumentCategoriesParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisEmployeeDocumentCategoriesParameterRemoteIds)();
 export type GetHrisEmployeeDocumentCategoriesParameterRemoteIds = typeof GetHrisEmployeeDocumentCategoriesParameterRemoteIds.infer;
 
-export const GetHrisEmployeeDocumentCategoriesPositiveResponse = __schemas.GetHrisEmployeeDocumentCategoriesPositiveResponse;
+export const GetHrisEmployeeDocumentCategoriesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisEmployeeDocumentCategoriesPositiveResponse)();
 export type GetHrisEmployeeDocumentCategoriesPositiveResponse = typeof GetHrisEmployeeDocumentCategoriesPositiveResponse.infer;
 
-export const GetHrisTeamsParameterCursor = __schemas.GetHrisTeamsParameterCursor;
+export const GetHrisTeamsParameterCursor = /* @__PURE__ */ (() => __schemas.GetHrisTeamsParameterCursor)();
 export type GetHrisTeamsParameterCursor = typeof GetHrisTeamsParameterCursor.infer;
 
-export const GetHrisTeamsParameterPageSize = __schemas.GetHrisTeamsParameterPageSize;
+export const GetHrisTeamsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetHrisTeamsParameterPageSize)();
 export type GetHrisTeamsParameterPageSize = typeof GetHrisTeamsParameterPageSize.infer;
 
-export const GetHrisTeamsParameterUpdatedAfter = __schemas.GetHrisTeamsParameterUpdatedAfter;
+export const GetHrisTeamsParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetHrisTeamsParameterUpdatedAfter)();
 export type GetHrisTeamsParameterUpdatedAfter = typeof GetHrisTeamsParameterUpdatedAfter.infer;
 
-export const GetHrisTeamsParameterIncludeDeleted = __schemas.GetHrisTeamsParameterIncludeDeleted;
+export const GetHrisTeamsParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetHrisTeamsParameterIncludeDeleted)();
 export type GetHrisTeamsParameterIncludeDeleted = typeof GetHrisTeamsParameterIncludeDeleted.infer;
 
-export const GetHrisTeamsParameterIgnoreUnsupportedFilters = __schemas.GetHrisTeamsParameterIgnoreUnsupportedFilters;
+export const GetHrisTeamsParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetHrisTeamsParameterIgnoreUnsupportedFilters)();
 export type GetHrisTeamsParameterIgnoreUnsupportedFilters = typeof GetHrisTeamsParameterIgnoreUnsupportedFilters.infer;
 
-export const GetHrisTeamsParameterIds = __schemas.GetHrisTeamsParameterIds;
+export const GetHrisTeamsParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisTeamsParameterIds)();
 export type GetHrisTeamsParameterIds = typeof GetHrisTeamsParameterIds.infer;
 
-export const GetHrisTeamsParameterRemoteIds = __schemas.GetHrisTeamsParameterRemoteIds;
+export const GetHrisTeamsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisTeamsParameterRemoteIds)();
 export type GetHrisTeamsParameterRemoteIds = typeof GetHrisTeamsParameterRemoteIds.infer;
 
-export const GetHrisTeamsPositiveResponse = __schemas.GetHrisTeamsPositiveResponse;
+export const GetHrisTeamsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisTeamsPositiveResponse)();
 export type GetHrisTeamsPositiveResponse = typeof GetHrisTeamsPositiveResponse.infer;
 
-export const GetHrisGroupsParameterCursor = __schemas.GetHrisGroupsParameterCursor;
+export const GetHrisGroupsParameterCursor = /* @__PURE__ */ (() => __schemas.GetHrisGroupsParameterCursor)();
 export type GetHrisGroupsParameterCursor = typeof GetHrisGroupsParameterCursor.infer;
 
-export const GetHrisGroupsParameterPageSize = __schemas.GetHrisGroupsParameterPageSize;
+export const GetHrisGroupsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetHrisGroupsParameterPageSize)();
 export type GetHrisGroupsParameterPageSize = typeof GetHrisGroupsParameterPageSize.infer;
 
-export const GetHrisGroupsParameterUpdatedAfter = __schemas.GetHrisGroupsParameterUpdatedAfter;
+export const GetHrisGroupsParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetHrisGroupsParameterUpdatedAfter)();
 export type GetHrisGroupsParameterUpdatedAfter = typeof GetHrisGroupsParameterUpdatedAfter.infer;
 
-export const GetHrisGroupsParameterIncludeDeleted = __schemas.GetHrisGroupsParameterIncludeDeleted;
+export const GetHrisGroupsParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetHrisGroupsParameterIncludeDeleted)();
 export type GetHrisGroupsParameterIncludeDeleted = typeof GetHrisGroupsParameterIncludeDeleted.infer;
 
-export const GetHrisGroupsParameterIgnoreUnsupportedFilters = __schemas.GetHrisGroupsParameterIgnoreUnsupportedFilters;
+export const GetHrisGroupsParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetHrisGroupsParameterIgnoreUnsupportedFilters)();
 export type GetHrisGroupsParameterIgnoreUnsupportedFilters = typeof GetHrisGroupsParameterIgnoreUnsupportedFilters.infer;
 
-export const GetHrisGroupsParameterIds = __schemas.GetHrisGroupsParameterIds;
+export const GetHrisGroupsParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisGroupsParameterIds)();
 export type GetHrisGroupsParameterIds = typeof GetHrisGroupsParameterIds.infer;
 
-export const GetHrisGroupsParameterRemoteIds = __schemas.GetHrisGroupsParameterRemoteIds;
+export const GetHrisGroupsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisGroupsParameterRemoteIds)();
 export type GetHrisGroupsParameterRemoteIds = typeof GetHrisGroupsParameterRemoteIds.infer;
 
-export const GetHrisGroupsParameterTypes = __schemas.GetHrisGroupsParameterTypes;
+export const GetHrisGroupsParameterTypes = /* @__PURE__ */ (() => __schemas.GetHrisGroupsParameterTypes)();
 export type GetHrisGroupsParameterTypes = typeof GetHrisGroupsParameterTypes.infer;
 
-export const GetHrisGroupsParameterNameContains = __schemas.GetHrisGroupsParameterNameContains;
+export const GetHrisGroupsParameterNameContains = /* @__PURE__ */ (() => __schemas.GetHrisGroupsParameterNameContains)();
 export type GetHrisGroupsParameterNameContains = typeof GetHrisGroupsParameterNameContains.infer;
 
-export const GetHrisGroupsPositiveResponse = __schemas.GetHrisGroupsPositiveResponse;
+export const GetHrisGroupsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisGroupsPositiveResponse)();
 export type GetHrisGroupsPositiveResponse = typeof GetHrisGroupsPositiveResponse.infer;
 
-export const GetHrisEmploymentsParameterCursor = __schemas.GetHrisEmploymentsParameterCursor;
+export const GetHrisEmploymentsParameterCursor = /* @__PURE__ */ (() => __schemas.GetHrisEmploymentsParameterCursor)();
 export type GetHrisEmploymentsParameterCursor = typeof GetHrisEmploymentsParameterCursor.infer;
 
-export const GetHrisEmploymentsParameterPageSize = __schemas.GetHrisEmploymentsParameterPageSize;
+export const GetHrisEmploymentsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetHrisEmploymentsParameterPageSize)();
 export type GetHrisEmploymentsParameterPageSize = typeof GetHrisEmploymentsParameterPageSize.infer;
 
-export const GetHrisEmploymentsParameterUpdatedAfter = __schemas.GetHrisEmploymentsParameterUpdatedAfter;
+export const GetHrisEmploymentsParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetHrisEmploymentsParameterUpdatedAfter)();
 export type GetHrisEmploymentsParameterUpdatedAfter = typeof GetHrisEmploymentsParameterUpdatedAfter.infer;
 
-export const GetHrisEmploymentsParameterIncludeDeleted = __schemas.GetHrisEmploymentsParameterIncludeDeleted;
+export const GetHrisEmploymentsParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetHrisEmploymentsParameterIncludeDeleted)();
 export type GetHrisEmploymentsParameterIncludeDeleted = typeof GetHrisEmploymentsParameterIncludeDeleted.infer;
 
-export const GetHrisEmploymentsParameterIgnoreUnsupportedFilters = __schemas.GetHrisEmploymentsParameterIgnoreUnsupportedFilters;
+export const GetHrisEmploymentsParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetHrisEmploymentsParameterIgnoreUnsupportedFilters)();
 export type GetHrisEmploymentsParameterIgnoreUnsupportedFilters = typeof GetHrisEmploymentsParameterIgnoreUnsupportedFilters.infer;
 
-export const GetHrisEmploymentsParameterIds = __schemas.GetHrisEmploymentsParameterIds;
+export const GetHrisEmploymentsParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisEmploymentsParameterIds)();
 export type GetHrisEmploymentsParameterIds = typeof GetHrisEmploymentsParameterIds.infer;
 
-export const GetHrisEmploymentsParameterRemoteIds = __schemas.GetHrisEmploymentsParameterRemoteIds;
+export const GetHrisEmploymentsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisEmploymentsParameterRemoteIds)();
 export type GetHrisEmploymentsParameterRemoteIds = typeof GetHrisEmploymentsParameterRemoteIds.infer;
 
-export const GetHrisEmploymentsPositiveResponse = __schemas.GetHrisEmploymentsPositiveResponse;
+export const GetHrisEmploymentsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisEmploymentsPositiveResponse)();
 export type GetHrisEmploymentsPositiveResponse = typeof GetHrisEmploymentsPositiveResponse.infer;
 
-export const GetHrisLocationsParameterCursor = __schemas.GetHrisLocationsParameterCursor;
+export const GetHrisLocationsParameterCursor = /* @__PURE__ */ (() => __schemas.GetHrisLocationsParameterCursor)();
 export type GetHrisLocationsParameterCursor = typeof GetHrisLocationsParameterCursor.infer;
 
-export const GetHrisLocationsParameterPageSize = __schemas.GetHrisLocationsParameterPageSize;
+export const GetHrisLocationsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetHrisLocationsParameterPageSize)();
 export type GetHrisLocationsParameterPageSize = typeof GetHrisLocationsParameterPageSize.infer;
 
-export const GetHrisLocationsParameterUpdatedAfter = __schemas.GetHrisLocationsParameterUpdatedAfter;
+export const GetHrisLocationsParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetHrisLocationsParameterUpdatedAfter)();
 export type GetHrisLocationsParameterUpdatedAfter = typeof GetHrisLocationsParameterUpdatedAfter.infer;
 
-export const GetHrisLocationsParameterIncludeDeleted = __schemas.GetHrisLocationsParameterIncludeDeleted;
+export const GetHrisLocationsParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetHrisLocationsParameterIncludeDeleted)();
 export type GetHrisLocationsParameterIncludeDeleted = typeof GetHrisLocationsParameterIncludeDeleted.infer;
 
-export const GetHrisLocationsParameterIgnoreUnsupportedFilters = __schemas.GetHrisLocationsParameterIgnoreUnsupportedFilters;
+export const GetHrisLocationsParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetHrisLocationsParameterIgnoreUnsupportedFilters)();
 export type GetHrisLocationsParameterIgnoreUnsupportedFilters = typeof GetHrisLocationsParameterIgnoreUnsupportedFilters.infer;
 
-export const GetHrisLocationsParameterIds = __schemas.GetHrisLocationsParameterIds;
+export const GetHrisLocationsParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisLocationsParameterIds)();
 export type GetHrisLocationsParameterIds = typeof GetHrisLocationsParameterIds.infer;
 
-export const GetHrisLocationsParameterRemoteIds = __schemas.GetHrisLocationsParameterRemoteIds;
+export const GetHrisLocationsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisLocationsParameterRemoteIds)();
 export type GetHrisLocationsParameterRemoteIds = typeof GetHrisLocationsParameterRemoteIds.infer;
 
-export const GetHrisLocationsParameterNameContains = __schemas.GetHrisLocationsParameterNameContains;
+export const GetHrisLocationsParameterNameContains = /* @__PURE__ */ (() => __schemas.GetHrisLocationsParameterNameContains)();
 export type GetHrisLocationsParameterNameContains = typeof GetHrisLocationsParameterNameContains.infer;
 
-export const GetHrisLocationsPositiveResponse = __schemas.GetHrisLocationsPositiveResponse;
+export const GetHrisLocationsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisLocationsPositiveResponse)();
 export type GetHrisLocationsPositiveResponse = typeof GetHrisLocationsPositiveResponse.infer;
 
-export const GetHrisAbsenceTypesParameterCursor = __schemas.GetHrisAbsenceTypesParameterCursor;
+export const GetHrisAbsenceTypesParameterCursor = /* @__PURE__ */ (() => __schemas.GetHrisAbsenceTypesParameterCursor)();
 export type GetHrisAbsenceTypesParameterCursor = typeof GetHrisAbsenceTypesParameterCursor.infer;
 
-export const GetHrisAbsenceTypesParameterPageSize = __schemas.GetHrisAbsenceTypesParameterPageSize;
+export const GetHrisAbsenceTypesParameterPageSize = /* @__PURE__ */ (() => __schemas.GetHrisAbsenceTypesParameterPageSize)();
 export type GetHrisAbsenceTypesParameterPageSize = typeof GetHrisAbsenceTypesParameterPageSize.infer;
 
-export const GetHrisAbsenceTypesParameterUpdatedAfter = __schemas.GetHrisAbsenceTypesParameterUpdatedAfter;
+export const GetHrisAbsenceTypesParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetHrisAbsenceTypesParameterUpdatedAfter)();
 export type GetHrisAbsenceTypesParameterUpdatedAfter = typeof GetHrisAbsenceTypesParameterUpdatedAfter.infer;
 
-export const GetHrisAbsenceTypesParameterIncludeDeleted = __schemas.GetHrisAbsenceTypesParameterIncludeDeleted;
+export const GetHrisAbsenceTypesParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetHrisAbsenceTypesParameterIncludeDeleted)();
 export type GetHrisAbsenceTypesParameterIncludeDeleted = typeof GetHrisAbsenceTypesParameterIncludeDeleted.infer;
 
-export const GetHrisAbsenceTypesParameterIgnoreUnsupportedFilters = __schemas.GetHrisAbsenceTypesParameterIgnoreUnsupportedFilters;
+export const GetHrisAbsenceTypesParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetHrisAbsenceTypesParameterIgnoreUnsupportedFilters)();
 export type GetHrisAbsenceTypesParameterIgnoreUnsupportedFilters = typeof GetHrisAbsenceTypesParameterIgnoreUnsupportedFilters.infer;
 
-export const GetHrisAbsenceTypesParameterIds = __schemas.GetHrisAbsenceTypesParameterIds;
+export const GetHrisAbsenceTypesParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisAbsenceTypesParameterIds)();
 export type GetHrisAbsenceTypesParameterIds = typeof GetHrisAbsenceTypesParameterIds.infer;
 
-export const GetHrisAbsenceTypesParameterRemoteIds = __schemas.GetHrisAbsenceTypesParameterRemoteIds;
+export const GetHrisAbsenceTypesParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisAbsenceTypesParameterRemoteIds)();
 export type GetHrisAbsenceTypesParameterRemoteIds = typeof GetHrisAbsenceTypesParameterRemoteIds.infer;
 
-export const GetHrisAbsenceTypesPositiveResponse = __schemas.GetHrisAbsenceTypesPositiveResponse;
+export const GetHrisAbsenceTypesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisAbsenceTypesPositiveResponse)();
 export type GetHrisAbsenceTypesPositiveResponse = typeof GetHrisAbsenceTypesPositiveResponse.infer;
 
-export const GetHrisTimeOffBalancesParameterCursor = __schemas.GetHrisTimeOffBalancesParameterCursor;
+export const GetHrisTimeOffBalancesParameterCursor = /* @__PURE__ */ (() => __schemas.GetHrisTimeOffBalancesParameterCursor)();
 export type GetHrisTimeOffBalancesParameterCursor = typeof GetHrisTimeOffBalancesParameterCursor.infer;
 
-export const GetHrisTimeOffBalancesParameterPageSize = __schemas.GetHrisTimeOffBalancesParameterPageSize;
+export const GetHrisTimeOffBalancesParameterPageSize = /* @__PURE__ */ (() => __schemas.GetHrisTimeOffBalancesParameterPageSize)();
 export type GetHrisTimeOffBalancesParameterPageSize = typeof GetHrisTimeOffBalancesParameterPageSize.infer;
 
-export const GetHrisTimeOffBalancesParameterUpdatedAfter = __schemas.GetHrisTimeOffBalancesParameterUpdatedAfter;
+export const GetHrisTimeOffBalancesParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetHrisTimeOffBalancesParameterUpdatedAfter)();
 export type GetHrisTimeOffBalancesParameterUpdatedAfter = typeof GetHrisTimeOffBalancesParameterUpdatedAfter.infer;
 
-export const GetHrisTimeOffBalancesParameterIncludeDeleted = __schemas.GetHrisTimeOffBalancesParameterIncludeDeleted;
+export const GetHrisTimeOffBalancesParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetHrisTimeOffBalancesParameterIncludeDeleted)();
 export type GetHrisTimeOffBalancesParameterIncludeDeleted = typeof GetHrisTimeOffBalancesParameterIncludeDeleted.infer;
 
-export const GetHrisTimeOffBalancesParameterIgnoreUnsupportedFilters = __schemas.GetHrisTimeOffBalancesParameterIgnoreUnsupportedFilters;
+export const GetHrisTimeOffBalancesParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetHrisTimeOffBalancesParameterIgnoreUnsupportedFilters)();
 export type GetHrisTimeOffBalancesParameterIgnoreUnsupportedFilters = typeof GetHrisTimeOffBalancesParameterIgnoreUnsupportedFilters.infer;
 
-export const GetHrisTimeOffBalancesParameterIds = __schemas.GetHrisTimeOffBalancesParameterIds;
+export const GetHrisTimeOffBalancesParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisTimeOffBalancesParameterIds)();
 export type GetHrisTimeOffBalancesParameterIds = typeof GetHrisTimeOffBalancesParameterIds.infer;
 
-export const GetHrisTimeOffBalancesParameterRemoteIds = __schemas.GetHrisTimeOffBalancesParameterRemoteIds;
+export const GetHrisTimeOffBalancesParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisTimeOffBalancesParameterRemoteIds)();
 export type GetHrisTimeOffBalancesParameterRemoteIds = typeof GetHrisTimeOffBalancesParameterRemoteIds.infer;
 
-export const GetHrisTimeOffBalancesParameterEmployeeId = __schemas.GetHrisTimeOffBalancesParameterEmployeeId;
+export const GetHrisTimeOffBalancesParameterEmployeeId = /* @__PURE__ */ (() => __schemas.GetHrisTimeOffBalancesParameterEmployeeId)();
 export type GetHrisTimeOffBalancesParameterEmployeeId = typeof GetHrisTimeOffBalancesParameterEmployeeId.infer;
 
-export const GetHrisTimeOffBalancesPositiveResponse = __schemas.GetHrisTimeOffBalancesPositiveResponse;
+export const GetHrisTimeOffBalancesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisTimeOffBalancesPositiveResponse)();
 export type GetHrisTimeOffBalancesPositiveResponse = typeof GetHrisTimeOffBalancesPositiveResponse.infer;
 
-export const GetHrisAbsencesParameterCursor = __schemas.GetHrisAbsencesParameterCursor;
+export const GetHrisAbsencesParameterCursor = /* @__PURE__ */ (() => __schemas.GetHrisAbsencesParameterCursor)();
 export type GetHrisAbsencesParameterCursor = typeof GetHrisAbsencesParameterCursor.infer;
 
-export const GetHrisAbsencesParameterPageSize = __schemas.GetHrisAbsencesParameterPageSize;
+export const GetHrisAbsencesParameterPageSize = /* @__PURE__ */ (() => __schemas.GetHrisAbsencesParameterPageSize)();
 export type GetHrisAbsencesParameterPageSize = typeof GetHrisAbsencesParameterPageSize.infer;
 
-export const GetHrisAbsencesParameterUpdatedAfter = __schemas.GetHrisAbsencesParameterUpdatedAfter;
+export const GetHrisAbsencesParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetHrisAbsencesParameterUpdatedAfter)();
 export type GetHrisAbsencesParameterUpdatedAfter = typeof GetHrisAbsencesParameterUpdatedAfter.infer;
 
-export const GetHrisAbsencesParameterIncludeDeleted = __schemas.GetHrisAbsencesParameterIncludeDeleted;
+export const GetHrisAbsencesParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetHrisAbsencesParameterIncludeDeleted)();
 export type GetHrisAbsencesParameterIncludeDeleted = typeof GetHrisAbsencesParameterIncludeDeleted.infer;
 
-export const GetHrisAbsencesParameterIgnoreUnsupportedFilters = __schemas.GetHrisAbsencesParameterIgnoreUnsupportedFilters;
+export const GetHrisAbsencesParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetHrisAbsencesParameterIgnoreUnsupportedFilters)();
 export type GetHrisAbsencesParameterIgnoreUnsupportedFilters = typeof GetHrisAbsencesParameterIgnoreUnsupportedFilters.infer;
 
-export const GetHrisAbsencesParameterIds = __schemas.GetHrisAbsencesParameterIds;
+export const GetHrisAbsencesParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisAbsencesParameterIds)();
 export type GetHrisAbsencesParameterIds = typeof GetHrisAbsencesParameterIds.infer;
 
-export const GetHrisAbsencesParameterRemoteIds = __schemas.GetHrisAbsencesParameterRemoteIds;
+export const GetHrisAbsencesParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisAbsencesParameterRemoteIds)();
 export type GetHrisAbsencesParameterRemoteIds = typeof GetHrisAbsencesParameterRemoteIds.infer;
 
-export const GetHrisAbsencesParameterDateFrom = __schemas.GetHrisAbsencesParameterDateFrom;
+export const GetHrisAbsencesParameterDateFrom = /* @__PURE__ */ (() => __schemas.GetHrisAbsencesParameterDateFrom)();
 export type GetHrisAbsencesParameterDateFrom = typeof GetHrisAbsencesParameterDateFrom.infer;
 
-export const GetHrisAbsencesParameterDateUntil = __schemas.GetHrisAbsencesParameterDateUntil;
+export const GetHrisAbsencesParameterDateUntil = /* @__PURE__ */ (() => __schemas.GetHrisAbsencesParameterDateUntil)();
 export type GetHrisAbsencesParameterDateUntil = typeof GetHrisAbsencesParameterDateUntil.infer;
 
-export const GetHrisAbsencesParameterTypeIds = __schemas.GetHrisAbsencesParameterTypeIds;
+export const GetHrisAbsencesParameterTypeIds = /* @__PURE__ */ (() => __schemas.GetHrisAbsencesParameterTypeIds)();
 export type GetHrisAbsencesParameterTypeIds = typeof GetHrisAbsencesParameterTypeIds.infer;
 
-export const GetHrisAbsencesParameterEmployeeId = __schemas.GetHrisAbsencesParameterEmployeeId;
+export const GetHrisAbsencesParameterEmployeeId = /* @__PURE__ */ (() => __schemas.GetHrisAbsencesParameterEmployeeId)();
 export type GetHrisAbsencesParameterEmployeeId = typeof GetHrisAbsencesParameterEmployeeId.infer;
 
-export const GetHrisAbsencesParameterTimeFrom = __schemas.GetHrisAbsencesParameterTimeFrom;
+export const GetHrisAbsencesParameterTimeFrom = /* @__PURE__ */ (() => __schemas.GetHrisAbsencesParameterTimeFrom)();
 export type GetHrisAbsencesParameterTimeFrom = typeof GetHrisAbsencesParameterTimeFrom.infer;
 
-export const GetHrisAbsencesParameterTimeUntil = __schemas.GetHrisAbsencesParameterTimeUntil;
+export const GetHrisAbsencesParameterTimeUntil = /* @__PURE__ */ (() => __schemas.GetHrisAbsencesParameterTimeUntil)();
 export type GetHrisAbsencesParameterTimeUntil = typeof GetHrisAbsencesParameterTimeUntil.infer;
 
-export const GetHrisAbsencesPositiveResponse = __schemas.GetHrisAbsencesPositiveResponse;
+export const GetHrisAbsencesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisAbsencesPositiveResponse)();
 export type GetHrisAbsencesPositiveResponse = typeof GetHrisAbsencesPositiveResponse.infer;
 
-export const PostHrisAbsencesPositiveResponse = __schemas.PostHrisAbsencesPositiveResponse;
+export const PostHrisAbsencesPositiveResponse = /* @__PURE__ */ (() => __schemas.PostHrisAbsencesPositiveResponse)();
 export type PostHrisAbsencesPositiveResponse = typeof PostHrisAbsencesPositiveResponse.infer;
 
-export const PostHrisAbsencesRequestBody = __schemas.PostHrisAbsencesRequestBody;
+export const PostHrisAbsencesRequestBody = /* @__PURE__ */ (() => __schemas.PostHrisAbsencesRequestBody)();
 export type PostHrisAbsencesRequestBody = typeof PostHrisAbsencesRequestBody.infer;
 
-export const DeleteHrisAbsencesAbsenceIdParameterAbsenceId = __schemas.DeleteHrisAbsencesAbsenceIdParameterAbsenceId;
+export const DeleteHrisAbsencesAbsenceIdParameterAbsenceId = /* @__PURE__ */ (() => __schemas.DeleteHrisAbsencesAbsenceIdParameterAbsenceId)();
 export type DeleteHrisAbsencesAbsenceIdParameterAbsenceId = typeof DeleteHrisAbsencesAbsenceIdParameterAbsenceId.infer;
 
-export const DeleteHrisAbsencesAbsenceIdPositiveResponse = __schemas.DeleteHrisAbsencesAbsenceIdPositiveResponse;
+export const DeleteHrisAbsencesAbsenceIdPositiveResponse = /* @__PURE__ */ (() => __schemas.DeleteHrisAbsencesAbsenceIdPositiveResponse)();
 export type DeleteHrisAbsencesAbsenceIdPositiveResponse = typeof DeleteHrisAbsencesAbsenceIdPositiveResponse.infer;
 
-export const DeleteHrisAbsencesAbsenceIdRequestBody = __schemas.DeleteHrisAbsencesAbsenceIdRequestBody;
+export const DeleteHrisAbsencesAbsenceIdRequestBody = /* @__PURE__ */ (() => __schemas.DeleteHrisAbsencesAbsenceIdRequestBody)();
 export type DeleteHrisAbsencesAbsenceIdRequestBody = typeof DeleteHrisAbsencesAbsenceIdRequestBody.infer;
 
-export const GetHrisLegalEntitiesParameterCursor = __schemas.GetHrisLegalEntitiesParameterCursor;
+export const GetHrisLegalEntitiesParameterCursor = /* @__PURE__ */ (() => __schemas.GetHrisLegalEntitiesParameterCursor)();
 export type GetHrisLegalEntitiesParameterCursor = typeof GetHrisLegalEntitiesParameterCursor.infer;
 
-export const GetHrisLegalEntitiesParameterPageSize = __schemas.GetHrisLegalEntitiesParameterPageSize;
+export const GetHrisLegalEntitiesParameterPageSize = /* @__PURE__ */ (() => __schemas.GetHrisLegalEntitiesParameterPageSize)();
 export type GetHrisLegalEntitiesParameterPageSize = typeof GetHrisLegalEntitiesParameterPageSize.infer;
 
-export const GetHrisLegalEntitiesParameterUpdatedAfter = __schemas.GetHrisLegalEntitiesParameterUpdatedAfter;
+export const GetHrisLegalEntitiesParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetHrisLegalEntitiesParameterUpdatedAfter)();
 export type GetHrisLegalEntitiesParameterUpdatedAfter = typeof GetHrisLegalEntitiesParameterUpdatedAfter.infer;
 
-export const GetHrisLegalEntitiesParameterIncludeDeleted = __schemas.GetHrisLegalEntitiesParameterIncludeDeleted;
+export const GetHrisLegalEntitiesParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetHrisLegalEntitiesParameterIncludeDeleted)();
 export type GetHrisLegalEntitiesParameterIncludeDeleted = typeof GetHrisLegalEntitiesParameterIncludeDeleted.infer;
 
-export const GetHrisLegalEntitiesParameterIgnoreUnsupportedFilters = __schemas.GetHrisLegalEntitiesParameterIgnoreUnsupportedFilters;
+export const GetHrisLegalEntitiesParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetHrisLegalEntitiesParameterIgnoreUnsupportedFilters)();
 export type GetHrisLegalEntitiesParameterIgnoreUnsupportedFilters = typeof GetHrisLegalEntitiesParameterIgnoreUnsupportedFilters.infer;
 
-export const GetHrisLegalEntitiesParameterIds = __schemas.GetHrisLegalEntitiesParameterIds;
+export const GetHrisLegalEntitiesParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisLegalEntitiesParameterIds)();
 export type GetHrisLegalEntitiesParameterIds = typeof GetHrisLegalEntitiesParameterIds.infer;
 
-export const GetHrisLegalEntitiesParameterRemoteIds = __schemas.GetHrisLegalEntitiesParameterRemoteIds;
+export const GetHrisLegalEntitiesParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisLegalEntitiesParameterRemoteIds)();
 export type GetHrisLegalEntitiesParameterRemoteIds = typeof GetHrisLegalEntitiesParameterRemoteIds.infer;
 
-export const GetHrisLegalEntitiesParameterNameContains = __schemas.GetHrisLegalEntitiesParameterNameContains;
+export const GetHrisLegalEntitiesParameterNameContains = /* @__PURE__ */ (() => __schemas.GetHrisLegalEntitiesParameterNameContains)();
 export type GetHrisLegalEntitiesParameterNameContains = typeof GetHrisLegalEntitiesParameterNameContains.infer;
 
-export const GetHrisLegalEntitiesPositiveResponse = __schemas.GetHrisLegalEntitiesPositiveResponse;
+export const GetHrisLegalEntitiesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisLegalEntitiesPositiveResponse)();
 export type GetHrisLegalEntitiesPositiveResponse = typeof GetHrisLegalEntitiesPositiveResponse.infer;
 
-export const GetHrisTimesheetsParameterCursor = __schemas.GetHrisTimesheetsParameterCursor;
+export const GetHrisTimesheetsParameterCursor = /* @__PURE__ */ (() => __schemas.GetHrisTimesheetsParameterCursor)();
 export type GetHrisTimesheetsParameterCursor = typeof GetHrisTimesheetsParameterCursor.infer;
 
-export const GetHrisTimesheetsParameterPageSize = __schemas.GetHrisTimesheetsParameterPageSize;
+export const GetHrisTimesheetsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetHrisTimesheetsParameterPageSize)();
 export type GetHrisTimesheetsParameterPageSize = typeof GetHrisTimesheetsParameterPageSize.infer;
 
-export const GetHrisTimesheetsParameterUpdatedAfter = __schemas.GetHrisTimesheetsParameterUpdatedAfter;
+export const GetHrisTimesheetsParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetHrisTimesheetsParameterUpdatedAfter)();
 export type GetHrisTimesheetsParameterUpdatedAfter = typeof GetHrisTimesheetsParameterUpdatedAfter.infer;
 
-export const GetHrisTimesheetsParameterIncludeDeleted = __schemas.GetHrisTimesheetsParameterIncludeDeleted;
+export const GetHrisTimesheetsParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetHrisTimesheetsParameterIncludeDeleted)();
 export type GetHrisTimesheetsParameterIncludeDeleted = typeof GetHrisTimesheetsParameterIncludeDeleted.infer;
 
-export const GetHrisTimesheetsParameterIgnoreUnsupportedFilters = __schemas.GetHrisTimesheetsParameterIgnoreUnsupportedFilters;
+export const GetHrisTimesheetsParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetHrisTimesheetsParameterIgnoreUnsupportedFilters)();
 export type GetHrisTimesheetsParameterIgnoreUnsupportedFilters = typeof GetHrisTimesheetsParameterIgnoreUnsupportedFilters.infer;
 
-export const GetHrisTimesheetsParameterIds = __schemas.GetHrisTimesheetsParameterIds;
+export const GetHrisTimesheetsParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisTimesheetsParameterIds)();
 export type GetHrisTimesheetsParameterIds = typeof GetHrisTimesheetsParameterIds.infer;
 
-export const GetHrisTimesheetsParameterRemoteIds = __schemas.GetHrisTimesheetsParameterRemoteIds;
+export const GetHrisTimesheetsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisTimesheetsParameterRemoteIds)();
 export type GetHrisTimesheetsParameterRemoteIds = typeof GetHrisTimesheetsParameterRemoteIds.infer;
 
-export const GetHrisTimesheetsParameterEmployeeId = __schemas.GetHrisTimesheetsParameterEmployeeId;
+export const GetHrisTimesheetsParameterEmployeeId = /* @__PURE__ */ (() => __schemas.GetHrisTimesheetsParameterEmployeeId)();
 export type GetHrisTimesheetsParameterEmployeeId = typeof GetHrisTimesheetsParameterEmployeeId.infer;
 
-export const GetHrisTimesheetsParameterStartedBefore = __schemas.GetHrisTimesheetsParameterStartedBefore;
+export const GetHrisTimesheetsParameterStartedBefore = /* @__PURE__ */ (() => __schemas.GetHrisTimesheetsParameterStartedBefore)();
 export type GetHrisTimesheetsParameterStartedBefore = typeof GetHrisTimesheetsParameterStartedBefore.infer;
 
-export const GetHrisTimesheetsParameterStartedAfter = __schemas.GetHrisTimesheetsParameterStartedAfter;
+export const GetHrisTimesheetsParameterStartedAfter = /* @__PURE__ */ (() => __schemas.GetHrisTimesheetsParameterStartedAfter)();
 export type GetHrisTimesheetsParameterStartedAfter = typeof GetHrisTimesheetsParameterStartedAfter.infer;
 
-export const GetHrisTimesheetsParameterEndedBefore = __schemas.GetHrisTimesheetsParameterEndedBefore;
+export const GetHrisTimesheetsParameterEndedBefore = /* @__PURE__ */ (() => __schemas.GetHrisTimesheetsParameterEndedBefore)();
 export type GetHrisTimesheetsParameterEndedBefore = typeof GetHrisTimesheetsParameterEndedBefore.infer;
 
-export const GetHrisTimesheetsParameterEndedAfter = __schemas.GetHrisTimesheetsParameterEndedAfter;
+export const GetHrisTimesheetsParameterEndedAfter = /* @__PURE__ */ (() => __schemas.GetHrisTimesheetsParameterEndedAfter)();
 export type GetHrisTimesheetsParameterEndedAfter = typeof GetHrisTimesheetsParameterEndedAfter.infer;
 
-export const GetHrisTimesheetsPositiveResponse = __schemas.GetHrisTimesheetsPositiveResponse;
+export const GetHrisTimesheetsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisTimesheetsPositiveResponse)();
 export type GetHrisTimesheetsPositiveResponse = typeof GetHrisTimesheetsPositiveResponse.infer;
 
-export const GetHrisPerformanceReviewCyclesParameterCursor = __schemas.GetHrisPerformanceReviewCyclesParameterCursor;
+export const GetHrisPerformanceReviewCyclesParameterCursor = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewCyclesParameterCursor)();
 export type GetHrisPerformanceReviewCyclesParameterCursor = typeof GetHrisPerformanceReviewCyclesParameterCursor.infer;
 
-export const GetHrisPerformanceReviewCyclesParameterPageSize = __schemas.GetHrisPerformanceReviewCyclesParameterPageSize;
+export const GetHrisPerformanceReviewCyclesParameterPageSize = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewCyclesParameterPageSize)();
 export type GetHrisPerformanceReviewCyclesParameterPageSize = typeof GetHrisPerformanceReviewCyclesParameterPageSize.infer;
 
-export const GetHrisPerformanceReviewCyclesParameterUpdatedAfter = __schemas.GetHrisPerformanceReviewCyclesParameterUpdatedAfter;
+export const GetHrisPerformanceReviewCyclesParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewCyclesParameterUpdatedAfter)();
 export type GetHrisPerformanceReviewCyclesParameterUpdatedAfter = typeof GetHrisPerformanceReviewCyclesParameterUpdatedAfter.infer;
 
-export const GetHrisPerformanceReviewCyclesParameterIncludeDeleted = __schemas.GetHrisPerformanceReviewCyclesParameterIncludeDeleted;
+export const GetHrisPerformanceReviewCyclesParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewCyclesParameterIncludeDeleted)();
 export type GetHrisPerformanceReviewCyclesParameterIncludeDeleted = typeof GetHrisPerformanceReviewCyclesParameterIncludeDeleted.infer;
 
-export const GetHrisPerformanceReviewCyclesParameterIgnoreUnsupportedFilters = __schemas.GetHrisPerformanceReviewCyclesParameterIgnoreUnsupportedFilters;
+export const GetHrisPerformanceReviewCyclesParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewCyclesParameterIgnoreUnsupportedFilters)();
 export type GetHrisPerformanceReviewCyclesParameterIgnoreUnsupportedFilters = typeof GetHrisPerformanceReviewCyclesParameterIgnoreUnsupportedFilters.infer;
 
-export const GetHrisPerformanceReviewCyclesParameterIds = __schemas.GetHrisPerformanceReviewCyclesParameterIds;
+export const GetHrisPerformanceReviewCyclesParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewCyclesParameterIds)();
 export type GetHrisPerformanceReviewCyclesParameterIds = typeof GetHrisPerformanceReviewCyclesParameterIds.infer;
 
-export const GetHrisPerformanceReviewCyclesParameterRemoteIds = __schemas.GetHrisPerformanceReviewCyclesParameterRemoteIds;
+export const GetHrisPerformanceReviewCyclesParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewCyclesParameterRemoteIds)();
 export type GetHrisPerformanceReviewCyclesParameterRemoteIds = typeof GetHrisPerformanceReviewCyclesParameterRemoteIds.infer;
 
-export const GetHrisPerformanceReviewCyclesPositiveResponse = __schemas.GetHrisPerformanceReviewCyclesPositiveResponse;
+export const GetHrisPerformanceReviewCyclesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewCyclesPositiveResponse)();
 export type GetHrisPerformanceReviewCyclesPositiveResponse = typeof GetHrisPerformanceReviewCyclesPositiveResponse.infer;
 
-export const GetHrisPerformanceReviewsParameterCursor = __schemas.GetHrisPerformanceReviewsParameterCursor;
+export const GetHrisPerformanceReviewsParameterCursor = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewsParameterCursor)();
 export type GetHrisPerformanceReviewsParameterCursor = typeof GetHrisPerformanceReviewsParameterCursor.infer;
 
-export const GetHrisPerformanceReviewsParameterPageSize = __schemas.GetHrisPerformanceReviewsParameterPageSize;
+export const GetHrisPerformanceReviewsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewsParameterPageSize)();
 export type GetHrisPerformanceReviewsParameterPageSize = typeof GetHrisPerformanceReviewsParameterPageSize.infer;
 
-export const GetHrisPerformanceReviewsParameterUpdatedAfter = __schemas.GetHrisPerformanceReviewsParameterUpdatedAfter;
+export const GetHrisPerformanceReviewsParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewsParameterUpdatedAfter)();
 export type GetHrisPerformanceReviewsParameterUpdatedAfter = typeof GetHrisPerformanceReviewsParameterUpdatedAfter.infer;
 
-export const GetHrisPerformanceReviewsParameterIncludeDeleted = __schemas.GetHrisPerformanceReviewsParameterIncludeDeleted;
+export const GetHrisPerformanceReviewsParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewsParameterIncludeDeleted)();
 export type GetHrisPerformanceReviewsParameterIncludeDeleted = typeof GetHrisPerformanceReviewsParameterIncludeDeleted.infer;
 
-export const GetHrisPerformanceReviewsParameterIgnoreUnsupportedFilters = __schemas.GetHrisPerformanceReviewsParameterIgnoreUnsupportedFilters;
+export const GetHrisPerformanceReviewsParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewsParameterIgnoreUnsupportedFilters)();
 export type GetHrisPerformanceReviewsParameterIgnoreUnsupportedFilters = typeof GetHrisPerformanceReviewsParameterIgnoreUnsupportedFilters.infer;
 
-export const GetHrisPerformanceReviewsParameterIds = __schemas.GetHrisPerformanceReviewsParameterIds;
+export const GetHrisPerformanceReviewsParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewsParameterIds)();
 export type GetHrisPerformanceReviewsParameterIds = typeof GetHrisPerformanceReviewsParameterIds.infer;
 
-export const GetHrisPerformanceReviewsParameterRemoteIds = __schemas.GetHrisPerformanceReviewsParameterRemoteIds;
+export const GetHrisPerformanceReviewsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewsParameterRemoteIds)();
 export type GetHrisPerformanceReviewsParameterRemoteIds = typeof GetHrisPerformanceReviewsParameterRemoteIds.infer;
 
-export const GetHrisPerformanceReviewsParameterTypes = __schemas.GetHrisPerformanceReviewsParameterTypes;
+export const GetHrisPerformanceReviewsParameterTypes = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewsParameterTypes)();
 export type GetHrisPerformanceReviewsParameterTypes = typeof GetHrisPerformanceReviewsParameterTypes.infer;
 
-export const GetHrisPerformanceReviewsParameterReviewCycleIds = __schemas.GetHrisPerformanceReviewsParameterReviewCycleIds;
+export const GetHrisPerformanceReviewsParameterReviewCycleIds = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewsParameterReviewCycleIds)();
 export type GetHrisPerformanceReviewsParameterReviewCycleIds = typeof GetHrisPerformanceReviewsParameterReviewCycleIds.infer;
 
-export const GetHrisPerformanceReviewsParameterRevieweeIds = __schemas.GetHrisPerformanceReviewsParameterRevieweeIds;
+export const GetHrisPerformanceReviewsParameterRevieweeIds = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewsParameterRevieweeIds)();
 export type GetHrisPerformanceReviewsParameterRevieweeIds = typeof GetHrisPerformanceReviewsParameterRevieweeIds.infer;
 
-export const GetHrisPerformanceReviewsPositiveResponse = __schemas.GetHrisPerformanceReviewsPositiveResponse;
+export const GetHrisPerformanceReviewsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisPerformanceReviewsPositiveResponse)();
 export type GetHrisPerformanceReviewsPositiveResponse = typeof GetHrisPerformanceReviewsPositiveResponse.infer;
 
-export const GetHrisSkillsParameterIds = __schemas.GetHrisSkillsParameterIds;
+export const GetHrisSkillsParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisSkillsParameterIds)();
 export type GetHrisSkillsParameterIds = typeof GetHrisSkillsParameterIds.infer;
 
-export const GetHrisSkillsParameterRemoteIds = __schemas.GetHrisSkillsParameterRemoteIds;
+export const GetHrisSkillsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisSkillsParameterRemoteIds)();
 export type GetHrisSkillsParameterRemoteIds = typeof GetHrisSkillsParameterRemoteIds.infer;
 
-export const GetHrisSkillsParameterNameContains = __schemas.GetHrisSkillsParameterNameContains;
+export const GetHrisSkillsParameterNameContains = /* @__PURE__ */ (() => __schemas.GetHrisSkillsParameterNameContains)();
 export type GetHrisSkillsParameterNameContains = typeof GetHrisSkillsParameterNameContains.infer;
 
-export const GetHrisSkillsPositiveResponse = __schemas.GetHrisSkillsPositiveResponse;
+export const GetHrisSkillsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisSkillsPositiveResponse)();
 export type GetHrisSkillsPositiveResponse = typeof GetHrisSkillsPositiveResponse.infer;
 
-export const PostHrisSkillsPositiveResponse = __schemas.PostHrisSkillsPositiveResponse;
+export const PostHrisSkillsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostHrisSkillsPositiveResponse)();
 export type PostHrisSkillsPositiveResponse = typeof PostHrisSkillsPositiveResponse.infer;
 
-export const PostHrisSkillsRequestBody = __schemas.PostHrisSkillsRequestBody;
+export const PostHrisSkillsRequestBody = /* @__PURE__ */ (() => __schemas.PostHrisSkillsRequestBody)();
 export type PostHrisSkillsRequestBody = typeof PostHrisSkillsRequestBody.infer;
 
-export const PatchHrisSkillsSkillIdParameterSkillId = __schemas.PatchHrisSkillsSkillIdParameterSkillId;
+export const PatchHrisSkillsSkillIdParameterSkillId = /* @__PURE__ */ (() => __schemas.PatchHrisSkillsSkillIdParameterSkillId)();
 export type PatchHrisSkillsSkillIdParameterSkillId = typeof PatchHrisSkillsSkillIdParameterSkillId.infer;
 
-export const PatchHrisSkillsSkillIdPositiveResponse = __schemas.PatchHrisSkillsSkillIdPositiveResponse;
+export const PatchHrisSkillsSkillIdPositiveResponse = /* @__PURE__ */ (() => __schemas.PatchHrisSkillsSkillIdPositiveResponse)();
 export type PatchHrisSkillsSkillIdPositiveResponse = typeof PatchHrisSkillsSkillIdPositiveResponse.infer;
 
-export const PatchHrisSkillsSkillIdRequestBody = __schemas.PatchHrisSkillsSkillIdRequestBody;
+export const PatchHrisSkillsSkillIdRequestBody = /* @__PURE__ */ (() => __schemas.PatchHrisSkillsSkillIdRequestBody)();
 export type PatchHrisSkillsSkillIdRequestBody = typeof PatchHrisSkillsSkillIdRequestBody.infer;
 
-export const DeleteHrisSkillsSkillIdParameterSkillId = __schemas.DeleteHrisSkillsSkillIdParameterSkillId;
+export const DeleteHrisSkillsSkillIdParameterSkillId = /* @__PURE__ */ (() => __schemas.DeleteHrisSkillsSkillIdParameterSkillId)();
 export type DeleteHrisSkillsSkillIdParameterSkillId = typeof DeleteHrisSkillsSkillIdParameterSkillId.infer;
 
-export const DeleteHrisSkillsSkillIdPositiveResponse = __schemas.DeleteHrisSkillsSkillIdPositiveResponse;
+export const DeleteHrisSkillsSkillIdPositiveResponse = /* @__PURE__ */ (() => __schemas.DeleteHrisSkillsSkillIdPositiveResponse)();
 export type DeleteHrisSkillsSkillIdPositiveResponse = typeof DeleteHrisSkillsSkillIdPositiveResponse.infer;
 
-export const DeleteHrisSkillsSkillIdRequestBody = __schemas.DeleteHrisSkillsSkillIdRequestBody;
+export const DeleteHrisSkillsSkillIdRequestBody = /* @__PURE__ */ (() => __schemas.DeleteHrisSkillsSkillIdRequestBody)();
 export type DeleteHrisSkillsSkillIdRequestBody = typeof DeleteHrisSkillsSkillIdRequestBody.infer;
 
-export const GetHrisEmployeeSkillAssignmentsParameterIds = __schemas.GetHrisEmployeeSkillAssignmentsParameterIds;
+export const GetHrisEmployeeSkillAssignmentsParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisEmployeeSkillAssignmentsParameterIds)();
 export type GetHrisEmployeeSkillAssignmentsParameterIds = typeof GetHrisEmployeeSkillAssignmentsParameterIds.infer;
 
-export const GetHrisEmployeeSkillAssignmentsParameterRemoteIds = __schemas.GetHrisEmployeeSkillAssignmentsParameterRemoteIds;
+export const GetHrisEmployeeSkillAssignmentsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisEmployeeSkillAssignmentsParameterRemoteIds)();
 export type GetHrisEmployeeSkillAssignmentsParameterRemoteIds = typeof GetHrisEmployeeSkillAssignmentsParameterRemoteIds.infer;
 
-export const GetHrisEmployeeSkillAssignmentsParameterEmployeeIds = __schemas.GetHrisEmployeeSkillAssignmentsParameterEmployeeIds;
+export const GetHrisEmployeeSkillAssignmentsParameterEmployeeIds = /* @__PURE__ */ (() => __schemas.GetHrisEmployeeSkillAssignmentsParameterEmployeeIds)();
 export type GetHrisEmployeeSkillAssignmentsParameterEmployeeIds = typeof GetHrisEmployeeSkillAssignmentsParameterEmployeeIds.infer;
 
-export const GetHrisEmployeeSkillAssignmentsParameterSkillIds = __schemas.GetHrisEmployeeSkillAssignmentsParameterSkillIds;
+export const GetHrisEmployeeSkillAssignmentsParameterSkillIds = /* @__PURE__ */ (() => __schemas.GetHrisEmployeeSkillAssignmentsParameterSkillIds)();
 export type GetHrisEmployeeSkillAssignmentsParameterSkillIds = typeof GetHrisEmployeeSkillAssignmentsParameterSkillIds.infer;
 
-export const GetHrisEmployeeSkillAssignmentsPositiveResponse = __schemas.GetHrisEmployeeSkillAssignmentsPositiveResponse;
+export const GetHrisEmployeeSkillAssignmentsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisEmployeeSkillAssignmentsPositiveResponse)();
 export type GetHrisEmployeeSkillAssignmentsPositiveResponse = typeof GetHrisEmployeeSkillAssignmentsPositiveResponse.infer;
 
-export const PostHrisEmployeeSkillAssignmentsPositiveResponse = __schemas.PostHrisEmployeeSkillAssignmentsPositiveResponse;
+export const PostHrisEmployeeSkillAssignmentsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostHrisEmployeeSkillAssignmentsPositiveResponse)();
 export type PostHrisEmployeeSkillAssignmentsPositiveResponse = typeof PostHrisEmployeeSkillAssignmentsPositiveResponse.infer;
 
-export const PostHrisEmployeeSkillAssignmentsRequestBody = __schemas.PostHrisEmployeeSkillAssignmentsRequestBody;
+export const PostHrisEmployeeSkillAssignmentsRequestBody = /* @__PURE__ */ (() => __schemas.PostHrisEmployeeSkillAssignmentsRequestBody)();
 export type PostHrisEmployeeSkillAssignmentsRequestBody = typeof PostHrisEmployeeSkillAssignmentsRequestBody.infer;
 
-export const PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId = __schemas.PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId;
+export const PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId = /* @__PURE__ */ (() => __schemas.PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId)();
 export type PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId = typeof PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId.infer;
 
-export const PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse = __schemas.PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse;
+export const PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse = /* @__PURE__ */ (() => __schemas.PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse)();
 export type PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse = typeof PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse.infer;
 
-export const PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody = __schemas.PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody;
+export const PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody = /* @__PURE__ */ (() => __schemas.PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody)();
 export type PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody = typeof PatchHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody.infer;
 
-export const DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId = __schemas.DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId;
+export const DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId = /* @__PURE__ */ (() => __schemas.DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId)();
 export type DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId = typeof DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdParameterEmployeeSkillAssignmentId.infer;
 
-export const DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse = __schemas.DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse;
+export const DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse = /* @__PURE__ */ (() => __schemas.DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse)();
 export type DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse = typeof DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdPositiveResponse.infer;
 
-export const DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody = __schemas.DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody;
+export const DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody = /* @__PURE__ */ (() => __schemas.DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody)();
 export type DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody = typeof DeleteHrisEmployeeSkillAssignmentsEmployeeSkillAssignmentIdRequestBody.infer;
 
-export const GetHrisStaffingEntitiesParameterCursor = __schemas.GetHrisStaffingEntitiesParameterCursor;
+export const GetHrisStaffingEntitiesParameterCursor = /* @__PURE__ */ (() => __schemas.GetHrisStaffingEntitiesParameterCursor)();
 export type GetHrisStaffingEntitiesParameterCursor = typeof GetHrisStaffingEntitiesParameterCursor.infer;
 
-export const GetHrisStaffingEntitiesParameterPageSize = __schemas.GetHrisStaffingEntitiesParameterPageSize;
+export const GetHrisStaffingEntitiesParameterPageSize = /* @__PURE__ */ (() => __schemas.GetHrisStaffingEntitiesParameterPageSize)();
 export type GetHrisStaffingEntitiesParameterPageSize = typeof GetHrisStaffingEntitiesParameterPageSize.infer;
 
-export const GetHrisStaffingEntitiesParameterUpdatedAfter = __schemas.GetHrisStaffingEntitiesParameterUpdatedAfter;
+export const GetHrisStaffingEntitiesParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetHrisStaffingEntitiesParameterUpdatedAfter)();
 export type GetHrisStaffingEntitiesParameterUpdatedAfter = typeof GetHrisStaffingEntitiesParameterUpdatedAfter.infer;
 
-export const GetHrisStaffingEntitiesParameterIncludeDeleted = __schemas.GetHrisStaffingEntitiesParameterIncludeDeleted;
+export const GetHrisStaffingEntitiesParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetHrisStaffingEntitiesParameterIncludeDeleted)();
 export type GetHrisStaffingEntitiesParameterIncludeDeleted = typeof GetHrisStaffingEntitiesParameterIncludeDeleted.infer;
 
-export const GetHrisStaffingEntitiesParameterIgnoreUnsupportedFilters = __schemas.GetHrisStaffingEntitiesParameterIgnoreUnsupportedFilters;
+export const GetHrisStaffingEntitiesParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetHrisStaffingEntitiesParameterIgnoreUnsupportedFilters)();
 export type GetHrisStaffingEntitiesParameterIgnoreUnsupportedFilters = typeof GetHrisStaffingEntitiesParameterIgnoreUnsupportedFilters.infer;
 
-export const GetHrisStaffingEntitiesParameterIds = __schemas.GetHrisStaffingEntitiesParameterIds;
+export const GetHrisStaffingEntitiesParameterIds = /* @__PURE__ */ (() => __schemas.GetHrisStaffingEntitiesParameterIds)();
 export type GetHrisStaffingEntitiesParameterIds = typeof GetHrisStaffingEntitiesParameterIds.infer;
 
-export const GetHrisStaffingEntitiesParameterRemoteIds = __schemas.GetHrisStaffingEntitiesParameterRemoteIds;
+export const GetHrisStaffingEntitiesParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetHrisStaffingEntitiesParameterRemoteIds)();
 export type GetHrisStaffingEntitiesParameterRemoteIds = typeof GetHrisStaffingEntitiesParameterRemoteIds.infer;
 
-export const GetHrisStaffingEntitiesParameterModelTypes = __schemas.GetHrisStaffingEntitiesParameterModelTypes;
+export const GetHrisStaffingEntitiesParameterModelTypes = /* @__PURE__ */ (() => __schemas.GetHrisStaffingEntitiesParameterModelTypes)();
 export type GetHrisStaffingEntitiesParameterModelTypes = typeof GetHrisStaffingEntitiesParameterModelTypes.infer;
 
-export const GetHrisStaffingEntitiesParameterStatuses = __schemas.GetHrisStaffingEntitiesParameterStatuses;
+export const GetHrisStaffingEntitiesParameterStatuses = /* @__PURE__ */ (() => __schemas.GetHrisStaffingEntitiesParameterStatuses)();
 export type GetHrisStaffingEntitiesParameterStatuses = typeof GetHrisStaffingEntitiesParameterStatuses.infer;
 
-export const GetHrisStaffingEntitiesPositiveResponse = __schemas.GetHrisStaffingEntitiesPositiveResponse;
+export const GetHrisStaffingEntitiesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetHrisStaffingEntitiesPositiveResponse)();
 export type GetHrisStaffingEntitiesPositiveResponse = typeof GetHrisStaffingEntitiesPositiveResponse.infer;
 
-export const GetAtsApplicationsParameterCursor = __schemas.GetAtsApplicationsParameterCursor;
+export const GetAtsApplicationsParameterCursor = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsParameterCursor)();
 export type GetAtsApplicationsParameterCursor = typeof GetAtsApplicationsParameterCursor.infer;
 
-export const GetAtsApplicationsParameterPageSize = __schemas.GetAtsApplicationsParameterPageSize;
+export const GetAtsApplicationsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsParameterPageSize)();
 export type GetAtsApplicationsParameterPageSize = typeof GetAtsApplicationsParameterPageSize.infer;
 
-export const GetAtsApplicationsParameterUpdatedAfter = __schemas.GetAtsApplicationsParameterUpdatedAfter;
+export const GetAtsApplicationsParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsParameterUpdatedAfter)();
 export type GetAtsApplicationsParameterUpdatedAfter = typeof GetAtsApplicationsParameterUpdatedAfter.infer;
 
-export const GetAtsApplicationsParameterIncludeDeleted = __schemas.GetAtsApplicationsParameterIncludeDeleted;
+export const GetAtsApplicationsParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsParameterIncludeDeleted)();
 export type GetAtsApplicationsParameterIncludeDeleted = typeof GetAtsApplicationsParameterIncludeDeleted.infer;
 
-export const GetAtsApplicationsParameterIgnoreUnsupportedFilters = __schemas.GetAtsApplicationsParameterIgnoreUnsupportedFilters;
+export const GetAtsApplicationsParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsParameterIgnoreUnsupportedFilters)();
 export type GetAtsApplicationsParameterIgnoreUnsupportedFilters = typeof GetAtsApplicationsParameterIgnoreUnsupportedFilters.infer;
 
-export const GetAtsApplicationsParameterIds = __schemas.GetAtsApplicationsParameterIds;
+export const GetAtsApplicationsParameterIds = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsParameterIds)();
 export type GetAtsApplicationsParameterIds = typeof GetAtsApplicationsParameterIds.infer;
 
-export const GetAtsApplicationsParameterRemoteIds = __schemas.GetAtsApplicationsParameterRemoteIds;
+export const GetAtsApplicationsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsParameterRemoteIds)();
 export type GetAtsApplicationsParameterRemoteIds = typeof GetAtsApplicationsParameterRemoteIds.infer;
 
-export const GetAtsApplicationsParameterOutcome = __schemas.GetAtsApplicationsParameterOutcome;
+export const GetAtsApplicationsParameterOutcome = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsParameterOutcome)();
 export type GetAtsApplicationsParameterOutcome = typeof GetAtsApplicationsParameterOutcome.infer;
 
-export const GetAtsApplicationsParameterOutcomes = __schemas.GetAtsApplicationsParameterOutcomes;
+export const GetAtsApplicationsParameterOutcomes = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsParameterOutcomes)();
 export type GetAtsApplicationsParameterOutcomes = typeof GetAtsApplicationsParameterOutcomes.infer;
 
-export const GetAtsApplicationsParameterJobIds = __schemas.GetAtsApplicationsParameterJobIds;
+export const GetAtsApplicationsParameterJobIds = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsParameterJobIds)();
 export type GetAtsApplicationsParameterJobIds = typeof GetAtsApplicationsParameterJobIds.infer;
 
-export const GetAtsApplicationsParameterJobRemoteIds = __schemas.GetAtsApplicationsParameterJobRemoteIds;
+export const GetAtsApplicationsParameterJobRemoteIds = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsParameterJobRemoteIds)();
 export type GetAtsApplicationsParameterJobRemoteIds = typeof GetAtsApplicationsParameterJobRemoteIds.infer;
 
-export const GetAtsApplicationsParameterCurrentStageIds = __schemas.GetAtsApplicationsParameterCurrentStageIds;
+export const GetAtsApplicationsParameterCurrentStageIds = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsParameterCurrentStageIds)();
 export type GetAtsApplicationsParameterCurrentStageIds = typeof GetAtsApplicationsParameterCurrentStageIds.infer;
 
-export const GetAtsApplicationsParameterRemoteCreatedAfter = __schemas.GetAtsApplicationsParameterRemoteCreatedAfter;
+export const GetAtsApplicationsParameterRemoteCreatedAfter = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsParameterRemoteCreatedAfter)();
 export type GetAtsApplicationsParameterRemoteCreatedAfter = typeof GetAtsApplicationsParameterRemoteCreatedAfter.infer;
 
-export const GetAtsApplicationsPositiveResponse = __schemas.GetAtsApplicationsPositiveResponse;
+export const GetAtsApplicationsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsPositiveResponse)();
 export type GetAtsApplicationsPositiveResponse = typeof GetAtsApplicationsPositiveResponse.infer;
 
-export const PutAtsApplicationsApplicationIdStageParameterApplicationId = __schemas.PutAtsApplicationsApplicationIdStageParameterApplicationId;
+export const PutAtsApplicationsApplicationIdStageParameterApplicationId = /* @__PURE__ */ (() => __schemas.PutAtsApplicationsApplicationIdStageParameterApplicationId)();
 export type PutAtsApplicationsApplicationIdStageParameterApplicationId = typeof PutAtsApplicationsApplicationIdStageParameterApplicationId.infer;
 
-export const PutAtsApplicationsApplicationIdStagePositiveResponse = __schemas.PutAtsApplicationsApplicationIdStagePositiveResponse;
+export const PutAtsApplicationsApplicationIdStagePositiveResponse = /* @__PURE__ */ (() => __schemas.PutAtsApplicationsApplicationIdStagePositiveResponse)();
 export type PutAtsApplicationsApplicationIdStagePositiveResponse = typeof PutAtsApplicationsApplicationIdStagePositiveResponse.infer;
 
-export const PutAtsApplicationsApplicationIdStageRequestBody = __schemas.PutAtsApplicationsApplicationIdStageRequestBody;
+export const PutAtsApplicationsApplicationIdStageRequestBody = /* @__PURE__ */ (() => __schemas.PutAtsApplicationsApplicationIdStageRequestBody)();
 export type PutAtsApplicationsApplicationIdStageRequestBody = typeof PutAtsApplicationsApplicationIdStageRequestBody.infer;
 
-export const PostAtsApplicationsApplicationIdResultLinksParameterApplicationId = __schemas.PostAtsApplicationsApplicationIdResultLinksParameterApplicationId;
+export const PostAtsApplicationsApplicationIdResultLinksParameterApplicationId = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdResultLinksParameterApplicationId)();
 export type PostAtsApplicationsApplicationIdResultLinksParameterApplicationId = typeof PostAtsApplicationsApplicationIdResultLinksParameterApplicationId.infer;
 
-export const PostAtsApplicationsApplicationIdResultLinksPositiveResponse = __schemas.PostAtsApplicationsApplicationIdResultLinksPositiveResponse;
+export const PostAtsApplicationsApplicationIdResultLinksPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdResultLinksPositiveResponse)();
 export type PostAtsApplicationsApplicationIdResultLinksPositiveResponse = typeof PostAtsApplicationsApplicationIdResultLinksPositiveResponse.infer;
 
-export const PostAtsApplicationsApplicationIdResultLinksRequestBody = __schemas.PostAtsApplicationsApplicationIdResultLinksRequestBody;
+export const PostAtsApplicationsApplicationIdResultLinksRequestBody = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdResultLinksRequestBody)();
 export type PostAtsApplicationsApplicationIdResultLinksRequestBody = typeof PostAtsApplicationsApplicationIdResultLinksRequestBody.infer;
 
-export const PostAtsApplicationsApplicationIdNotesParameterApplicationId = __schemas.PostAtsApplicationsApplicationIdNotesParameterApplicationId;
+export const PostAtsApplicationsApplicationIdNotesParameterApplicationId = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdNotesParameterApplicationId)();
 export type PostAtsApplicationsApplicationIdNotesParameterApplicationId = typeof PostAtsApplicationsApplicationIdNotesParameterApplicationId.infer;
 
-export const PostAtsApplicationsApplicationIdNotesPositiveResponse = __schemas.PostAtsApplicationsApplicationIdNotesPositiveResponse;
+export const PostAtsApplicationsApplicationIdNotesPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdNotesPositiveResponse)();
 export type PostAtsApplicationsApplicationIdNotesPositiveResponse = typeof PostAtsApplicationsApplicationIdNotesPositiveResponse.infer;
 
-export const PostAtsApplicationsApplicationIdNotesRequestBody = __schemas.PostAtsApplicationsApplicationIdNotesRequestBody;
+export const PostAtsApplicationsApplicationIdNotesRequestBody = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdNotesRequestBody)();
 export type PostAtsApplicationsApplicationIdNotesRequestBody = typeof PostAtsApplicationsApplicationIdNotesRequestBody.infer;
 
-export const GetAtsApplicationsApplicationIdAttachmentsParameterApplicationId = __schemas.GetAtsApplicationsApplicationIdAttachmentsParameterApplicationId;
+export const GetAtsApplicationsApplicationIdAttachmentsParameterApplicationId = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsApplicationIdAttachmentsParameterApplicationId)();
 export type GetAtsApplicationsApplicationIdAttachmentsParameterApplicationId = typeof GetAtsApplicationsApplicationIdAttachmentsParameterApplicationId.infer;
 
-export const GetAtsApplicationsApplicationIdAttachmentsPositiveResponse = __schemas.GetAtsApplicationsApplicationIdAttachmentsPositiveResponse;
+export const GetAtsApplicationsApplicationIdAttachmentsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsApplicationsApplicationIdAttachmentsPositiveResponse)();
 export type GetAtsApplicationsApplicationIdAttachmentsPositiveResponse = typeof GetAtsApplicationsApplicationIdAttachmentsPositiveResponse.infer;
 
-export const PostAtsApplicationsApplicationIdAttachmentsParameterApplicationId = __schemas.PostAtsApplicationsApplicationIdAttachmentsParameterApplicationId;
+export const PostAtsApplicationsApplicationIdAttachmentsParameterApplicationId = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdAttachmentsParameterApplicationId)();
 export type PostAtsApplicationsApplicationIdAttachmentsParameterApplicationId = typeof PostAtsApplicationsApplicationIdAttachmentsParameterApplicationId.infer;
 
-export const PostAtsApplicationsApplicationIdAttachmentsPositiveResponse = __schemas.PostAtsApplicationsApplicationIdAttachmentsPositiveResponse;
+export const PostAtsApplicationsApplicationIdAttachmentsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdAttachmentsPositiveResponse)();
 export type PostAtsApplicationsApplicationIdAttachmentsPositiveResponse = typeof PostAtsApplicationsApplicationIdAttachmentsPositiveResponse.infer;
 
-export const PostAtsApplicationsApplicationIdAttachmentsRequestBody = __schemas.PostAtsApplicationsApplicationIdAttachmentsRequestBody;
+export const PostAtsApplicationsApplicationIdAttachmentsRequestBody = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdAttachmentsRequestBody)();
 export type PostAtsApplicationsApplicationIdAttachmentsRequestBody = typeof PostAtsApplicationsApplicationIdAttachmentsRequestBody.infer;
 
-export const PostAtsApplicationsApplicationIdRejectParameterApplicationId = __schemas.PostAtsApplicationsApplicationIdRejectParameterApplicationId;
+export const PostAtsApplicationsApplicationIdRejectParameterApplicationId = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdRejectParameterApplicationId)();
 export type PostAtsApplicationsApplicationIdRejectParameterApplicationId = typeof PostAtsApplicationsApplicationIdRejectParameterApplicationId.infer;
 
-export const PostAtsApplicationsApplicationIdRejectPositiveResponse = __schemas.PostAtsApplicationsApplicationIdRejectPositiveResponse;
+export const PostAtsApplicationsApplicationIdRejectPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdRejectPositiveResponse)();
 export type PostAtsApplicationsApplicationIdRejectPositiveResponse = typeof PostAtsApplicationsApplicationIdRejectPositiveResponse.infer;
 
-export const PostAtsApplicationsApplicationIdRejectRequestBody = __schemas.PostAtsApplicationsApplicationIdRejectRequestBody;
+export const PostAtsApplicationsApplicationIdRejectRequestBody = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdRejectRequestBody)();
 export type PostAtsApplicationsApplicationIdRejectRequestBody = typeof PostAtsApplicationsApplicationIdRejectRequestBody.infer;
 
-export const PostAtsApplicationsApplicationIdInterviewsParameterApplicationId = __schemas.PostAtsApplicationsApplicationIdInterviewsParameterApplicationId;
+export const PostAtsApplicationsApplicationIdInterviewsParameterApplicationId = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdInterviewsParameterApplicationId)();
 export type PostAtsApplicationsApplicationIdInterviewsParameterApplicationId = typeof PostAtsApplicationsApplicationIdInterviewsParameterApplicationId.infer;
 
-export const PostAtsApplicationsApplicationIdInterviewsPositiveResponse = __schemas.PostAtsApplicationsApplicationIdInterviewsPositiveResponse;
+export const PostAtsApplicationsApplicationIdInterviewsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdInterviewsPositiveResponse)();
 export type PostAtsApplicationsApplicationIdInterviewsPositiveResponse = typeof PostAtsApplicationsApplicationIdInterviewsPositiveResponse.infer;
 
-export const PostAtsApplicationsApplicationIdInterviewsRequestBody = __schemas.PostAtsApplicationsApplicationIdInterviewsRequestBody;
+export const PostAtsApplicationsApplicationIdInterviewsRequestBody = /* @__PURE__ */ (() => __schemas.PostAtsApplicationsApplicationIdInterviewsRequestBody)();
 export type PostAtsApplicationsApplicationIdInterviewsRequestBody = typeof PostAtsApplicationsApplicationIdInterviewsRequestBody.infer;
 
-export const PatchAtsApplicationsApplicationIdInterviewsParameterApplicationId = __schemas.PatchAtsApplicationsApplicationIdInterviewsParameterApplicationId;
+export const PatchAtsApplicationsApplicationIdInterviewsParameterApplicationId = /* @__PURE__ */ (() => __schemas.PatchAtsApplicationsApplicationIdInterviewsParameterApplicationId)();
 export type PatchAtsApplicationsApplicationIdInterviewsParameterApplicationId = typeof PatchAtsApplicationsApplicationIdInterviewsParameterApplicationId.infer;
 
-export const PatchAtsApplicationsApplicationIdInterviewsPositiveResponse = __schemas.PatchAtsApplicationsApplicationIdInterviewsPositiveResponse;
+export const PatchAtsApplicationsApplicationIdInterviewsPositiveResponse = /* @__PURE__ */ (() => __schemas.PatchAtsApplicationsApplicationIdInterviewsPositiveResponse)();
 export type PatchAtsApplicationsApplicationIdInterviewsPositiveResponse = typeof PatchAtsApplicationsApplicationIdInterviewsPositiveResponse.infer;
 
-export const PatchAtsApplicationsApplicationIdInterviewsRequestBody = __schemas.PatchAtsApplicationsApplicationIdInterviewsRequestBody;
+export const PatchAtsApplicationsApplicationIdInterviewsRequestBody = /* @__PURE__ */ (() => __schemas.PatchAtsApplicationsApplicationIdInterviewsRequestBody)();
 export type PatchAtsApplicationsApplicationIdInterviewsRequestBody = typeof PatchAtsApplicationsApplicationIdInterviewsRequestBody.infer;
 
-export const GetAtsCandidatesParameterCursor = __schemas.GetAtsCandidatesParameterCursor;
+export const GetAtsCandidatesParameterCursor = /* @__PURE__ */ (() => __schemas.GetAtsCandidatesParameterCursor)();
 export type GetAtsCandidatesParameterCursor = typeof GetAtsCandidatesParameterCursor.infer;
 
-export const GetAtsCandidatesParameterPageSize = __schemas.GetAtsCandidatesParameterPageSize;
+export const GetAtsCandidatesParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAtsCandidatesParameterPageSize)();
 export type GetAtsCandidatesParameterPageSize = typeof GetAtsCandidatesParameterPageSize.infer;
 
-export const GetAtsCandidatesParameterUpdatedAfter = __schemas.GetAtsCandidatesParameterUpdatedAfter;
+export const GetAtsCandidatesParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetAtsCandidatesParameterUpdatedAfter)();
 export type GetAtsCandidatesParameterUpdatedAfter = typeof GetAtsCandidatesParameterUpdatedAfter.infer;
 
-export const GetAtsCandidatesParameterIncludeDeleted = __schemas.GetAtsCandidatesParameterIncludeDeleted;
+export const GetAtsCandidatesParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetAtsCandidatesParameterIncludeDeleted)();
 export type GetAtsCandidatesParameterIncludeDeleted = typeof GetAtsCandidatesParameterIncludeDeleted.infer;
 
-export const GetAtsCandidatesParameterIgnoreUnsupportedFilters = __schemas.GetAtsCandidatesParameterIgnoreUnsupportedFilters;
+export const GetAtsCandidatesParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetAtsCandidatesParameterIgnoreUnsupportedFilters)();
 export type GetAtsCandidatesParameterIgnoreUnsupportedFilters = typeof GetAtsCandidatesParameterIgnoreUnsupportedFilters.infer;
 
-export const GetAtsCandidatesParameterIds = __schemas.GetAtsCandidatesParameterIds;
+export const GetAtsCandidatesParameterIds = /* @__PURE__ */ (() => __schemas.GetAtsCandidatesParameterIds)();
 export type GetAtsCandidatesParameterIds = typeof GetAtsCandidatesParameterIds.infer;
 
-export const GetAtsCandidatesParameterRemoteIds = __schemas.GetAtsCandidatesParameterRemoteIds;
+export const GetAtsCandidatesParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetAtsCandidatesParameterRemoteIds)();
 export type GetAtsCandidatesParameterRemoteIds = typeof GetAtsCandidatesParameterRemoteIds.infer;
 
-export const GetAtsCandidatesParameterEmail = __schemas.GetAtsCandidatesParameterEmail;
+export const GetAtsCandidatesParameterEmail = /* @__PURE__ */ (() => __schemas.GetAtsCandidatesParameterEmail)();
 export type GetAtsCandidatesParameterEmail = typeof GetAtsCandidatesParameterEmail.infer;
 
-export const GetAtsCandidatesParameterJobIds = __schemas.GetAtsCandidatesParameterJobIds;
+export const GetAtsCandidatesParameterJobIds = /* @__PURE__ */ (() => __schemas.GetAtsCandidatesParameterJobIds)();
 export type GetAtsCandidatesParameterJobIds = typeof GetAtsCandidatesParameterJobIds.infer;
 
-export const GetAtsCandidatesParameterFirstName = __schemas.GetAtsCandidatesParameterFirstName;
+export const GetAtsCandidatesParameterFirstName = /* @__PURE__ */ (() => __schemas.GetAtsCandidatesParameterFirstName)();
 export type GetAtsCandidatesParameterFirstName = typeof GetAtsCandidatesParameterFirstName.infer;
 
-export const GetAtsCandidatesParameterLastName = __schemas.GetAtsCandidatesParameterLastName;
+export const GetAtsCandidatesParameterLastName = /* @__PURE__ */ (() => __schemas.GetAtsCandidatesParameterLastName)();
 export type GetAtsCandidatesParameterLastName = typeof GetAtsCandidatesParameterLastName.infer;
 
-export const GetAtsCandidatesPositiveResponse = __schemas.GetAtsCandidatesPositiveResponse;
+export const GetAtsCandidatesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsCandidatesPositiveResponse)();
 export type GetAtsCandidatesPositiveResponse = typeof GetAtsCandidatesPositiveResponse.infer;
 
-export const PostAtsCandidatesPositiveResponse = __schemas.PostAtsCandidatesPositiveResponse;
+export const PostAtsCandidatesPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAtsCandidatesPositiveResponse)();
 export type PostAtsCandidatesPositiveResponse = typeof PostAtsCandidatesPositiveResponse.infer;
 
-export const PostAtsCandidatesRequestBody = __schemas.PostAtsCandidatesRequestBody;
+export const PostAtsCandidatesRequestBody = /* @__PURE__ */ (() => __schemas.PostAtsCandidatesRequestBody)();
 export type PostAtsCandidatesRequestBody = typeof PostAtsCandidatesRequestBody.infer;
 
-export const GetAtsCandidatesCandidateIdAttachmentsParameterCandidateId = __schemas.GetAtsCandidatesCandidateIdAttachmentsParameterCandidateId;
+export const GetAtsCandidatesCandidateIdAttachmentsParameterCandidateId = /* @__PURE__ */ (() => __schemas.GetAtsCandidatesCandidateIdAttachmentsParameterCandidateId)();
 export type GetAtsCandidatesCandidateIdAttachmentsParameterCandidateId = typeof GetAtsCandidatesCandidateIdAttachmentsParameterCandidateId.infer;
 
-export const GetAtsCandidatesCandidateIdAttachmentsPositiveResponse = __schemas.GetAtsCandidatesCandidateIdAttachmentsPositiveResponse;
+export const GetAtsCandidatesCandidateIdAttachmentsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsCandidatesCandidateIdAttachmentsPositiveResponse)();
 export type GetAtsCandidatesCandidateIdAttachmentsPositiveResponse = typeof GetAtsCandidatesCandidateIdAttachmentsPositiveResponse.infer;
 
-export const PostAtsCandidatesCandidateIdAttachmentsParameterCandidateId = __schemas.PostAtsCandidatesCandidateIdAttachmentsParameterCandidateId;
+export const PostAtsCandidatesCandidateIdAttachmentsParameterCandidateId = /* @__PURE__ */ (() => __schemas.PostAtsCandidatesCandidateIdAttachmentsParameterCandidateId)();
 export type PostAtsCandidatesCandidateIdAttachmentsParameterCandidateId = typeof PostAtsCandidatesCandidateIdAttachmentsParameterCandidateId.infer;
 
-export const PostAtsCandidatesCandidateIdAttachmentsPositiveResponse = __schemas.PostAtsCandidatesCandidateIdAttachmentsPositiveResponse;
+export const PostAtsCandidatesCandidateIdAttachmentsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAtsCandidatesCandidateIdAttachmentsPositiveResponse)();
 export type PostAtsCandidatesCandidateIdAttachmentsPositiveResponse = typeof PostAtsCandidatesCandidateIdAttachmentsPositiveResponse.infer;
 
-export const PostAtsCandidatesCandidateIdAttachmentsRequestBody = __schemas.PostAtsCandidatesCandidateIdAttachmentsRequestBody;
+export const PostAtsCandidatesCandidateIdAttachmentsRequestBody = /* @__PURE__ */ (() => __schemas.PostAtsCandidatesCandidateIdAttachmentsRequestBody)();
 export type PostAtsCandidatesCandidateIdAttachmentsRequestBody = typeof PostAtsCandidatesCandidateIdAttachmentsRequestBody.infer;
 
-export const PostAtsCandidatesCandidateIdResultLinksParameterCandidateId = __schemas.PostAtsCandidatesCandidateIdResultLinksParameterCandidateId;
+export const PostAtsCandidatesCandidateIdResultLinksParameterCandidateId = /* @__PURE__ */ (() => __schemas.PostAtsCandidatesCandidateIdResultLinksParameterCandidateId)();
 export type PostAtsCandidatesCandidateIdResultLinksParameterCandidateId = typeof PostAtsCandidatesCandidateIdResultLinksParameterCandidateId.infer;
 
-export const PostAtsCandidatesCandidateIdResultLinksPositiveResponse = __schemas.PostAtsCandidatesCandidateIdResultLinksPositiveResponse;
+export const PostAtsCandidatesCandidateIdResultLinksPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAtsCandidatesCandidateIdResultLinksPositiveResponse)();
 export type PostAtsCandidatesCandidateIdResultLinksPositiveResponse = typeof PostAtsCandidatesCandidateIdResultLinksPositiveResponse.infer;
 
-export const PostAtsCandidatesCandidateIdResultLinksRequestBody = __schemas.PostAtsCandidatesCandidateIdResultLinksRequestBody;
+export const PostAtsCandidatesCandidateIdResultLinksRequestBody = /* @__PURE__ */ (() => __schemas.PostAtsCandidatesCandidateIdResultLinksRequestBody)();
 export type PostAtsCandidatesCandidateIdResultLinksRequestBody = typeof PostAtsCandidatesCandidateIdResultLinksRequestBody.infer;
 
-export const PostAtsCandidatesCandidateIdTagsParameterCandidateId = __schemas.PostAtsCandidatesCandidateIdTagsParameterCandidateId;
+export const PostAtsCandidatesCandidateIdTagsParameterCandidateId = /* @__PURE__ */ (() => __schemas.PostAtsCandidatesCandidateIdTagsParameterCandidateId)();
 export type PostAtsCandidatesCandidateIdTagsParameterCandidateId = typeof PostAtsCandidatesCandidateIdTagsParameterCandidateId.infer;
 
-export const PostAtsCandidatesCandidateIdTagsPositiveResponse = __schemas.PostAtsCandidatesCandidateIdTagsPositiveResponse;
+export const PostAtsCandidatesCandidateIdTagsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAtsCandidatesCandidateIdTagsPositiveResponse)();
 export type PostAtsCandidatesCandidateIdTagsPositiveResponse = typeof PostAtsCandidatesCandidateIdTagsPositiveResponse.infer;
 
-export const PostAtsCandidatesCandidateIdTagsRequestBody = __schemas.PostAtsCandidatesCandidateIdTagsRequestBody;
+export const PostAtsCandidatesCandidateIdTagsRequestBody = /* @__PURE__ */ (() => __schemas.PostAtsCandidatesCandidateIdTagsRequestBody)();
 export type PostAtsCandidatesCandidateIdTagsRequestBody = typeof PostAtsCandidatesCandidateIdTagsRequestBody.infer;
 
-export const DeleteAtsCandidatesCandidateIdTagsParameterCandidateId = __schemas.DeleteAtsCandidatesCandidateIdTagsParameterCandidateId;
+export const DeleteAtsCandidatesCandidateIdTagsParameterCandidateId = /* @__PURE__ */ (() => __schemas.DeleteAtsCandidatesCandidateIdTagsParameterCandidateId)();
 export type DeleteAtsCandidatesCandidateIdTagsParameterCandidateId = typeof DeleteAtsCandidatesCandidateIdTagsParameterCandidateId.infer;
 
-export const DeleteAtsCandidatesCandidateIdTagsPositiveResponse = __schemas.DeleteAtsCandidatesCandidateIdTagsPositiveResponse;
+export const DeleteAtsCandidatesCandidateIdTagsPositiveResponse = /* @__PURE__ */ (() => __schemas.DeleteAtsCandidatesCandidateIdTagsPositiveResponse)();
 export type DeleteAtsCandidatesCandidateIdTagsPositiveResponse = typeof DeleteAtsCandidatesCandidateIdTagsPositiveResponse.infer;
 
-export const DeleteAtsCandidatesCandidateIdTagsRequestBody = __schemas.DeleteAtsCandidatesCandidateIdTagsRequestBody;
+export const DeleteAtsCandidatesCandidateIdTagsRequestBody = /* @__PURE__ */ (() => __schemas.DeleteAtsCandidatesCandidateIdTagsRequestBody)();
 export type DeleteAtsCandidatesCandidateIdTagsRequestBody = typeof DeleteAtsCandidatesCandidateIdTagsRequestBody.infer;
 
-export const GetAtsTagsParameterCursor = __schemas.GetAtsTagsParameterCursor;
+export const GetAtsTagsParameterCursor = /* @__PURE__ */ (() => __schemas.GetAtsTagsParameterCursor)();
 export type GetAtsTagsParameterCursor = typeof GetAtsTagsParameterCursor.infer;
 
-export const GetAtsTagsParameterPageSize = __schemas.GetAtsTagsParameterPageSize;
+export const GetAtsTagsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAtsTagsParameterPageSize)();
 export type GetAtsTagsParameterPageSize = typeof GetAtsTagsParameterPageSize.infer;
 
-export const GetAtsTagsParameterUpdatedAfter = __schemas.GetAtsTagsParameterUpdatedAfter;
+export const GetAtsTagsParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetAtsTagsParameterUpdatedAfter)();
 export type GetAtsTagsParameterUpdatedAfter = typeof GetAtsTagsParameterUpdatedAfter.infer;
 
-export const GetAtsTagsParameterIncludeDeleted = __schemas.GetAtsTagsParameterIncludeDeleted;
+export const GetAtsTagsParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetAtsTagsParameterIncludeDeleted)();
 export type GetAtsTagsParameterIncludeDeleted = typeof GetAtsTagsParameterIncludeDeleted.infer;
 
-export const GetAtsTagsParameterIgnoreUnsupportedFilters = __schemas.GetAtsTagsParameterIgnoreUnsupportedFilters;
+export const GetAtsTagsParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetAtsTagsParameterIgnoreUnsupportedFilters)();
 export type GetAtsTagsParameterIgnoreUnsupportedFilters = typeof GetAtsTagsParameterIgnoreUnsupportedFilters.infer;
 
-export const GetAtsTagsParameterIds = __schemas.GetAtsTagsParameterIds;
+export const GetAtsTagsParameterIds = /* @__PURE__ */ (() => __schemas.GetAtsTagsParameterIds)();
 export type GetAtsTagsParameterIds = typeof GetAtsTagsParameterIds.infer;
 
-export const GetAtsTagsParameterRemoteIds = __schemas.GetAtsTagsParameterRemoteIds;
+export const GetAtsTagsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetAtsTagsParameterRemoteIds)();
 export type GetAtsTagsParameterRemoteIds = typeof GetAtsTagsParameterRemoteIds.infer;
 
-export const GetAtsTagsPositiveResponse = __schemas.GetAtsTagsPositiveResponse;
+export const GetAtsTagsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsTagsPositiveResponse)();
 export type GetAtsTagsPositiveResponse = typeof GetAtsTagsPositiveResponse.infer;
 
-export const GetAtsApplicationStagesParameterCursor = __schemas.GetAtsApplicationStagesParameterCursor;
+export const GetAtsApplicationStagesParameterCursor = /* @__PURE__ */ (() => __schemas.GetAtsApplicationStagesParameterCursor)();
 export type GetAtsApplicationStagesParameterCursor = typeof GetAtsApplicationStagesParameterCursor.infer;
 
-export const GetAtsApplicationStagesParameterPageSize = __schemas.GetAtsApplicationStagesParameterPageSize;
+export const GetAtsApplicationStagesParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAtsApplicationStagesParameterPageSize)();
 export type GetAtsApplicationStagesParameterPageSize = typeof GetAtsApplicationStagesParameterPageSize.infer;
 
-export const GetAtsApplicationStagesParameterUpdatedAfter = __schemas.GetAtsApplicationStagesParameterUpdatedAfter;
+export const GetAtsApplicationStagesParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetAtsApplicationStagesParameterUpdatedAfter)();
 export type GetAtsApplicationStagesParameterUpdatedAfter = typeof GetAtsApplicationStagesParameterUpdatedAfter.infer;
 
-export const GetAtsApplicationStagesParameterIncludeDeleted = __schemas.GetAtsApplicationStagesParameterIncludeDeleted;
+export const GetAtsApplicationStagesParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetAtsApplicationStagesParameterIncludeDeleted)();
 export type GetAtsApplicationStagesParameterIncludeDeleted = typeof GetAtsApplicationStagesParameterIncludeDeleted.infer;
 
-export const GetAtsApplicationStagesParameterIgnoreUnsupportedFilters = __schemas.GetAtsApplicationStagesParameterIgnoreUnsupportedFilters;
+export const GetAtsApplicationStagesParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetAtsApplicationStagesParameterIgnoreUnsupportedFilters)();
 export type GetAtsApplicationStagesParameterIgnoreUnsupportedFilters = typeof GetAtsApplicationStagesParameterIgnoreUnsupportedFilters.infer;
 
-export const GetAtsApplicationStagesParameterIds = __schemas.GetAtsApplicationStagesParameterIds;
+export const GetAtsApplicationStagesParameterIds = /* @__PURE__ */ (() => __schemas.GetAtsApplicationStagesParameterIds)();
 export type GetAtsApplicationStagesParameterIds = typeof GetAtsApplicationStagesParameterIds.infer;
 
-export const GetAtsApplicationStagesParameterRemoteIds = __schemas.GetAtsApplicationStagesParameterRemoteIds;
+export const GetAtsApplicationStagesParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetAtsApplicationStagesParameterRemoteIds)();
 export type GetAtsApplicationStagesParameterRemoteIds = typeof GetAtsApplicationStagesParameterRemoteIds.infer;
 
-export const GetAtsApplicationStagesPositiveResponse = __schemas.GetAtsApplicationStagesPositiveResponse;
+export const GetAtsApplicationStagesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsApplicationStagesPositiveResponse)();
 export type GetAtsApplicationStagesPositiveResponse = typeof GetAtsApplicationStagesPositiveResponse.infer;
 
-export const GetAtsJobsParameterCursor = __schemas.GetAtsJobsParameterCursor;
+export const GetAtsJobsParameterCursor = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterCursor)();
 export type GetAtsJobsParameterCursor = typeof GetAtsJobsParameterCursor.infer;
 
-export const GetAtsJobsParameterPageSize = __schemas.GetAtsJobsParameterPageSize;
+export const GetAtsJobsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterPageSize)();
 export type GetAtsJobsParameterPageSize = typeof GetAtsJobsParameterPageSize.infer;
 
-export const GetAtsJobsParameterUpdatedAfter = __schemas.GetAtsJobsParameterUpdatedAfter;
+export const GetAtsJobsParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterUpdatedAfter)();
 export type GetAtsJobsParameterUpdatedAfter = typeof GetAtsJobsParameterUpdatedAfter.infer;
 
-export const GetAtsJobsParameterIncludeDeleted = __schemas.GetAtsJobsParameterIncludeDeleted;
+export const GetAtsJobsParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterIncludeDeleted)();
 export type GetAtsJobsParameterIncludeDeleted = typeof GetAtsJobsParameterIncludeDeleted.infer;
 
-export const GetAtsJobsParameterIgnoreUnsupportedFilters = __schemas.GetAtsJobsParameterIgnoreUnsupportedFilters;
+export const GetAtsJobsParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterIgnoreUnsupportedFilters)();
 export type GetAtsJobsParameterIgnoreUnsupportedFilters = typeof GetAtsJobsParameterIgnoreUnsupportedFilters.infer;
 
-export const GetAtsJobsParameterIds = __schemas.GetAtsJobsParameterIds;
+export const GetAtsJobsParameterIds = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterIds)();
 export type GetAtsJobsParameterIds = typeof GetAtsJobsParameterIds.infer;
 
-export const GetAtsJobsParameterRemoteIds = __schemas.GetAtsJobsParameterRemoteIds;
+export const GetAtsJobsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterRemoteIds)();
 export type GetAtsJobsParameterRemoteIds = typeof GetAtsJobsParameterRemoteIds.infer;
 
-export const GetAtsJobsParameterJobCodes = __schemas.GetAtsJobsParameterJobCodes;
+export const GetAtsJobsParameterJobCodes = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterJobCodes)();
 export type GetAtsJobsParameterJobCodes = typeof GetAtsJobsParameterJobCodes.infer;
 
-export const GetAtsJobsParameterPostUrl = __schemas.GetAtsJobsParameterPostUrl;
+export const GetAtsJobsParameterPostUrl = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterPostUrl)();
 export type GetAtsJobsParameterPostUrl = typeof GetAtsJobsParameterPostUrl.infer;
 
-export const GetAtsJobsParameterStatus = __schemas.GetAtsJobsParameterStatus;
+export const GetAtsJobsParameterStatus = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterStatus)();
 export type GetAtsJobsParameterStatus = typeof GetAtsJobsParameterStatus.infer;
 
-export const GetAtsJobsParameterStatuses = __schemas.GetAtsJobsParameterStatuses;
+export const GetAtsJobsParameterStatuses = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterStatuses)();
 export type GetAtsJobsParameterStatuses = typeof GetAtsJobsParameterStatuses.infer;
 
-export const GetAtsJobsParameterEmploymentTypes = __schemas.GetAtsJobsParameterEmploymentTypes;
+export const GetAtsJobsParameterEmploymentTypes = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterEmploymentTypes)();
 export type GetAtsJobsParameterEmploymentTypes = typeof GetAtsJobsParameterEmploymentTypes.infer;
 
-export const GetAtsJobsParameterVisibilities = __schemas.GetAtsJobsParameterVisibilities;
+export const GetAtsJobsParameterVisibilities = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterVisibilities)();
 export type GetAtsJobsParameterVisibilities = typeof GetAtsJobsParameterVisibilities.infer;
 
-export const GetAtsJobsParameterRemoteCreatedAfter = __schemas.GetAtsJobsParameterRemoteCreatedAfter;
+export const GetAtsJobsParameterRemoteCreatedAfter = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterRemoteCreatedAfter)();
 export type GetAtsJobsParameterRemoteCreatedAfter = typeof GetAtsJobsParameterRemoteCreatedAfter.infer;
 
-export const GetAtsJobsParameterNameContains = __schemas.GetAtsJobsParameterNameContains;
+export const GetAtsJobsParameterNameContains = /* @__PURE__ */ (() => __schemas.GetAtsJobsParameterNameContains)();
 export type GetAtsJobsParameterNameContains = typeof GetAtsJobsParameterNameContains.infer;
 
-export const GetAtsJobsPositiveResponse = __schemas.GetAtsJobsPositiveResponse;
+export const GetAtsJobsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsJobsPositiveResponse)();
 export type GetAtsJobsPositiveResponse = typeof GetAtsJobsPositiveResponse.infer;
 
-export const PostAtsJobsJobIdApplicationsParameterJobId = __schemas.PostAtsJobsJobIdApplicationsParameterJobId;
+export const PostAtsJobsJobIdApplicationsParameterJobId = /* @__PURE__ */ (() => __schemas.PostAtsJobsJobIdApplicationsParameterJobId)();
 export type PostAtsJobsJobIdApplicationsParameterJobId = typeof PostAtsJobsJobIdApplicationsParameterJobId.infer;
 
-export const PostAtsJobsJobIdApplicationsPositiveResponse = __schemas.PostAtsJobsJobIdApplicationsPositiveResponse;
+export const PostAtsJobsJobIdApplicationsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAtsJobsJobIdApplicationsPositiveResponse)();
 export type PostAtsJobsJobIdApplicationsPositiveResponse = typeof PostAtsJobsJobIdApplicationsPositiveResponse.infer;
 
-export const PostAtsJobsJobIdApplicationsRequestBody = __schemas.PostAtsJobsJobIdApplicationsRequestBody;
+export const PostAtsJobsJobIdApplicationsRequestBody = /* @__PURE__ */ (() => __schemas.PostAtsJobsJobIdApplicationsRequestBody)();
 export type PostAtsJobsJobIdApplicationsRequestBody = typeof PostAtsJobsJobIdApplicationsRequestBody.infer;
 
-export const GetAtsUsersParameterCursor = __schemas.GetAtsUsersParameterCursor;
+export const GetAtsUsersParameterCursor = /* @__PURE__ */ (() => __schemas.GetAtsUsersParameterCursor)();
 export type GetAtsUsersParameterCursor = typeof GetAtsUsersParameterCursor.infer;
 
-export const GetAtsUsersParameterPageSize = __schemas.GetAtsUsersParameterPageSize;
+export const GetAtsUsersParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAtsUsersParameterPageSize)();
 export type GetAtsUsersParameterPageSize = typeof GetAtsUsersParameterPageSize.infer;
 
-export const GetAtsUsersParameterUpdatedAfter = __schemas.GetAtsUsersParameterUpdatedAfter;
+export const GetAtsUsersParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetAtsUsersParameterUpdatedAfter)();
 export type GetAtsUsersParameterUpdatedAfter = typeof GetAtsUsersParameterUpdatedAfter.infer;
 
-export const GetAtsUsersParameterIncludeDeleted = __schemas.GetAtsUsersParameterIncludeDeleted;
+export const GetAtsUsersParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetAtsUsersParameterIncludeDeleted)();
 export type GetAtsUsersParameterIncludeDeleted = typeof GetAtsUsersParameterIncludeDeleted.infer;
 
-export const GetAtsUsersParameterIgnoreUnsupportedFilters = __schemas.GetAtsUsersParameterIgnoreUnsupportedFilters;
+export const GetAtsUsersParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetAtsUsersParameterIgnoreUnsupportedFilters)();
 export type GetAtsUsersParameterIgnoreUnsupportedFilters = typeof GetAtsUsersParameterIgnoreUnsupportedFilters.infer;
 
-export const GetAtsUsersParameterIds = __schemas.GetAtsUsersParameterIds;
+export const GetAtsUsersParameterIds = /* @__PURE__ */ (() => __schemas.GetAtsUsersParameterIds)();
 export type GetAtsUsersParameterIds = typeof GetAtsUsersParameterIds.infer;
 
-export const GetAtsUsersParameterRemoteIds = __schemas.GetAtsUsersParameterRemoteIds;
+export const GetAtsUsersParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetAtsUsersParameterRemoteIds)();
 export type GetAtsUsersParameterRemoteIds = typeof GetAtsUsersParameterRemoteIds.infer;
 
-export const GetAtsUsersParameterEmails = __schemas.GetAtsUsersParameterEmails;
+export const GetAtsUsersParameterEmails = /* @__PURE__ */ (() => __schemas.GetAtsUsersParameterEmails)();
 export type GetAtsUsersParameterEmails = typeof GetAtsUsersParameterEmails.infer;
 
-export const GetAtsUsersPositiveResponse = __schemas.GetAtsUsersPositiveResponse;
+export const GetAtsUsersPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsUsersPositiveResponse)();
 export type GetAtsUsersPositiveResponse = typeof GetAtsUsersPositiveResponse.infer;
 
-export const GetAtsRolesParameterCursor = __schemas.GetAtsRolesParameterCursor;
+export const GetAtsRolesParameterCursor = /* @__PURE__ */ (() => __schemas.GetAtsRolesParameterCursor)();
 export type GetAtsRolesParameterCursor = typeof GetAtsRolesParameterCursor.infer;
 
-export const GetAtsRolesParameterPageSize = __schemas.GetAtsRolesParameterPageSize;
+export const GetAtsRolesParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAtsRolesParameterPageSize)();
 export type GetAtsRolesParameterPageSize = typeof GetAtsRolesParameterPageSize.infer;
 
-export const GetAtsRolesParameterUpdatedAfter = __schemas.GetAtsRolesParameterUpdatedAfter;
+export const GetAtsRolesParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetAtsRolesParameterUpdatedAfter)();
 export type GetAtsRolesParameterUpdatedAfter = typeof GetAtsRolesParameterUpdatedAfter.infer;
 
-export const GetAtsRolesParameterIncludeDeleted = __schemas.GetAtsRolesParameterIncludeDeleted;
+export const GetAtsRolesParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetAtsRolesParameterIncludeDeleted)();
 export type GetAtsRolesParameterIncludeDeleted = typeof GetAtsRolesParameterIncludeDeleted.infer;
 
-export const GetAtsRolesParameterIgnoreUnsupportedFilters = __schemas.GetAtsRolesParameterIgnoreUnsupportedFilters;
+export const GetAtsRolesParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetAtsRolesParameterIgnoreUnsupportedFilters)();
 export type GetAtsRolesParameterIgnoreUnsupportedFilters = typeof GetAtsRolesParameterIgnoreUnsupportedFilters.infer;
 
-export const GetAtsRolesParameterIds = __schemas.GetAtsRolesParameterIds;
+export const GetAtsRolesParameterIds = /* @__PURE__ */ (() => __schemas.GetAtsRolesParameterIds)();
 export type GetAtsRolesParameterIds = typeof GetAtsRolesParameterIds.infer;
 
-export const GetAtsRolesParameterRemoteIds = __schemas.GetAtsRolesParameterRemoteIds;
+export const GetAtsRolesParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetAtsRolesParameterRemoteIds)();
 export type GetAtsRolesParameterRemoteIds = typeof GetAtsRolesParameterRemoteIds.infer;
 
-export const GetAtsRolesParameterScopes = __schemas.GetAtsRolesParameterScopes;
+export const GetAtsRolesParameterScopes = /* @__PURE__ */ (() => __schemas.GetAtsRolesParameterScopes)();
 export type GetAtsRolesParameterScopes = typeof GetAtsRolesParameterScopes.infer;
 
-export const GetAtsRolesPositiveResponse = __schemas.GetAtsRolesPositiveResponse;
+export const GetAtsRolesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsRolesPositiveResponse)();
 export type GetAtsRolesPositiveResponse = typeof GetAtsRolesPositiveResponse.infer;
 
-export const GetAtsOffersParameterCursor = __schemas.GetAtsOffersParameterCursor;
+export const GetAtsOffersParameterCursor = /* @__PURE__ */ (() => __schemas.GetAtsOffersParameterCursor)();
 export type GetAtsOffersParameterCursor = typeof GetAtsOffersParameterCursor.infer;
 
-export const GetAtsOffersParameterPageSize = __schemas.GetAtsOffersParameterPageSize;
+export const GetAtsOffersParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAtsOffersParameterPageSize)();
 export type GetAtsOffersParameterPageSize = typeof GetAtsOffersParameterPageSize.infer;
 
-export const GetAtsOffersParameterUpdatedAfter = __schemas.GetAtsOffersParameterUpdatedAfter;
+export const GetAtsOffersParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetAtsOffersParameterUpdatedAfter)();
 export type GetAtsOffersParameterUpdatedAfter = typeof GetAtsOffersParameterUpdatedAfter.infer;
 
-export const GetAtsOffersParameterIncludeDeleted = __schemas.GetAtsOffersParameterIncludeDeleted;
+export const GetAtsOffersParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetAtsOffersParameterIncludeDeleted)();
 export type GetAtsOffersParameterIncludeDeleted = typeof GetAtsOffersParameterIncludeDeleted.infer;
 
-export const GetAtsOffersParameterIgnoreUnsupportedFilters = __schemas.GetAtsOffersParameterIgnoreUnsupportedFilters;
+export const GetAtsOffersParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetAtsOffersParameterIgnoreUnsupportedFilters)();
 export type GetAtsOffersParameterIgnoreUnsupportedFilters = typeof GetAtsOffersParameterIgnoreUnsupportedFilters.infer;
 
-export const GetAtsOffersParameterIds = __schemas.GetAtsOffersParameterIds;
+export const GetAtsOffersParameterIds = /* @__PURE__ */ (() => __schemas.GetAtsOffersParameterIds)();
 export type GetAtsOffersParameterIds = typeof GetAtsOffersParameterIds.infer;
 
-export const GetAtsOffersParameterRemoteIds = __schemas.GetAtsOffersParameterRemoteIds;
+export const GetAtsOffersParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetAtsOffersParameterRemoteIds)();
 export type GetAtsOffersParameterRemoteIds = typeof GetAtsOffersParameterRemoteIds.infer;
 
-export const GetAtsOffersPositiveResponse = __schemas.GetAtsOffersPositiveResponse;
+export const GetAtsOffersPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsOffersPositiveResponse)();
 export type GetAtsOffersPositiveResponse = typeof GetAtsOffersPositiveResponse.infer;
 
-export const GetAtsRejectionReasonsParameterCursor = __schemas.GetAtsRejectionReasonsParameterCursor;
+export const GetAtsRejectionReasonsParameterCursor = /* @__PURE__ */ (() => __schemas.GetAtsRejectionReasonsParameterCursor)();
 export type GetAtsRejectionReasonsParameterCursor = typeof GetAtsRejectionReasonsParameterCursor.infer;
 
-export const GetAtsRejectionReasonsParameterPageSize = __schemas.GetAtsRejectionReasonsParameterPageSize;
+export const GetAtsRejectionReasonsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAtsRejectionReasonsParameterPageSize)();
 export type GetAtsRejectionReasonsParameterPageSize = typeof GetAtsRejectionReasonsParameterPageSize.infer;
 
-export const GetAtsRejectionReasonsParameterUpdatedAfter = __schemas.GetAtsRejectionReasonsParameterUpdatedAfter;
+export const GetAtsRejectionReasonsParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetAtsRejectionReasonsParameterUpdatedAfter)();
 export type GetAtsRejectionReasonsParameterUpdatedAfter = typeof GetAtsRejectionReasonsParameterUpdatedAfter.infer;
 
-export const GetAtsRejectionReasonsParameterIncludeDeleted = __schemas.GetAtsRejectionReasonsParameterIncludeDeleted;
+export const GetAtsRejectionReasonsParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetAtsRejectionReasonsParameterIncludeDeleted)();
 export type GetAtsRejectionReasonsParameterIncludeDeleted = typeof GetAtsRejectionReasonsParameterIncludeDeleted.infer;
 
-export const GetAtsRejectionReasonsParameterIgnoreUnsupportedFilters = __schemas.GetAtsRejectionReasonsParameterIgnoreUnsupportedFilters;
+export const GetAtsRejectionReasonsParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetAtsRejectionReasonsParameterIgnoreUnsupportedFilters)();
 export type GetAtsRejectionReasonsParameterIgnoreUnsupportedFilters = typeof GetAtsRejectionReasonsParameterIgnoreUnsupportedFilters.infer;
 
-export const GetAtsRejectionReasonsParameterIds = __schemas.GetAtsRejectionReasonsParameterIds;
+export const GetAtsRejectionReasonsParameterIds = /* @__PURE__ */ (() => __schemas.GetAtsRejectionReasonsParameterIds)();
 export type GetAtsRejectionReasonsParameterIds = typeof GetAtsRejectionReasonsParameterIds.infer;
 
-export const GetAtsRejectionReasonsParameterRemoteIds = __schemas.GetAtsRejectionReasonsParameterRemoteIds;
+export const GetAtsRejectionReasonsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetAtsRejectionReasonsParameterRemoteIds)();
 export type GetAtsRejectionReasonsParameterRemoteIds = typeof GetAtsRejectionReasonsParameterRemoteIds.infer;
 
-export const GetAtsRejectionReasonsPositiveResponse = __schemas.GetAtsRejectionReasonsPositiveResponse;
+export const GetAtsRejectionReasonsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsRejectionReasonsPositiveResponse)();
 export type GetAtsRejectionReasonsPositiveResponse = typeof GetAtsRejectionReasonsPositiveResponse.infer;
 
-export const GetAtsInterviewsParameterCursor = __schemas.GetAtsInterviewsParameterCursor;
+export const GetAtsInterviewsParameterCursor = /* @__PURE__ */ (() => __schemas.GetAtsInterviewsParameterCursor)();
 export type GetAtsInterviewsParameterCursor = typeof GetAtsInterviewsParameterCursor.infer;
 
-export const GetAtsInterviewsParameterPageSize = __schemas.GetAtsInterviewsParameterPageSize;
+export const GetAtsInterviewsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAtsInterviewsParameterPageSize)();
 export type GetAtsInterviewsParameterPageSize = typeof GetAtsInterviewsParameterPageSize.infer;
 
-export const GetAtsInterviewsParameterUpdatedAfter = __schemas.GetAtsInterviewsParameterUpdatedAfter;
+export const GetAtsInterviewsParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetAtsInterviewsParameterUpdatedAfter)();
 export type GetAtsInterviewsParameterUpdatedAfter = typeof GetAtsInterviewsParameterUpdatedAfter.infer;
 
-export const GetAtsInterviewsParameterIncludeDeleted = __schemas.GetAtsInterviewsParameterIncludeDeleted;
+export const GetAtsInterviewsParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetAtsInterviewsParameterIncludeDeleted)();
 export type GetAtsInterviewsParameterIncludeDeleted = typeof GetAtsInterviewsParameterIncludeDeleted.infer;
 
-export const GetAtsInterviewsParameterIgnoreUnsupportedFilters = __schemas.GetAtsInterviewsParameterIgnoreUnsupportedFilters;
+export const GetAtsInterviewsParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetAtsInterviewsParameterIgnoreUnsupportedFilters)();
 export type GetAtsInterviewsParameterIgnoreUnsupportedFilters = typeof GetAtsInterviewsParameterIgnoreUnsupportedFilters.infer;
 
-export const GetAtsInterviewsParameterIds = __schemas.GetAtsInterviewsParameterIds;
+export const GetAtsInterviewsParameterIds = /* @__PURE__ */ (() => __schemas.GetAtsInterviewsParameterIds)();
 export type GetAtsInterviewsParameterIds = typeof GetAtsInterviewsParameterIds.infer;
 
-export const GetAtsInterviewsParameterRemoteIds = __schemas.GetAtsInterviewsParameterRemoteIds;
+export const GetAtsInterviewsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetAtsInterviewsParameterRemoteIds)();
 export type GetAtsInterviewsParameterRemoteIds = typeof GetAtsInterviewsParameterRemoteIds.infer;
 
-export const GetAtsInterviewsParameterJobIds = __schemas.GetAtsInterviewsParameterJobIds;
+export const GetAtsInterviewsParameterJobIds = /* @__PURE__ */ (() => __schemas.GetAtsInterviewsParameterJobIds)();
 export type GetAtsInterviewsParameterJobIds = typeof GetAtsInterviewsParameterJobIds.infer;
 
-export const GetAtsInterviewsPositiveResponse = __schemas.GetAtsInterviewsPositiveResponse;
+export const GetAtsInterviewsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsInterviewsPositiveResponse)();
 export type GetAtsInterviewsPositiveResponse = typeof GetAtsInterviewsPositiveResponse.infer;
 
-export const GetAtsActionsAtsCreateCandidatePositiveResponse = __schemas.GetAtsActionsAtsCreateCandidatePositiveResponse;
+export const GetAtsActionsAtsCreateCandidatePositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsActionsAtsCreateCandidatePositiveResponse)();
 export type GetAtsActionsAtsCreateCandidatePositiveResponse = typeof GetAtsActionsAtsCreateCandidatePositiveResponse.infer;
 
-export const GetAtsActionsAtsCreateApplicationPositiveResponse = __schemas.GetAtsActionsAtsCreateApplicationPositiveResponse;
+export const GetAtsActionsAtsCreateApplicationPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsActionsAtsCreateApplicationPositiveResponse)();
 export type GetAtsActionsAtsCreateApplicationPositiveResponse = typeof GetAtsActionsAtsCreateApplicationPositiveResponse.infer;
 
-export const GetAtsActionsAtsAddApplicationAttachmentPositiveResponse = __schemas.GetAtsActionsAtsAddApplicationAttachmentPositiveResponse;
+export const GetAtsActionsAtsAddApplicationAttachmentPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsActionsAtsAddApplicationAttachmentPositiveResponse)();
 export type GetAtsActionsAtsAddApplicationAttachmentPositiveResponse = typeof GetAtsActionsAtsAddApplicationAttachmentPositiveResponse.infer;
 
-export const GetAtsActionsAtsAddCandidateAttachmentPositiveResponse = __schemas.GetAtsActionsAtsAddCandidateAttachmentPositiveResponse;
+export const GetAtsActionsAtsAddCandidateAttachmentPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAtsActionsAtsAddCandidateAttachmentPositiveResponse)();
 export type GetAtsActionsAtsAddCandidateAttachmentPositiveResponse = typeof GetAtsActionsAtsAddCandidateAttachmentPositiveResponse.infer;
 
-export const PostAtsImportTrackedApplicationPositiveResponse = __schemas.PostAtsImportTrackedApplicationPositiveResponse;
+export const PostAtsImportTrackedApplicationPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAtsImportTrackedApplicationPositiveResponse)();
 export type PostAtsImportTrackedApplicationPositiveResponse = typeof PostAtsImportTrackedApplicationPositiveResponse.infer;
 
-export const PostAtsImportTrackedApplicationRequestBody = __schemas.PostAtsImportTrackedApplicationRequestBody;
+export const PostAtsImportTrackedApplicationRequestBody = /* @__PURE__ */ (() => __schemas.PostAtsImportTrackedApplicationRequestBody)();
 export type PostAtsImportTrackedApplicationRequestBody = typeof PostAtsImportTrackedApplicationRequestBody.infer;
 
-export const PostAtsCustomAvionteSyncedJobsPositiveResponse = __schemas.PostAtsCustomAvionteSyncedJobsPositiveResponse;
+export const PostAtsCustomAvionteSyncedJobsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAtsCustomAvionteSyncedJobsPositiveResponse)();
 export type PostAtsCustomAvionteSyncedJobsPositiveResponse = typeof PostAtsCustomAvionteSyncedJobsPositiveResponse.infer;
 
-export const PostAtsCustomAvionteSyncedJobsRequestBody = __schemas.PostAtsCustomAvionteSyncedJobsRequestBody;
+export const PostAtsCustomAvionteSyncedJobsRequestBody = /* @__PURE__ */ (() => __schemas.PostAtsCustomAvionteSyncedJobsRequestBody)();
 export type PostAtsCustomAvionteSyncedJobsRequestBody = typeof PostAtsCustomAvionteSyncedJobsRequestBody.infer;
 
-export const DeleteAtsCustomAvionteSyncedJobsJobRemoteIdParameterJobRemoteId = __schemas.DeleteAtsCustomAvionteSyncedJobsJobRemoteIdParameterJobRemoteId;
+export const DeleteAtsCustomAvionteSyncedJobsJobRemoteIdParameterJobRemoteId = /* @__PURE__ */ (() => __schemas.DeleteAtsCustomAvionteSyncedJobsJobRemoteIdParameterJobRemoteId)();
 export type DeleteAtsCustomAvionteSyncedJobsJobRemoteIdParameterJobRemoteId = typeof DeleteAtsCustomAvionteSyncedJobsJobRemoteIdParameterJobRemoteId.infer;
 
-export const DeleteAtsCustomAvionteSyncedJobsJobRemoteIdPositiveResponse = __schemas.DeleteAtsCustomAvionteSyncedJobsJobRemoteIdPositiveResponse;
+export const DeleteAtsCustomAvionteSyncedJobsJobRemoteIdPositiveResponse = /* @__PURE__ */ (() => __schemas.DeleteAtsCustomAvionteSyncedJobsJobRemoteIdPositiveResponse)();
 export type DeleteAtsCustomAvionteSyncedJobsJobRemoteIdPositiveResponse = typeof DeleteAtsCustomAvionteSyncedJobsJobRemoteIdPositiveResponse.infer;
 
-export const DeleteAtsCustomAvionteSyncedJobsJobRemoteIdRequestBody = __schemas.DeleteAtsCustomAvionteSyncedJobsJobRemoteIdRequestBody;
+export const DeleteAtsCustomAvionteSyncedJobsJobRemoteIdRequestBody = /* @__PURE__ */ (() => __schemas.DeleteAtsCustomAvionteSyncedJobsJobRemoteIdRequestBody)();
 export type DeleteAtsCustomAvionteSyncedJobsJobRemoteIdRequestBody = typeof DeleteAtsCustomAvionteSyncedJobsJobRemoteIdRequestBody.infer;
 
-export const GetAssessmentPackagesPositiveResponse = __schemas.GetAssessmentPackagesPositiveResponse;
+export const GetAssessmentPackagesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAssessmentPackagesPositiveResponse)();
 export type GetAssessmentPackagesPositiveResponse = typeof GetAssessmentPackagesPositiveResponse.infer;
 
-export const PutAssessmentPackagesPositiveResponse = __schemas.PutAssessmentPackagesPositiveResponse;
+export const PutAssessmentPackagesPositiveResponse = /* @__PURE__ */ (() => __schemas.PutAssessmentPackagesPositiveResponse)();
 export type PutAssessmentPackagesPositiveResponse = typeof PutAssessmentPackagesPositiveResponse.infer;
 
-export const PutAssessmentPackagesRequestBody = __schemas.PutAssessmentPackagesRequestBody;
+export const PutAssessmentPackagesRequestBody = /* @__PURE__ */ (() => __schemas.PutAssessmentPackagesRequestBody)();
 export type PutAssessmentPackagesRequestBody = typeof PutAssessmentPackagesRequestBody.infer;
 
-export const GetAssessmentOrdersParameterCursor = __schemas.GetAssessmentOrdersParameterCursor;
+export const GetAssessmentOrdersParameterCursor = /* @__PURE__ */ (() => __schemas.GetAssessmentOrdersParameterCursor)();
 export type GetAssessmentOrdersParameterCursor = typeof GetAssessmentOrdersParameterCursor.infer;
 
-export const GetAssessmentOrdersParameterPageSize = __schemas.GetAssessmentOrdersParameterPageSize;
+export const GetAssessmentOrdersParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAssessmentOrdersParameterPageSize)();
 export type GetAssessmentOrdersParameterPageSize = typeof GetAssessmentOrdersParameterPageSize.infer;
 
-export const GetAssessmentOrdersParameterIds = __schemas.GetAssessmentOrdersParameterIds;
+export const GetAssessmentOrdersParameterIds = /* @__PURE__ */ (() => __schemas.GetAssessmentOrdersParameterIds)();
 export type GetAssessmentOrdersParameterIds = typeof GetAssessmentOrdersParameterIds.infer;
 
-export const GetAssessmentOrdersParameterStatuses = __schemas.GetAssessmentOrdersParameterStatuses;
+export const GetAssessmentOrdersParameterStatuses = /* @__PURE__ */ (() => __schemas.GetAssessmentOrdersParameterStatuses)();
 export type GetAssessmentOrdersParameterStatuses = typeof GetAssessmentOrdersParameterStatuses.infer;
 
-export const GetAssessmentOrdersParameterCreatedAfter = __schemas.GetAssessmentOrdersParameterCreatedAfter;
+export const GetAssessmentOrdersParameterCreatedAfter = /* @__PURE__ */ (() => __schemas.GetAssessmentOrdersParameterCreatedAfter)();
 export type GetAssessmentOrdersParameterCreatedAfter = typeof GetAssessmentOrdersParameterCreatedAfter.infer;
 
-export const GetAssessmentOrdersPositiveResponse = __schemas.GetAssessmentOrdersPositiveResponse;
+export const GetAssessmentOrdersPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAssessmentOrdersPositiveResponse)();
 export type GetAssessmentOrdersPositiveResponse = typeof GetAssessmentOrdersPositiveResponse.infer;
 
-export const GetAssessmentOrdersOpenParameterCursor = __schemas.GetAssessmentOrdersOpenParameterCursor;
+export const GetAssessmentOrdersOpenParameterCursor = /* @__PURE__ */ (() => __schemas.GetAssessmentOrdersOpenParameterCursor)();
 export type GetAssessmentOrdersOpenParameterCursor = typeof GetAssessmentOrdersOpenParameterCursor.infer;
 
-export const GetAssessmentOrdersOpenParameterPageSize = __schemas.GetAssessmentOrdersOpenParameterPageSize;
+export const GetAssessmentOrdersOpenParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAssessmentOrdersOpenParameterPageSize)();
 export type GetAssessmentOrdersOpenParameterPageSize = typeof GetAssessmentOrdersOpenParameterPageSize.infer;
 
-export const GetAssessmentOrdersOpenPositiveResponse = __schemas.GetAssessmentOrdersOpenPositiveResponse;
+export const GetAssessmentOrdersOpenPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAssessmentOrdersOpenPositiveResponse)();
 export type GetAssessmentOrdersOpenPositiveResponse = typeof GetAssessmentOrdersOpenPositiveResponse.infer;
 
-export const PutAssessmentOrdersAssessmentOrderIdResultParameterAssessmentOrderId = __schemas.PutAssessmentOrdersAssessmentOrderIdResultParameterAssessmentOrderId;
+export const PutAssessmentOrdersAssessmentOrderIdResultParameterAssessmentOrderId = /* @__PURE__ */ (() => __schemas.PutAssessmentOrdersAssessmentOrderIdResultParameterAssessmentOrderId)();
 export type PutAssessmentOrdersAssessmentOrderIdResultParameterAssessmentOrderId = typeof PutAssessmentOrdersAssessmentOrderIdResultParameterAssessmentOrderId.infer;
 
-export const PutAssessmentOrdersAssessmentOrderIdResultPositiveResponse = __schemas.PutAssessmentOrdersAssessmentOrderIdResultPositiveResponse;
+export const PutAssessmentOrdersAssessmentOrderIdResultPositiveResponse = /* @__PURE__ */ (() => __schemas.PutAssessmentOrdersAssessmentOrderIdResultPositiveResponse)();
 export type PutAssessmentOrdersAssessmentOrderIdResultPositiveResponse = typeof PutAssessmentOrdersAssessmentOrderIdResultPositiveResponse.infer;
 
-export const PutAssessmentOrdersAssessmentOrderIdResultRequestBody = __schemas.PutAssessmentOrdersAssessmentOrderIdResultRequestBody;
+export const PutAssessmentOrdersAssessmentOrderIdResultRequestBody = /* @__PURE__ */ (() => __schemas.PutAssessmentOrdersAssessmentOrderIdResultRequestBody)();
 export type PutAssessmentOrdersAssessmentOrderIdResultRequestBody = typeof PutAssessmentOrdersAssessmentOrderIdResultRequestBody.infer;
 
-export const GetLmsUsersParameterCursor = __schemas.GetLmsUsersParameterCursor;
+export const GetLmsUsersParameterCursor = /* @__PURE__ */ (() => __schemas.GetLmsUsersParameterCursor)();
 export type GetLmsUsersParameterCursor = typeof GetLmsUsersParameterCursor.infer;
 
-export const GetLmsUsersParameterPageSize = __schemas.GetLmsUsersParameterPageSize;
+export const GetLmsUsersParameterPageSize = /* @__PURE__ */ (() => __schemas.GetLmsUsersParameterPageSize)();
 export type GetLmsUsersParameterPageSize = typeof GetLmsUsersParameterPageSize.infer;
 
-export const GetLmsUsersParameterUpdatedAfter = __schemas.GetLmsUsersParameterUpdatedAfter;
+export const GetLmsUsersParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetLmsUsersParameterUpdatedAfter)();
 export type GetLmsUsersParameterUpdatedAfter = typeof GetLmsUsersParameterUpdatedAfter.infer;
 
-export const GetLmsUsersParameterIncludeDeleted = __schemas.GetLmsUsersParameterIncludeDeleted;
+export const GetLmsUsersParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetLmsUsersParameterIncludeDeleted)();
 export type GetLmsUsersParameterIncludeDeleted = typeof GetLmsUsersParameterIncludeDeleted.infer;
 
-export const GetLmsUsersParameterIgnoreUnsupportedFilters = __schemas.GetLmsUsersParameterIgnoreUnsupportedFilters;
+export const GetLmsUsersParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetLmsUsersParameterIgnoreUnsupportedFilters)();
 export type GetLmsUsersParameterIgnoreUnsupportedFilters = typeof GetLmsUsersParameterIgnoreUnsupportedFilters.infer;
 
-export const GetLmsUsersParameterIds = __schemas.GetLmsUsersParameterIds;
+export const GetLmsUsersParameterIds = /* @__PURE__ */ (() => __schemas.GetLmsUsersParameterIds)();
 export type GetLmsUsersParameterIds = typeof GetLmsUsersParameterIds.infer;
 
-export const GetLmsUsersParameterRemoteIds = __schemas.GetLmsUsersParameterRemoteIds;
+export const GetLmsUsersParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetLmsUsersParameterRemoteIds)();
 export type GetLmsUsersParameterRemoteIds = typeof GetLmsUsersParameterRemoteIds.infer;
 
-export const GetLmsUsersParameterWorkEmails = __schemas.GetLmsUsersParameterWorkEmails;
+export const GetLmsUsersParameterWorkEmails = /* @__PURE__ */ (() => __schemas.GetLmsUsersParameterWorkEmails)();
 export type GetLmsUsersParameterWorkEmails = typeof GetLmsUsersParameterWorkEmails.infer;
 
-export const GetLmsUsersPositiveResponse = __schemas.GetLmsUsersPositiveResponse;
+export const GetLmsUsersPositiveResponse = /* @__PURE__ */ (() => __schemas.GetLmsUsersPositiveResponse)();
 export type GetLmsUsersPositiveResponse = typeof GetLmsUsersPositiveResponse.infer;
 
-export const GetLmsCourseProgressionsParameterCursor = __schemas.GetLmsCourseProgressionsParameterCursor;
+export const GetLmsCourseProgressionsParameterCursor = /* @__PURE__ */ (() => __schemas.GetLmsCourseProgressionsParameterCursor)();
 export type GetLmsCourseProgressionsParameterCursor = typeof GetLmsCourseProgressionsParameterCursor.infer;
 
-export const GetLmsCourseProgressionsParameterPageSize = __schemas.GetLmsCourseProgressionsParameterPageSize;
+export const GetLmsCourseProgressionsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetLmsCourseProgressionsParameterPageSize)();
 export type GetLmsCourseProgressionsParameterPageSize = typeof GetLmsCourseProgressionsParameterPageSize.infer;
 
-export const GetLmsCourseProgressionsParameterUpdatedAfter = __schemas.GetLmsCourseProgressionsParameterUpdatedAfter;
+export const GetLmsCourseProgressionsParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetLmsCourseProgressionsParameterUpdatedAfter)();
 export type GetLmsCourseProgressionsParameterUpdatedAfter = typeof GetLmsCourseProgressionsParameterUpdatedAfter.infer;
 
-export const GetLmsCourseProgressionsParameterIncludeDeleted = __schemas.GetLmsCourseProgressionsParameterIncludeDeleted;
+export const GetLmsCourseProgressionsParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetLmsCourseProgressionsParameterIncludeDeleted)();
 export type GetLmsCourseProgressionsParameterIncludeDeleted = typeof GetLmsCourseProgressionsParameterIncludeDeleted.infer;
 
-export const GetLmsCourseProgressionsParameterIgnoreUnsupportedFilters = __schemas.GetLmsCourseProgressionsParameterIgnoreUnsupportedFilters;
+export const GetLmsCourseProgressionsParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetLmsCourseProgressionsParameterIgnoreUnsupportedFilters)();
 export type GetLmsCourseProgressionsParameterIgnoreUnsupportedFilters = typeof GetLmsCourseProgressionsParameterIgnoreUnsupportedFilters.infer;
 
-export const GetLmsCourseProgressionsParameterIds = __schemas.GetLmsCourseProgressionsParameterIds;
+export const GetLmsCourseProgressionsParameterIds = /* @__PURE__ */ (() => __schemas.GetLmsCourseProgressionsParameterIds)();
 export type GetLmsCourseProgressionsParameterIds = typeof GetLmsCourseProgressionsParameterIds.infer;
 
-export const GetLmsCourseProgressionsParameterRemoteIds = __schemas.GetLmsCourseProgressionsParameterRemoteIds;
+export const GetLmsCourseProgressionsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetLmsCourseProgressionsParameterRemoteIds)();
 export type GetLmsCourseProgressionsParameterRemoteIds = typeof GetLmsCourseProgressionsParameterRemoteIds.infer;
 
-export const GetLmsCourseProgressionsParameterUserIds = __schemas.GetLmsCourseProgressionsParameterUserIds;
+export const GetLmsCourseProgressionsParameterUserIds = /* @__PURE__ */ (() => __schemas.GetLmsCourseProgressionsParameterUserIds)();
 export type GetLmsCourseProgressionsParameterUserIds = typeof GetLmsCourseProgressionsParameterUserIds.infer;
 
-export const GetLmsCourseProgressionsParameterCourseIds = __schemas.GetLmsCourseProgressionsParameterCourseIds;
+export const GetLmsCourseProgressionsParameterCourseIds = /* @__PURE__ */ (() => __schemas.GetLmsCourseProgressionsParameterCourseIds)();
 export type GetLmsCourseProgressionsParameterCourseIds = typeof GetLmsCourseProgressionsParameterCourseIds.infer;
 
-export const GetLmsCourseProgressionsPositiveResponse = __schemas.GetLmsCourseProgressionsPositiveResponse;
+export const GetLmsCourseProgressionsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetLmsCourseProgressionsPositiveResponse)();
 export type GetLmsCourseProgressionsPositiveResponse = typeof GetLmsCourseProgressionsPositiveResponse.infer;
 
-export const PostLmsCourseProgressionsPositiveResponse = __schemas.PostLmsCourseProgressionsPositiveResponse;
+export const PostLmsCourseProgressionsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostLmsCourseProgressionsPositiveResponse)();
 export type PostLmsCourseProgressionsPositiveResponse = typeof PostLmsCourseProgressionsPositiveResponse.infer;
 
-export const PostLmsCourseProgressionsRequestBody = __schemas.PostLmsCourseProgressionsRequestBody;
+export const PostLmsCourseProgressionsRequestBody = /* @__PURE__ */ (() => __schemas.PostLmsCourseProgressionsRequestBody)();
 export type PostLmsCourseProgressionsRequestBody = typeof PostLmsCourseProgressionsRequestBody.infer;
 
-export const PostLmsCourseProgressionsCourseProgressionIdCompleteParameterCourseProgressionId = __schemas.PostLmsCourseProgressionsCourseProgressionIdCompleteParameterCourseProgressionId;
+export const PostLmsCourseProgressionsCourseProgressionIdCompleteParameterCourseProgressionId = /* @__PURE__ */ (() => __schemas.PostLmsCourseProgressionsCourseProgressionIdCompleteParameterCourseProgressionId)();
 export type PostLmsCourseProgressionsCourseProgressionIdCompleteParameterCourseProgressionId = typeof PostLmsCourseProgressionsCourseProgressionIdCompleteParameterCourseProgressionId.infer;
 
-export const PostLmsCourseProgressionsCourseProgressionIdCompletePositiveResponse = __schemas.PostLmsCourseProgressionsCourseProgressionIdCompletePositiveResponse;
+export const PostLmsCourseProgressionsCourseProgressionIdCompletePositiveResponse = /* @__PURE__ */ (() => __schemas.PostLmsCourseProgressionsCourseProgressionIdCompletePositiveResponse)();
 export type PostLmsCourseProgressionsCourseProgressionIdCompletePositiveResponse = typeof PostLmsCourseProgressionsCourseProgressionIdCompletePositiveResponse.infer;
 
-export const PostLmsCourseProgressionsCourseProgressionIdCompleteRequestBody = __schemas.PostLmsCourseProgressionsCourseProgressionIdCompleteRequestBody;
+export const PostLmsCourseProgressionsCourseProgressionIdCompleteRequestBody = /* @__PURE__ */ (() => __schemas.PostLmsCourseProgressionsCourseProgressionIdCompleteRequestBody)();
 export type PostLmsCourseProgressionsCourseProgressionIdCompleteRequestBody = typeof PostLmsCourseProgressionsCourseProgressionIdCompleteRequestBody.infer;
 
-export const GetLmsCoursesParameterCursor = __schemas.GetLmsCoursesParameterCursor;
+export const GetLmsCoursesParameterCursor = /* @__PURE__ */ (() => __schemas.GetLmsCoursesParameterCursor)();
 export type GetLmsCoursesParameterCursor = typeof GetLmsCoursesParameterCursor.infer;
 
-export const GetLmsCoursesParameterPageSize = __schemas.GetLmsCoursesParameterPageSize;
+export const GetLmsCoursesParameterPageSize = /* @__PURE__ */ (() => __schemas.GetLmsCoursesParameterPageSize)();
 export type GetLmsCoursesParameterPageSize = typeof GetLmsCoursesParameterPageSize.infer;
 
-export const GetLmsCoursesParameterUpdatedAfter = __schemas.GetLmsCoursesParameterUpdatedAfter;
+export const GetLmsCoursesParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetLmsCoursesParameterUpdatedAfter)();
 export type GetLmsCoursesParameterUpdatedAfter = typeof GetLmsCoursesParameterUpdatedAfter.infer;
 
-export const GetLmsCoursesParameterIncludeDeleted = __schemas.GetLmsCoursesParameterIncludeDeleted;
+export const GetLmsCoursesParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetLmsCoursesParameterIncludeDeleted)();
 export type GetLmsCoursesParameterIncludeDeleted = typeof GetLmsCoursesParameterIncludeDeleted.infer;
 
-export const GetLmsCoursesParameterIgnoreUnsupportedFilters = __schemas.GetLmsCoursesParameterIgnoreUnsupportedFilters;
+export const GetLmsCoursesParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetLmsCoursesParameterIgnoreUnsupportedFilters)();
 export type GetLmsCoursesParameterIgnoreUnsupportedFilters = typeof GetLmsCoursesParameterIgnoreUnsupportedFilters.infer;
 
-export const GetLmsCoursesParameterIds = __schemas.GetLmsCoursesParameterIds;
+export const GetLmsCoursesParameterIds = /* @__PURE__ */ (() => __schemas.GetLmsCoursesParameterIds)();
 export type GetLmsCoursesParameterIds = typeof GetLmsCoursesParameterIds.infer;
 
-export const GetLmsCoursesParameterRemoteIds = __schemas.GetLmsCoursesParameterRemoteIds;
+export const GetLmsCoursesParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetLmsCoursesParameterRemoteIds)();
 export type GetLmsCoursesParameterRemoteIds = typeof GetLmsCoursesParameterRemoteIds.infer;
 
-export const GetLmsCoursesPositiveResponse = __schemas.GetLmsCoursesPositiveResponse;
+export const GetLmsCoursesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetLmsCoursesPositiveResponse)();
 export type GetLmsCoursesPositiveResponse = typeof GetLmsCoursesPositiveResponse.infer;
 
-export const PostLmsCoursesBulkPositiveResponse = __schemas.PostLmsCoursesBulkPositiveResponse;
+export const PostLmsCoursesBulkPositiveResponse = /* @__PURE__ */ (() => __schemas.PostLmsCoursesBulkPositiveResponse)();
 export type PostLmsCoursesBulkPositiveResponse = typeof PostLmsCoursesBulkPositiveResponse.infer;
 
-export const PostLmsCoursesBulkRequestBody = __schemas.PostLmsCoursesBulkRequestBody;
+export const PostLmsCoursesBulkRequestBody = /* @__PURE__ */ (() => __schemas.PostLmsCoursesBulkRequestBody)();
 export type PostLmsCoursesBulkRequestBody = typeof PostLmsCoursesBulkRequestBody.infer;
 
-export const GetLmsCoursesBulkTaskIdParameterTaskId = __schemas.GetLmsCoursesBulkTaskIdParameterTaskId;
+export const GetLmsCoursesBulkTaskIdParameterTaskId = /* @__PURE__ */ (() => __schemas.GetLmsCoursesBulkTaskIdParameterTaskId)();
 export type GetLmsCoursesBulkTaskIdParameterTaskId = typeof GetLmsCoursesBulkTaskIdParameterTaskId.infer;
 
-export const GetLmsCoursesBulkTaskIdPositiveResponse = __schemas.GetLmsCoursesBulkTaskIdPositiveResponse;
+export const GetLmsCoursesBulkTaskIdPositiveResponse = /* @__PURE__ */ (() => __schemas.GetLmsCoursesBulkTaskIdPositiveResponse)();
 export type GetLmsCoursesBulkTaskIdPositiveResponse = typeof GetLmsCoursesBulkTaskIdPositiveResponse.infer;
 
-export const PostLmsCoursesCourseIdDeactivateParameterCourseId = __schemas.PostLmsCoursesCourseIdDeactivateParameterCourseId;
+export const PostLmsCoursesCourseIdDeactivateParameterCourseId = /* @__PURE__ */ (() => __schemas.PostLmsCoursesCourseIdDeactivateParameterCourseId)();
 export type PostLmsCoursesCourseIdDeactivateParameterCourseId = typeof PostLmsCoursesCourseIdDeactivateParameterCourseId.infer;
 
-export const PostLmsCoursesCourseIdDeactivatePositiveResponse = __schemas.PostLmsCoursesCourseIdDeactivatePositiveResponse;
+export const PostLmsCoursesCourseIdDeactivatePositiveResponse = /* @__PURE__ */ (() => __schemas.PostLmsCoursesCourseIdDeactivatePositiveResponse)();
 export type PostLmsCoursesCourseIdDeactivatePositiveResponse = typeof PostLmsCoursesCourseIdDeactivatePositiveResponse.infer;
 
-export const PostLmsCoursesCourseIdDeactivateRequestBody = __schemas.PostLmsCoursesCourseIdDeactivateRequestBody;
+export const PostLmsCoursesCourseIdDeactivateRequestBody = /* @__PURE__ */ (() => __schemas.PostLmsCoursesCourseIdDeactivateRequestBody)();
 export type PostLmsCoursesCourseIdDeactivateRequestBody = typeof PostLmsCoursesCourseIdDeactivateRequestBody.infer;
 
-export const GetLmsSkillsParameterCursor = __schemas.GetLmsSkillsParameterCursor;
+export const GetLmsSkillsParameterCursor = /* @__PURE__ */ (() => __schemas.GetLmsSkillsParameterCursor)();
 export type GetLmsSkillsParameterCursor = typeof GetLmsSkillsParameterCursor.infer;
 
-export const GetLmsSkillsParameterPageSize = __schemas.GetLmsSkillsParameterPageSize;
+export const GetLmsSkillsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetLmsSkillsParameterPageSize)();
 export type GetLmsSkillsParameterPageSize = typeof GetLmsSkillsParameterPageSize.infer;
 
-export const GetLmsSkillsParameterUpdatedAfter = __schemas.GetLmsSkillsParameterUpdatedAfter;
+export const GetLmsSkillsParameterUpdatedAfter = /* @__PURE__ */ (() => __schemas.GetLmsSkillsParameterUpdatedAfter)();
 export type GetLmsSkillsParameterUpdatedAfter = typeof GetLmsSkillsParameterUpdatedAfter.infer;
 
-export const GetLmsSkillsParameterIncludeDeleted = __schemas.GetLmsSkillsParameterIncludeDeleted;
+export const GetLmsSkillsParameterIncludeDeleted = /* @__PURE__ */ (() => __schemas.GetLmsSkillsParameterIncludeDeleted)();
 export type GetLmsSkillsParameterIncludeDeleted = typeof GetLmsSkillsParameterIncludeDeleted.infer;
 
-export const GetLmsSkillsParameterIgnoreUnsupportedFilters = __schemas.GetLmsSkillsParameterIgnoreUnsupportedFilters;
+export const GetLmsSkillsParameterIgnoreUnsupportedFilters = /* @__PURE__ */ (() => __schemas.GetLmsSkillsParameterIgnoreUnsupportedFilters)();
 export type GetLmsSkillsParameterIgnoreUnsupportedFilters = typeof GetLmsSkillsParameterIgnoreUnsupportedFilters.infer;
 
-export const GetLmsSkillsParameterIds = __schemas.GetLmsSkillsParameterIds;
+export const GetLmsSkillsParameterIds = /* @__PURE__ */ (() => __schemas.GetLmsSkillsParameterIds)();
 export type GetLmsSkillsParameterIds = typeof GetLmsSkillsParameterIds.infer;
 
-export const GetLmsSkillsParameterRemoteIds = __schemas.GetLmsSkillsParameterRemoteIds;
+export const GetLmsSkillsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetLmsSkillsParameterRemoteIds)();
 export type GetLmsSkillsParameterRemoteIds = typeof GetLmsSkillsParameterRemoteIds.infer;
 
-export const GetLmsSkillsPositiveResponse = __schemas.GetLmsSkillsPositiveResponse;
+export const GetLmsSkillsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetLmsSkillsPositiveResponse)();
 export type GetLmsSkillsPositiveResponse = typeof GetLmsSkillsPositiveResponse.infer;
 
-export const PostAiApplyCareerSitesPositiveResponse = __schemas.PostAiApplyCareerSitesPositiveResponse;
+export const PostAiApplyCareerSitesPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAiApplyCareerSitesPositiveResponse)();
 export type PostAiApplyCareerSitesPositiveResponse = typeof PostAiApplyCareerSitesPositiveResponse.infer;
 
-export const PostAiApplyCareerSitesRequestBody = __schemas.PostAiApplyCareerSitesRequestBody;
+export const PostAiApplyCareerSitesRequestBody = /* @__PURE__ */ (() => __schemas.PostAiApplyCareerSitesRequestBody)();
 export type PostAiApplyCareerSitesRequestBody = typeof PostAiApplyCareerSitesRequestBody.infer;
 
-export const GetAiApplyCareerSitesParameterCursor = __schemas.GetAiApplyCareerSitesParameterCursor;
+export const GetAiApplyCareerSitesParameterCursor = /* @__PURE__ */ (() => __schemas.GetAiApplyCareerSitesParameterCursor)();
 export type GetAiApplyCareerSitesParameterCursor = typeof GetAiApplyCareerSitesParameterCursor.infer;
 
-export const GetAiApplyCareerSitesParameterPageSize = __schemas.GetAiApplyCareerSitesParameterPageSize;
+export const GetAiApplyCareerSitesParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAiApplyCareerSitesParameterPageSize)();
 export type GetAiApplyCareerSitesParameterPageSize = typeof GetAiApplyCareerSitesParameterPageSize.infer;
 
-export const GetAiApplyCareerSitesParameterIds = __schemas.GetAiApplyCareerSitesParameterIds;
+export const GetAiApplyCareerSitesParameterIds = /* @__PURE__ */ (() => __schemas.GetAiApplyCareerSitesParameterIds)();
 export type GetAiApplyCareerSitesParameterIds = typeof GetAiApplyCareerSitesParameterIds.infer;
 
-export const GetAiApplyCareerSitesPositiveResponse = __schemas.GetAiApplyCareerSitesPositiveResponse;
+export const GetAiApplyCareerSitesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAiApplyCareerSitesPositiveResponse)();
 export type GetAiApplyCareerSitesPositiveResponse = typeof GetAiApplyCareerSitesPositiveResponse.infer;
 
-export const GetAiApplyPostingsParameterCursor = __schemas.GetAiApplyPostingsParameterCursor;
+export const GetAiApplyPostingsParameterCursor = /* @__PURE__ */ (() => __schemas.GetAiApplyPostingsParameterCursor)();
 export type GetAiApplyPostingsParameterCursor = typeof GetAiApplyPostingsParameterCursor.infer;
 
-export const GetAiApplyPostingsParameterPageSize = __schemas.GetAiApplyPostingsParameterPageSize;
+export const GetAiApplyPostingsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAiApplyPostingsParameterPageSize)();
 export type GetAiApplyPostingsParameterPageSize = typeof GetAiApplyPostingsParameterPageSize.infer;
 
-export const GetAiApplyPostingsParameterIds = __schemas.GetAiApplyPostingsParameterIds;
+export const GetAiApplyPostingsParameterIds = /* @__PURE__ */ (() => __schemas.GetAiApplyPostingsParameterIds)();
 export type GetAiApplyPostingsParameterIds = typeof GetAiApplyPostingsParameterIds.infer;
 
-export const GetAiApplyPostingsParameterCareerSiteIds = __schemas.GetAiApplyPostingsParameterCareerSiteIds;
+export const GetAiApplyPostingsParameterCareerSiteIds = /* @__PURE__ */ (() => __schemas.GetAiApplyPostingsParameterCareerSiteIds)();
 export type GetAiApplyPostingsParameterCareerSiteIds = typeof GetAiApplyPostingsParameterCareerSiteIds.infer;
 
-export const GetAiApplyPostingsParameterJobCodes = __schemas.GetAiApplyPostingsParameterJobCodes;
+export const GetAiApplyPostingsParameterJobCodes = /* @__PURE__ */ (() => __schemas.GetAiApplyPostingsParameterJobCodes)();
 export type GetAiApplyPostingsParameterJobCodes = typeof GetAiApplyPostingsParameterJobCodes.infer;
 
-export const GetAiApplyPostingsPositiveResponse = __schemas.GetAiApplyPostingsPositiveResponse;
+export const GetAiApplyPostingsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAiApplyPostingsPositiveResponse)();
 export type GetAiApplyPostingsPositiveResponse = typeof GetAiApplyPostingsPositiveResponse.infer;
 
-export const PostAiApplyPostingsPositiveResponse = __schemas.PostAiApplyPostingsPositiveResponse;
+export const PostAiApplyPostingsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAiApplyPostingsPositiveResponse)();
 export type PostAiApplyPostingsPositiveResponse = typeof PostAiApplyPostingsPositiveResponse.infer;
 
-export const PostAiApplyPostingsRequestBody = __schemas.PostAiApplyPostingsRequestBody;
+export const PostAiApplyPostingsRequestBody = /* @__PURE__ */ (() => __schemas.PostAiApplyPostingsRequestBody)();
 export type PostAiApplyPostingsRequestBody = typeof PostAiApplyPostingsRequestBody.infer;
 
-export const PostAiApplyPostingsPostingIdInquireParameterPostingId = __schemas.PostAiApplyPostingsPostingIdInquireParameterPostingId;
+export const PostAiApplyPostingsPostingIdInquireParameterPostingId = /* @__PURE__ */ (() => __schemas.PostAiApplyPostingsPostingIdInquireParameterPostingId)();
 export type PostAiApplyPostingsPostingIdInquireParameterPostingId = typeof PostAiApplyPostingsPostingIdInquireParameterPostingId.infer;
 
-export const PostAiApplyPostingsPostingIdInquirePositiveResponse = __schemas.PostAiApplyPostingsPostingIdInquirePositiveResponse;
+export const PostAiApplyPostingsPostingIdInquirePositiveResponse = /* @__PURE__ */ (() => __schemas.PostAiApplyPostingsPostingIdInquirePositiveResponse)();
 export type PostAiApplyPostingsPostingIdInquirePositiveResponse = typeof PostAiApplyPostingsPostingIdInquirePositiveResponse.infer;
 
-export const PostAiApplyPostingsPostingIdInquireRequestBody = __schemas.PostAiApplyPostingsPostingIdInquireRequestBody;
+export const PostAiApplyPostingsPostingIdInquireRequestBody = /* @__PURE__ */ (() => __schemas.PostAiApplyPostingsPostingIdInquireRequestBody)();
 export type PostAiApplyPostingsPostingIdInquireRequestBody = typeof PostAiApplyPostingsPostingIdInquireRequestBody.infer;
 
-export const PostAiApplyApplyPositiveResponse = __schemas.PostAiApplyApplyPositiveResponse;
+export const PostAiApplyApplyPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAiApplyApplyPositiveResponse)();
 export type PostAiApplyApplyPositiveResponse = typeof PostAiApplyApplyPositiveResponse.infer;
 
-export const PostAiApplyApplyRequestBody = __schemas.PostAiApplyApplyRequestBody;
+export const PostAiApplyApplyRequestBody = /* @__PURE__ */ (() => __schemas.PostAiApplyApplyRequestBody)();
 export type PostAiApplyApplyRequestBody = typeof PostAiApplyApplyRequestBody.infer;
 
-export const GetAiApplyApplicationsParameterCursor = __schemas.GetAiApplyApplicationsParameterCursor;
+export const GetAiApplyApplicationsParameterCursor = /* @__PURE__ */ (() => __schemas.GetAiApplyApplicationsParameterCursor)();
 export type GetAiApplyApplicationsParameterCursor = typeof GetAiApplyApplicationsParameterCursor.infer;
 
-export const GetAiApplyApplicationsParameterPageSize = __schemas.GetAiApplyApplicationsParameterPageSize;
+export const GetAiApplyApplicationsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAiApplyApplicationsParameterPageSize)();
 export type GetAiApplyApplicationsParameterPageSize = typeof GetAiApplyApplicationsParameterPageSize.infer;
 
-export const GetAiApplyApplicationsParameterIds = __schemas.GetAiApplyApplicationsParameterIds;
+export const GetAiApplyApplicationsParameterIds = /* @__PURE__ */ (() => __schemas.GetAiApplyApplicationsParameterIds)();
 export type GetAiApplyApplicationsParameterIds = typeof GetAiApplyApplicationsParameterIds.infer;
 
-export const GetAiApplyApplicationsParameterJobPostingIds = __schemas.GetAiApplyApplicationsParameterJobPostingIds;
+export const GetAiApplyApplicationsParameterJobPostingIds = /* @__PURE__ */ (() => __schemas.GetAiApplyApplicationsParameterJobPostingIds)();
 export type GetAiApplyApplicationsParameterJobPostingIds = typeof GetAiApplyApplicationsParameterJobPostingIds.infer;
 
-export const GetAiApplyApplicationsPositiveResponse = __schemas.GetAiApplyApplicationsPositiveResponse;
+export const GetAiApplyApplicationsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAiApplyApplicationsPositiveResponse)();
 export type GetAiApplyApplicationsPositiveResponse = typeof GetAiApplyApplicationsPositiveResponse.infer;
 
-export const GetAiApplyUnifiedApiJobsParameterCursor = __schemas.GetAiApplyUnifiedApiJobsParameterCursor;
+export const GetAiApplyUnifiedApiJobsParameterCursor = /* @__PURE__ */ (() => __schemas.GetAiApplyUnifiedApiJobsParameterCursor)();
 export type GetAiApplyUnifiedApiJobsParameterCursor = typeof GetAiApplyUnifiedApiJobsParameterCursor.infer;
 
-export const GetAiApplyUnifiedApiJobsParameterPageSize = __schemas.GetAiApplyUnifiedApiJobsParameterPageSize;
+export const GetAiApplyUnifiedApiJobsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAiApplyUnifiedApiJobsParameterPageSize)();
 export type GetAiApplyUnifiedApiJobsParameterPageSize = typeof GetAiApplyUnifiedApiJobsParameterPageSize.infer;
 
-export const GetAiApplyUnifiedApiJobsParameterIds = __schemas.GetAiApplyUnifiedApiJobsParameterIds;
+export const GetAiApplyUnifiedApiJobsParameterIds = /* @__PURE__ */ (() => __schemas.GetAiApplyUnifiedApiJobsParameterIds)();
 export type GetAiApplyUnifiedApiJobsParameterIds = typeof GetAiApplyUnifiedApiJobsParameterIds.infer;
 
-export const GetAiApplyUnifiedApiJobsParameterRemoteIds = __schemas.GetAiApplyUnifiedApiJobsParameterRemoteIds;
+export const GetAiApplyUnifiedApiJobsParameterRemoteIds = /* @__PURE__ */ (() => __schemas.GetAiApplyUnifiedApiJobsParameterRemoteIds)();
 export type GetAiApplyUnifiedApiJobsParameterRemoteIds = typeof GetAiApplyUnifiedApiJobsParameterRemoteIds.infer;
 
-export const GetAiApplyUnifiedApiJobsParameterJobCodes = __schemas.GetAiApplyUnifiedApiJobsParameterJobCodes;
+export const GetAiApplyUnifiedApiJobsParameterJobCodes = /* @__PURE__ */ (() => __schemas.GetAiApplyUnifiedApiJobsParameterJobCodes)();
 export type GetAiApplyUnifiedApiJobsParameterJobCodes = typeof GetAiApplyUnifiedApiJobsParameterJobCodes.infer;
 
-export const GetAiApplyUnifiedApiJobsParameterCareerSiteIds = __schemas.GetAiApplyUnifiedApiJobsParameterCareerSiteIds;
+export const GetAiApplyUnifiedApiJobsParameterCareerSiteIds = /* @__PURE__ */ (() => __schemas.GetAiApplyUnifiedApiJobsParameterCareerSiteIds)();
 export type GetAiApplyUnifiedApiJobsParameterCareerSiteIds = typeof GetAiApplyUnifiedApiJobsParameterCareerSiteIds.infer;
 
-export const GetAiApplyUnifiedApiJobsPositiveResponse = __schemas.GetAiApplyUnifiedApiJobsPositiveResponse;
+export const GetAiApplyUnifiedApiJobsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAiApplyUnifiedApiJobsPositiveResponse)();
 export type GetAiApplyUnifiedApiJobsPositiveResponse = typeof GetAiApplyUnifiedApiJobsPositiveResponse.infer;
 
-export const PostAiApplyUnifiedApiJobsJobIdApplicationsParameterJobId = __schemas.PostAiApplyUnifiedApiJobsJobIdApplicationsParameterJobId;
+export const PostAiApplyUnifiedApiJobsJobIdApplicationsParameterJobId = /* @__PURE__ */ (() => __schemas.PostAiApplyUnifiedApiJobsJobIdApplicationsParameterJobId)();
 export type PostAiApplyUnifiedApiJobsJobIdApplicationsParameterJobId = typeof PostAiApplyUnifiedApiJobsJobIdApplicationsParameterJobId.infer;
 
-export const PostAiApplyUnifiedApiJobsJobIdApplicationsPositiveResponse = __schemas.PostAiApplyUnifiedApiJobsJobIdApplicationsPositiveResponse;
+export const PostAiApplyUnifiedApiJobsJobIdApplicationsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAiApplyUnifiedApiJobsJobIdApplicationsPositiveResponse)();
 export type PostAiApplyUnifiedApiJobsJobIdApplicationsPositiveResponse = typeof PostAiApplyUnifiedApiJobsJobIdApplicationsPositiveResponse.infer;
 
-export const PostAiApplyUnifiedApiJobsJobIdApplicationsRequestBody = __schemas.PostAiApplyUnifiedApiJobsJobIdApplicationsRequestBody;
+export const PostAiApplyUnifiedApiJobsJobIdApplicationsRequestBody = /* @__PURE__ */ (() => __schemas.PostAiApplyUnifiedApiJobsJobIdApplicationsRequestBody)();
 export type PostAiApplyUnifiedApiJobsJobIdApplicationsRequestBody = typeof PostAiApplyUnifiedApiJobsJobIdApplicationsRequestBody.infer;
 
-export const GetAiApplyJobFeedsParameterCursor = __schemas.GetAiApplyJobFeedsParameterCursor;
+export const GetAiApplyJobFeedsParameterCursor = /* @__PURE__ */ (() => __schemas.GetAiApplyJobFeedsParameterCursor)();
 export type GetAiApplyJobFeedsParameterCursor = typeof GetAiApplyJobFeedsParameterCursor.infer;
 
-export const GetAiApplyJobFeedsParameterPageSize = __schemas.GetAiApplyJobFeedsParameterPageSize;
+export const GetAiApplyJobFeedsParameterPageSize = /* @__PURE__ */ (() => __schemas.GetAiApplyJobFeedsParameterPageSize)();
 export type GetAiApplyJobFeedsParameterPageSize = typeof GetAiApplyJobFeedsParameterPageSize.infer;
 
-export const GetAiApplyJobFeedsParameterIds = __schemas.GetAiApplyJobFeedsParameterIds;
+export const GetAiApplyJobFeedsParameterIds = /* @__PURE__ */ (() => __schemas.GetAiApplyJobFeedsParameterIds)();
 export type GetAiApplyJobFeedsParameterIds = typeof GetAiApplyJobFeedsParameterIds.infer;
 
-export const GetAiApplyJobFeedsPositiveResponse = __schemas.GetAiApplyJobFeedsPositiveResponse;
+export const GetAiApplyJobFeedsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetAiApplyJobFeedsPositiveResponse)();
 export type GetAiApplyJobFeedsPositiveResponse = typeof GetAiApplyJobFeedsPositiveResponse.infer;
 
-export const PostAiApplyJobFeedsPositiveResponse = __schemas.PostAiApplyJobFeedsPositiveResponse;
+export const PostAiApplyJobFeedsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostAiApplyJobFeedsPositiveResponse)();
 export type PostAiApplyJobFeedsPositiveResponse = typeof PostAiApplyJobFeedsPositiveResponse.infer;
 
-export const PostAiApplyJobFeedsRequestBody = __schemas.PostAiApplyJobFeedsRequestBody;
+export const PostAiApplyJobFeedsRequestBody = /* @__PURE__ */ (() => __schemas.PostAiApplyJobFeedsRequestBody)();
 export type PostAiApplyJobFeedsRequestBody = typeof PostAiApplyJobFeedsRequestBody.infer;
 
-export const PostConnectCreateLinkPositiveResponse = __schemas.PostConnectCreateLinkPositiveResponse;
+export const PostConnectCreateLinkPositiveResponse = /* @__PURE__ */ (() => __schemas.PostConnectCreateLinkPositiveResponse)();
 export type PostConnectCreateLinkPositiveResponse = typeof PostConnectCreateLinkPositiveResponse.infer;
 
-export const PostConnectCreateLinkRequestBody = __schemas.PostConnectCreateLinkRequestBody;
+export const PostConnectCreateLinkRequestBody = /* @__PURE__ */ (() => __schemas.PostConnectCreateLinkRequestBody)();
 export type PostConnectCreateLinkRequestBody = typeof PostConnectCreateLinkRequestBody.infer;
 
-export const GetConnectIntegrationByTokenTokenParameterToken = __schemas.GetConnectIntegrationByTokenTokenParameterToken;
+export const GetConnectIntegrationByTokenTokenParameterToken = /* @__PURE__ */ (() => __schemas.GetConnectIntegrationByTokenTokenParameterToken)();
 export type GetConnectIntegrationByTokenTokenParameterToken = typeof GetConnectIntegrationByTokenTokenParameterToken.infer;
 
-export const GetConnectIntegrationByTokenTokenPositiveResponse = __schemas.GetConnectIntegrationByTokenTokenPositiveResponse;
+export const GetConnectIntegrationByTokenTokenPositiveResponse = /* @__PURE__ */ (() => __schemas.GetConnectIntegrationByTokenTokenPositiveResponse)();
 export type GetConnectIntegrationByTokenTokenPositiveResponse = typeof GetConnectIntegrationByTokenTokenPositiveResponse.infer;
 
-export const PostConnectActivateIntegrationPositiveResponse = __schemas.PostConnectActivateIntegrationPositiveResponse;
+export const PostConnectActivateIntegrationPositiveResponse = /* @__PURE__ */ (() => __schemas.PostConnectActivateIntegrationPositiveResponse)();
 export type PostConnectActivateIntegrationPositiveResponse = typeof PostConnectActivateIntegrationPositiveResponse.infer;
 
-export const PostConnectActivateIntegrationRequestBody = __schemas.PostConnectActivateIntegrationRequestBody;
+export const PostConnectActivateIntegrationRequestBody = /* @__PURE__ */ (() => __schemas.PostConnectActivateIntegrationRequestBody)();
 export type PostConnectActivateIntegrationRequestBody = typeof PostConnectActivateIntegrationRequestBody.infer;
 
-export const GetCustomDatevSystemInformationPositiveResponse = __schemas.GetCustomDatevSystemInformationPositiveResponse;
+export const GetCustomDatevSystemInformationPositiveResponse = /* @__PURE__ */ (() => __schemas.GetCustomDatevSystemInformationPositiveResponse)();
 export type GetCustomDatevSystemInformationPositiveResponse = typeof GetCustomDatevSystemInformationPositiveResponse.infer;
 
-export const PostCustomDatevPassthroughPositiveResponse = __schemas.PostCustomDatevPassthroughPositiveResponse;
+export const PostCustomDatevPassthroughPositiveResponse = /* @__PURE__ */ (() => __schemas.PostCustomDatevPassthroughPositiveResponse)();
 export type PostCustomDatevPassthroughPositiveResponse = typeof PostCustomDatevPassthroughPositiveResponse.infer;
 
-export const PostCustomDatevPassthroughRequestBody = __schemas.PostCustomDatevPassthroughRequestBody;
+export const PostCustomDatevPassthroughRequestBody = /* @__PURE__ */ (() => __schemas.PostCustomDatevPassthroughRequestBody)();
 export type PostCustomDatevPassthroughRequestBody = typeof PostCustomDatevPassthroughRequestBody.infer;
 
-export const GetCustomDatevCheckEauPermissionPositiveResponse = __schemas.GetCustomDatevCheckEauPermissionPositiveResponse;
+export const GetCustomDatevCheckEauPermissionPositiveResponse = /* @__PURE__ */ (() => __schemas.GetCustomDatevCheckEauPermissionPositiveResponse)();
 export type GetCustomDatevCheckEauPermissionPositiveResponse = typeof GetCustomDatevCheckEauPermissionPositiveResponse.infer;
 
-export const GetCustomDatevEauRequestsEauIdParameterEauId = __schemas.GetCustomDatevEauRequestsEauIdParameterEauId;
+export const GetCustomDatevEauRequestsEauIdParameterEauId = /* @__PURE__ */ (() => __schemas.GetCustomDatevEauRequestsEauIdParameterEauId)();
 export type GetCustomDatevEauRequestsEauIdParameterEauId = typeof GetCustomDatevEauRequestsEauIdParameterEauId.infer;
 
-export const GetCustomDatevEauRequestsEauIdPositiveResponse = __schemas.GetCustomDatevEauRequestsEauIdPositiveResponse;
+export const GetCustomDatevEauRequestsEauIdPositiveResponse = /* @__PURE__ */ (() => __schemas.GetCustomDatevEauRequestsEauIdPositiveResponse)();
 export type GetCustomDatevEauRequestsEauIdPositiveResponse = typeof GetCustomDatevEauRequestsEauIdPositiveResponse.infer;
 
-export const GetCustomDatevCheckDocumentPermissionPositiveResponse = __schemas.GetCustomDatevCheckDocumentPermissionPositiveResponse;
+export const GetCustomDatevCheckDocumentPermissionPositiveResponse = /* @__PURE__ */ (() => __schemas.GetCustomDatevCheckDocumentPermissionPositiveResponse)();
 export type GetCustomDatevCheckDocumentPermissionPositiveResponse = typeof GetCustomDatevCheckDocumentPermissionPositiveResponse.infer;
 
-export const GetCustomDatevAvailableDocumentsParameterPeriod = __schemas.GetCustomDatevAvailableDocumentsParameterPeriod;
+export const GetCustomDatevAvailableDocumentsParameterPeriod = /* @__PURE__ */ (() => __schemas.GetCustomDatevAvailableDocumentsParameterPeriod)();
 export type GetCustomDatevAvailableDocumentsParameterPeriod = typeof GetCustomDatevAvailableDocumentsParameterPeriod.infer;
 
-export const GetCustomDatevAvailableDocumentsPositiveResponse = __schemas.GetCustomDatevAvailableDocumentsPositiveResponse;
+export const GetCustomDatevAvailableDocumentsPositiveResponse = /* @__PURE__ */ (() => __schemas.GetCustomDatevAvailableDocumentsPositiveResponse)();
 export type GetCustomDatevAvailableDocumentsPositiveResponse = typeof GetCustomDatevAvailableDocumentsPositiveResponse.infer;
 
-export const PostCustomDatevDownloadDocumentPositiveResponse = __schemas.PostCustomDatevDownloadDocumentPositiveResponse;
+export const PostCustomDatevDownloadDocumentPositiveResponse = /* @__PURE__ */ (() => __schemas.PostCustomDatevDownloadDocumentPositiveResponse)();
 export type PostCustomDatevDownloadDocumentPositiveResponse = typeof PostCustomDatevDownloadDocumentPositiveResponse.infer;
 
-export const PostCustomDatevDownloadDocumentRequestBody = __schemas.PostCustomDatevDownloadDocumentRequestBody;
+export const PostCustomDatevDownloadDocumentRequestBody = /* @__PURE__ */ (() => __schemas.PostCustomDatevDownloadDocumentRequestBody)();
 export type PostCustomDatevDownloadDocumentRequestBody = typeof PostCustomDatevDownloadDocumentRequestBody.infer;
 
-export const PostCustomDatevEmployeesEmployeeIdDownloadDocumentParameterEmployeeId = __schemas.PostCustomDatevEmployeesEmployeeIdDownloadDocumentParameterEmployeeId;
+export const PostCustomDatevEmployeesEmployeeIdDownloadDocumentParameterEmployeeId = /* @__PURE__ */ (() => __schemas.PostCustomDatevEmployeesEmployeeIdDownloadDocumentParameterEmployeeId)();
 export type PostCustomDatevEmployeesEmployeeIdDownloadDocumentParameterEmployeeId = typeof PostCustomDatevEmployeesEmployeeIdDownloadDocumentParameterEmployeeId.infer;
 
-export const PostCustomDatevEmployeesEmployeeIdDownloadDocumentPositiveResponse = __schemas.PostCustomDatevEmployeesEmployeeIdDownloadDocumentPositiveResponse;
+export const PostCustomDatevEmployeesEmployeeIdDownloadDocumentPositiveResponse = /* @__PURE__ */ (() => __schemas.PostCustomDatevEmployeesEmployeeIdDownloadDocumentPositiveResponse)();
 export type PostCustomDatevEmployeesEmployeeIdDownloadDocumentPositiveResponse = typeof PostCustomDatevEmployeesEmployeeIdDownloadDocumentPositiveResponse.infer;
 
-export const PostCustomDatevEmployeesEmployeeIdDownloadDocumentRequestBody = __schemas.PostCustomDatevEmployeesEmployeeIdDownloadDocumentRequestBody;
+export const PostCustomDatevEmployeesEmployeeIdDownloadDocumentRequestBody = /* @__PURE__ */ (() => __schemas.PostCustomDatevEmployeesEmployeeIdDownloadDocumentRequestBody)();
 export type PostCustomDatevEmployeesEmployeeIdDownloadDocumentRequestBody = typeof PostCustomDatevEmployeesEmployeeIdDownloadDocumentRequestBody.infer;
 
-export const PostCustomDatevEmployeesEmployeeIdEauRequestsParameterEmployeeId = __schemas.PostCustomDatevEmployeesEmployeeIdEauRequestsParameterEmployeeId;
+export const PostCustomDatevEmployeesEmployeeIdEauRequestsParameterEmployeeId = /* @__PURE__ */ (() => __schemas.PostCustomDatevEmployeesEmployeeIdEauRequestsParameterEmployeeId)();
 export type PostCustomDatevEmployeesEmployeeIdEauRequestsParameterEmployeeId = typeof PostCustomDatevEmployeesEmployeeIdEauRequestsParameterEmployeeId.infer;
 
-export const PostCustomDatevEmployeesEmployeeIdEauRequestsPositiveResponse = __schemas.PostCustomDatevEmployeesEmployeeIdEauRequestsPositiveResponse;
+export const PostCustomDatevEmployeesEmployeeIdEauRequestsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostCustomDatevEmployeesEmployeeIdEauRequestsPositiveResponse)();
 export type PostCustomDatevEmployeesEmployeeIdEauRequestsPositiveResponse = typeof PostCustomDatevEmployeesEmployeeIdEauRequestsPositiveResponse.infer;
 
-export const PostCustomDatevEmployeesEmployeeIdEauRequestsRequestBody = __schemas.PostCustomDatevEmployeesEmployeeIdEauRequestsRequestBody;
+export const PostCustomDatevEmployeesEmployeeIdEauRequestsRequestBody = /* @__PURE__ */ (() => __schemas.PostCustomDatevEmployeesEmployeeIdEauRequestsRequestBody)();
 export type PostCustomDatevEmployeesEmployeeIdEauRequestsRequestBody = typeof PostCustomDatevEmployeesEmployeeIdEauRequestsRequestBody.infer;
 
-export const PutCustomDatevEmployeesEmployeeIdPreparePayrollParameterEmployeeId = __schemas.PutCustomDatevEmployeesEmployeeIdPreparePayrollParameterEmployeeId;
+export const PutCustomDatevEmployeesEmployeeIdPreparePayrollParameterEmployeeId = /* @__PURE__ */ (() => __schemas.PutCustomDatevEmployeesEmployeeIdPreparePayrollParameterEmployeeId)();
 export type PutCustomDatevEmployeesEmployeeIdPreparePayrollParameterEmployeeId = typeof PutCustomDatevEmployeesEmployeeIdPreparePayrollParameterEmployeeId.infer;
 
-export const PutCustomDatevEmployeesEmployeeIdPreparePayrollPositiveResponse = __schemas.PutCustomDatevEmployeesEmployeeIdPreparePayrollPositiveResponse;
+export const PutCustomDatevEmployeesEmployeeIdPreparePayrollPositiveResponse = /* @__PURE__ */ (() => __schemas.PutCustomDatevEmployeesEmployeeIdPreparePayrollPositiveResponse)();
 export type PutCustomDatevEmployeesEmployeeIdPreparePayrollPositiveResponse = typeof PutCustomDatevEmployeesEmployeeIdPreparePayrollPositiveResponse.infer;
 
-export const PutCustomDatevEmployeesEmployeeIdPreparePayrollRequestBody = __schemas.PutCustomDatevEmployeesEmployeeIdPreparePayrollRequestBody;
+export const PutCustomDatevEmployeesEmployeeIdPreparePayrollRequestBody = /* @__PURE__ */ (() => __schemas.PutCustomDatevEmployeesEmployeeIdPreparePayrollRequestBody)();
 export type PutCustomDatevEmployeesEmployeeIdPreparePayrollRequestBody = typeof PutCustomDatevEmployeesEmployeeIdPreparePayrollRequestBody.infer;
 
-export const PutCustomDatevEmployeesEmployeeIdCompensationsParameterEmployeeId = __schemas.PutCustomDatevEmployeesEmployeeIdCompensationsParameterEmployeeId;
+export const PutCustomDatevEmployeesEmployeeIdCompensationsParameterEmployeeId = /* @__PURE__ */ (() => __schemas.PutCustomDatevEmployeesEmployeeIdCompensationsParameterEmployeeId)();
 export type PutCustomDatevEmployeesEmployeeIdCompensationsParameterEmployeeId = typeof PutCustomDatevEmployeesEmployeeIdCompensationsParameterEmployeeId.infer;
 
-export const PutCustomDatevEmployeesEmployeeIdCompensationsPositiveResponse = __schemas.PutCustomDatevEmployeesEmployeeIdCompensationsPositiveResponse;
+export const PutCustomDatevEmployeesEmployeeIdCompensationsPositiveResponse = /* @__PURE__ */ (() => __schemas.PutCustomDatevEmployeesEmployeeIdCompensationsPositiveResponse)();
 export type PutCustomDatevEmployeesEmployeeIdCompensationsPositiveResponse = typeof PutCustomDatevEmployeesEmployeeIdCompensationsPositiveResponse.infer;
 
-export const PutCustomDatevEmployeesEmployeeIdCompensationsRequestBody = __schemas.PutCustomDatevEmployeesEmployeeIdCompensationsRequestBody;
+export const PutCustomDatevEmployeesEmployeeIdCompensationsRequestBody = /* @__PURE__ */ (() => __schemas.PutCustomDatevEmployeesEmployeeIdCompensationsRequestBody)();
 export type PutCustomDatevEmployeesEmployeeIdCompensationsRequestBody = typeof PutCustomDatevEmployeesEmployeeIdCompensationsRequestBody.infer;
 
-export const GetCustomDatevCheckWritePermissionPositiveResponse = __schemas.GetCustomDatevCheckWritePermissionPositiveResponse;
+export const GetCustomDatevCheckWritePermissionPositiveResponse = /* @__PURE__ */ (() => __schemas.GetCustomDatevCheckWritePermissionPositiveResponse)();
 export type GetCustomDatevCheckWritePermissionPositiveResponse = typeof GetCustomDatevCheckWritePermissionPositiveResponse.infer;
 
-export const GetCustomDatevDataPushesPositiveResponse = __schemas.GetCustomDatevDataPushesPositiveResponse;
+export const GetCustomDatevDataPushesPositiveResponse = /* @__PURE__ */ (() => __schemas.GetCustomDatevDataPushesPositiveResponse)();
 export type GetCustomDatevDataPushesPositiveResponse = typeof GetCustomDatevDataPushesPositiveResponse.infer;
 
-export const PostCustomDatevPushDataGeneralPositiveResponse = __schemas.PostCustomDatevPushDataGeneralPositiveResponse;
+export const PostCustomDatevPushDataGeneralPositiveResponse = /* @__PURE__ */ (() => __schemas.PostCustomDatevPushDataGeneralPositiveResponse)();
 export type PostCustomDatevPushDataGeneralPositiveResponse = typeof PostCustomDatevPushDataGeneralPositiveResponse.infer;
 
-export const PostCustomDatevPushDataGeneralRequestBody = __schemas.PostCustomDatevPushDataGeneralRequestBody;
+export const PostCustomDatevPushDataGeneralRequestBody = /* @__PURE__ */ (() => __schemas.PostCustomDatevPushDataGeneralRequestBody)();
 export type PostCustomDatevPushDataGeneralRequestBody = typeof PostCustomDatevPushDataGeneralRequestBody.infer;
 
-export const PostCustomDatevPushDataPayrollPositiveResponse = __schemas.PostCustomDatevPushDataPayrollPositiveResponse;
+export const PostCustomDatevPushDataPayrollPositiveResponse = /* @__PURE__ */ (() => __schemas.PostCustomDatevPushDataPayrollPositiveResponse)();
 export type PostCustomDatevPushDataPayrollPositiveResponse = typeof PostCustomDatevPushDataPayrollPositiveResponse.infer;
 
-export const PostCustomDatevPushDataPayrollRequestBody = __schemas.PostCustomDatevPushDataPayrollRequestBody;
+export const PostCustomDatevPushDataPayrollRequestBody = /* @__PURE__ */ (() => __schemas.PostCustomDatevPushDataPayrollRequestBody)();
 export type PostCustomDatevPushDataPayrollRequestBody = typeof PostCustomDatevPushDataPayrollRequestBody.infer;
 
-export const PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsParameterEmployeeId = __schemas.PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsParameterEmployeeId;
+export const PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsParameterEmployeeId = /* @__PURE__ */ (() => __schemas.PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsParameterEmployeeId)();
 export type PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsParameterEmployeeId = typeof PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsParameterEmployeeId.infer;
 
-export const PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsPositiveResponse = __schemas.PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsPositiveResponse;
+export const PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsPositiveResponse = /* @__PURE__ */ (() => __schemas.PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsPositiveResponse)();
 export type PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsPositiveResponse = typeof PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsPositiveResponse.infer;
 
-export const PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsRequestBody = __schemas.PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsRequestBody;
+export const PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsRequestBody = /* @__PURE__ */ (() => __schemas.PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsRequestBody)();
 export type PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsRequestBody = typeof PostCustomSilaeEmployeesEmployeeIdPayrollSupplementsRequestBody.infer;
 
-export const DataChangedWebhookPayload = __schemas.DataChangedWebhookPayload;
+export const DataChangedWebhookPayload = /* @__PURE__ */ (() => __schemas.DataChangedWebhookPayload)();
 export type DataChangedWebhookPayload = typeof DataChangedWebhookPayload.infer;
 
-export const ConnectionFlowFailedWebhookPayload = __schemas.ConnectionFlowFailedWebhookPayload;
+export const ConnectionFlowFailedWebhookPayload = /* @__PURE__ */ (() => __schemas.ConnectionFlowFailedWebhookPayload)();
 export type ConnectionFlowFailedWebhookPayload = typeof ConnectionFlowFailedWebhookPayload.infer;
 
-export const IntegrationCreatedWebhookPayload = __schemas.IntegrationCreatedWebhookPayload;
+export const IntegrationCreatedWebhookPayload = /* @__PURE__ */ (() => __schemas.IntegrationCreatedWebhookPayload)();
 export type IntegrationCreatedWebhookPayload = typeof IntegrationCreatedWebhookPayload.infer;
 
-export const IntegrationDeletedWebhookPayload = __schemas.IntegrationDeletedWebhookPayload;
+export const IntegrationDeletedWebhookPayload = /* @__PURE__ */ (() => __schemas.IntegrationDeletedWebhookPayload)();
 export type IntegrationDeletedWebhookPayload = typeof IntegrationDeletedWebhookPayload.infer;
 
-export const AssessmentOrderReceivedWebhookPayload = __schemas.AssessmentOrderReceivedWebhookPayload;
+export const AssessmentOrderReceivedWebhookPayload = /* @__PURE__ */ (() => __schemas.AssessmentOrderReceivedWebhookPayload)();
 export type AssessmentOrderReceivedWebhookPayload = typeof AssessmentOrderReceivedWebhookPayload.infer;
 
-export const InlineAssessmentOrderReceivedWebhookPayload = __schemas.InlineAssessmentOrderReceivedWebhookPayload;
+export const InlineAssessmentOrderReceivedWebhookPayload = /* @__PURE__ */ (() => __schemas.InlineAssessmentOrderReceivedWebhookPayload)();
 export type InlineAssessmentOrderReceivedWebhookPayload = typeof InlineAssessmentOrderReceivedWebhookPayload.infer;
 
-export const IntegrationStateChangedWebhookPayload = __schemas.IntegrationStateChangedWebhookPayload;
+export const IntegrationStateChangedWebhookPayload = /* @__PURE__ */ (() => __schemas.IntegrationStateChangedWebhookPayload)();
 export type IntegrationStateChangedWebhookPayload = typeof IntegrationStateChangedWebhookPayload.infer;
 
-export const AiApplyApplicationStatusUpdatedWebhookPayload = __schemas.AiApplyApplicationStatusUpdatedWebhookPayload;
+export const AiApplyApplicationStatusUpdatedWebhookPayload = /* @__PURE__ */ (() => __schemas.AiApplyApplicationStatusUpdatedWebhookPayload)();
 export type AiApplyApplicationStatusUpdatedWebhookPayload = typeof AiApplyApplicationStatusUpdatedWebhookPayload.infer;
 
-export const AiApplyJobPostingStatusUpdatedWebhookPayload = __schemas.AiApplyJobPostingStatusUpdatedWebhookPayload;
+export const AiApplyJobPostingStatusUpdatedWebhookPayload = /* @__PURE__ */ (() => __schemas.AiApplyJobPostingStatusUpdatedWebhookPayload)();
 export type AiApplyJobPostingStatusUpdatedWebhookPayload = typeof AiApplyJobPostingStatusUpdatedWebhookPayload.infer;
 
-export const SyncFinishedWebhookPayload = __schemas.SyncFinishedWebhookPayload;
+export const SyncFinishedWebhookPayload = /* @__PURE__ */ (() => __schemas.SyncFinishedWebhookPayload)();
 export type SyncFinishedWebhookPayload = typeof SyncFinishedWebhookPayload.infer;
 
-export const BulkImportJobPostingLocation = __schemas.BulkImportJobPostingLocation;
+export const BulkImportJobPostingLocation = /* @__PURE__ */ (() => __schemas.BulkImportJobPostingLocation)();
 export type BulkImportJobPostingLocation = typeof BulkImportJobPostingLocation.infer;
 
-export const BulkImportJobPostingInput = __schemas.BulkImportJobPostingInput;
+export const BulkImportJobPostingInput = /* @__PURE__ */ (() => __schemas.BulkImportJobPostingInput)();
 export type BulkImportJobPostingInput = typeof BulkImportJobPostingInput.infer;
 
-export const BulkImportResponse = __schemas.BulkImportResponse;
+export const BulkImportResponse = /* @__PURE__ */ (() => __schemas.BulkImportResponse)();
 export type BulkImportResponse = typeof BulkImportResponse.infer;
 // </Schemas>
 
