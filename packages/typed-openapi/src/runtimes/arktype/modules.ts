@@ -1,15 +1,14 @@
-import { collectRefNamesFromNode } from "../filter-spec.ts";
-import type { Endpoint } from "../map-openapi-endpoints.ts";
-import type { SchemaNode } from "../schema-ir/types.ts";
-import { emitEndpointDeclaration } from "./emit-runtime-file.ts";
-import { findRecursiveSchemaNames, renderInternedDefaults } from "./shared.ts";
-import { createEmitCtx, type NamedSchema, type RuntimeAdapter } from "./types.ts";
-import type { ValidationPolicy } from "./validation.ts";
+import { collectRefNamesFromEndpoints, collectRefNamesFromNode } from "../../filter-spec.ts";
+import type { Endpoint } from "../../map-openapi-endpoints.ts";
+import { emitEndpointDeclaration } from "../emit-runtime-file.ts";
+import { renderInternedDefaults } from "../shared.ts";
+import { createEmitCtx, type EmitCtx, type NamedSchema } from "../types.ts";
+import type { ValidationPolicy } from "../validation.ts";
+import { arktypeAdapter, emitNamedSchemas } from "./index.ts";
 
 export type RuntimeModule = { path: string; content: string };
 
-export type EmitRuntimeModulesArgs = {
-  adapter: RuntimeAdapter;
+export type EmitArktypeModulesArgs = {
   namedSchemas: NamedSchema[];
   endpointList: Endpoint[];
   validation: ValidationPolicy;
@@ -49,8 +48,7 @@ const cyclicGroups = (namedSchemas: NamedSchema[]): NamedSchema[][] => {
  * One module per schema (or per cycle of schemas) and one per endpoint, each importing only what it references,
  * so a bundler, or a per-module transform such as a precompiler, only sees what the app imports.
  */
-export const emitRuntimeModules = ({
-  adapter,
+export const emitArktypeModules = ({
   namedSchemas,
   endpointList,
   validation,
@@ -58,68 +56,43 @@ export const emitRuntimeModules = ({
   transformDates,
   transformBigInt,
   includeDescriptions,
-}: EmitRuntimeModulesArgs): RuntimeModule[] => {
+}: EmitArktypeModulesArgs): RuntimeModule[] => {
   const schemaNodes = new Map(namedSchemas.map(({ name, node }) => [name, node]));
-
-  const render = (
-    nodes: SchemaNode[],
-    local: NamedSchema[],
-    directory: string,
-    declare: (ctx: ReturnType<typeof createEmitCtx>) => string,
-  ) => {
-    const ctx = createEmitCtx(validation, findRecursiveSchemaNames(local), {
+  const ctxFor = (group: NamedSchema[], cyclic: boolean): EmitCtx =>
+    createEmitCtx(validation, new Set(cyclic ? group.map(({ name }) => name) : []), {
       transformDates,
       transformBigInt,
       includeDescriptions,
       schemaNodes,
-      schemaOrder: new Map(local.map(({ name }, position) => [name, position])),
+      schemaOrder: new Map(group.map(({ name }, position) => [name, position])),
     });
-    const declarations = declare(ctx);
-    const refs = new Set<string>();
-    for (const node of nodes) collectRefNamesFromNode(node, refs);
-    const localNames = new Set(local.map(({ name }) => name));
-    const imports = [...refs]
-      .filter((ref) => schemaNodes.has(ref) && !localNames.has(ref))
-      .map((ref) => `import { ${ref} } from "${directory}${ref}.js";\n`)
-      .join("");
-    return `${adapter.imports()}\n${imports}\n${renderInternedDefaults(ctx)}${declarations}\n`;
-  };
+  const render = (ctx: EmitCtx, declarations: string, refs: Set<string>, from: string) =>
+    `${arktypeAdapter.imports()}\n${[...refs]
+      .filter((ref) => schemaNodes.has(ref))
+      .map((ref) => `import { ${ref} } from "${from}${ref}.js";\n`)
+      .join("")}\n${renderInternedDefaults(ctx)}${declarations}\n`;
 
   const modules: RuntimeModule[] = [];
   for (const group of cyclicGroups(namedSchemas)) {
     const [first, ...others] = group as [NamedSchema, ...NamedSchema[]];
-    modules.push({
-      path: `schemas/${first.name}.ts`,
-      content: render(
-        group.map(({ node }) => node),
-        group,
-        "./",
-        (ctx) => adapter.emitNamedSchemas!(group, ctx),
-      ),
-    });
+    const refs = new Set<string>();
+    for (const { node } of group) collectRefNamesFromNode(node, refs);
+    const ctx = ctxFor(group, others.length > 0 || refs.has(first.name));
+    for (const { name } of group) refs.delete(name);
+    const declarations = emitNamedSchemas(group, ctx);
+    modules.push({ path: `schemas/${first.name}.ts`, content: render(ctx, declarations, refs, "./") });
     for (const { name } of others) {
       modules.push({ path: `schemas/${name}.ts`, content: `export { ${name} } from "./${first.name}.js";\n` });
     }
   }
 
   for (const endpoint of endpointList) {
-    const nodes = [
-      ...Object.values(endpoint.parameters ?? {}),
-      ...Object.values(endpoint.responses ?? {}),
-      ...Object.values(endpoint.responseHeaders ?? {}),
-    ];
+    const ctx = ctxFor([], false);
+    const declaration = emitEndpointDeclaration(arktypeAdapter, endpoint, ctx, coerce);
     modules.push({
       path: `endpoints/${endpoint.meta.alias}.ts`,
-      content: render(nodes, [], "../schemas/", (ctx) => emitEndpointDeclaration(adapter, endpoint, ctx, coerce)),
+      content: render(ctx, declaration, collectRefNamesFromEndpoints([endpoint]), "../schemas/"),
     });
-  }
-
-  const paths = new Map<string, string>();
-  for (const { path } of modules) {
-    const clash = paths.get(path.toLowerCase());
-    if (clash)
-      throw new Error(`${clash} and ${path} differ only in case, so they can't both be written on every filesystem`);
-    paths.set(path.toLowerCase(), path);
   }
   return modules;
 };

@@ -368,7 +368,7 @@ const emitNamedSchema = (name: string, node: SchemaNode, ctx: EmitCtx, typeRefer
   return `export const ${name} = ${body};\nexport type ${name} = typeof ${name}.infer;`;
 };
 
-const emitNamedSchemas = (
+export const emitNamedSchemas = (
   schemas: NamedSchema[],
   ctx: EmitCtx,
   typeReferenceForName?: (name: string) => string,

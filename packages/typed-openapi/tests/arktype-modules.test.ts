@@ -2,7 +2,7 @@ import { expect, test } from "vitest";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { OpenAPIObject } from "openapi3-ts/oas31";
-import { generateClientFiles } from "../src/generate-client-files.ts";
+import { generateClientFiles, type GenerateClientFilesOptions } from "../src/generate-client-files.ts";
 
 const json = (schema: object) => ({ "application/json": { schema } });
 const ref = (name: string) => ({ $ref: `#/components/schemas/${name}` });
@@ -47,10 +47,10 @@ const freshDirectory = (name: string) => {
   return directory;
 };
 
-const generate = (directory: string, doc: OpenAPIObject, runtime = "arktype") => {
+const generate = (directory: string, doc: OpenAPIObject, options: Partial<GenerateClientFilesOptions> = {}) => {
   const input = join(directory, "openapi.json");
   writeFileSync(input, JSON.stringify(doc));
-  return generateClientFiles(input, { runtime, modules: true, output: join(directory, "api") } as never);
+  return generateClientFiles(input, { runtime: "arktype", modules: true, output: join(directory, "api"), ...options });
 };
 
 test("each module imports only the schemas it names, and a cycle shares one module", async () => {
@@ -115,8 +115,31 @@ test("refuses to replace a directory or file it didn't write, and leaves it as i
   expect(readFileSync(join(directory, "api"), "utf8")).toBe("keep");
 });
 
-test("only arktype writes modules", async () => {
-  const directory = freshDirectory("zod");
-  await expect(generate(directory, spec(), "zod")).rejects.toThrow("--modules only supports --runtime arktype");
-  expect(existsSync(join(directory, "api"))).toBe(false);
+test("an output path ending in a slash still replaces the directory", async () => {
+  const directory = freshDirectory("trailing-slash");
+  await generate(directory, spec());
+  await generate(directory, spec(false), { output: join(directory, "api") + "/" });
+
+  expect(readdirSync(join(directory, "api/endpoints"))).toEqual(["get_GetPet.ts"]);
+  expect(readdirSync(directory).sort()).toEqual(["api", "openapi.json"]);
+});
+
+test("schemas whose names differ only in case are refused before anything is written", async () => {
+  const directory = freshDirectory("case");
+  const doc = spec(false);
+  doc.components!.schemas!["pet"] = { type: "string" };
+  await expect(generate(directory, doc)).rejects.toThrow("differ only in case");
+  expect(readdirSync(directory)).toEqual(["openapi.json"]);
+});
+
+test.each([
+  [{ runtime: "zod" }, "--modules only supports --runtime arktype"],
+  [{ schemasOnly: true }, "can't be combined"],
+  [{ tanstack: true }, "can't be combined"],
+  [{ msw: true }, "can't be combined"],
+  [{ defaultFetcher: true }, "can't be combined"],
+] as const)("refuses %o with --modules and writes nothing", async (options, message) => {
+  const directory = freshDirectory(`refuse-${Object.keys(options)[0]}`);
+  await expect(generate(directory, spec(), options)).rejects.toThrow(message);
+  expect(readdirSync(directory)).toEqual(["openapi.json"]);
 });
